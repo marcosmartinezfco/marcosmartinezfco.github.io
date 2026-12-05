@@ -52,8 +52,7 @@ use, no matter how cool it was.
 
 ## What I'd do differently
 
-Build less. Ask more, and talk to people more. And when the market moves, pivot then, not once
-the money and the time have gone.
+Build less. Ask more, and talk to people more. And when the market moves, pivot straight away.
 
 ## What it gave me
 
