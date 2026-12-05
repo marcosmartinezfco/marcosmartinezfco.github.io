@@ -14,7 +14,7 @@ const courses = defineCollection({
 		title: z.string(),
 		summary: z.string(),
 		status,
-		lessons: z.array(id).min(1),
+		parts: z.array(z.object({ title: z.string(), lessons: z.array(id).min(1) })).min(1),
 	}),
 });
 

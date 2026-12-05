@@ -15,6 +15,8 @@ export interface LessonInfo {
 	requires: string[];
 	hasPage: boolean;
 	notebooks: string[];
+	/** Drafts may be unfinished: a draft project can wait for its notebook. */
+	draft: boolean;
 }
 
 /** The course part of a `<course-id>/<lesson-id>` id. */
@@ -40,11 +42,11 @@ function checkCourseList(course: CourseInfo, lessons: LessonInfo[], lessonIds: S
 		);
 	const unlisted = lessons
 		.filter((lesson) => courseOf(lesson.id) === course.id && !listed.has(lessonOf(lesson.id)))
-		.map(
-			(lesson) =>
-				`lesson "${lesson.id}" is missing from the lessons list in courses/${course.id}/course.yaml`,
-		);
-	return [...missingFolders, ...unlisted];
+		.map((lesson) => `lesson "${lesson.id}" is missing from the parts in courses/${course.id}/course.yaml`);
+	const twice = course.lessons
+		.filter((lessonId, index) => course.lessons.indexOf(lessonId) !== index)
+		.map((lessonId) => `course "${course.id}" lists "${lessonId}" more than once`);
+	return [...missingFolders, ...unlisted, ...twice];
 }
 
 function checkLesson(lesson: LessonInfo, courseIds: Set<string>, lessonIds: Set<string>): string[] {
@@ -52,7 +54,7 @@ function checkLesson(lesson: LessonInfo, courseIds: Set<string>, lessonIds: Set<
 	const errors: string[] = [];
 	if (!courseIds.has(course)) errors.push(`lesson "${lesson.id}" has no courses/${course}/course.yaml`);
 	if (!lesson.hasPage) errors.push(`lesson "${lesson.id}" has no page.mdx`);
-	if (lesson.kind === 'project' && lesson.notebooks.length === 0) {
+	if (lesson.kind === 'project' && !lesson.draft && lesson.notebooks.length === 0) {
 		errors.push(`project "${lesson.id}" has no notebook (.ipynb)`);
 	}
 	const unknown = lesson.requires.filter(

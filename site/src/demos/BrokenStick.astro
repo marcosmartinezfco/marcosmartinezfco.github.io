@@ -1,0 +1,63 @@
+---
+import { breakSticks, makesTriangle, triangleShare } from './broken-stick';
+
+// Drawn at build time from a fixed seed. Each dot is one stick: its two break points are the dot's
+// x and y. Dots inside the two outlined triangles are sticks whose pieces make a triangle.
+const sticks = breakSticks(2026, 800);
+const share = triangleShare(sticks).toFixed(3);
+const size = 100;
+const svgY = (value: number) => size - value * size;
+const regions = [
+	[
+		[0, 0.5],
+		[0.5, 0.5],
+		[0.5, 1],
+	],
+	[
+		[0.5, 0],
+		[0.5, 0.5],
+		[1, 0.5],
+	],
+].map((corners) => corners.map(([x = 0, y = 0]) => `${String(x * size)},${String(svgY(y))}`).join(' '));
+---
+
+<figure data-wide class="my-10 border border-peach bg-ground">
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Plot ] Where the triangles are
+	</figcaption>
+	<div class="grid gap-6 px-5 pt-6 pb-4 sm:grid-cols-2 sm:px-8">
+		<svg
+			viewBox={`0 0 ${String(size)} ${String(size)}`}
+			class="aspect-square w-full max-w-sm border border-plate"
+			role="img"
+			aria-label={`${String(sticks.length)} broken sticks, one dot each, placed by their two break points. The dots that make a triangle fill two triangles that together cover a quarter of the square; ${share} of the sticks land there.`}
+		>
+			{regions.map((points) => (
+				<polygon points={points} class="fill-none stroke-peach" vector-effect="non-scaling-stroke" />
+			))}
+			{sticks.map((stick) => (
+				<circle
+					cx={stick[0] * size}
+					cy={svgY(stick[1])}
+					r="0.7"
+					class:list={[makesTriangle(stick) ? 'fill-peach' : 'fill-line']}
+				/>
+			))}
+		</svg>
+		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+			<p>x = first break, y = second break</p>
+			<p class="mt-4">
+				<span class="text-peach">■</span> pieces make a triangle
+			</p>
+			<p>
+				<span class="text-line">■</span> one piece is half the stick or longer
+			</p>
+			<p class="mt-4 text-peach">Share that make a triangle: {share}</p>
+			<p>Exact answer: 0.250</p>
+		</div>
+	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		{sticks.length} sticks broken at random. Only the dots inside the two triangles work, and those triangles
+		cover exactly a quarter of the square.
+	</p>
+</figure>

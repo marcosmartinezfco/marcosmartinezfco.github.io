@@ -8,6 +8,7 @@ import { dirname, resolve } from 'node:path';
 import { type CollectionEntry, getCollection } from 'astro:content';
 
 import { checkContent, courseOf } from './content-rules';
+import { studyOrder, visibleParts } from './course';
 
 const showDrafts = !import.meta.env.PROD;
 const visible = (entry: { data: { status: string } }) => showDrafts || entry.data.status === 'published';
@@ -30,13 +31,14 @@ async function checkOnce(): Promise<void> {
 	]);
 	const pageIds = new Set(pages.map((page) => page.id));
 	const errors = checkContent(
-		courses.map((course) => ({ id: course.id, lessons: course.data.lessons })),
+		courses.map((course) => ({ id: course.id, lessons: studyOrder(course.data.parts) })),
 		lessons.map((lesson) => ({
 			id: lesson.id,
 			kind: lesson.data.kind,
 			requires: lesson.data.requires,
 			hasPage: pageIds.has(lesson.id),
 			notebooks: notebooksOf(lesson),
+			draft: lesson.data.status === 'draft',
 		})),
 	);
 	if (errors.length > 0) {
@@ -54,11 +56,11 @@ export async function getCatalog() {
 		.filter((lesson) => courseIds.has(courseOf(lesson.id)))
 		.map((lesson) => ({ ...lesson, notebooks: notebooksOf(lesson) }));
 	const lessonIds = new Set(lessons.map((lesson) => lesson.id));
-	// A course's lessons in study order, without the ones hidden as drafts.
-	const courses = visibleCourses.map((course) => ({
-		...course,
-		lessons: course.data.lessons.map((id) => `${course.id}/${id}`).filter((id) => lessonIds.has(id)),
-	}));
+	// A course's parts and lessons in study order, without the ones hidden as drafts.
+	const courses = visibleCourses.map((course) => {
+		const parts = visibleParts(course.id, course.data.parts, lessonIds);
+		return { ...course, parts, lessons: studyOrder(parts) };
+	});
 	const writing = (await getCollection('writing', visible)).sort(
 		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 	);

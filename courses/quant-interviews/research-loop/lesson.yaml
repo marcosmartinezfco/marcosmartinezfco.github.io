@@ -1,0 +1,6 @@
+title: The research loop
+summary: "Question, hypothesis, data, test, write-up: the template every research project here follows."
+kind: lesson
+status: draft
+requires:
+  - hypothesis-tests

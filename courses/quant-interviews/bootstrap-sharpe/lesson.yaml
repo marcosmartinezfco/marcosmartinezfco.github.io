@@ -1,0 +1,6 @@
+title: The bootstrap and the Sharpe ratio
+summary: Resampling, and how sure you can be that a Sharpe ratio is skill.
+kind: lesson
+status: draft
+requires:
+  - hypothesis-tests

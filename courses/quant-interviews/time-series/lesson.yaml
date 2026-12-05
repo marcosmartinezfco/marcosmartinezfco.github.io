@@ -1,0 +1,6 @@
+title: Returns and time series
+summary: Stationarity, autocorrelation and volatility clustering in crypto returns.
+kind: lesson
+status: draft
+requires:
+  - regression

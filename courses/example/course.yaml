@@ -2,7 +2,11 @@
 title: Example course
 summary: A small course that shows the lesson format and keeps the build checks honest.
 status: draft
-lessons:
-  - first-steps
-  - work-in-progress
-  - first-project
+parts:
+  - title: Part 1 · Basics
+    lessons:
+      - first-steps
+      - work-in-progress
+  - title: Part 2 · Project
+    lessons:
+      - first-project

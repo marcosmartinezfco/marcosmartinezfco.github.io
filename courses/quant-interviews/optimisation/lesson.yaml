@@ -1,0 +1,6 @@
+title: Optimisation refresher
+summary: Derivatives, Taylor approximations and Lagrange multipliers, up to the minimum-variance portfolio.
+kind: lesson
+status: draft
+requires:
+  - variance

@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Lessons, notebooks and tools behind marcosmartinezfco.github.io"
 requires-python = ">=3.15"
 dependencies = [
+    "matplotlib>=3.11.2",
     "numpy",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
 ]
 
 [dependency-groups]
