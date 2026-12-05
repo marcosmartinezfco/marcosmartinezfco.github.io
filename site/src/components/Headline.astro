@@ -8,7 +8,8 @@
 interface Props {
 	id: string;
 	label: string;
-	tag: string;
+	/** Optional bracketed note on the right of the label row. */
+	tag?: string;
 	/** Heavy word(s); may be empty when the whole title is one word. */
 	lead: string;
 	pixel: string;
@@ -37,7 +38,7 @@ const spoken = lead ? `${lead} ${pixel}` : pixel;
 	<span>
 		/ <span data-scramble>{label}</span>
 	</span>
-	<span>[ {tag} ]</span>
+	{tag && <span>[ {tag} ]</span>}
 </p>
 <h1
 	id={id}
