@@ -1,7 +1,7 @@
 title: Conditional expectation and Markov chains
 summary: First-step analysis for questions like the expected number of flips until two heads in a row.
 kind: lesson
-status: draft
+status: published
 requires:
   - bayes
   - expected-value

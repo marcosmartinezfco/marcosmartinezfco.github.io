@@ -1,3 +1,70 @@
-## Coming soon
+## Why it works
 
-This step is being written. The roadmap is in the repository.
+Many waiting-time questions look hard because the wait has no fixed length. **First-step
+analysis** cuts through it: condition on what happens first, and note that after some steps the
+process starts over. The tool is the law of total expectation. For a wait $T$,
+
+$$
+E[T] = \sum_s P(\text{first step is } s) \times E[T \mid \text{first step is } s]
+$$
+
+where $E[T \mid s]$ is the expected wait given that the first step was $s$.
+
+This works cleanly when the process is a **Markov chain**: the next step depends only on the
+current state, not on the path that led there. Name the states, write one equation per state, and
+solve. A state where the process stops is **absorbing**.
+
+<aside>
+A good state remembers just enough to decide what happens next, and nothing more. For "two heads in
+a row" that is only the length of the current run of heads: 0 or 1.
+</aside>
+
+## A worked example
+
+**The question.** You flip a fair coin until you get two heads in a row. What is the expected number
+of flips?
+
+Two states matter: $E_0$ is the expected number of flips from a fresh start, and $E_1$ is the
+expected number after a head has just landed.
+
+- From the start, one flip is used. Heads (chance $\frac{1}{2}$) moves to state 1, tails stays at the start: $E_0 = 1 + \frac{1}{2}E_1 + \frac{1}{2}E_0$.
+- After one head, one flip is used. Heads finishes the game; tails sends you back to the start: $E_1 = 1 + \frac{1}{2}\cdot 0 + \frac{1}{2}E_0$.
+
+Substitute $E_1$ into the first equation:
+
+$$
+E_0 = 1 + \frac{1}{2}\left(1 + \frac{1}{2}E_0\right) + \frac{1}{2}E_0 = 1.5 + 0.75\,E_0 \quad\Rightarrow\quad E_0 = 6
+$$
+
+so $E_1 = 4$. Walk the chain below. Heads moves the token right, tails sends it back to the start,
+and the run ends at DONE.
+
+<Walk />
+
+For longer chains write the equations as a matrix. If $Q$ holds the chances of moving between the
+unfinished states, the expected steps $\mathbf{e}$ solve $(I - Q)\,\mathbf{e} = \mathbf{1}$. The
+notebook solves two heads, three heads (14 flips) and a gambler's ruin with it.
+
+## The interview angle
+
+**A classic.** "What is the expected number of flips until you see two heads in a row?" The answer
+is 6. The usual follow-up asks for heads followed by tails, which takes only 4:
+
+- In HT, once you hold a head, more heads keep you holding it. A tail finishes the game.
+- In HH, a tail after a head throws the head away and sends you back to the start.
+
+A trap sits beside it. Race the two patterns, flipping until HH or HT shows up. Each wins half the
+time, because the flip right after the first head decides it. The expected wait and the winner of
+a race are different questions.
+
+Another favourite is the gambler's ruin. Start with £3, bet £1 on fair coin flips, and stop at £0 or
+£10. The chance of reaching £10 is $\frac{3}{10}$ and the expected number of bets is $3 \times 7 = 21$.
+The notebook checks all of these by simulation.
+
+## Summary
+
+- First-step analysis: $E[T] = \sum_s P(s)\,E[T \mid s]$. Write one equation per state and solve.
+- A Markov chain forgets its past: the next step depends only on the current state.
+- Two heads in a row take 6 flips on average, heads then tails 4, three heads 14.
+- For a chain, $(I - Q)\,\mathbf{e} = \mathbf{1}$ gives the expected steps from every state at once.
+- Gambler's ruin from £3 to £10 on a fair coin: win chance $\frac{3}{10}$, expected bets 21.

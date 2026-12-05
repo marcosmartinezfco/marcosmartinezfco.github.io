@@ -1,6 +1,6 @@
 title: Indicators and linearity
 summary: "Split a count into yes/no pieces and add their expectations: the trick behind the hat and coupon problems."
 kind: lesson
-status: draft
+status: published
 requires:
   - expected-value
