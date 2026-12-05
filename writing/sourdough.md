@@ -2,7 +2,7 @@
 title: Learning sourdough in a London winter
 date: 2026-12-05
 summary: A month to get a starter rising in a cold flat, and the recipe I'm baking with now.
-status: draft
+status: published
 ---
 
 My mum makes sourdough, and I've always wanted to copy her. This winter I finally started.
@@ -46,6 +46,3 @@ I use a stand mixer:
 1. Preheat the oven to 250 °C for 30 minutes.
 2. Bake the loaf in a Dutch oven at 230 °C for 30 minutes with the lid on.
 3. Take the lid off and bake for another 20 to 25 minutes.
-
-> Q: How did it come out? Rise, crust, crumb. A photo of the loaf and a slice would be great.
-> Q: What will you change on the next one?
