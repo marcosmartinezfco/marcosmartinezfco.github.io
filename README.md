@@ -41,6 +41,7 @@ uv run pre-commit run --all-files   # ruff, ty, prettier, layout, secrets, noteb
 uv run pytest                       # Python tests
 pnpm -C site test                   # site unit tests
 pnpm -C site check                  # types and content schemas
+pnpm -C site knip                   # unused files, exports and dependencies
 pnpm -C site build                  # production build into site/dist/
 uv run python tools/run_notebooks.py   # run every notebook end to end
 ```

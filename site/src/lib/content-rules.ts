@@ -61,4 +61,4 @@ export function checkContent(courses: CourseInfo[], lessons: LessonInfo[]): stri
 }
 
 export const courseOf = (lessonId: string) => lessonId.split('/')[0];
-export const lessonOf = (lessonId: string) => lessonId.split('/')[1];
+const lessonOf = (lessonId: string) => lessonId.split('/')[1];

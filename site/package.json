@@ -10,7 +10,8 @@
 		"preview": "astro preview",
 		"check": "astro check",
 		"test": "vitest run",
-		"astro": "astro"
+		"astro": "astro",
+		"knip": "knip"
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.10",
@@ -22,6 +23,7 @@
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
 		"@types/node": "^24.19.4",
+		"knip": "^6.51.1",
 		"prettier": "^3.10.2",
 		"prettier-plugin-astro": "^1.1.2",
 		"prettier-plugin-tailwindcss": "^0.8.1",

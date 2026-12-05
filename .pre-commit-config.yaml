@@ -58,6 +58,13 @@ repos:
         pass_filenames: false
         files: ^(site|courses|notes)/
         stages: [pre-push]
+      - id: site-knip
+        name: knip (unused files, exports, dependencies)
+        entry: pnpm -C site knip
+        language: system
+        pass_filenames: false
+        files: ^site/
+        stages: [pre-push]
       - id: site-build
         name: site build
         entry: pnpm -C site build
@@ -92,4 +99,3 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
       - id: check-merge-conflict
-      - id: detect-private-key

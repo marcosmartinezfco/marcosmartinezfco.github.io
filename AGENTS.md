@@ -50,7 +50,7 @@ Run and show the output of:
 ```bash
 uv run pre-commit run --all-files
 uv run pytest
-pnpm -C site test && pnpm -C site check && pnpm -C site build
+pnpm -C site test && pnpm -C site check && pnpm -C site knip && pnpm -C site build
 ```
 
 Plus `uv run python tools/run_notebooks.py <changed notebooks>` when notebooks changed. Name every
