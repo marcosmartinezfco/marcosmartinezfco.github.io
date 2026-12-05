@@ -24,6 +24,8 @@ const { notebooks } = Astro.props;
 						<p class="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs tracking-widest uppercase">
 							<a
 								href={notebook.colab}
+								target="_blank"
+								rel="noopener noreferrer"
 								class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
 							>
 								Open in Colab ↗
@@ -31,7 +33,12 @@ const { notebooks } = Astro.props;
 							<a href={notebook.download} download={notebook.file} class="px-2 py-2.5 text-peach">
 								Download
 							</a>
-							<a href={notebook.github} class="px-2 py-2.5 text-peach">
+							<a
+								href={notebook.github}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="px-2 py-2.5 text-peach"
+							>
 								View on GitHub ↗
 							</a>
 						</p>
