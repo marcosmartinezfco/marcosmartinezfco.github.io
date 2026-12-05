@@ -20,7 +20,7 @@ a custom domain; Spanish; deciding whether courses are grouped into paths.
 ### Astro in `site/`, content outside it
 Astro builds plain HTML and ships JavaScript only for interactive parts ("islands"), which suits
 reading pages with a few demos. Content collections with the glob loader read `../courses` and
-`../notes` and validate front matter with schemas, so a bad `lesson.yaml` fails the build.
+`../writing` and validate front matter with schemas, so a bad `lesson.yaml` fails the build.
 *Alternatives:* Next.js (made for apps with servers; static export loses features and ships React to
 every page); Hugo (fast, awkward templates); MkDocs Material (looks like documentation). Astro at the
 repo root was rejected to keep site code apart from content and Python tools.

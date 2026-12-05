@@ -11,7 +11,7 @@ from pathlib import PurePosixPath
 
 ALLOWED_TOP_LEVEL = {
     "courses",
-    "notes",
+    "writing",
     "site",
     "voice",
     "tools",

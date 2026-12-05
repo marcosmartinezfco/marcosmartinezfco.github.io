@@ -11,7 +11,7 @@ SHALL be pinned in the repository.
 
 #### Scenario: No server code
 - **WHEN** the site is built
-- **THEN** the output contains only static files (HTML, CSS, JS, images, fonts, feeds)
+- **THEN** the output contains only static files (HTML, CSS, JS, images, fonts)
 
 ### Requirement: Deploy to GitHub Pages
 A GitHub Actions workflow SHALL build the site and deploy it to GitHub Pages at

@@ -61,7 +61,7 @@ when the notebook runs in Colab.
 
 ### Requirement: Draft and published content
 Courses and lessons with `status: draft` SHALL appear in local development and SHALL NOT appear in
-the deployed site, its lists or its feeds.
+the deployed site, or its lists.
 
 #### Scenario: Draft lesson in production
 - **WHEN** the production site is built and a lesson is a draft

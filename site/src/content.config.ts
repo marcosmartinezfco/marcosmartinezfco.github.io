@@ -41,15 +41,14 @@ const lessonPages = defineCollection({
 	loader: glob({ pattern: '*/*/page.mdx', base: '../courses', generateId: folderId }),
 });
 
-const notes = defineCollection({
-	loader: glob({ pattern: '*.{md,mdx}', base: '../notes' }),
+const writing = defineCollection({
+	loader: glob({ pattern: '*.{md,mdx}', base: '../writing' }),
 	schema: z.object({
 		title: z.string(),
 		date: z.coerce.date(),
 		summary: z.string(),
-		tags: z.array(z.string()).default([]),
 		status,
 	}),
 });
 
-export const collections = { courses, lessons, lessonPages, notes };
+export const collections = { courses, lessons, lessonPages, writing };

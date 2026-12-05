@@ -4,7 +4,7 @@ import '../styles/global.css';
 import { getCatalog } from '../lib/catalog';
 
 // Temporary home page until the design is approved; loading the catalog runs the content checks.
-const { courses, notes } = await getCatalog();
+const { courses, writing } = await getCatalog();
 ---
 
 <html lang="en">
@@ -17,9 +17,9 @@ const { courses, notes } = await getCatalog();
 	<body>
 		<main>
 			<h1>New site on the way</h1>
-			<p>Courses, notes and more are being built here.</p>
+			<p>Courses, writing and more are being built here.</p>
 			<p>
-				{courses.length} courses and {notes.length} notes published so far.
+				{courses.length} courses and {writing.length} posts published so far.
 			</p>
 		</main>
 	</body>

@@ -1,5 +1,5 @@
 /**
- * The one place pages get courses, lessons and notes from. It checks the cross-file rules on every
+ * The one place pages get courses, lessons and writing from. It checks the cross-file rules on every
  * entry (drafts included), fails the build on any broken rule, then hides drafts in production.
  */
 import { readdirSync } from 'node:fs';
@@ -59,8 +59,8 @@ export async function getCatalog() {
 		...course,
 		lessons: course.data.lessons.map((id) => `${course.id}/${id}`).filter((id) => lessonIds.has(id)),
 	}));
-	const notes = (await getCollection('notes', visible)).sort(
+	const writing = (await getCollection('writing', visible)).sort(
 		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 	);
-	return { courses, lessons, notes };
+	return { courses, lessons, writing };
 }

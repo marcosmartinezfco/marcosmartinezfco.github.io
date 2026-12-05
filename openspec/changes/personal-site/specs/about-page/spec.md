@@ -2,12 +2,12 @@
 
 ### Requirement: Home page with real content
 The home page SHALL say in a few lines who I am and what the site is, and show real content: the
-latest published lessons and notes. It SHALL NOT use generic filler (stock slogans, placeholder
+latest published lessons and posts. It SHALL NOT use generic filler (stock slogans, placeholder
 feature cards, decorative gradients).
 
 #### Scenario: First visit
 - **WHEN** a visitor opens `/`
-- **THEN** they see a short introduction and links to recent lessons and notes, each opening real
+- **THEN** they see a short introduction and links to recent lessons and posts, each opening real
   content
 
 ### Requirement: About and CV page
@@ -27,9 +27,9 @@ The site SHALL NOT publish a phone number or a plain-text email address.
 - **THEN** none is found
 
 ### Requirement: Shared navigation
-Every page SHALL share one header with links to Home, Courses, Notes and About, and one footer with
-the GitHub repository link and the RSS feed.
+Every page SHALL share one header with the site name linking Home, then About, Courses and Writing
+in that order, and one footer with the LinkedIn and GitHub links.
 
 #### Scenario: Any page
 - **WHEN** a visitor is on any page
-- **THEN** they can reach Courses, Notes and About in one click
+- **THEN** they can reach About, Courses and Writing in one click

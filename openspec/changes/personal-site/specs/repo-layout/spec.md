@@ -6,8 +6,8 @@ The repository SHALL contain only these top-level entries, each with one job:
 | Entry | Holds |
 |---|---|
 | `courses/` | Course and lesson content (see `lesson-format`) |
-| `notes/` | Notes and blog posts |
-| `site/` | The Astro website; it reads `courses/` and `notes/` and never stores lesson content |
+| `writing/` | Blog posts |
+| `site/` | The Astro website; it reads `courses/` and `writing/` and never stores lesson content |
 | `voice/` | The locked voice clip and its settings |
 | `tools/` | Python helpers for producing lessons (voice, upload, checks) |
 | `openspec/` | Specs and changes |
