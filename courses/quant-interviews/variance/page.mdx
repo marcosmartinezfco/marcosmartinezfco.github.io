@@ -17,7 +17,46 @@ Squaring stops distances above and below the average from cancelling out, and pu
 more than small ones.
 </aside>
 
+Two rules make variance easy to work with. For independent payouts $X$ and $Y$ the variances add,
+and scaling by a constant $a$ multiplies the variance by $a^2$:
+
+$$
+\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) \qquad \operatorname{Var}(aX) = a^2 \operatorname{Var}(X)
+$$
+
+## A worked example
+
+**The question.** Game A is a fair die. Game B is a coin that pays £1 on heads and £6 on tails.
+Both pay 3.5 on average. Which one is riskier, and by how much?
+
+Game B pays 2.5 away from the average either way, so its variance is
+$2.5^2 = 6.25$, more than twice the die's $\frac{35}{12} \approx 2.92$.
+
+<Spread />
+
+Adding and scaling are different. Two separate dice, $X + Y$, have variance
+$2 \times \frac{35}{12} = \frac{35}{6} \approx 5.83$. One die doubled, $2X$, has variance
+$4 \times \frac{35}{12} = \frac{35}{3} \approx 11.67$. Both average 7, but a doubled die copies its
+own error, while two dice partly cancel each other's.
+
+## The interview angle
+
+**A classic.** "You roll 100 dice and add them up. What are the mean and standard deviation of the
+total?"
+
+The mean is $100 \times 3.5 = 350$. The dice are independent, so the variances add:
+$100 \times \frac{35}{12} \approx 291.7$, and the standard deviation is $\sqrt{291.7} \approx 17.08$.
+
+The sum of $n$ dice has mean $3.5n$ and standard deviation $\sqrt{35n/12}$. The mean grows with
+$n$, the spread only with $\sqrt{n}$, which is why long runs of independent bets look smoother than
+single ones. The notebook confirms the 100-dice numbers by simulation.
+
+Mention the assumption: independent rolls. If the payouts move together, covariance enters, and the
+notebook shows a die paired with its opposite face, whose sum never varies.
+
 ## Summary
 
 - Variance is the average squared distance from the expected value.
 - Use $E[X^2] - E[X]^2$ for quick calculations; take the square root to get back to payout units.
+- Independent variances add; scaling by $a$ multiplies variance by $a^2$.
+- 100 dice add to 350 with a standard deviation of about 17.08.

@@ -63,8 +63,32 @@ sticks at random lands close to it:
 - **Simulate.** A few lines of numpy check an answer before you trust it. The notebook below does it
   for this puzzle and gives you two more.
 
+## The interview angle
+
+**A typical question.** "Alice and Bob take turns rolling a die, Alice first. The first to roll a
+six wins. What is Alice's chance?"
+
+Run the method. *Restate:* a fair die, strict turns, play until a six. *Guess:* going first helps,
+so a little over a half. *Extreme case:* if sixes were certain, Alice would win every time.
+
+Then find the restart. Alice wins on her first roll with probability $\frac{1}{6}$. Otherwise both
+miss, with probability $\frac{5}{6} \times \frac{5}{6} = \frac{25}{36}$, and the game is back at the
+start with Alice to roll. Call her chance $a$:
+
+$$
+a = \frac{1}{6} + \frac{25}{36}\,a \quad\Rightarrow\quad a = \frac{1/6}{11/36} = \frac{6}{11} \approx 0.545
+$$
+
+*Check:* 0.545 is a little over a half, as guessed, and the notebook simulates the game and gets the
+same number.
+
+The notebook also checks two more puzzles: three random points on a circle contain its centre with
+probability $\frac{1}{4}$, and the larger of two dice is at least 5 with probability
+$\frac{5}{9} \approx 0.556$.
+
 ## Summary
 
 - Restate, guess, try an extreme case, draw, use symmetry, check. Out loud.
 - Many probability puzzles are an area in a square once you draw them.
 - A simulation is the quickest way to know your answer is right.
+- A game that restarts in the same state gives a one-line equation.

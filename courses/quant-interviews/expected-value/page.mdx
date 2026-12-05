@@ -8,6 +8,8 @@ $$
 E[X] = \sum_x x \, P(X = x) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5
 $$
 
+Here $X$ is the payout and $\sum_x$ means "add one term for every value $x$ the payout can take".
+
 <aside>
 An interviewer who asks "what is this game worth?" wants the expected value first, then the risk.
 </aside>
@@ -17,6 +19,22 @@ remaining half, a tenth each. The six now pulls the average up to 4.5.
 
 <LoadedDie />
 
+## A worked example
+
+**The question.** A casino lets you pay £4 to roll a die and keep the pounds shown. Is it worth
+playing?
+
+The expected payout is £3.5, so the expected profit is the payout minus the stake:
+
+$$
+E[\text{profit}] = 3.5 - 4 = -0.5
+$$
+
+You lose 50p per game on average. A single game can win £2 or lose £3, which is why one game proves
+nothing. Play a million times and the average profit settles next to $-£0.50$; the notebook shows it.
+
+A game is fair when its expected profit is zero, so the fair price of this die is £3.5.
+
 ## See it settle
 
 Roll a fair die again and again and keep the average so far. It wanders at first, then locks onto
@@ -24,7 +42,25 @@ the expected value.
 
 <RunningAverage />
 
+## The interview angle
+
+**A classic.** "You roll two dice and are paid the higher of the two numbers in pounds. What would
+you pay to play?"
+
+The higher of two dice is not the higher of two averages (that would give 3.5). Work through the
+36 equally likely pairs. The higher number is $m$ in $2m - 1$ of them:
+
+$$
+E = \frac{1\cdot1 + 2\cdot3 + 3\cdot5 + 4\cdot7 + 5\cdot9 + 6\cdot11}{36} = \frac{161}{36} \approx 4.47
+$$
+
+So pay up to £4.47. The notebook checks it by listing the pairs and by simulation.
+
+Say the expected value first and the spread after. The next lesson is the spread.
+
 ## Summary
 
 - The expected value is the long-run average: each outcome times its probability, added up.
 - It need not be a value the game can actually produce.
+- Expected profit is the expected payout minus the stake; a game is fair when it is zero.
+- The average of many plays settles on the expected value. One play does not.
