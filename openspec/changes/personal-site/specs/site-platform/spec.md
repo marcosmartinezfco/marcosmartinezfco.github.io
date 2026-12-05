@@ -14,13 +14,14 @@ SHALL be pinned in the repository.
 - **THEN** the output contains only static files (HTML, CSS, JS, images, fonts)
 
 ### Requirement: Deploy to GitHub Pages
-A GitHub Actions workflow SHALL build the site and deploy it to GitHub Pages at
-`https://marcosmartinezfco.github.io` on every push to `main`. The Pages source SHALL be
-"GitHub Actions"; the old "deploy from branch" source and the old resume template are removed.
+A GitHub Actions workflow SHALL build the site and deploy it to GitHub Pages on every push to
+`main`, served at the custom domain `https://marcosmartinezfco.xyz` with HTTPS enforced;
+`https://marcosmartinezfco.github.io` redirects there. The Pages source SHALL be "GitHub Actions";
+the old "deploy from branch" source and the old resume template are removed.
 
 #### Scenario: Merge to main
 - **WHEN** a pull request is merged to `main` and the build passes
-- **THEN** the new site is live at `https://marcosmartinezfco.github.io` within the workflow run
+- **THEN** the new site is live at `https://marcosmartinezfco.xyz` within the workflow run
 
 #### Scenario: Build fails on main
 - **WHEN** the build fails on `main`

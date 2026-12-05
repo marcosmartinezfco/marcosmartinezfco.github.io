@@ -6,7 +6,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 
 export default defineConfig({
-	site: 'https://marcosmartinezfco.github.io',
+	site: 'https://marcosmartinezfco.xyz',
 	output: 'static',
 	trailingSlash: 'always',
 	markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] },
