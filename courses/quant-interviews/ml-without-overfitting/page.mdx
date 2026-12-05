@@ -1,3 +1,90 @@
-## Coming soon
+## Why models overfit
 
-This step is being written. The roadmap is in the repository.
+A model with many features can fit the noise in its training data as easily as the signal. Returns are mostly
+noise, so a flexible model finds patterns that are not there, and they vanish on new data. **Overfitting** is
+that gap between how well a model fits the data it learned from and how well it does on data it has not seen.
+
+Two tools deal with it. **Regularisation** makes large coefficients expensive. **Cross-validation** measures
+the gap honestly. For returns, the second one is easy to get wrong.
+
+Ridge and lasso regression add a penalty to the squared error:
+
+$$
+\hat\beta^{\text{ridge}} = \arg\min_\beta \sum_t (y_t - x_t^\top\beta)^2 + \lambda \sum_j \beta_j^2,
+\qquad
+\hat\beta^{\text{lasso}} = \arg\min_\beta \tfrac{1}{2n}\sum_t (y_t - x_t^\top\beta)^2 + \lambda \sum_j |\beta_j|
+$$
+
+Here $y_t$ is the number to predict, $x_t$ the vector of features, $\beta_j$ the weight of feature $j$, and
+$\lambda \ge 0$ the strength of the penalty. Ridge shrinks every weight towards zero. Lasso also sets some of
+them to exactly zero, which drops those features. Features must be on the same scale first, so the penalty
+treats them alike.
+
+**Worked example.** One feature, no intercept, $x = (-1, 0, 1)$ and $y = (-2, 0, 2)$. Then $\sum xy = 4$
+and $\sum x^2 = 2$. Least squares gives $\beta = 4/2 = 2$. Ridge has the closed form
+$\hat\beta = \sum xy/(\sum x^2 + \lambda)$, so with $\lambda = 2$ it is $4/4 = 1$.
+
+## Why ordinary cross-validation fails on returns
+
+In $k$-fold cross-validation the data is cut into $k$ parts, each takes a turn as the test set, and the model
+trains on the rest. The default shuffles the rows first. For returns that is a leak.
+
+Say you predict the return over the next $h$ days:
+
+$$
+y_t = r_{t+1} + r_{t+2} + \dots + r_{t+h}
+$$
+
+Day $t$ and day $t+1$ share $h - 1$ of their $h$ returns. After shuffling, a test day's neighbours are in the
+training set with almost the same label and almost the same features. A flexible model recognises them and
+repeats what it saw. That is memory, not forecasting.
+
+The fix has two parts. **Walk-forward** validation trains only on the past and tests on the block that follows.
+**Purging** drops the last $h$ days of training before each test block, so no training label overlaps the test
+period. The plot shows both: five walk-forward folds with a gap, and one shuffled fold where test days sit
+among training days.
+
+<WalkForward />
+
+## A worked example on pure noise
+
+The notebook simulates 1,500 days of independent returns, so no method can predict them. It builds three
+features (5- and 20-day average return, 20-day volatility), a 5-day-ahead label, and fits a random forest.
+The correlation between forecast and outcome should be close to zero. It is not, with shuffled folds:
+
+| split | correlation of forecast with outcome |
+|---|---|
+| shuffled 5-fold | 0.28 |
+| walk-forward, 5-day gap | 0.07 |
+
+The model learned nothing. The shuffled split let it look the answers up.
+
+On real data the notebook predicts ETH's return over the next 5 days from 7 features (past 1-, 5- and 20-day
+returns of ETH and BTC, and ETH's 20-day volatility), Binance daily closes, 2021 to 2025. Ridge and lasso have
+their penalty chosen in an inner walk-forward loop, and are scored on purged outer folds:
+
+- Ridge: out-of-sample correlation −0.09, out-of-sample $R^2$ of −0.003.
+- Lasso: out-of-sample correlation −0.09, $R^2$ of 0.000: no better than forecasting the average.
+
+An $R^2$ at or below zero means the model did no better than the training average. That is what an honest
+validation says about five-day crypto returns and their own past.
+
+## In the interview
+
+**"Why can't you use ordinary k-fold cross-validation on returns?"**
+
+1. Observations are not independent: labels over several days overlap, and features such as moving averages move slowly.
+2. Shuffling puts near-copies of each test row in the training set, so the score is inflated.
+3. The test set can also come before the training set, which uses the future to predict the past.
+4. Use walk-forward folds, purge at least $h$ days, and tune hyperparameters in an inner loop so the test block never picks its own settings.
+
+Follow-ups to expect: "Ridge or lasso?" (ridge when many features carry a little signal, lasso when you want
+a few and a sparse model); "How do you choose $\lambda$?" (inner walk-forward cross-validation); "What score would
+make you suspicious?" (a high one: the out-of-sample $R^2$ of a daily return forecast is tiny when it is honest).
+
+## Summary
+
+- Ridge shrinks all weights: $\hat\beta = (X^\top X + \lambda I)^{-1}X^\top y$. Lasso also sets some to exactly zero.
+- Labels that look $h$ days ahead overlap, so shuffled k-fold lets the model see its test answers.
+- Use walk-forward folds with a gap of at least $h$ days. On pure noise, shuffled folds gave a correlation of 0.28 and purged walk-forward 0.07.
+- Judge the model against the training-average baseline: out-of-sample $R^2$ at or below zero means no skill.

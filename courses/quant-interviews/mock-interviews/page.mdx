@@ -1,3 +1,62 @@
-## Coming soon
+## What a quant interview day looks like
 
-This step is being written. The roadmap is in the repository.
+A first-round day at a systematic fund is a string of short rounds with different people. The mix changes from
+firm to firm, but five kinds of round turn up again and again:
+
+1. **Brain teasers.** A short puzzle with a clean answer. They test whether you can reduce a story to one fact.
+2. **Probability.** Expected values, conditional probability, a game to price.
+3. **Statistics.** Is this edge real? How long a track record do you need? What does testing many ideas cost?
+4. **Coding.** Usually pandas or numpy on a messy table: grouping, missing data, avoiding look-ahead.
+5. **Your project.** A five-minute pitch of research you did, then questions.
+
+The skill that carries across all five is the method from the first lesson of the course: restate, guess, try
+small cases, check. Practise it against a clock, because the clock changes how you think. The notebook below is
+a full day, one worked question and one timed question per round, with the answer folded under each.
+
+## A worked example from each round
+
+**Teaser: 100 lockers.** Pass $k$ toggles every $k$-th locker, for $k = 1, \dots, 100$. Locker $n$ is toggled once
+for each divisor of $n$. Divisors come in pairs $(d, n/d)$, and a pair collapses to one divisor only when
+$n = d^2$. So a locker ends open exactly when $n$ is a perfect square: 10 lockers.
+
+**Probability: two sixes in a row.** Let $E_0$ be the expected remaining rolls when the last roll was not a six,
+and $E_1$ when it was.
+
+$$
+E_0 = 1 + \tfrac56 E_0 + \tfrac16 E_1, \qquad E_1 = 1 + \tfrac56 E_0
+$$
+
+Substituting gives $\tfrac{1}{36}E_0 = \tfrac76$, so $E_0 = 42$. The notebook solves the two equations and simulates
+20,000 games: 42.0 and 41.7.
+
+**Statistics: how long a track record?** The $t$-statistic of a strategy with annual Sharpe ratio $\text{SR}$ after $T$
+years is about $\text{SR}\sqrt{T}$. With $\text{SR} = 1$: $t = 1$ after a year, $t = 2$ after four. Even at four years a
+strategy whose true Sharpe ratio is 1 passes a $t > 2$ test only about half the time (51% in 5,000 simulated
+runs, against 16% at one year).
+
+**Coding: a long table of prices.** Compute each ticker's daily return with `groupby` before `pct_change`, so one
+ticker's returns never use another's prices, and carry the last price over a missing day on purpose. For a
+long-short rule built on ranks, shift the weights by one day before multiplying by returns. The notebook checks
+its pandas against a plain loop.
+
+**Pitch: five minutes.** About 130 words a minute is roughly 650 words, so aim well under. The order is question,
+data, method, result with its uncertainty, then limits and next step. The notebook holds a 275-word example, about 2.1 minutes.
+
+Below, a 60-minute practice day: a table of the rounds and a clock that follows them.
+
+<MockRound />
+
+## In the interview
+
+- **Say what you are doing.** A wrong guess said aloud and then corrected shows how you reason.
+- **Check before you answer.** Test a small case, an extreme case, or run a simulation if you may.
+- **Stop at the bell.** If you are out of time, state where you are and what you would do next.
+- **Know your project cold.** Expect "is there look-ahead?", "what do costs do?", "how many variants did you try?"
+  The next lesson's project covers them.
+
+## Summary
+
+- Practise the five rounds against a clock: teasers 10 minutes, probability 15, statistics 15, coding 15, pitch 5.
+- Teasers reduce to a fact; probability to first-step equations; statistics to $t \approx \text{SR}\sqrt{T}$ and the price of many tests.
+- In pandas, group per asset, fill gaps on purpose and shift weights before multiplying by returns.
+- Keep the pitch under 650 words and lead with the answer.

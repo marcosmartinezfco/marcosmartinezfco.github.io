@@ -1,3 +1,109 @@
-## Coming soon
+## How much to bet
 
-This step is being written. The roadmap is in the repository.
+A signal says what to hold. Sizing says how much. Two ideas cover most interview questions: the Kelly rule for
+bets with a known edge, and volatility targeting for a strategy whose risk keeps changing.
+
+A coin lands heads with probability $p = 0.6$ and pays even odds: you win what you stake or lose it. You bet a
+fraction $f$ of your wealth every time. After many bets, wealth is a product of factors $1 + f$ and $1 - f$, so
+what decides the long-run growth is the average of the logarithm of the growth factor:
+
+$$
+g(f) = p \ln(1+f) + (1-p)\ln(1-f)
+$$
+
+Set the derivative to zero, $\frac{p}{1+f} - \frac{1-p}{1-f} = 0$, and the best fraction is $f^* = 2p - 1$. For a bet
+that pays $b$ to 1 it is $f^* = p - (1-p)/b$. This is the **Kelly fraction**.
+
+## A worked example
+
+With $p = 0.6$ the Kelly fraction is $f^* = 0.2$: bet a fifth of your wealth. The growth rate there is
+
+$$
+g(0.2) = 0.6\ln 1.2 + 0.4\ln 0.8 = 0.6(0.18232) - 0.4(0.22314) = 0.0201
+$$
+
+so wealth grows about 2.0% a bet on average. Compare:
+
+| fraction | growth per bet |
+|---|---|
+| half Kelly, 0.1 | 0.0150 |
+| Kelly, 0.2 | 0.0201 |
+| double Kelly, 0.4 | −0.0024 |
+
+Half the stake gives three quarters of the growth. Double the stake turns the edge into a small loss. Betting
+too little costs less than betting too much.
+
+The plot draws one run of 200 bets for four bet sizes, on the same coin flips.
+
+<KellyPaths />
+
+In the notebook, 10,000 runs of 100 bets with the same coin give the median final wealth: 2.40 for a quarter of
+Kelly, 7.49 for Kelly and 0.78 for double Kelly. Even at Kelly, 18% of runs end below the starting wealth.
+
+Kelly is an upper bound in practice. It assumes you know $p$ exactly. If you believe $p = 0.6$ but the truth is
+$0.55$, betting $0.2$ has a growth rate of −0.00014 a bet, where the right bet of $0.1$ would give $+0.00501$.
+
+## Volatility targeting
+
+A strategy's risk changes with the market. Volatility targeting scales the position by how risky the asset is now:
+
+$$
+\text{leverage}_t = \frac{\sigma^{\text{target}}}{\hat\sigma_t}, \qquad r^{\text{sized}}_{t+1} = \text{leverage}_t \cdot s_t \cdot r_{t+1}
+$$
+
+Here $\sigma^{\text{target}}$ is the annual volatility you want, $\hat\sigma_t$ a forecast of the annual volatility
+from returns up to day $t$, $s_t$ the signal's position and $r_{t+1}$ the next day's return. With a target of
+30% and a forecast of 60%, leverage is $0.3/0.6 = 0.5$.
+
+On a 20-day trend rule for ETH (Binance daily closes, 2021 to 2025), with a 30-day exponentially weighted
+volatility forecast and leverage capped at 2, the notebook finds:
+
+| | annual volatility | Sharpe ratio | worst drawdown |
+|---|---|---|---|
+| constant size | 53% | 0.33 | −75% |
+| volatility targeted | 22% | 0.34 | −39% |
+
+Targeting steadies the risk. It does not create edge: the Sharpe ratio hardly moves. The strategy is in cash on
+part of the days, so its realised volatility is below the 30% target.
+
+## Two signals and the fundamental law
+
+Two signals with Sharpe ratios $S_1$ and $S_2$ and correlation $\rho$ combine, with the best weights, to
+
+$$
+S = \sqrt{\frac{S_1^2 - 2\rho S_1 S_2 + S_2^2}{1-\rho^2}}
+$$
+
+For two signals with $S_1 = S_2 = 1$: $\rho = 0$ gives $S = \sqrt{2} = 1.41$, $\rho = 0.5$ gives 1.15 and
+$\rho = 0.9$ gives 1.03. A correlated second signal adds little. The slider in the plot shows this.
+
+The fundamental law of active management (Grinold and Kahn) says the same for many bets. If each of $N$ independent
+bets has information coefficient $\text{IC}$, the correlation between the forecast and the outcome, then
+
+$$
+\text{IR} \approx \text{IC}\,\sqrt{N}
+$$
+
+where $\text{IR}$ is the information ratio, the Sharpe ratio of the active return. With $\text{IC} = 0.05$ and
+$N = 100$: $\text{IR} = 0.05 \times 10 = 0.5$. The notebook's simulation gives 0.49. To reach $\text{IR} = 1$ you need
+$N = 400$: four times the bets for twice the ratio.
+
+## In the interview
+
+**"A coin lands heads 60% of the time at even odds. What fraction do you bet?"**
+
+1. Write the growth rate $p\ln(1+f) + (1-p)\ln(1-f)$ and set its derivative to zero.
+2. $f^* = 2p - 1 = 0.2$.
+3. Say that you would bet less: Kelly assumes $p$ is known, and more than twice Kelly has negative growth.
+
+Follow-ups to expect: "What if it pays 2 to 1?" ($f^* = p - (1-p)/b$; for $p = 0.4$, $b = 2$ it is 0.1); "Why not maximise expected wealth?"
+(it says to bet everything, and one loss ends the game); "How do you size a trading strategy?" (volatility target, then a fraction
+of Kelly); "Why do quant funds trade so many instruments?" (IR grows with the square root of independent bets).
+
+## Summary
+
+- Kelly for even odds is $f^* = 2p - 1$, and $f^* = p - (1-p)/b$ with payout $b$. Bet a fraction of it.
+- The growth rate peaks at $f^*$ and turns negative past twice that. Overbetting costs more than underbetting.
+- Volatility targeting divides a target by the forecast volatility, using only returns known before the day sized. It steadies risk and leaves the Sharpe ratio alone.
+- Two signals add as $S^2 = (S_1^2 - 2\rho S_1 S_2 + S_2^2)/(1-\rho^2)$. Correlated signals count as one.
+- Fundamental law: $\text{IR} \approx \text{IC}\sqrt{N}$ for independent bets.

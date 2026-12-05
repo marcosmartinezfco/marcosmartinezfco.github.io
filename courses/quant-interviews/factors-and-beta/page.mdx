@@ -1,3 +1,91 @@
-## Coming soon
+## Beta and alpha
 
-This step is being written. The roadmap is in the repository.
+A signal's returns have two sources. Some come from the market: when everything rises, a signal that is
+long goes up with it. The rest is its own. The market model writes this as
+
+$$
+r_t = \alpha + \beta\, m_t + \varepsilon_t
+$$
+
+Here $r_t$ is the signal's return on day $t$, $m_t$ the market's return (the **factor**, the thing everything
+moves with), and $\varepsilon_t$ the noise left over, with average zero. **Beta** is how much the signal moves
+for each unit the market moves. **Alpha** is the average return left after the market's share is taken out.
+
+Least squares gives both from the data:
+
+$$
+\beta = \frac{\operatorname{Cov}(r, m)}{\operatorname{Var}(m)}, \qquad \alpha = \bar r - \beta\, \bar m
+$$
+
+The covariance measures how the two move together; dividing by the market's variance converts that into units
+of the market. This is the CAPM (capital asset pricing model) idea: pay for beta with the market's return,
+and call only the rest skill.
+
+**Neutralising** a signal means removing its beta. Hold $-\beta$ units of the market against it, and what remains is
+
+$$
+r^{\text{hedged}}_t = r_t - \beta\, m_t
+$$
+
+Its average is $\alpha$ and it is uncorrelated with the market by construction.
+
+## A worked example
+
+Five days of market and signal returns, in percent:
+
+| day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| market $m$ | 1 | −2 | 3 | −1 | 4 |
+| signal $r$ | 2 | −3 | 5 | −1 | 6 |
+
+The averages are $\bar m = 1$ and $\bar r = 1.8$. The deviations from the averages are $(0, -3, 2, -2, 3)$
+for the market and $(0.2, -4.8, 3.2, -2.8, 4.2)$ for the signal. Then
+
+$$
+\sum (m_t - \bar m)(r_t - \bar r) = 39, \qquad \sum (m_t - \bar m)^2 = 26, \qquad \beta = \frac{39}{26} = 1.5
+$$
+
+and $\alpha = 1.8 - 1.5 \times 1 = 0.3$ percent a day. Subtract $1.5\, m_t$ from each day's return and what is
+left is $(0.5, 0, 0.5, 0.5, 0)$: no link to the market, average $0.3$.
+
+The plot shows the same idea on 250 simulated days. Drag the slider to sell the market against the signal; the
+cloud flattens when you sell its beta, and the alpha stays.
+
+<BetaAlpha />
+
+## On real crypto data
+
+The notebook runs this on five coins (BTC, ETH, SOL, BNB, XRP against USDT, Binance's public archive,
+2021-01-01 to 2025-12-31). The market is the equal-weighted average of the five. The signal holds ETH for the
+next day when its last 20 days' return is positive. Results:
+
+- Beta to the market is 0.41, and the market explains 30% of the signal's variance.
+- Alpha is −18.2% a year, with a $t$-statistic of −0.92: the data cannot tell it from zero.
+- The signal's Sharpe ratio is 0.33. Hedged against the market it is −0.41. The market's own Sharpe ratio over the
+  period was 1.21.
+
+The signal looked fine and its profit was the market's. A long-short version, ETH against BTC, has a beta of
+0.02 on the same market: little market left in it.
+
+One point catches people. Estimating beta on the whole sample uses days after the one being hedged. A hedge you could run
+live estimates beta on past days only. In the notebook that version ends at the same beta, 0.41.
+
+## In the interview
+
+**"Your signal makes money. How do you know it isn't just market beta?"**
+
+1. Regress the signal's returns on the market (and on other factors you would expect, such as size or momentum).
+2. Look at the intercept: its size and its $t$-statistic, not its sign.
+3. Neutralise, and check what is left: the hedged Sharpe ratio and the correlation with the market.
+4. Say how you estimated beta, and that the hedge uses past data only.
+
+Follow-ups to expect: "What if the beta changes over time?" (use a rolling or expanding window and report its
+noise); "Which factor is the market here?" (state the basket and its flaws, such as survivorship); "Can a signal have
+zero beta and still be bad?" (yes, zero beta says nothing about whether alpha is positive).
+
+## Summary
+
+- Beta is $\operatorname{Cov}(r, m)/\operatorname{Var}(m)$; alpha is the average return left after subtracting $\beta m$.
+- A signal that is long the market earns the market's return through beta. That is not skill.
+- Neutralise with $r - \beta m$, with beta estimated on past data when you simulate a live hedge.
+- Judge alpha by its $t$-statistic. Here the trend signal's alpha is −18.2% a year at $t = -0.92$.
