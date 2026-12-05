@@ -2,7 +2,7 @@
 
 ### Requirement: Machines enforce what they can
 Every rule in this spec that a tool can check SHALL be checked by that tool in pre-commit (fast checks
-on commit, type-aware checks on push) and in the `build-and-check` CI job. A rule SHALL be disabled
+on commit, type-aware checks on push) and in CI. A rule SHALL be disabled
 for a line or file only with a comment that gives the reason; a blanket disable of a whole rule set is
 not allowed.
 

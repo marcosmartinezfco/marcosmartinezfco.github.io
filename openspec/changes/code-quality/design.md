@@ -26,7 +26,7 @@ needs ESLint.
 |---|---|
 | pre-commit (seconds) | ruff (fix), ruff format, ty, prettier, ESLint with type rules (fix) on changed files, layout, gitleaks, nbstripout |
 | pre-push | `astro check`, knip, jscpd, unit tests, build |
-| CI `build-and-check` | everything above, ESLint over the whole site |
+| CI | the same, split by concern: **Pre-commit hooks** (all commit-stage hooks over every file), **Website** (types, knip, jscpd, tests, build, links), **Python tools** (tests), **Notebooks** (run end to end) |
 
 ESLint with type information runs on commit because the site is small and only changed files are
 linted; if commits get slow, the type-aware part moves to pre-push.
