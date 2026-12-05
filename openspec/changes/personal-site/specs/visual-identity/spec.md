@@ -1,14 +1,21 @@
 ## ADDED Requirements
 
-### Requirement: Look that matches the lesson videos
-The site SHALL share the visual language of the Manim lesson videos: a dark background, white and
-grey text, yellow as the signature accent, and green and red only for meaning (right/wrong,
-gain/loss). Long-form text (notes, About) SHALL stay calm and readable within that palette.
+### Requirement: Light editorial look with dark video frames
+The site SHALL have a modern, light, editorial look: a warm light background, a confident heading
+typeface paired with a highly readable text face, generous spacing and restrained colour. It SHALL
+use its own palette and signature element, never another brand's colours, fonts or illustrations.
+Lesson videos SHALL sit in a dark frame, and the accent palette SHALL echo the videos' highlights
+(yellow, with green and red only for meaning such as right/wrong or gain/loss).
 
 #### Scenario: Video on a lesson page
 - **WHEN** a lesson video plays inside its page
-- **THEN** the page around it uses the same background family and accent colours, so the video
-  does not look pasted in
+- **THEN** it sits in a dark frame and the page's accents echo the video's colours, so the video
+  looks intentional rather than pasted in
+
+#### Scenario: Known AI-default look
+- **WHEN** the design plan matches a look listed as an AI default in the `frontend-design` skill
+  (for example cream background with a terracotta accent)
+- **THEN** the plan is revised before the prototype is built
 
 ### Requirement: Approved prototype before pages are built
 Before any page other than the prototype is built, a one-page prototype SHALL be made following the
@@ -26,17 +33,23 @@ to `DESIGN.md`.
 - **THEN** it is out of order and waits
 
 ### Requirement: Design tokens are the only source of values
-Colours, font families, font sizes, spacing, radii, shadows and motion timings SHALL be defined once
-as design tokens (CSS custom properties) in `site/src/styles/tokens.css`, matching `DESIGN.md`.
-Components and pages SHALL use only tokens.
+Styling SHALL use Tailwind CSS v4. Colours, font families, font sizes, spacing, radii, shadows and
+motion timings SHALL be defined once as design tokens in the `@theme` block of
+`site/src/styles/global.css`, matching `DESIGN.md`. Tailwind's built-in colour palette SHALL be
+switched off, so only our tokens produce classes. Components and pages SHALL use only token-based
+classes: no arbitrary values (such as `text-[#3b82f6]` or `p-[13px]`) and no literal colours.
 
-#### Scenario: Raw colour in a component
-- **WHEN** a style outside `tokens.css` uses a literal colour (hex, rgb, hsl or named)
-- **THEN** the style lint check fails and names the file and line
+#### Scenario: Built-in colour class
+- **WHEN** a component uses a Tailwind default colour such as `bg-blue-500`
+- **THEN** no style is generated for it and the class lint check fails, naming the file and class
+
+#### Scenario: Arbitrary value
+- **WHEN** a component uses an arbitrary value or a literal colour outside the `@theme` block
+- **THEN** the lint check fails and names the file and line
 
 #### Scenario: New value needed
 - **WHEN** a page needs a value that no token provides
-- **THEN** the token is added to `tokens.css` and `DESIGN.md` in the same pull request
+- **THEN** the token is added to the `@theme` block and `DESIGN.md` in the same pull request
 
 ### Requirement: Quality floor on every page
 Every page SHALL work from 375 px to 1440 px wide without horizontal scrolling, meet WCAG 2.2 AA

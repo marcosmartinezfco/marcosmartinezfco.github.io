@@ -24,9 +24,10 @@ pipeline and the voice step (separate changes) need somewhere to publish to.
   Colab), can be downloaded or run locally, and is run end to end in CI so it never breaks.
 - Notes/blog: written posts in Markdown.
 - About/CV page.
-- A visual identity that matches the lesson videos (Manim style: dark background, white and grey text,
-  yellow highlights), prototyped and approved before it is locked in `DESIGN.md` and design tokens
-  (the fixed list of colours, sizes and spacing agents may use).
+- A modern, light editorial visual identity (calm type, generous space, restrained colour, our own
+  palette and signature element) with lesson videos shown in a dark frame so the Manim style looks
+  intentional. Prototyped and approved before it is locked in `DESIGN.md` and design tokens (the
+  fixed list of colours, sizes and spacing agents may use), built with Tailwind CSS.
 - Repo setup for agents: `AGENTS.md`/`CLAUDE.md` telling every agent to use the design skills
   (Anthropic's `frontend-design`, Playwright screenshots, Impeccable's checker after a trial on one
   page), pre-commit, and CI checks that block a PR whose site fails to build or breaks the design rules.

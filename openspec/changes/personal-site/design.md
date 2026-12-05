@@ -25,11 +25,13 @@ reading pages with a few demos. Content collections with the glob loader read `.
 every page); Hugo (fast, awkward templates); MkDocs Material (looks like documentation). Astro at the
 repo root was rejected to keep site code apart from content and Python tools.
 
-### Plain CSS with tokens, no Tailwind
-Styles are scoped CSS in Astro components using custom properties from `tokens.css`. A stylelint
-rule forbids literal colours outside `tokens.css`. *Alternative:* Tailwind; its defaults are a big
-part of the generic "template" look, and arbitrary values (`text-[#abc]`) are easy for agents to
-slip in.
+### Tailwind CSS v4, locked to our tokens
+Tailwind is fast to write, standard, and agents are fluent in it, which matters with several agents
+working at once. Its risk is the default "template" look, so v4's CSS-first `@theme` block holds our
+tokens and resets the built-in palette (`--color-*: initial`); a default class like `bg-blue-500`
+then produces nothing. A class lint (`eslint-plugin-better-tailwindcss`, rules for unknown classes
+and arbitrary values) fails on `text-[#abc]`-style escapes. *Alternative:* plain scoped CSS with
+custom properties and stylelint; fully in our hands but slower to write and less familiar to agents.
 
 ### Maths at build time
 `remark-math` + `rehype-katex` turn LaTeX into HTML during the build; only KaTeX's CSS and fonts are
@@ -64,7 +66,7 @@ for `tools/` and lessons.
 - Accessibility with `@axe-core/playwright` on the sample pages, which also takes the 375/768/1440
   screenshots uploaded as a workflow artifact.
 - `tools/check_layout.py` for the allowed top-level entries and banned files (also a pre-commit hook).
-- stylelint for the token rule; Impeccable `detect` after the trial.
+- The Tailwind class lint for the token rule; Impeccable `detect` after the trial.
 
 ### Deploy
 `actions/upload-pages-artifact` + `actions/deploy-pages` on push to `main`, Pages source set to
@@ -83,8 +85,11 @@ request.
 - [Impeccable is one person's project and untested here] → trial on one page before it gates CI.
 - [Content outside `site/` confuses Astro's dev server watching] → glob loader with explicit `base`;
   verified in the foundation task.
-- [Dark-only site is harder to read for long notes] → `DESIGN.md` defines reading contrast and line
-  length for long text; a light theme can be added later through tokens.
+- [The light editorial look drifts into the widely copied "cream and terracotta" AI default] →
+  the design plan is checked against the skill's list of AI defaults; our own palette and signature
+  element are chosen and approved in the prototype.
+- [Dark Manim videos clash with light pages] → videos sit in a dark frame; the accents echo the
+  videos' highlight colours.
 - [GitHub Pages has no previews per pull request] → screenshots and the built site as a workflow
   artifact.
 
@@ -99,5 +104,5 @@ request.
 ## Open Questions
 
 - Grouping courses into paths: decided when the first course is planned.
-- Light theme: only if long notes prove hard to read.
+- Dark theme: only if wanted later; tokens make it a separate set of values.
 - JupyterLite for running notebooks inside the site: revisit once there are enough notebooks.
