@@ -47,7 +47,7 @@ Text on peach uses `ground`.
 ## Pages
 
 - Header: `MMF` home link, then `[C] COURSES` and `[W] WRITING` (the letters are keyboard shortcuts).
-- Footer: one line, `© 2026 MMF` and `LinkedIn ↗ GitHub ↗`.
+- Footer: one line, `© MMF` and `LinkedIn ↗ GitHub ↗`.
 - Home: the full name (Marcos in Geist, Martínez Francisco in Pixel) over a rippling dot field and
   stacked bars (home only), the intro, the drift band figure, and the index of the latest six items
   with `All →` to `/all/`.
