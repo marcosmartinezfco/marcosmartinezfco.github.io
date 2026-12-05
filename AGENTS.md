@@ -65,6 +65,12 @@ failure you see, even one you did not cause.
   production.
 - Docs: https://docs.astro.build (routing, components, content collections, styling).
 
+## CI
+
+Pin every action by full commit SHA with the version as a comment
+(`uses: actions/checkout@<sha> # v7.0.1`); never a tag alone. Dependabot (`.github/dependabot.yml`)
+opens weekly grouped PRs for actions, site packages, Python packages and pre-commit hooks.
+
 ## Secrets
 
 Never commit keys or tokens. Secrets for CI live in GitHub environment secrets, used only by
