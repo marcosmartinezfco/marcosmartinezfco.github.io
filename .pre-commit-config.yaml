@@ -46,7 +46,8 @@ repos:
         exclude: ^site/pnpm-lock\.yaml$
       - id: eslint
         name: eslint (site)
-        entry: bash -c 'cd site && pnpm exec eslint --fix --max-warnings 0 "${@#site/}"' --
+        # astro sync writes the content types ESLint needs (missing in a fresh checkout).
+        entry: bash -c 'cd site && pnpm exec astro sync >/dev/null && pnpm exec eslint --fix --max-warnings 0 "${@#site/}"' --
         language: system
         files: ^site/.*\.(ts|tsx|astro|js|mjs)$
       - id: site-test
