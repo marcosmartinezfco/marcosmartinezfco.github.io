@@ -1,0 +1,77 @@
+# Agent rules
+
+Every agent working in this repo (Claude Code or any other) follows this file. `CLAUDE.md` only
+imports it.
+
+## What this is
+
+A public personal site and learning platform: courses with short voiced Manim videos, written
+lessons with demos and notebooks, notes and a CV. Static Astro site on GitHub Pages. Everything is in
+English.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| What the system must do | `openspec/specs/` — read the relevant spec before changing behaviour |
+| Work in progress, and its tasks | `openspec/changes/<change>/` (`tasks.md` is the only plan) |
+| Why something was decided | the `design.md` of the change that decided it |
+| Content | `courses/<course>/<lesson>/` and `notes/` |
+| Website code | `site/` (Astro, Tailwind CSS v4, MDX) |
+| Python helpers | `tools/` |
+
+Only the top-level entries listed in `openspec/specs/repo-layout/spec.md` may exist; the layout
+check fails on anything else. Never commit generated output (builds, rendered media, caches).
+
+## Workflow
+
+1. Start with `openspec list` and read the active change.
+2. Changes to how the site works go through OpenSpec: `openspec new change <name>` (never `mkdir`),
+   `openspec validate <name> --strict` before each commit. Never archive with `--yes` or
+   `--skip-specs`.
+3. One branch and one pull request per task group; never push to `main`. Conventional commits.
+4. Tests first: each WHEN/THEN scenario you implement gets a test that fails before the code exists.
+5. Keep changes minimal. Explicit imports, no dead or commented-out code, nothing for needs that do
+   not exist yet.
+
+## Design work (anything visible)
+
+- Before the design is approved (task group 2 of `personal-site`), only the prototype is built.
+- Use the `frontend-design` skill for design decisions; follow `DESIGN.md` once it exists.
+- Use only the design tokens: no Tailwind default colours, no arbitrary values like `text-[#abc]`.
+- Screenshot the pages you changed at 375, 768 and 1440 px (Playwright), check them against
+  `DESIGN.md` and the quality floor in `openspec/specs/visual-identity/spec.md`, and attach the
+  screenshots to the pull request.
+
+## Before opening a pull request
+
+Run and show the output of:
+
+```bash
+uv run pre-commit run --all-files
+uv run pytest
+pnpm -C site test && pnpm -C site check && pnpm -C site knip && pnpm -C site build
+```
+
+Plus `uv run python tools/run_notebooks.py <changed notebooks>` when notebooks changed. Name every
+failure you see, even one you did not cause.
+
+## Astro notes
+
+- Start the dev server in the background: `pnpm -C site astro dev --background`; manage it with
+  `astro dev stop|status|logs`.
+- Content is loaded from `../courses` and `../notes` by `site/src/content.config.ts`; pages get it
+  only through `site/src/lib/catalog.ts`, which checks the cross-file rules and hides drafts in
+  production.
+- Docs: https://docs.astro.build (routing, components, content collections, styling).
+
+## CI
+
+Pin every action by full commit SHA with the version as a comment
+(`uses: actions/checkout@<sha> # v7.0.1`); never a tag alone. Dependabot (`.github/dependabot.yml`)
+opens weekly grouped PRs for actions, site packages, Python packages and pre-commit hooks.
+
+## Secrets
+
+Never commit keys or tokens. Secrets for CI live in GitHub environment secrets, used only by
+workflows that run on `main` or by hand, never on pull requests.

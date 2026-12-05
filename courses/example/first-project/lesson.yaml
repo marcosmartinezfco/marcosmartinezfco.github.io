@@ -1,0 +1,6 @@
+title: First project
+summary: A project that puts the earlier lessons together in a notebook.
+kind: project
+status: published
+requires:
+  - first-steps
