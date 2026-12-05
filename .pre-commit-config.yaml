@@ -50,6 +50,7 @@ repos:
         entry: bash -c 'cd site && pnpm exec astro sync >/dev/null && pnpm exec eslint --fix --max-warnings 0 "${@#site/}"' --
         language: system
         files: ^site/.*\.(ts|tsx|astro|js|mjs)$
+        require_serial: true # one astro sync at a time
       - id: site-test
         name: site unit tests
         entry: pnpm -C site test
