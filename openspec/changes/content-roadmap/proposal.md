@@ -7,7 +7,8 @@ re-deciding the shape each time.
 ## What Changes
 
 - Plan the quant interviews course as Marcos's own study path to a quant trader or researcher role at
-  a systematic hedge fund, in 26 weeks, four parts and 26 steps: probability, statistics for research, research in practice (live projects on crypto
+  a systematic hedge fund, in 26 weeks, four parts and 28 steps: probability, a maths refresher and
+  statistics, research in practice (live projects on crypto
   and prediction-market data), and hedge-fund research skills. Each step is proposed in `design.md`: what you learn, a typical interview question, the
   demo, the notebook and the video.
 - Group the steps on the course page under their part headings (`Part 1 · Probability`).
