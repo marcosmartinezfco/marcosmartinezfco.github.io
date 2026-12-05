@@ -1,0 +1,7 @@
+title: Sizing and portfolio basics
+summary: Volatility targeting, Kelly as an upper bound, and combining two signals.
+kind: lesson
+status: draft
+requires:
+  - optimisation
+  - expected-value

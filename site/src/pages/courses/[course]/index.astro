@@ -60,37 +60,54 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 
 	<div data-enter style="--enter: 12" class="grid gap-14">
 		<Margin label="Steps" number="01">
-			<ol class="border-t border-plate">
-				{steps.map((step, position) => (
-					<li data-course-step={step.id} class="border-b border-plate">
-						<a
-							href={`/courses/${step.id}/`}
-							data-step-link
-							class="group grid items-baseline gap-x-5 py-5 no-underline"
-						>
-							<span class="font-pixel text-2xl text-peach">{two(position + 1)}</span>
-							<span>
-								<span class="text-2xl font-semibold tracking-tight group-hover:text-peach">
-									{step.data.title}
-								</span>
-								<span class="mt-1 block max-w-xl leading-relaxed text-ink-soft">{step.data.summary}</span>
-							</span>
-							<span class="font-mono text-xs tracking-widest uppercase">
-								<span class:list={[step.data.kind === 'project' ? 'text-pink' : 'text-lavender']}>
-									{step.data.kind}
-								</span>
-								{step.data.duration && <span class="block text-ghost">Video {step.data.duration}</span>}
-								{step.notebooks.length > 0 && (
-									<span class="block text-ghost">{notebookCount(step.notebooks.length)}</span>
-								)}
-								<span data-done-flag class="mt-1 block text-ghost">
-									[ ] to do
-								</span>
-							</span>
-						</a>
-					</li>
+			<div class="grid gap-10">
+				{course.parts.map((part) => (
+					<section aria-label={part.title}>
+						<h2 data-part class="mb-3 font-mono text-xs tracking-widest text-peach uppercase">
+							{part.title}
+						</h2>
+						<ol class="border-t border-plate">
+							{part.lessons
+								.flatMap((id) => byId.get(id) ?? [])
+								.map((step) => (
+									<li data-course-step={step.id} class="border-b border-plate">
+										<a
+											href={`/courses/${step.id}/`}
+											data-step-link
+											class="group grid items-baseline gap-x-5 py-5 no-underline"
+										>
+											<span class="font-pixel text-2xl text-peach">
+												{two(course.lessons.indexOf(step.id) + 1)}
+											</span>
+											<span>
+												<span class="text-2xl font-semibold tracking-tight group-hover:text-peach">
+													{step.data.title}
+												</span>
+												<span class="mt-1 block max-w-xl leading-relaxed text-ink-soft">
+													{step.data.summary}
+												</span>
+											</span>
+											<span class="font-mono text-xs tracking-widest uppercase">
+												<span class:list={[step.data.kind === 'project' ? 'text-pink' : 'text-lavender']}>
+													{step.data.kind}
+												</span>
+												{step.data.duration && (
+													<span class="block text-ghost">Video {step.data.duration}</span>
+												)}
+												{step.notebooks.length > 0 && (
+													<span class="block text-ghost">{notebookCount(step.notebooks.length)}</span>
+												)}
+												<span data-done-flag class="mt-1 block text-ghost">
+													[ ] to do
+												</span>
+											</span>
+										</a>
+									</li>
+								))}
+						</ol>
+					</section>
 				))}
-			</ol>
+			</div>
 		</Margin>
 
 		<Margin label="Try it" number="02">

@@ -52,7 +52,8 @@ Text on peach uses `ground`.
   stacked bars (home only), the intro, the drift band figure, and the index of the latest six items
   with `All →` to `/all/`.
 - Course: pixel-word title, synopsis and progress, `[ FIG. 1 ]` dice bell curve in the header, the
-  steps list, then `[ FIG. 2 ]` rolling dice.
+  steps grouped under peach mono part labels (`PART 1 · PROBABILITY`) with step numbers running
+  across parts, then `[ FIG. 2 ]` rolling dice.
 - Lesson: `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video,
   the text with demos, Try it (Colab, download, GitHub), then previous, mark as done, next.
 

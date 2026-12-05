@@ -1,8 +1,40 @@
 title: Quant interviews
-summary: The maths a quant trader interview tests, from probability to pricing a game, built one piece at a time.
+summary: My path to a quant trader or researcher role, from probability and statistics to real research projects, one step at a time.
 status: published
-lessons:
-  - probability
-  - expected-value
-  - variance
-  - price-a-dice-game
+parts:
+  - title: Part 1 · Probability
+    lessons:
+      - probability
+      - interview-method
+      - counting
+      - bayes
+      - expected-value
+      - variance
+      - indicators
+      - distributions
+      - markov-chains
+      - price-a-dice-game
+  - title: Part 2 · Maths refresher and statistics
+    lessons:
+      - optimisation
+      - linear-algebra
+      - central-limit-theorem
+      - maximum-likelihood
+      - hypothesis-tests
+      - regression
+      - bootstrap-sharpe
+      - edge-or-luck
+  - title: Part 3 · Research in practice
+    lessons:
+      - research-loop
+      - time-series
+      - honest-backtesting
+      - prediction-market-calibration
+      - crypto-signal
+  - title: Part 4 · Hedge-fund research skills
+    lessons:
+      - factors-and-beta
+      - ml-without-overfitting
+      - sizing
+      - mock-interviews
+      - research-presentation

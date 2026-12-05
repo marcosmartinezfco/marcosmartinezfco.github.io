@@ -1,0 +1,6 @@
+title: How to tackle an interview question
+summary: "A method for any puzzle: restate it, try small cases, look for symmetry, work backwards, and check the answer."
+kind: lesson
+status: draft
+requires:
+  - probability

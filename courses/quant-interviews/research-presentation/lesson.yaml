@@ -1,0 +1,7 @@
+title: The research presentation
+summary: One research project, rewritten as a five-minute talk with the questions an interviewer would ask.
+kind: project
+status: draft
+requires:
+  - crypto-signal
+  - mock-interviews
