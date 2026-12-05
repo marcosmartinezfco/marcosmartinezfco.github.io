@@ -43,6 +43,9 @@ I use a stand mixer:
 
 ## The bake
 
-> Q: Oven temperature, what you bake it in (Dutch oven, tray, steam?) and for how long.
+1. Preheat the oven to 250 °C for 30 minutes.
+2. Bake the loaf in a Dutch oven at 230 °C for 30 minutes with the lid on.
+3. Take the lid off and bake for another 20 to 25 minutes.
+
 > Q: How did it come out? Rise, crust, crumb. A photo of the loaf and a slice would be great.
 > Q: What will you change on the next one?
