@@ -32,6 +32,7 @@ Text on peach uses `ground`.
 - Headings: **Geist** at heavy weight for the lead words, **Geist Pixel** for the last word. Big,
   tight, left-aligned; the pixel word wraps to its own line.
 - Labels, captions, numbers, navigation: **JetBrains Mono**, small, uppercase, wide tracking.
+  The breadcrumb is the exception: mono, small, normal case, so it reads as a path, not a label.
 - Long text: **Source Serif 4**, relaxed leading, at most 65 characters a line.
 - Maths: KaTeX, rendered at build time; display equations scroll inside their own box.
 
@@ -43,6 +44,9 @@ Text on peach uses `ground`.
 - Lesson text (`Prose`): label column, 65ch reading column, notes (`<aside>`) in the right margin;
   demos and plots (`data-wide`) span both text columns. On phones everything stacks.
 - Square corners, 1px keylines. No shadows, rounded cards or gradients.
+- Above a page title: a breadcrumb (`Courses / Quant interviews / Step 02 of 28`) on course and
+  lesson pages; a plain mono section label on the index pages (All, Courses, Writing, 404); nothing
+  on the home page.
 
 ## Pages
 
@@ -54,7 +58,7 @@ Text on peach uses `ground`.
 - Course: pixel-word title, synopsis and progress, `[ FIG. 1 ]` dice bell curve in the header, the
   steps grouped under peach mono part labels (`PART 1 · PROBABILITY`) with step numbers running
   across parts, then `[ FIG. 2 ]` rolling dice.
-- Lesson: `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video,
+- Lesson: breadcrumb ending in `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video,
   the text with demos, Try it (Colab, download, GitHub), then previous, mark as done, next.
 
 ## Signature element
@@ -66,6 +70,13 @@ The bracket-labelled figure frame, paired with the Geist + Geist Pixel heading.
 Demos are small Astro components in `site/src/demos/`, framed with a `[ DEMO ]` or `[ PLOT ]`
 caption bar, controlled with native inputs, with a text description and a sensible state before
 their script runs. Plots are drawn as SVG and scale to their box.
+
+## Audit
+
+`impeccable detect site/dist` runs clean once these deliberate ignores are set in the local
+`.impeccable/config.json` (not committed): Geist (paired with Geist
+Pixel), the section labels on index pages, KaTeX's single-line formula leading, and the open keyline
+rows that the detector reads as cramped padding.
 
 ## Motion
 
