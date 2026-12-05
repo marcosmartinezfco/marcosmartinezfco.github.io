@@ -1,5 +1,4 @@
 ---
-layout: ../layouts/LessonPrototype.astro
 title: Expected value
 summary: The number a game pays on average, and why interviewers ask for it before anything else.
 course: Quant interviews
@@ -7,6 +6,9 @@ position: lesson 1 of 3
 ---
 
 import LoadedDie from '../demos/LoadedDie.astro';
+import LessonPrototype from '../layouts/LessonPrototype.astro';
+
+<LessonPrototype frontmatter={frontmatter}>
 
 ## Why it works
 
@@ -34,3 +36,5 @@ remaining half, a tenth each. The six now pulls the average up to 4.5.
 
 [Simulate 100,000 rolls in a notebook](/courses/) and watch the running average settle on the
 exact value.
+
+</LessonPrototype>
