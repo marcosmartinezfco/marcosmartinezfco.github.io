@@ -50,23 +50,7 @@
 	--color-mark-text: #1b1a1a;
 	--color-dot: rgb(27 26 26 / 0.12);
 }
-[data-theme='lct-terminal'] {
-	--color-ground: #1b1a1a;
-	--color-page: #242121;
-	--color-ink: #f3eee8;
-	--color-ink-soft: #cfc4bb;
-	--color-ghost: #a39790;
-	--color-plate: #3d3734;
-	--color-line: #5d524c;
-	--color-accent: #ff9f5c;
-	--color-accent-text: #ff9f5c;
-	--color-on-accent: #1b1a1a;
-	--color-have: #5ccc7d;
-	--color-link: #ffb27f;
-	--color-highlight: #ff9f5c;
-	--color-mark-text: #1b1a1a;
-	--color-dot: rgb(255 159 92 / 0.1);
-}
+/* lct-terminal is the base palette in global.css. */
 [data-theme='bloomberg'] {
 	--color-ground: #000000;
 	--color-page: #0c0c0c;
