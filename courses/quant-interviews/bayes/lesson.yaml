@@ -1,0 +1,6 @@
+title: Conditional probability and Bayes
+summary: Updating a belief when new information arrives, and why a positive test rarely means what it seems.
+kind: lesson
+status: draft
+requires:
+  - counting

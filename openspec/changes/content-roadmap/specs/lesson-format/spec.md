@@ -18,3 +18,13 @@ lessons in order within each part. Ids are lowercase kebab-case.
 #### Scenario: Lesson in two parts
 - **WHEN** the same lesson id appears in two parts, or twice in one part
 - **THEN** the build fails and names the course and the id
+
+## ADDED Requirements
+
+### Requirement: Drafts may be unfinished
+A lesson with `status: draft` SHALL be allowed to miss what only a finished lesson needs: a draft
+project may have no notebook yet. Every other rule still applies to drafts.
+
+#### Scenario: Draft project without a notebook
+- **WHEN** a project is a draft and its folder has no `.ipynb`
+- **THEN** the build passes, and it fails as soon as the project is published without one

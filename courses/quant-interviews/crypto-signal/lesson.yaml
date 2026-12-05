@@ -1,0 +1,7 @@
+title: A crypto signal, end to end
+summary: One simple signal, tested and sized honestly on real crypto data.
+kind: project
+status: draft
+requires:
+  - honest-backtesting
+  - bootstrap-sharpe

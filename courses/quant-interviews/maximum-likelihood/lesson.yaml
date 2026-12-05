@@ -1,0 +1,7 @@
+title: Estimation and maximum likelihood
+summary: Estimators, standard errors and the likelihood, fitted to real returns.
+kind: lesson
+status: draft
+requires:
+  - optimisation
+  - central-limit-theorem

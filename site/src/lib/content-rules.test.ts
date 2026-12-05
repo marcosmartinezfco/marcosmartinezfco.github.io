@@ -8,6 +8,7 @@ const lesson = (id: string, extra: Partial<LessonInfo> = {}): LessonInfo => ({
 	requires: [],
 	hasPage: true,
 	notebooks: [],
+	draft: false,
 	...extra,
 });
 const course: CourseInfo = { id: 'quant', lessons: ['odds', 'bayes'] };
@@ -27,7 +28,7 @@ describe('checkContent', () => {
 	it('names a lesson folder missing from the course list', () => {
 		const lessons = [lesson('quant/odds'), lesson('quant/bayes'), lesson('quant/extra')];
 		expect(checkContent([course], lessons)).toEqual([
-			'lesson "quant/extra" is missing from the lessons list in courses/quant/course.yaml',
+			'lesson "quant/extra" is missing from the parts in courses/quant/course.yaml',
 		]);
 	});
 
@@ -50,5 +51,16 @@ describe('checkContent', () => {
 	it('rejects a lesson without page.mdx', () => {
 		const lessons = [lesson('quant/odds', { hasPage: false }), lesson('quant/bayes')];
 		expect(checkContent([course], lessons)).toEqual(['lesson "quant/odds" has no page.mdx']);
+	});
+
+	it('names a lesson listed twice', () => {
+		const twice: CourseInfo = { id: 'quant', lessons: ['odds', 'bayes', 'odds'] };
+		const lessons = [lesson('quant/odds'), lesson('quant/bayes')];
+		expect(checkContent([twice], lessons)).toEqual(['course "quant" lists "odds" more than once']);
+	});
+
+	it('lets a draft project wait for its notebook', () => {
+		const lessons = [lesson('quant/odds'), lesson('quant/bayes', { kind: 'project', draft: true })];
+		expect(checkContent([course], lessons)).toEqual([]);
 	});
 });

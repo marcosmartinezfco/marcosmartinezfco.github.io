@@ -20,7 +20,8 @@ openspec/    specs (what the site must do) and changes in progress
 ```
 
 A lesson lives in `courses/<course>/<lesson>/`: `lesson.yaml` (title, prerequisites, video id),
-`page.mdx` (the written lesson) and any notebooks (`*.ipynb`). The full format is in
+`page.mdx` (the written lesson) and any notebooks (`*.ipynb`). `courses/<course>/course.yaml` lists
+the course's parts, each with its lessons in study order. The full format is in
 `openspec/specs/lesson-format/`.
 
 ## Run it locally

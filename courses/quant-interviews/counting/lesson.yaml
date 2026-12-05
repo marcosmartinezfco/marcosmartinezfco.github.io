@@ -1,0 +1,6 @@
+title: Counting
+summary: Permutations, combinations and stars and bars, the counting behind half of all probability questions.
+kind: lesson
+status: draft
+requires:
+  - probability
