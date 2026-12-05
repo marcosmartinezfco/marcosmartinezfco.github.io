@@ -1,0 +1,32 @@
+---
+import Headline from '../../components/Headline.astro';
+import IndexTable from '../../components/IndexTable.astro';
+import Margin from '../../components/Margin.astro';
+import Base from '../../layouts/Base.astro';
+import { getCatalog } from '../../lib/catalog';
+import { isoDate } from '../../lib/dates';
+import { two } from '../../lib/site';
+
+const { writing } = await getCatalog();
+const posts = writing.map((post) => ({
+	date: isoDate(post.data.date),
+	title: post.data.title,
+	kind: 'Writing',
+	href: `/writing/${post.id}/`,
+}));
+---
+
+<Base title="Writing" description="Posts about markets, maths and code, newest first." section="writing">
+	<section class="pt-24 pb-12 sm:pt-32" aria-labelledby="title">
+		<Headline id="title" label="Writing" tag={`${two(posts.length)} posts`} lead="Field" pixel="notes" />
+	</section>
+	<div data-enter style="--enter: 8" class="mt-14">
+		<Margin label="Posts">
+			{posts.length === 0 ? (
+				<p class="font-serif text-xl">The first post is on its way.</p>
+			) : (
+				<IndexTable rows={posts} />
+			)}
+		</Margin>
+	</div>
+</Base>

@@ -1,0 +1,24 @@
+---
+/** Stacked peach rules, thicker downwards, that draw in from the left one after another on load. */
+const rules = ['h-px', 'h-0.5', 'h-1', 'h-1.5', 'h-2', 'h-3'];
+---
+
+<div data-bars class="grid gap-1.5" aria-hidden="true">
+	{rules.map((height, order) => (
+		<span class:list={['block origin-left bg-peach', height]} style={`--order: ${String(order)}`} />
+	))}
+</div>
+
+<style>
+	@keyframes draw-in {
+		from {
+			transform: scaleX(0);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-bars] > span {
+			animation: draw-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation-delay: calc(var(--bars-start, 400ms) + var(--order) * 60ms);
+		}
+	}
+</style>

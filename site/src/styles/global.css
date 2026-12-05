@@ -1,1 +1,64 @@
 @import 'tailwindcss';
+
+/* Design tokens: the only colours and fonts the site may use (DESIGN.md, openspec visual-identity).
+   Near-black page with a faint peach dot grid; peach carries headlines, labels, rules and actions;
+   off-white is for reading; the other softened Low Carbon Trade pastels only mark meaning. */
+@theme {
+	--color-*: initial;
+	--color-ground: #1b1a1a;
+	--color-page: #242121;
+	--color-ink: #f3eee8;
+	--color-ink-soft: #cfc4bb;
+	--color-ghost: #a39790;
+	--color-plate: #3d3734;
+	--color-line: #5d524c;
+	--color-peach: #ffb98a;
+	--color-pink: #ffb3b6;
+	--color-lavender: #e9a8da;
+	--color-mint: #8fd9be;
+	--color-screen: #000000;
+	/* Only for meaning: correct/incorrect, gain/loss. */
+	--color-correct: #2f7a3e;
+	--color-incorrect: #b4373b;
+
+	--font-serif: 'Source Serif 4 Variable', Georgia, serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--font-geist: 'Geist Variable', system-ui, sans-serif;
+	--font-pixel: 'Geist Pixel', ui-monospace, monospace;
+}
+
+@layer base {
+	html {
+		@apply bg-ground text-ink font-geist antialiased;
+		background-image: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--color-peach) 14%, transparent) 1px,
+			transparent 1.5px
+		);
+		background-size: 1.5rem 1.5rem;
+	}
+	::selection {
+		@apply bg-peach text-ground;
+	}
+	a {
+		@apply underline decoration-1 underline-offset-4;
+	}
+	a:hover {
+		@apply decoration-peach;
+	}
+	:focus-visible {
+		@apply outline-peach outline-2 outline-offset-2;
+	}
+	p,
+	li,
+	aside {
+		@apply text-pretty;
+	}
+	h1,
+	h2 {
+		@apply text-balance;
+	}
+	mark {
+		@apply bg-peach text-ground box-decoration-clone px-1;
+	}
+}

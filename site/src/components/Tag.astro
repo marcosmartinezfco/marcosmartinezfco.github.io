@@ -1,0 +1,18 @@
+---
+/** A pixel tag: HAVE (already learned, mint) or NEW (this step adds it, peach). */
+interface Props {
+	kind: 'have' | 'new';
+}
+
+const { kind } = Astro.props;
+---
+
+<span
+	class:list={[
+		'inline-flex items-center gap-1.5 border px-1.5 py-0.5 font-pixel text-xs leading-none uppercase',
+		kind === 'have' ? 'border-mint text-mint' : 'border-peach text-peach',
+	]}
+>
+	<span aria-hidden="true" class:list={['size-1.5', kind === 'have' ? 'bg-mint' : 'bg-peach']}></span>
+	{kind}
+</span>

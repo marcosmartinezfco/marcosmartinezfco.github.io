@@ -1,0 +1,6 @@
+title: Variance
+summary: How far results swing around the average, and why two games with the same value feel different.
+kind: lesson
+status: published
+requires:
+  - expected-value

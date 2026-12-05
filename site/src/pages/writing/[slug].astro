@@ -1,0 +1,43 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+
+import Headline from '../../components/Headline.astro';
+import Prose from '../../components/Prose.astro';
+import Base from '../../layouts/Base.astro';
+import { getCatalog } from '../../lib/catalog';
+import { isoDate, longDate } from '../../lib/dates';
+import { splitTitle } from '../../lib/site';
+
+export async function getStaticPaths() {
+	const { writing } = await getCatalog();
+	return writing.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+	post: CollectionEntry<'writing'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { lead, pixel } = splitTitle(post.data.title);
+---
+
+<Base title={post.data.title} description={post.data.summary} section="writing">
+	<section class="pt-20 pb-10 sm:pt-28" aria-labelledby="title">
+		<Headline id="title" label="Writing" tag={isoDate(post.data.date)} lead={lead} pixel={pixel} compact />
+	</section>
+	<div data-enter style="--enter: 8" class="border-t border-peach pt-8">
+		<p class="max-w-2xl font-serif text-xl leading-relaxed">{post.data.summary}</p>
+		<p class="mt-4 font-mono text-xs tracking-widest text-ghost uppercase">
+			<a href="/writing/" class="text-peach">
+				← Writing
+			</a>{' '}
+			·<time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
+		</p>
+	</div>
+	<div class="mt-16">
+		<Prose>
+			<Content />
+		</Prose>
+	</div>
+</Base>

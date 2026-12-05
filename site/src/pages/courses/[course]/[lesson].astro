@@ -1,0 +1,129 @@
+---
+import DoneButton from '../../../components/DoneButton.astro';
+import Headline from '../../../components/Headline.astro';
+import Prose from '../../../components/Prose.astro';
+import Tag from '../../../components/Tag.astro';
+import TryIt from '../../../components/TryIt.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import { demos } from '../../../demos/demos';
+import Base from '../../../layouts/Base.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { loadLesson } from '../../../lib/lesson';
+import { splitTitle, two } from '../../../lib/site';
+
+export async function getStaticPaths() {
+	const { lessons } = await getCatalog();
+	return lessons.map((lesson) => {
+		const [course, slug] = lesson.id.split('/');
+		return { params: { course, lesson: slug } };
+	});
+}
+
+const { course: courseId = '', lesson: slug = '' } = Astro.params;
+const view = await loadLesson(`${courseId}/${slug}`);
+const { lesson, course, Content, step, steps, builtOn, previous, next, notebooks } = view;
+const { lead, pixel } = splitTitle(lesson.data.title);
+const project = lesson.data.kind === 'project';
+---
+
+<Base title={lesson.data.title} description={lesson.data.summary} section="courses">
+	<section class="pt-20 pb-10 sm:pt-28" aria-labelledby="title">
+		<Headline
+			id="title"
+			label={`${project ? 'Project' : 'Step'} ${two(step)} of ${two(steps)}`}
+			tag={course.data.title}
+			lead={lead}
+			pixel={pixel}
+		/>
+	</section>
+
+	<div data-lesson-head data-enter style="--enter: 8" class="grid gap-8 border-t border-peach pt-8">
+		<div>
+			<p class="max-w-2xl font-serif text-xl leading-relaxed">{lesson.data.summary}</p>
+			<p class="mt-4 font-mono text-xs tracking-widest uppercase">
+				<a href={`/courses/${course.id}/`} class="text-peach">
+					← {course.data.title}
+				</a>
+			</p>
+		</div>
+		<div class="grid content-start gap-3">
+			{builtOn.length > 0 && (
+				<nav aria-labelledby="before">
+					<h2 id="before" class="font-mono text-xs tracking-widest text-ghost uppercase">
+						Before this
+					</h2>
+					<ul class="mt-2 grid gap-2">
+						{builtOn.map((piece) => (
+							<li class="flex items-center gap-3">
+								<Tag kind="have" />
+								<a href={piece.href} class="text-ink-soft">
+									{piece.title}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)}
+			<p class="flex items-center gap-3">
+				<Tag kind="new" />
+				<span class="font-semibold text-peach">{lesson.data.title}</span>
+			</p>
+		</div>
+	</div>
+
+	<div data-enter style="--enter: 10" class="mt-14">
+		<VideoEmbed youtube={lesson.data.youtube} title={lesson.data.title} />
+	</div>
+
+	<div class="mt-16">
+		<Prose>
+			<Content components={demos} />
+		</Prose>
+	</div>
+
+	<TryIt notebooks={notebooks} />
+
+	<nav
+		data-reveal
+		data-lesson-nav
+		class="mt-20 grid gap-4 border-t border-peach pt-6 font-mono text-xs tracking-widest uppercase"
+		aria-label="Lessons"
+	>
+		<p>
+			{previous && (
+				<a href={previous.href} class="text-peach no-underline hover:underline">
+					← {previous.title}
+				</a>
+			)}
+		</p>
+		<p>
+			<DoneButton lessonId={lesson.id} />
+		</p>
+		<p class="sm:text-end">
+			{next ? (
+				<a
+					href={next.href}
+					class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
+				>
+					Next: {next.title} →
+				</a>
+			) : (
+				<a href={`/courses/${course.id}/`} class="text-peach">
+					Back to {course.data.title}
+				</a>
+			)}
+		</p>
+	</nav>
+</Base>
+
+<style>
+	@media (width >= 48rem) {
+		[data-lesson-head] {
+			grid-template-columns: 1fr 18rem;
+		}
+		[data-lesson-nav] {
+			grid-template-columns: 1fr auto 1fr;
+			align-items: center;
+		}
+	}
+</style>

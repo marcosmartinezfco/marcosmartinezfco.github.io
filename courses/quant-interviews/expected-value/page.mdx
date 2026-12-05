@@ -1,0 +1,30 @@
+## Why it works
+
+Play a game many times and the average payout settles on one number. That number is the expected
+value: each outcome weighted by how often it happens. For a fair die every face turns up a sixth of
+the time, so the average roll is <mark>3.5</mark>, a value the die never shows.
+
+$$
+E[X] = \sum_x x \, P(X = x) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5
+$$
+
+<aside>
+An interviewer who asks "what is this game worth?" wants the expected value first, then the risk.
+</aside>
+
+Load the die and the average moves. Make a six come up half the time and the other faces share the
+remaining half, a tenth each. The six now pulls the average up to 4.5.
+
+<LoadedDie />
+
+## See it settle
+
+Roll a fair die again and again and keep the average so far. It wanders at first, then locks onto
+the expected value.
+
+<RunningAverage />
+
+## Summary
+
+- The expected value is the long-run average: each outcome times its probability, added up.
+- It need not be a value the game can actually produce.

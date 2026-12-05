@@ -1,0 +1,20 @@
+---
+/** A framed window with a `[ FIG. n ]` title bar, holding a figure, demo or video. */
+interface Props {
+	label: string;
+	caption?: string;
+}
+const { label, caption } = Astro.props;
+---
+
+<figure class="border border-peach bg-ground">
+	<div class="flex items-center justify-between border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		<span aria-hidden="true">▣</span>
+		<span>[ {label} ]</span>
+		<span aria-hidden="true">+</span>
+	</div>
+	<slot />
+	{caption && (
+		<figcaption class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">{caption}</figcaption>
+	)}
+</figure>

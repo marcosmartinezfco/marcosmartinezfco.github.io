@@ -6,8 +6,8 @@ imports it.
 ## What this is
 
 A public personal site and learning platform: courses with short voiced Manim videos, written
-lessons with demos and notebooks, notes and a CV. Static Astro site on GitHub Pages. Everything is in
-English.
+lessons with demos and notebooks, writing (the blog) and a home page with an index of everything. Static Astro site on
+GitHub Pages. Everything is in English.
 
 ## Where things live
 
@@ -16,7 +16,7 @@ English.
 | What the system must do | `openspec/specs/` — read the relevant spec before changing behaviour |
 | Work in progress, and its tasks | `openspec/changes/<change>/` (`tasks.md` is the only plan) |
 | Why something was decided | the `design.md` of the change that decided it |
-| Content | `courses/<course>/<lesson>/` and `notes/` |
+| Content | `courses/<course>/<lesson>/` and `writing/` |
 | Website code | `site/` (Astro, Tailwind CSS v4, MDX) |
 | Python helpers | `tools/` |
 
@@ -43,8 +43,8 @@ rule; a disable comment needs a reason.
 
 ## Design work (anything visible)
 
-- Before the design is approved (task group 2 of `personal-site`), only the prototype is built.
-- Use the `frontend-design` skill for design decisions; follow `DESIGN.md` once it exists.
+- Follow `DESIGN.md` (colour roles, type, layout, figures, motion); use the `frontend-design`
+  skill for new design decisions and record them there.
 - Use only the design tokens: no Tailwind default colours, no arbitrary values like `text-[#abc]`.
 - Screenshot the pages you changed at 375, 768 and 1440 px (Playwright), check them against
   `DESIGN.md` and the quality floor in `openspec/specs/visual-identity/spec.md`, and attach the
@@ -67,7 +67,7 @@ failure you see, even one you did not cause.
 
 - Start the dev server in the background: `pnpm -C site astro dev --background`; manage it with
   `astro dev stop|status|logs`.
-- Content is loaded from `../courses` and `../notes` by `site/src/content.config.ts`; pages get it
+- Content is loaded from `../courses` and `../writing` by `site/src/content.config.ts`; pages get it
   only through `site/src/lib/catalog.ts`, which checks the cross-file rules and hides drafts in
   production.
 - Docs: https://docs.astro.build (routing, components, content collections, styling).

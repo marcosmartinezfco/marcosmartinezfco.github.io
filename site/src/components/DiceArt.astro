@@ -1,0 +1,123 @@
+---
+/**
+ * Maths as art: totals of N dice pile up as pixel blocks and settle into a bell curve.
+ * Pointer position (or the arrow keys) sets N; the outline is the exact distribution.
+ */
+const MOST = 10;
+---
+
+<div class="p-3">
+	<canvas
+		data-dice-art
+		data-most={MOST}
+		tabindex="0"
+		class="block aspect-4/3 w-full cursor-crosshair"
+		role="img"
+		aria-label="Totals of several dice piling up into a bell curve. Move the pointer across, or use the arrow keys, to change the number of dice."
+	></canvas>
+	<p class="mt-2 flex justify-between font-mono text-xs tracking-widest text-ghost uppercase">
+		<span>← fewer dice</span>
+		<span aria-live="polite" class="text-peach" data-dice-count>
+			3 dice
+		</span>
+		<span>more dice →</span>
+	</p>
+</div>
+
+<script>
+	import { diceForPointer, diceSumDistribution, rollSum } from '../lib/dice';
+
+	const BLOCK = 6;
+
+	for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-dice-art]')) {
+		const context = canvas.getContext('2d');
+		const readout = canvas.parentElement?.querySelector<HTMLElement>('[data-dice-count]');
+		if (!context || !readout) continue;
+		const style = getComputedStyle(document.documentElement);
+		const peach = style.getPropertyValue('--color-peach').trim();
+		const soft = style.getPropertyValue('--color-ink-soft').trim();
+		const most = Number(canvas.dataset.most);
+		const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let dice = 3;
+		let exact = diceSumDistribution(dice);
+		let counts = exact.map(() => 0);
+		let rolls = 0;
+
+		const setDice = (next: number) => {
+			if (next === dice) return;
+			dice = next;
+			exact = diceSumDistribution(dice);
+			counts = exact.map(() => 0);
+			rolls = 0;
+			readout.textContent = `${String(dice)} ${dice === 1 ? 'die' : 'dice'}`;
+		};
+
+		const draw = () => {
+			const ratio = window.devicePixelRatio || 1;
+			const { width, height } = canvas.getBoundingClientRect();
+			canvas.width = width * ratio;
+			canvas.height = height * ratio;
+			context.setTransform(ratio, 0, 0, ratio, 0, 0);
+			const column = width / exact.length;
+			const peak = Math.max(...exact);
+			const observed = calm || rolls === 0 ? exact : counts.map((count) => count / rolls);
+			context.fillStyle = peach;
+			observed.forEach((chance, index) => {
+				const blocks = Math.floor(((chance / peak) * (height - 8)) / BLOCK);
+				for (let block = 0; block < blocks; block += 1) {
+					context.fillRect(
+						index * column + 1,
+						height - (block + 1) * BLOCK,
+						Math.max(1, column - 2),
+						BLOCK - 1,
+					);
+				}
+			});
+			context.strokeStyle = soft;
+			context.lineWidth = 1;
+			context.beginPath();
+			exact.forEach((chance, index) => {
+				const y = height - (chance / peak) * (height - 8);
+				context.lineTo(index * column, y);
+				context.lineTo((index + 1) * column, y);
+			});
+			context.stroke();
+		};
+
+		let running = false;
+		const step = () => {
+			for (let roll = 0; roll < 30; roll += 1) {
+				const total = rollSum(dice, Math.random) - dice;
+				counts[total] = (counts[total] ?? 0) + 1;
+			}
+			rolls += 30;
+			draw();
+			running = rolls < 6000;
+			if (running) requestAnimationFrame(step);
+		};
+		const run = () => {
+			if (calm) draw();
+			else if (!running) {
+				running = true;
+				requestAnimationFrame(step);
+			}
+		};
+		const restart = (next: number) => {
+			setDice(next);
+			run();
+		};
+
+		canvas.addEventListener('pointermove', (event) => {
+			const box = canvas.getBoundingClientRect();
+			restart(diceForPointer((event.clientX - box.left) / box.width, most));
+		});
+		canvas.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowRight' || event.key === 'ArrowUp') restart(Math.min(most, dice + 1));
+			else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') restart(Math.max(1, dice - 1));
+			else return;
+			event.preventDefault();
+		});
+		window.addEventListener('resize', draw);
+		run();
+	}
+</script>

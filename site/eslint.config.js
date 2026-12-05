@@ -61,6 +61,8 @@ export default defineConfig(
 	{
 		files: ['**/*.astro'],
 		languageOptions: { parserOptions: { projectService: false, project: true } },
+		// astro-eslint-parser cannot type template markup, so a `.map()` returning elements reads as `error`.
+		rules: { '@typescript-eslint/no-unsafe-return': 'off' },
 	},
 	{
 		files: allowDefaultExport,

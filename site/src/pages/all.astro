@@ -1,0 +1,20 @@
+---
+import Headline from '../components/Headline.astro';
+import IndexTable from '../components/IndexTable.astro';
+import Margin from '../components/Margin.astro';
+import Base from '../layouts/Base.astro';
+import { loadIndex } from '../lib/index-data';
+
+const rows = await loadIndex();
+---
+
+<Base title="Everything" description="Every post, course and lesson on the site, newest first.">
+	<section class="pt-24 pb-12 sm:pt-32" aria-labelledby="title">
+		<Headline id="title" label="Index" tag={`${String(rows.length)} items`} lead="Every" pixel="thing" />
+	</section>
+	<div data-enter style="--enter: 8" class="mt-14">
+		<Margin label="All">
+			<IndexTable rows={rows} />
+		</Margin>
+	</div>
+</Base>

@@ -1,0 +1,185 @@
+---
+import '@fontsource/geist-pixel';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/source-serif-4';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+import { GITHUB_URL, LINKEDIN_URL } from '../lib/site';
+
+interface Props {
+	title: string;
+	description: string;
+	section?: 'home' | 'courses' | 'writing';
+}
+
+const { title, description, section } = Astro.props;
+// Every menu item has a key; the script below follows it when that key is pressed.
+const menu = [
+	{ id: 'courses', key: 'C', label: 'Courses', href: '/courses/' },
+	{ id: 'writing', key: 'W', label: 'Writing', href: '/writing/' },
+];
+const bindings = JSON.stringify(Object.fromEntries(menu.map((item) => [item.key, item.href])));
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{section === 'home' ? title : `${title} · Marcos Martínez Francisco`}</title>
+	</head>
+	<body class="flex min-h-screen flex-col font-geist text-ink" data-bindings={bindings}>
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-page focus:p-2"
+		>
+			Skip to the content
+		</a>
+		<header data-enter style="--enter: 0" class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-5">
+			<div class="flex flex-wrap items-center justify-between gap-4">
+				<a href="/" class="flex items-center gap-3 no-underline" aria-label="Marcos Martínez Francisco, home">
+					<span class="font-pixel text-lg text-peach">MMF</span>
+				</a>
+				<nav aria-label="Main">
+					<ul class="flex flex-wrap gap-1 font-mono text-xs tracking-widest uppercase">
+						{menu.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									aria-keyshortcuts={item.key}
+									aria-current={section === item.id ? 'page' : undefined}
+									class:list={[
+										'block border px-2 py-1 no-underline',
+										section === item.id
+											? 'border-peach bg-peach text-ground'
+											: 'border-plate text-peach hover:border-peach',
+									]}
+								>
+									<span class="opacity-70">[{item.key}]</span> {item.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main" class="mx-auto w-full max-w-7xl grow px-5 pb-24">
+			<slot />
+		</main>
+
+		<footer class="mx-auto w-full max-w-7xl px-5 pb-8 font-mono text-xs tracking-widest uppercase">
+			<p class="flex justify-between text-plate" aria-hidden="true">
+				<span>+</span>
+				<span>+</span>
+				<span>+</span>
+			</p>
+			<p class="mt-3 flex flex-wrap items-center justify-between gap-4 border-t border-peach pt-4">
+				<span class="text-ghost">© 2026 MMF</span>
+				<span class="flex gap-5">
+					<a href={LINKEDIN_URL} class="text-peach no-underline hover:underline">
+						LinkedIn ↗
+					</a>
+					<a href={GITHUB_URL} class="text-peach no-underline hover:underline">
+						GitHub ↗
+					</a>
+				</span>
+			</p>
+		</footer>
+	</body>
+</html>
+
+<script>
+	import { scrambleFrame } from '../lib/scramble';
+	import { shortcutTarget } from '../lib/keys';
+
+	const bindings = JSON.parse(document.body.dataset.bindings ?? '{}') as Record<string, string>;
+	window.addEventListener('keydown', (event) => {
+		const typing =
+			event.target instanceof Element && event.target.matches('input, textarea, select, [contenteditable]');
+		const href = shortcutTarget(
+			{ key: event.key, modified: event.metaKey || event.ctrlKey || event.altKey, typing },
+			bindings,
+		);
+		if (href) window.location.assign(href);
+	});
+
+	// Labels marked `data-scramble` type themselves in, once, when they first come into view.
+	const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const decode = (element: Element): void => {
+		const final = element.textContent;
+		const began = performance.now();
+		const step = (now: number): void => {
+			const done = Math.min(1, (now - began) / 600);
+			element.textContent = scrambleFrame(final, done, Math.random);
+			if (done < 1) requestAnimationFrame(step);
+		};
+		requestAnimationFrame(step);
+	};
+	if (!calm) {
+		const watcher = new IntersectionObserver((seen) => {
+			seen
+				.filter((item) => item.isIntersecting)
+				.forEach((item) => {
+					watcher.unobserve(item.target);
+					decode(item.target);
+				});
+		});
+		for (const label of document.querySelectorAll('[data-scramble]')) watcher.observe(label);
+	}
+	// Lower sections slide in the first time they scroll into view.
+	if (!calm) {
+		document.documentElement.dataset.revealReady = '';
+		const revealer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries.filter((item) => item.isIntersecting)) {
+					revealer.unobserve(entry.target);
+					(entry.target as HTMLElement).dataset.revealed = '';
+				}
+			},
+			{ rootMargin: '0px 0px -8% 0px' },
+		);
+		for (const block of document.querySelectorAll('[data-reveal]')) revealer.observe(block);
+	}
+</script>
+
+<style is:global>
+	/* First load: marked blocks rise into place one after another. Without the animation they simply show. */
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-enter] {
+			animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation-delay: calc(var(--enter, 0) * 70ms);
+		}
+		/* Scroll reveal: hidden only once the script is running, so the page stays readable without it. */
+		html[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+			opacity: 0;
+			transform: translateY(14px);
+		}
+		html[data-reveal-ready] [data-revealed] {
+			transition:
+				opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+				transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		html[data-reveal-ready] [data-revealed] li {
+			animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		}
+		html[data-reveal-ready] [data-revealed] li:nth-child(2) {
+			animation-delay: 70ms;
+		}
+		html[data-reveal-ready] [data-revealed] li:nth-child(3) {
+			animation-delay: 140ms;
+		}
+		html[data-reveal-ready] [data-revealed] li:nth-child(n + 4) {
+			animation-delay: 210ms;
+		}
+	}
+</style>

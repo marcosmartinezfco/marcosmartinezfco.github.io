@@ -1,0 +1,57 @@
+---
+import Headline from '../../components/Headline.astro';
+import Margin from '../../components/Margin.astro';
+import Base from '../../layouts/Base.astro';
+import { getCatalog } from '../../lib/catalog';
+import { listed, two } from '../../lib/site';
+
+const { courses } = await getCatalog();
+const shown = courses.filter(listed);
+---
+
+<Base title="Courses" description="Visual, hands-on courses on the maths of markets." section="courses">
+	<section class="pt-24 pb-12 sm:pt-32" aria-labelledby="title">
+		<Headline id="title" label="Courses" tag={`${two(shown.length)} courses`} lead="All" pixel="courses" />
+	</section>
+	<div data-enter style="--enter: 8" class="grid gap-14">
+		<Margin label="Courses">
+			{shown.length === 0 ? (
+				<p class="font-serif text-xl">The first course is on its way.</p>
+			) : (
+				<ul class="border-t border-plate">
+					{shown.map((course, position) => (
+						<li class="border-b border-plate">
+							<a
+								href={`/courses/${course.id}/`}
+								data-course-row
+								class="group grid items-baseline gap-x-5 py-5 no-underline"
+							>
+								<span class="font-pixel text-2xl text-peach">{two(position + 1)}</span>
+								<span>
+									<span class="text-2xl font-semibold tracking-tight group-hover:text-peach">
+										{course.data.title}
+									</span>
+									<span class="mt-1 block max-w-xl leading-relaxed text-ink-soft">{course.data.summary}</span>
+								</span>
+								<span class="hidden font-mono text-xs tracking-widest text-mint uppercase sm:block">
+									{course.lessons.length} steps
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			)}
+		</Margin>
+	</div>
+</Base>
+
+<style>
+	[data-course-row] {
+		grid-template-columns: 3rem 1fr;
+	}
+	@media (width >= 40rem) {
+		[data-course-row] {
+			grid-template-columns: 3.5rem 1fr 7rem;
+		}
+	}
+</style>

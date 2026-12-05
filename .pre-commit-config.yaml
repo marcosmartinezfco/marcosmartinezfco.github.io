@@ -56,14 +56,14 @@ repos:
         entry: pnpm -C site test
         language: system
         pass_filenames: false
-        files: ^(site|courses|notes)/
+        files: ^(site|courses|writing)/
         stages: [pre-push]
       - id: site-check
         name: astro check
         entry: pnpm -C site check
         language: system
         pass_filenames: false
-        files: ^(site|courses|notes)/
+        files: ^(site|courses|writing)/
         stages: [pre-push]
       - id: site-knip
         name: knip (unused files, exports, dependencies)
@@ -84,7 +84,7 @@ repos:
         entry: pnpm -C site build
         language: system
         pass_filenames: false
-        files: ^(site|courses|notes)/
+        files: ^(site|courses|writing)/
         stages: [pre-push]
 
   # Repo rules and safety

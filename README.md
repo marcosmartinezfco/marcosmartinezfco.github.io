@@ -1,7 +1,7 @@
 # marcosmartinezfco.github.io
 
 My personal site and learning space: courses I make for myself, each lesson a short animated video
-with a written explanation, interactive demos and Jupyter notebooks to try things; plus notes and my
+with a written explanation, interactive demos and Jupyter notebooks to try things; plus writing (a blog) and my
 CV. The first course prepares for quantitative finance interviews.
 
 Live at **https://marcosmartinezfco.github.io**.
@@ -10,8 +10,8 @@ Live at **https://marcosmartinezfco.github.io**.
 
 ```
 courses/     the content: one folder per course, one folder per lesson inside it
-notes/       notes and blog posts (Markdown)
-site/        the Astro website; it reads courses/ and notes/ and builds static pages
+writing/     blog posts (Markdown)
+site/        the Astro website; it reads courses/ and writing/ and builds static pages
 voice/       the locked narration voice clip and its settings
 tools/       Python helpers: layout check, notebook runner, and later voice and upload
 openspec/    specs (what the site must do) and changes in progress

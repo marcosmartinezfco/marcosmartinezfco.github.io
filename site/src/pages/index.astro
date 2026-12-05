@@ -1,26 +1,89 @@
 ---
-import '../styles/global.css';
+import Bars from '../components/Bars.astro';
+import DotField from '../components/DotField.astro';
+import DriftFigure from '../components/DriftFigure.astro';
+import Headline from '../components/Headline.astro';
+import IndexTable from '../components/IndexTable.astro';
+import Label from '../components/Label.astro';
+import Base from '../layouts/Base.astro';
+import { loadIndex } from '../lib/index-data';
+import { GITHUB_URL, LINKEDIN_URL } from '../lib/site';
 
-import { getCatalog } from '../lib/catalog';
-
-// Temporary home page until the design is approved; loading the catalog runs the content checks.
-const { courses, notes } = await getCatalog();
+const rows = await loadIndex();
+const latest = rows.slice(0, 6);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>Marcos Martínez — learning in public</title>
-	</head>
-	<body>
-		<main>
-			<h1>New site on the way</h1>
-			<p>Courses, notes and more are being built here.</p>
-			<p>
-				{courses.length} courses and {notes.length} notes published so far.
-			</p>
-		</main>
-	</body>
-</html>
+<Base
+	title="Marcos Martínez Francisco"
+	description="Marcos Martínez Francisco, a London-based systematic trader. Writing about markets, maths and code, and courses on the ideas behind them."
+	section="home"
+>
+	<section data-hero class="relative -mx-5 mt-4 px-5 pt-24 pb-6 sm:pt-36" aria-labelledby="name">
+		<DotField />
+		<div class="relative">
+			<Headline id="name" label="Hello" tag="2026" lead="Marcos" pixel="Martínez Francisco" scramble />
+		</div>
+	</section>
+	<div style="--bars-start: 750ms">
+		<Bars />
+	</div>
+
+	<section data-enter style="--enter: 18" class="mt-14 max-w-2xl" aria-label="Introduction">
+		<p class="font-serif text-xl leading-relaxed">
+			Hey, I'm Marcos — a London-based systematic trader. I write about markets, maths and code, and build
+			courses on the ideas behind them.
+		</p>
+		<p class="mt-6 flex flex-wrap gap-3 font-mono text-xs tracking-widest uppercase">
+			<a
+				href={LINKEDIN_URL}
+				class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
+			>
+				LinkedIn ↗
+			</a>
+			<a href={GITHUB_URL} class="border border-peach px-4 py-2.5 text-peach no-underline hover:bg-page">
+				GitHub ↗
+			</a>
+		</p>
+	</section>
+
+	<div data-enter style="--enter: 20">
+		<DriftFigure />
+	</div>
+
+	<section data-reveal class="mt-16" aria-labelledby="index-title">
+		<Label tag={`${String(latest.length)} of ${String(rows.length)}`}>Index</Label>
+		<h2 id="index-title" class="sr-only">
+			Writing, courses and lessons
+		</h2>
+		<IndexTable rows={latest} />
+		<p class="mt-4 text-end font-mono text-xs tracking-widest uppercase">
+			<a href="/all/" class="text-peach">
+				All →
+			</a>
+		</p>
+	</section>
+</Base>
+
+<style>
+	/* The dot grid washes in as a ripple from the name outward. */
+	@property --ripple {
+		syntax: '<percentage>';
+		inherits: false;
+		initial-value: 150%;
+	}
+	@keyframes ripple-out {
+		from {
+			--ripple: 0%;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-hero] :global([data-dot-field]) {
+			mask-image: radial-gradient(
+				circle at 25% 60%,
+				var(--color-ground) var(--ripple),
+				transparent calc(var(--ripple) + 12%)
+			);
+			animation: ripple-out 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 450ms both;
+		}
+	}
+</style>

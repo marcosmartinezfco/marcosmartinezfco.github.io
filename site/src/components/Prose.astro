@@ -1,0 +1,65 @@
+---
+/**
+ * Long text from MDX (lessons and posts) in man-page style: section labels in the left margin, the
+ * text in a 65-character column, notes on the right, demos and figures across the full width.
+ */
+---
+
+<article data-prose data-reveal class="grid gap-x-10">
+	<slot />
+</article>
+
+<style>
+	@reference '../styles/global.css';
+
+	/* Grid children may shrink, so a long equation scrolls inside its own box instead of the page. */
+	[data-prose] > :global(*) {
+		min-width: 0;
+	}
+	@media (width >= 64rem) {
+		[data-prose] {
+			grid-template-columns: 11rem minmax(0, 65ch) 1fr;
+		}
+		[data-prose] > :global(*) {
+			grid-column: 2;
+		}
+		[data-prose] > :global(h2) {
+			grid-column: 1;
+		}
+		[data-prose] > :global(aside) {
+			grid-column: 3;
+		}
+		[data-prose] > :global([data-wide]) {
+			grid-column: 2 / -1;
+		}
+	}
+	[data-prose] > :global(h2) {
+		@apply text-peach border-peach mt-14 border-t pt-3 font-mono text-xs font-normal tracking-widest uppercase first:mt-0;
+	}
+	[data-prose] > :global(h3) {
+		@apply mt-8 text-xl font-semibold tracking-tight;
+	}
+	[data-prose] > :global(p),
+	[data-prose] > :global(ul),
+	[data-prose] > :global(ol) {
+		@apply text-ink mt-5 font-serif text-lg leading-relaxed lg:first-of-type:mt-14;
+	}
+	[data-prose] > :global(ul) {
+		@apply grid list-disc gap-2 pl-6;
+	}
+	[data-prose] > :global(ol) {
+		@apply grid list-decimal gap-2 pl-6;
+	}
+	[data-prose] > :global(* > li)::marker {
+		@apply text-peach;
+	}
+	[data-prose] > :global(:not(figure) a) {
+		@apply text-peach;
+	}
+	[data-prose] :global(.katex-display) {
+		@apply border-peach my-8 overflow-x-auto overflow-y-hidden border-l-2 py-3 pl-5 text-base sm:text-lg;
+	}
+	[data-prose] > :global(aside) {
+		@apply text-ink-soft border-plate mt-5 border p-4 font-mono text-sm leading-relaxed lg:self-start;
+	}
+</style>

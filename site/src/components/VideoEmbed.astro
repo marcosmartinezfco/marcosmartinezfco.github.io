@@ -1,0 +1,53 @@
+---
+import Fig from './Fig.astro';
+
+interface Props {
+	youtube?: string | undefined;
+	title: string;
+}
+
+const { youtube, title } = Astro.props;
+---
+
+<Fig
+	label="Video"
+	caption={youtube ? `${title}: press play to load the video.` : 'Short voiced video, coming soon.'}
+>
+	{youtube ? (
+		<button
+			type="button"
+			data-video={youtube}
+			data-title={title}
+			class="group relative block aspect-video w-full cursor-pointer bg-screen"
+			aria-label={`Play the video: ${title}`}
+		>
+			<img
+				src={`https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`}
+				alt=""
+				loading="lazy"
+				class="size-full object-cover"
+			/>
+			<span class="absolute inset-0 m-auto flex size-16 items-center justify-center border border-peach bg-ground font-pixel text-2xl text-peach group-hover:bg-peach group-hover:text-ground">
+				▶
+			</span>
+		</button>
+	) : (
+		<div class="flex aspect-video items-center justify-center bg-screen">
+			<p class="font-pixel text-2xl text-peach sm:text-4xl">▶ coming soon</p>
+		</div>
+	)}
+</Fig>
+
+<script>
+	// The YouTube player loads only after the visitor presses play: no script or cookie before that.
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-video]')) {
+		button.addEventListener('click', () => {
+			const frame = document.createElement('iframe');
+			frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video ?? ''}?autoplay=1`;
+			frame.title = button.dataset.title ?? 'Lesson video';
+			frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			frame.className = 'aspect-video w-full';
+			button.replaceWith(frame);
+		});
+	}
+</script>

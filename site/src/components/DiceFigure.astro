@@ -1,0 +1,121 @@
+---
+/**
+ * Three-dice totals: the exact distribution in dim squares, and a live layer that fills with real rolls
+ * as the pointer moves over it (or with the buttons), settling on the exact shape. Sits inside a `Fig`.
+ */
+import { diceHistogram, histogramWidth } from '../lib/pixels';
+
+const rows = 14;
+const barWidth = 2;
+const cells = diceHistogram(rows, barWidth);
+const width = histogramWidth(barWidth);
+---
+
+<div data-dice data-rows={rows} data-bar-width={barWidth}>
+	<div class="p-5">
+		<svg
+			viewBox={`0 0 ${String(width)} ${String(rows)}`}
+			class="h-auto w-full"
+			shape-rendering="crispEdges"
+			role="img"
+			aria-label="Histogram of the total of three dice, 3 to 18. Dim squares show the exact shape, highest at 10 and 11; rolled totals fill in over it and settle on that shape, with an average near 10.5."
+		>
+			{cells.map((cell) => (
+				<rect
+					x={cell.x}
+					y={cell.y}
+					width="0.86"
+					height="0.86"
+					class={cell.tone === 'mean' ? 'fill-line' : 'fill-plate'}
+				/>
+			))}
+			<g data-live class="fill-peach"></g>
+		</svg>
+		<div class="mt-3 grid grid-cols-3 font-pixel text-xs text-ghost">
+			<span>3</span>
+			<span class="text-center text-peach">E = 10.5</span>
+			<span class="text-end">18</span>
+		</div>
+	</div>
+	<div class="flex flex-wrap items-center justify-between gap-3 border-t border-plate px-4 py-2 font-mono text-xs text-ghost uppercase">
+		<span aria-live="polite">
+			n ={' '}
+			<span data-count class="text-ink">
+				0
+			</span>{' '}
+			· mean{' '}
+			<span data-mean class="text-ink">
+				—
+			</span>
+		</span>
+		<span class="flex gap-4">
+			<button type="button" data-roll class="cursor-pointer uppercase hover:text-peach">
+				[ Roll ×100 ]
+			</button>
+			<button type="button" data-reset class="cursor-pointer uppercase hover:text-peach">
+				[ Reset ]
+			</button>
+		</span>
+	</div>
+</div>
+
+<script>
+	import { addRolls, emptyCounts, meanTotal, sampledHeights } from '../lib/sampling';
+
+	const SVG = 'http://www.w3.org/2000/svg';
+
+	function draw(live: SVGGElement, heights: number[], rows: number, barWidth: number) {
+		const squares = heights.flatMap((height, bar) =>
+			Array.from({ length: height * barWidth }, (_, index) => {
+				const rect = document.createElementNS(SVG, 'rect');
+				rect.setAttribute('x', String(bar * (barWidth + 1) + (index % barWidth)));
+				rect.setAttribute('y', String(rows - 1 - Math.floor(index / barWidth)));
+				rect.setAttribute('width', '0.86');
+				rect.setAttribute('height', '0.86');
+				return rect;
+			}),
+		);
+		live.replaceChildren(...squares);
+	}
+
+	for (const figure of document.querySelectorAll<HTMLElement>('[data-dice]')) {
+		const live = figure.querySelector<SVGGElement>('[data-live]');
+		const count = figure.querySelector('[data-count]');
+		const mean = figure.querySelector('[data-mean]');
+		if (!live || !count || !mean) continue;
+		const rows = Number(figure.dataset.rows);
+		const barWidth = Number(figure.dataset.barWidth);
+		let counts = emptyCounts();
+		let queued = 0;
+
+		const render = () => {
+			draw(live, sampledHeights(counts, rows), rows, barWidth);
+			const rolls = counts.reduce((sum, value) => sum + value, 0);
+			count.textContent = rolls.toLocaleString('en-GB');
+			mean.textContent = rolls > 0 ? meanTotal(counts).toFixed(2) : '—';
+		};
+		const roll = (rolls: number) => {
+			counts = addRolls(counts, rolls, Math.random);
+			render();
+		};
+
+		figure.querySelector('[data-roll]')?.addEventListener('click', () => {
+			roll(100);
+		});
+		figure.querySelector('[data-reset]')?.addEventListener('click', () => {
+			counts = emptyCounts();
+			render();
+		});
+		// Moving the pointer over the figure rolls dice; skipped when the visitor asks for less motion.
+		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			figure.addEventListener('pointermove', () => {
+				queued += 4;
+				if (queued > 4) return;
+				requestAnimationFrame(() => {
+					roll(queued);
+					queued = 0;
+				});
+			});
+		}
+	}
+</script>
