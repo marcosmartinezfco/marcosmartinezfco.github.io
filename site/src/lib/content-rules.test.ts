@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { checkContent, type CourseInfo, type LessonInfo } from './content-rules';
 
 const lesson = (id: string, extra: Partial<LessonInfo> = {}): LessonInfo => ({

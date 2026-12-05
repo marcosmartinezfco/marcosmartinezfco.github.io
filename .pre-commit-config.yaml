@@ -44,6 +44,11 @@ repos:
         language: system
         files: ^site/
         exclude: ^site/pnpm-lock\.yaml$
+      - id: eslint
+        name: eslint (site)
+        entry: bash -c 'cd site && pnpm exec eslint --fix --max-warnings 0 "${@#site/}"' --
+        language: system
+        files: ^site/.*\.(ts|tsx|astro|js|mjs)$
       - id: site-test
         name: site unit tests
         entry: pnpm -C site test
@@ -64,6 +69,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^site/
+        stages: [pre-push]
+      - id: jscpd
+        name: jscpd (copy-paste)
+        entry: pnpm -C site dupes
+        language: system
+        pass_filenames: false
+        files: ^(site/src|tools)/
         stages: [pre-push]
       - id: site-build
         name: site build

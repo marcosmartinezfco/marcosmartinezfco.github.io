@@ -34,7 +34,9 @@ jobs:
       - run: uv run pytest
       - run: pnpm -C site test
       - run: pnpm -C site check
+      - run: pnpm -C site lint
       - run: pnpm -C site knip
+      - run: pnpm -C site dupes
       - run: pnpm -C site build
       - name: Check internal links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0

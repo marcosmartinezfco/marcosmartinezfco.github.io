@@ -24,11 +24,12 @@ needs ESLint.
 ### Where each check runs
 | Stage | Checks |
 |---|---|
-| pre-commit (seconds) | ruff (fix), ruff format, prettier, ESLint without type rules (fix), layout, gitleaks, nbstripout |
-| pre-push | ty, ESLint with type rules, `astro check`, knip, jscpd, unit tests, build |
-| CI `build-and-check` | everything above |
+| pre-commit (seconds) | ruff (fix), ruff format, ty, prettier, ESLint with type rules (fix) on changed files, layout, gitleaks, nbstripout |
+| pre-push | `astro check`, knip, jscpd, unit tests, build |
+| CI `build-and-check` | everything above, ESLint over the whole site |
 
-ty moves to pre-push because it checks the whole project; it stays in CI.
+ESLint with type information runs on commit because the site is small and only changed files are
+linted; if commits get slow, the type-aware part moves to pre-push.
 
 ### Size limits
 Complexity 10 matches Derivada's code-quality spec. 60 lines per function and 300 per file are common
@@ -43,10 +44,11 @@ while stopping "god files". Three parameters pushes callers to option objects, w
 Language-agnostic, so one tool covers TypeScript, Astro and Python. Thresholds (10 lines / 70 tokens)
 ignore small repeated patterns such as imports and short Tailwind class lists.
 
-### Tailwind lint timing
-The rule needs the token list from `global.css`. It is configured in this change but its
-`no-unregistered-classes` rule is switched on in `personal-site` task 2.5, when the tokens exist;
-the arbitrary-value, duplicate and conflict rules are on from the start.
+### Tailwind lint
+All four rules are on from the start: unknown classes, arbitrary values (`no-restricted-classes`
+with a `[…]` pattern), duplicates and conflicts. The plugin reads the theme from `global.css`, so
+when `personal-site` task 2.5 switches off Tailwind's default palette, default colour classes
+become unknown with no lint change.
 
 ## Risks / Trade-offs
 

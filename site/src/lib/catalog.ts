@@ -4,7 +4,9 @@
  */
 import { readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { getCollection, type CollectionEntry } from 'astro:content';
+
+import { type CollectionEntry, getCollection } from 'astro:content';
+
 import { checkContent, courseOf } from './content-rules';
 
 const showDrafts = !import.meta.env.PROD;
