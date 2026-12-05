@@ -3,34 +3,30 @@ import '@fontsource-variable/archivo';
 import '@fontsource-variable/source-serif-4';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import '../styles/themes.css';
+
+import { GITHUB_URL, LINKEDIN_URL } from '../lib/site';
 
 interface Props {
 	title: string;
-	section?: 'home' | 'courses' | 'blog' | 'about';
+	description: string;
+	section?: 'home' | 'about' | 'courses' | 'writing';
 }
 
-const { title, section } = Astro.props;
-const base = '/prototype';
+const { title, description, section } = Astro.props;
 const links = [
-	{ id: 'about', label: 'About', href: `${base}/about/` },
-	{ id: 'courses', label: 'Courses', href: `${base}/courses/` },
-	{ id: 'blog', label: 'Writing', href: `${base}/blog/` },
+	{ id: 'about', label: 'About', href: '/about/' },
+	{ id: 'courses', label: 'Courses', href: '/courses/' },
+	{ id: 'writing', label: 'Writing', href: '/writing/' },
 ];
-const themes = ['lct-terminal', 'sky', 'lct', 'lct-sunset', 'bloomberg', 'emerald-night'];
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{title === 'Marcos Martínez' ? title : `${title} — Marcos Martínez`}</title>
-		<script is:inline>
-			const picked = new URLSearchParams(location.search).get('theme');
-			if (picked && window.self === window.top) localStorage.setItem('theme', picked);
-			document.documentElement.dataset.theme = picked ?? localStorage.getItem('theme') ?? 'lct-terminal';
-		</script>
+		<title>{section === 'home' ? title : `${title} — Marcos Martínez`}</title>
 	</head>
 	<body class="flex min-h-screen flex-col">
 		<a
@@ -40,7 +36,7 @@ const themes = ['lct-terminal', 'sky', 'lct', 'lct-sunset', 'bloomberg', 'emeral
 			Skip to the content
 		</a>
 		<header class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-stud pt-stud font-sans">
-			<a href={`${base}/`} class="text-xl font-black whitespace-nowrap no-underline">
+			<a href="/" class="text-xl font-black whitespace-nowrap no-underline">
 				Marcos Martínez
 			</a>
 			<nav class="flex gap-stud font-medium" aria-label="Main">
@@ -63,24 +59,13 @@ const themes = ['lct-terminal', 'sky', 'lct', 'lct-sunset', 'bloomberg', 'emeral
 		<footer class="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-stud pb-stud font-sans text-ink-soft">
 			<p>Marcos Martínez, learning in public.</p>
 			<p class="flex gap-stud">
-				<a href="https://www.linkedin.com/" class="text-ink-soft">
+				<a href={LINKEDIN_URL} class="text-ink-soft">
 					LinkedIn
 				</a>
-				<a href="https://github.com/marcosmartinezfco" class="text-ink-soft">
+				<a href={GITHUB_URL} class="text-ink-soft">
 					GitHub
 				</a>
 			</p>
 		</footer>
-
-		<nav
-			aria-label="Theme"
-			class="fixed right-3 bottom-3 flex flex-wrap gap-1 border-2 border-line bg-page p-1 font-sans text-sm"
-		>
-			{themes.map((name) => (
-				<a href={`?theme=${name}`} class="px-2 py-1 no-underline hover:bg-highlight hover:text-mark-text">
-					{name}
-				</a>
-			))}
-		</nav>
 	</body>
 </html>

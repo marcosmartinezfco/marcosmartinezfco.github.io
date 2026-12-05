@@ -1,0 +1,35 @@
+---
+interface Props {
+	lessonId: string;
+}
+
+const { lessonId } = Astro.props;
+---
+
+<button
+	type="button"
+	data-done={lessonId}
+	aria-pressed="false"
+	class="cursor-pointer border-3 border-line bg-page px-4 py-2 font-sans font-bold aria-pressed:bg-have aria-pressed:text-mark-text"
+>
+	<span data-label>Mark as done</span>
+</button>
+
+<script>
+	// Progress lives only in this browser: no account, no server.
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-done]')) {
+		const key = `done:${button.dataset.done ?? ''}`;
+		const label = button.querySelector('[data-label]');
+		const show = (done: boolean) => {
+			button.setAttribute('aria-pressed', String(done));
+			if (label) label.textContent = done ? 'Done ✓' : 'Mark as done';
+		};
+		show(localStorage.getItem(key) === '1');
+		button.addEventListener('click', () => {
+			const done = localStorage.getItem(key) !== '1';
+			if (done) localStorage.setItem(key, '1');
+			else localStorage.removeItem(key);
+			show(done);
+		});
+	}
+</script>

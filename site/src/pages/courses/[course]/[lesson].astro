@@ -1,0 +1,137 @@
+---
+import { dirname, resolve } from 'node:path';
+
+import { getEntry, render } from 'astro:content';
+
+import DoneButton from '../../../components/DoneButton.astro';
+import StepHeader from '../../../components/StepHeader.astro';
+import TryIt from '../../../components/TryIt.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import { demos } from '../../../demos/demos';
+import Base from '../../../layouts/Base.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { neighbours, resolveRequire } from '../../../lib/course';
+import { notebookLinks } from '../../../lib/notebooks';
+
+export async function getStaticPaths() {
+	const { lessons } = await getCatalog();
+	return lessons.map((lesson) => {
+		const [course, slug] = lesson.id.split('/');
+		return { params: { course, lesson: slug } };
+	});
+}
+
+const { course: courseId = '', lesson: slug = '' } = Astro.params;
+const lessonId = `${courseId}/${slug}`;
+const { courses, lessons } = await getCatalog();
+const byId = new Map(lessons.map((entry) => [entry.id, entry]));
+const lesson = byId.get(lessonId);
+const course = courses.find((entry) => entry.id === courseId);
+const page = await getEntry('lessonPages', lessonId);
+if (!lesson || !course || !page) throw new Error(`Missing lesson ${lessonId}`);
+
+const { Content } = await render(page);
+const link = (id: string) => {
+	const entry = byId.get(id);
+	return entry ? { title: entry.data.title, href: `/courses/${id}/` } : undefined;
+};
+const have = lesson.data.requires.flatMap((required) => link(resolveRequire(course.id, required)) ?? []);
+const { step, previous, next } = neighbours(course.lessons, lessonId);
+const folder = dirname(resolve(lesson.filePath ?? ''));
+const notebooks = lesson.notebooks.map((file) => notebookLinks(folder, lessonId, file));
+const previousLink = previous ? link(previous) : undefined;
+const nextLink = next ? link(next) : undefined;
+---
+
+<Base title={lesson.data.title} description={lesson.data.summary} section="courses">
+	<StepHeader
+		step={step}
+		steps={course.lessons.length}
+		course={{ title: course.data.title, href: `/courses/${course.id}/` }}
+		title={lesson.data.title}
+		summary={lesson.data.summary}
+		project={lesson.data.kind === 'project'}
+		have={have}
+	/>
+
+	<VideoEmbed youtube={lesson.data.youtube} title={lesson.data.title} />
+
+	<article
+		data-lesson
+		class="mt-stud grid gap-x-12 border-3 border-line bg-page px-stud py-8 sm:px-12 sm:py-12"
+	>
+		{have.length > 0 && (
+			<nav aria-labelledby="before" class="col-start-1 font-sans">
+				<h2 id="before">Before this</h2>
+				<ul>
+					{have.map((piece) => (
+						<li>
+							<a href={piece.href}>{piece.title}</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		)}
+		<Content components={demos} />
+	</article>
+
+	<TryIt notebooks={notebooks} />
+
+	<nav class="mt-stud flex flex-wrap items-center justify-between gap-stud font-sans" aria-label="Lessons">
+		{previousLink ? <a href={previousLink.href}>← {previousLink.title}</a> : <span />}
+		<DoneButton lessonId={lessonId} />
+		{nextLink ? (
+			<a
+				href={nextLink.href}
+				class="border-3 border-line bg-have px-4 py-2 font-bold text-mark-text no-underline hover:bg-page hover:text-ink"
+			>
+				Step {step + 1}: {nextLink.title}
+			</a>
+		) : (
+			<a href={`/courses/${course.id}/`}>Back to {course.data.title}</a>
+		)}
+	</nav>
+</Base>
+
+<style>
+	@reference '../../../styles/global.css';
+
+	/* Reading column of at most 65 characters, notes in the margin on wide screens. */
+	@media (width >= 64rem) {
+		[data-lesson] {
+			grid-template-columns: minmax(0, 65ch) 1fr;
+		}
+	}
+	[data-lesson] :global(h2) {
+		@apply col-start-1 mt-12 font-sans text-3xl font-black tracking-tight first:mt-0;
+	}
+	[data-lesson] :global(h3) {
+		@apply col-start-1 mt-8 font-sans text-xl font-bold;
+	}
+	[data-lesson] :global(p),
+	[data-lesson] :global(ul),
+	[data-lesson] :global(ol) {
+		@apply col-start-1 mt-5 text-lg leading-relaxed;
+	}
+	[data-lesson] :global(ul) {
+		@apply list-disc pl-6;
+	}
+	[data-lesson] :global(ol) {
+		@apply list-decimal pl-6;
+	}
+	[data-lesson] :global(li + li) {
+		@apply mt-2;
+	}
+	[data-lesson] :global(a) {
+		@apply text-link decoration-1 underline-offset-2;
+	}
+	[data-lesson] :global(.katex-display) {
+		@apply col-start-1 my-8 overflow-x-auto overflow-y-hidden py-1 text-base sm:text-lg;
+	}
+	[data-lesson] :global(aside) {
+		@apply border-plate text-ink-soft col-start-1 mt-5 border-2 p-4 font-sans lg:col-start-2 lg:row-span-2 lg:mt-14 lg:self-start;
+	}
+	[data-lesson] :global([data-wide]) {
+		@apply col-span-full;
+	}
+</style>

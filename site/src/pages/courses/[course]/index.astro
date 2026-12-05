@@ -1,0 +1,92 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCatalog } from '../../../lib/catalog';
+
+export async function getStaticPaths() {
+	const { courses } = await getCatalog();
+	return courses.map((course) => ({ params: { course: course.id } }));
+}
+
+const { course: courseId = '' } = Astro.params;
+const { courses, lessons } = await getCatalog();
+const course = courses.find((entry) => entry.id === courseId);
+if (!course) throw new Error(`Unknown course ${courseId}`);
+const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+const steps = course.lessons.flatMap((id, index) => {
+	const lesson = byId.get(id);
+	return lesson ? [{ ...lesson, number: index + 1 }] : [];
+});
+---
+
+<Base title={course.data.title} description={course.data.summary} section="courses">
+	<p class="mt-16 font-sans">
+		<a href="/courses/">Courses</a>
+	</p>
+	<h1 class="mt-3 font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+		{course.data.title}
+	</h1>
+	<p class="mt-stud max-w-xl text-xl leading-relaxed">{course.data.summary}</p>
+
+	<div class="mt-stud max-w-xl font-sans">
+		<p>
+			<span data-done-count>0</span> of {steps.length} steps done
+		</p>
+		<div class="mt-2 flex gap-1" aria-hidden="true">
+			{steps.map((step) => (
+				<span data-bar={step.id} class="h-3 flex-1 border-2 border-line" />
+			))}
+		</div>
+	</div>
+
+	<ol class="mt-16 grid gap-stud" aria-label="Steps">
+		{steps.map((step) => (
+			<li data-step class="grid gap-stud border-3 border-line bg-page p-stud sm:p-8">
+				<p class="font-sans text-step font-black tracking-tighter" aria-hidden="true">
+					{step.number}
+				</p>
+				<div>
+					<p class="flex flex-wrap gap-x-stud font-sans text-ink-soft">
+						{step.data.kind === 'project' && <span class="font-bold text-accent-text">Project</span>}
+						{step.data.duration && <span>Video {step.data.duration}</span>}
+						{step.notebooks.length > 0 && (
+							<span>
+								{step.notebooks.length} {step.notebooks.length === 1 ? 'notebook' : 'notebooks'}
+							</span>
+						)}
+						<span data-done-mark={step.id} hidden class="font-bold text-have">
+							Done ✓
+						</span>
+					</p>
+					<h2 class="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
+						<a href={`/courses/${step.id}/`}>{step.data.title}</a>
+					</h2>
+					<p class="mt-2 max-w-prose text-lg">{step.data.summary}</p>
+				</div>
+			</li>
+		))}
+	</ol>
+</Base>
+
+<script>
+	// Progress saved in this browser by the lesson pages' "Mark as done" button.
+	const isDone = (id: string) => localStorage.getItem(`done:${id}`) === '1';
+	let done = 0;
+	for (const mark of document.querySelectorAll<HTMLElement>('[data-done-mark]')) {
+		const id = mark.dataset.doneMark ?? '';
+		if (!isDone(id)) continue;
+		done += 1;
+		mark.hidden = false;
+		document.querySelector(`[data-bar="${id}"]`)?.classList.add('bg-have');
+	}
+	const count = document.querySelector('[data-done-count]');
+	if (count) count.textContent = String(done);
+</script>
+
+<style>
+	@media (width >= 64rem) {
+		/* Step numeral beside the step: one row of the instruction booklet. */
+		[data-step] {
+			grid-template-columns: 8rem 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,23 @@
+## Why it works
+
+Two games can have the same expected value and feel nothing alike. One pays 3.5 every time; a die
+pays anything from 1 to 6. Variance measures that swing: the average squared distance from the
+expected value.
+
+$$
+\operatorname{Var}(X) = E\big[(X - E[X])^2\big] = E[X^2] - E[X]^2
+$$
+
+For a fair die, $E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6}$, so the variance is
+$\frac{91}{6} - 3.5^2 = \frac{35}{12} \approx 2.92$. The standard deviation, its square root, is
+about 1.71 and comes back in the same units as the payout.
+
+<aside>
+Squaring stops distances above and below the average from cancelling out, and punishes big misses
+more than small ones.
+</aside>
+
+## Summary
+
+- Variance is the average squared distance from the expected value.
+- Use $E[X^2] - E[X]^2$ for quick calculations; take the square root to get back to payout units.

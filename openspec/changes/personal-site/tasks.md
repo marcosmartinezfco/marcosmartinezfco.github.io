@@ -13,30 +13,30 @@
 
 ## 2. Design (after 1.4; owner approval needed)
 
-- [ ] 2.1 Copy `frontend-design` into `.claude/skills/`; configure Playwright MCP in `.mcp.json`
-- [ ] 2.2 Design plan following the skill: dark terminal palette from Low Carbon Trade (near-black, tangerine new, emerald have), instruction-booklet step header, black video frame, type pairing, scale, layout, signature element; checked against AI-default looks
-- [ ] 2.3 One-page prototype (a lesson page with video placeholder, maths and one demo) with screenshots at 375, 768 and 1440 px
-- [ ] 2.4 Owner review; iterate until approved
-- [ ] 2.5 Write `DESIGN.md` and the `@theme` tokens in `site/src/styles/global.css` with Tailwind's default palette switched off; class lint forbidding unknown classes, arbitrary values and literal colours
+- [x] 2.1 Copy `frontend-design` into `.claude/skills/`; configure Playwright MCP in `.mcp.json`
+- [x] 2.2 Design plan following the skill: dark terminal palette from Low Carbon Trade (near-black, tangerine new, emerald have), instruction-booklet step header, black video frame, type pairing, scale, layout, signature element; checked against AI-default looks
+- [x] 2.3 One-page prototype (a lesson page with video placeholder, maths and one demo) with screenshots at 375, 768 and 1440 px
+- [x] 2.4 Owner review; iterate until approved
+- [x] 2.5 Write `DESIGN.md` and the `@theme` tokens in `site/src/styles/global.css` with Tailwind's default palette switched off; class lint forbidding unknown classes, arbitrary values and literal colours
 - [ ] 2.6 Trial Impeccable `detect` on the prototype; record the decision in `design.md` and add it to CI if accepted
 - [ ] 2.7 Accessibility and screenshot job in CI (`@axe-core/playwright` on the sample pages)
 
 ## 3. Shared parts (after 2.5)
 
-- [ ] 3.1 Base layout, header, footer and 404 page
+- [x] 3.1 Base layout, header, footer and 404 page
 - [ ] 3.2 Build-time maths (`remark-math` + `rehype-katex`) and code blocks styled with tokens
-- [ ] 3.3 Light YouTube embed component and "video coming soon" placeholder
+- [x] 3.3 Light YouTube embed component and "video coming soon" placeholder
 
 ## 4. Pages (after 3; these groups run in parallel)
 
-- [ ] 4.1 Course list and course table-of-contents pages
-- [ ] 4.2 Lesson page: order of sections, previous/next, "Before this" prerequisites
-- [ ] 4.3 Progress button and done state stored in the browser
-- [ ] 4.4 Demo library in `site/src/demos/` with the first demo (probability slider redrawing a chart), keyboard and reduced-motion support
-- [ ] 4.5 Writing list and post pages
-- [ ] 4.6 Home page with recent lessons and posts
-- [ ] 4.7 About/CV page from one data file, with print styles for A4; check no email or phone in the build
-- [ ] 4.8 "Try it" notebook section (Open in Colab, download, view on GitHub) and project page layout
+- [x] 4.1 Course list and course table-of-contents pages
+- [x] 4.2 Lesson page: order of sections, previous/next, "Before this" prerequisites
+- [x] 4.3 Progress button and done state stored in the browser
+- [x] 4.4 Demo library in `site/src/demos/` with the first demo (probability slider redrawing a chart), keyboard and reduced-motion support
+- [x] 4.5 Writing list and post pages
+- [x] 4.6 Home page with recent lessons and posts
+- [x] 4.7 Light About page (short bio, LinkedIn and GitHub links); check no email or phone in the build
+- [x] 4.8 "Try it" notebook section (Open in Colab, download, view on GitHub) and project page layout
 
 ## 5. Launch
 

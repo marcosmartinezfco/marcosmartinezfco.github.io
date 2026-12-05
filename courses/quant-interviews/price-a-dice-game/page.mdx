@@ -1,0 +1,14 @@
+## Goal
+
+An interviewer offers a game: roll one die and get paid the number shown, in pounds. You may roll
+once more if you do not like the first number, but then you must keep the second. What would you
+pay to play?
+
+## Steps
+
+1. If you stop, you keep the first roll; if you reroll, you expect 3.5. Reroll whenever the first
+   roll is below 3.5, that is a 1, 2 or 3.
+2. Work out the expected payout of that strategy: half the time you keep 4, 5 or 6 (average 5), half
+   the time you reroll (average 3.5), so the value is $\frac{5 + 3.5}{2} = 4.25$.
+3. Check the answer by simulating the game in the notebook.
+4. Work out the variance of the payout, so you know how much a single game can swing.

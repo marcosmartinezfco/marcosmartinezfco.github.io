@@ -10,14 +10,14 @@ feature cards, decorative gradients).
 - **THEN** they see a short introduction and links to recent lessons and posts, each opening real
   content
 
-### Requirement: About and CV page
-`/about/` SHALL hold a short bio, experience and skills, and links to GitHub and LinkedIn. The CV
-content SHALL live in one data file in `site/` so it is edited in one place. The page SHALL print
-cleanly to A4 as a CV.
+### Requirement: Light About page
+`/about/` SHALL be short: a few paragraphs on who I am, why I am building this site and what I am
+learning now, with links to LinkedIn and GitHub. It SHALL NOT hold a CV, an employment history or
+placeholder sections; LinkedIn is where the career details live.
 
-#### Scenario: Print as CV
-- **WHEN** a visitor prints `/about/`
-- **THEN** navigation and decoration are hidden and the CV fits A4 pages cleanly
+#### Scenario: Visitor wants my career details
+- **WHEN** a visitor on `/about/` wants my experience
+- **THEN** a LinkedIn link takes them there in one click
 
 ### Requirement: No personal contact data exposed to scrapers
 The site SHALL NOT publish a phone number or a plain-text email address.

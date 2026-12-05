@@ -2,7 +2,7 @@
 
 The current site is a 2022 resume template that is no longer maintained. It should become a personal
 learning space: courses I make for myself with short voiced videos, starting with preparation for
-quant interviews, plus an About/CV page and a blog called Writing. The site comes first, because the lesson
+quant interviews, plus a light About page and a blog called Writing. The site comes first, because the lesson
 pipeline and the voice step (separate changes) need somewhere to publish to.
 
 ## What Changes
@@ -23,7 +23,7 @@ pipeline and the voice step (separate changes) need somewhere to publish to.
   (bigger notebooks that put several lessons together). Every notebook opens in one click (Google
   Colab), can be downloaded or run locally, and is run end to end in CI so it never breaks.
 - Writing: blog posts in Markdown.
-- About/CV page.
+- A light About page that links to LinkedIn.
 - A modern, light editorial visual identity (calm type, generous space, restrained colour, our own
   palette and signature element) with lesson videos shown in a dark frame so the Manim style looks
   intentional. Prototyped and approved before it is locked in `DESIGN.md` and design tokens (the
@@ -46,7 +46,7 @@ pipeline and the voice step (separate changes) need somewhere to publish to.
 - `course-pages`: course, lesson and project pages, video embed, explanations, maths, interactive
   demos, notebooks to open or download, navigation between lessons.
 - `writing`: the blog section.
-- `about-page`: home and About/CV.
+- `about-page`: home and About.
 
 ### Modified Capabilities
 

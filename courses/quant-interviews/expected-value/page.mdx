@@ -1,22 +1,3 @@
----
-title: Expected value
-summary: The number a game pays on average, and why interviewers ask for it before anything else.
-course: Quant interviews
-step: 1
-steps: 3
-next: Variance
-parts:
-  - { name: Probability, have: true }
-  - { name: Random variable, have: true }
-  - { name: Expected value, have: false }
----
-
-import LoadedDie from '../../demos/LoadedDie.astro';
-import RunningAverage from '../../demos/RunningAverage.astro';
-import LessonPrototype from '../../layouts/LessonPrototype.astro';
-
-<LessonPrototype frontmatter={frontmatter}>
-
 ## Why it works
 
 Play a game many times and the average payout settles on one number. That number is the expected
@@ -28,10 +9,7 @@ E[X] = \sum_x x \, P(X = x) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5
 $$
 
 <aside>
-**Before this:** [Probability as long-run frequency](/courses/)
-
 An interviewer who asks "what is this game worth?" wants the expected value first, then the risk.
-
 </aside>
 
 Load the die and the average moves. Make a six come up half the time and the other faces share the
@@ -39,14 +17,14 @@ remaining half, a tenth each. The six now pulls the average up to 4.5.
 
 <LoadedDie />
 
-## Try it
+## See it settle
 
 Roll a fair die again and again and keep the average so far. It wanders at first, then locks onto
 the expected value.
 
 <RunningAverage />
 
-[Simulate 100,000 rolls in a notebook](/courses/) and watch the running average settle on the
-exact value.
+## Summary
 
-</LessonPrototype>
+- The expected value is the long-run average: each outcome times its probability, added up.
+- It need not be a value the game can actually produce.

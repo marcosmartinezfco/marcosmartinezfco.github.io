@@ -1,0 +1,64 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import { getCatalog } from '../../lib/catalog';
+import { isoDate, longDate } from '../../lib/dates';
+
+export async function getStaticPaths() {
+	const { writing } = await getCatalog();
+	return writing.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+	post: CollectionEntry<'writing'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.summary} section="writing">
+	<header class="mt-16 max-w-3xl">
+		<p class="font-sans">
+			<a href="/writing/">Writing</a>,{' '}
+			<time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
+		</p>
+		<h1 class="mt-stud font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+			{post.data.title}
+		</h1>
+		<p class="mt-stud max-w-xl text-xl leading-relaxed">{post.data.summary}</p>
+	</header>
+
+	<article data-post class="mt-16 border-3 border-line bg-page px-stud py-8 sm:px-12 sm:py-12">
+		<Content />
+	</article>
+</Base>
+
+<style>
+	@reference '../../styles/global.css';
+
+	[data-post] > :global(*) {
+		max-width: 65ch;
+	}
+	[data-post] :global(h2) {
+		@apply mt-12 font-sans text-3xl font-black tracking-tight first:mt-0;
+	}
+	[data-post] :global(p),
+	[data-post] :global(ul),
+	[data-post] :global(ol) {
+		@apply mt-5 text-lg leading-relaxed first:mt-0;
+	}
+	[data-post] :global(ul) {
+		@apply list-disc pl-6;
+	}
+	[data-post] :global(li) {
+		@apply mt-2;
+	}
+	[data-post] :global(a) {
+		@apply text-link decoration-1 underline-offset-2;
+	}
+	[data-post] :global(.katex-display) {
+		@apply my-8 overflow-x-auto overflow-y-hidden py-1;
+	}
+</style>

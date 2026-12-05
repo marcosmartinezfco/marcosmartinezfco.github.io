@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCatalog } from '../../lib/catalog';
+
+const { courses, lessons } = await getCatalog();
+const kindOf = new Map(lessons.map((lesson) => [lesson.id, lesson.data.kind]));
+const counted = courses.map((course, index) => ({
+	...course,
+	number: index + 1,
+	projects: course.lessons.filter((id) => kindOf.get(id) === 'project').length,
+}));
+---
+
+<Base title="Courses" description="Structured courses from zero to interview-ready." section="courses">
+	<h1 class="mt-16 font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">Courses</h1>
+	<p class="mt-stud max-w-xl text-xl leading-relaxed">
+		Each course is a build: numbered steps from zero to the point where you can use the idea for real.
+	</p>
+
+	<ul class="mt-16 grid gap-stud" aria-label="All courses">
+		{counted.map((course) => (
+			<li data-booklet class="grid border-3 border-line bg-page">
+				<p class="flex flex-col justify-between bg-accent p-stud font-sans text-on-accent">
+					<span>Set {course.number}</span>
+					<span class="text-step font-black tracking-tighter" aria-hidden="true">
+						{course.number}
+					</span>
+				</p>
+				<div class="p-stud sm:p-8">
+					<h2 class="font-sans text-3xl font-black tracking-tight sm:text-4xl">
+						<a href={`/courses/${course.id}/`}>{course.data.title}</a>
+					</h2>
+					<p class="mt-3 max-w-prose text-lg leading-relaxed">{course.data.summary}</p>
+					<p class="mt-stud flex flex-wrap gap-x-stud gap-y-2 font-sans text-ink-soft">
+						<span>
+							<strong class="text-ink">{course.lessons.length - course.projects}</strong> lessons
+						</span>
+						<span>
+							<strong class="text-ink">{course.projects}</strong>
+							{course.projects === 1 ? 'project' : 'projects'}
+						</span>
+					</p>
+				</div>
+			</li>
+		))}
+	</ul>
+	{counted.length === 0 && <p class="mt-16 text-xl">The first course is on its way.</p>}
+</Base>
+
+<style>
+	@media (width >= 40rem) {
+		/* Booklet spine on the left, cover text on the right. */
+		[data-booklet] {
+			grid-template-columns: 10rem 1fr;
+		}
+	}
+</style>

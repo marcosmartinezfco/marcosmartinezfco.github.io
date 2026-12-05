@@ -1,0 +1,8 @@
+title: Quant interviews
+summary: The maths a quant trader interview tests, from probability to pricing a game, built one piece at a time.
+status: draft
+lessons:
+  - probability
+  - expected-value
+  - variance
+  - price-a-dice-game
