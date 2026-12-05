@@ -1,0 +1,8 @@
+# Example course: exercises every rule of the lesson format. It stays a draft, so it never goes live.
+title: Example course
+summary: A small course that shows the lesson format and keeps the build checks honest.
+status: draft
+lessons:
+  - first-steps
+  - work-in-progress
+  - first-project

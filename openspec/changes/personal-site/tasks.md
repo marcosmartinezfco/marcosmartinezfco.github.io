@@ -1,15 +1,15 @@
 ## 1. Foundation (one agent, first)
 
-- [ ] 1.1 Remove the old resume template; keep `.gitignore` updated for Node, Python and media
-- [ ] 1.2 Create the top-level layout (`courses/`, `notes/`, `site/`, `voice/`, `tools/`) with `README.md` explaining it
-- [ ] 1.3 Write `AGENTS.md` (layout, OpenSpec flow, design workflow, checks before a PR) and a `CLAUDE.md` that imports it
-- [ ] 1.4 Scaffold Astro in `site/` with pnpm, pinned Node, static output, the site URL and Tailwind CSS v4
-- [ ] 1.5 Content collections for courses, lessons and notes reading `../courses` and `../notes`, with schemas from `lesson-format` and `notes`, plus build-time checks (lesson list, prerequisites, drafts)
-- [ ] 1.6 Fixture course with two lessons (one without video, one draft) and a project with a notebook, to exercise every rule
-- [ ] 1.7 `tools/check_layout.py` with tests, and pre-commit (layout check, banned files, formatting)
-- [ ] 1.8 CI workflow on pull requests: build, `astro check`, link check, layout check
-- [ ] 1.9 Notebook checks: `nbstripout` in pre-commit; CI runs changed notebooks with `nbclient` on pull requests and all notebooks weekly
-- [ ] 1.10 Deploy workflow to GitHub Pages on push to `main`
+- [x] 1.1 Remove the old resume template; keep `.gitignore` updated for Node, Python and media
+- [x] 1.2 Create the top-level layout (`courses/`, `notes/`, `site/`, `voice/`, `tools/`) with `README.md` explaining it
+- [x] 1.3 Write `AGENTS.md` (layout, OpenSpec flow, design workflow, checks before a PR) and a `CLAUDE.md` that imports it
+- [x] 1.4 Scaffold Astro in `site/` with pnpm, pinned Node, static output, the site URL and Tailwind CSS v4
+- [x] 1.5 Content collections for courses, lessons and notes reading `../courses` and `../notes`, with schemas from `lesson-format` and `notes`, plus build-time checks (lesson list, prerequisites, drafts)
+- [x] 1.6 Fixture course with two lessons (one without video, one draft) and a project with a notebook, to exercise every rule
+- [x] 1.7 `tools/check_layout.py` with tests, and pre-commit (layout check, banned files, formatting)
+- [x] 1.8 CI workflow on pull requests: build, `astro check`, link check, layout check
+- [x] 1.9 Notebook checks: `nbstripout` in pre-commit; CI runs changed notebooks with `nbclient` on pull requests and all notebooks weekly
+- [x] 1.10 Deploy workflow to GitHub Pages on push to `main`
 
 ## 2. Design (after 1.4; owner approval needed)
 

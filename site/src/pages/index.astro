@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import { getCatalog } from '../lib/catalog';
+
+// Temporary home page until the design is approved; loading the catalog runs the content checks.
+const { courses, notes } = await getCatalog();
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Marcos Martínez — learning in public</title>
+	</head>
+	<body>
+		<main>
+			<h1>New site on the way</h1>
+			<p>Courses, notes and more are being built here.</p>
+			<p>
+				{courses.length} courses and {notes.length} notes published so far.
+			</p>
+		</main>
+	</body>
+</html>

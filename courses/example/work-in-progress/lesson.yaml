@@ -1,0 +1,6 @@
+title: Work in progress
+summary: A draft lesson, shown only in local development.
+kind: lesson
+status: draft
+requires:
+  - first-steps
