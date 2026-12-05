@@ -1,37 +1,48 @@
 ---
-title: Learning sourdough
+title: Learning sourdough in a London winter
 date: 2026-12-05
-summary: What I've learned making sourdough bread, one loaf at a time.
+summary: A month to get a starter rising in a cold flat, and the recipe I'm baking with now.
 status: draft
 ---
 
-## Why I started
-
-> Q: When did you start, and what got you into it?
-> Q: Is there a first loaf you remember (good or terrible)? Got a photo?
+My mum makes sourdough, and I've always wanted to copy her. This winter I finally started.
 
 ## The starter
 
-> Q: Did you make your own starter or get one? What's it called, if it has a name?
-> Q: How do you feed it, and what went wrong in the first weeks?
+I made mine from scratch, with just flour and water. It took me a month to get it to rise.
+
+Winter in London doesn't help. A starter wants warmth and my flat doesn't have much of it, so I
+tried everything. One night it went in the microwave with a mug of boiling water next to it, to keep
+the air warm until morning. What finally worked was putting the jar on top of the router.
+
+The other problem was that it was always hungry, and it smelled like nail polish remover. What fixed
+it, to my surprise, was feeding it at 1:10:10: one part starter to ten parts flour and ten parts
+water, by weight. A small amount of starter with a lot of fresh food. After that it started to rise.
 
 ## My current recipe
 
-> Q: Flour, water, starter and salt weights, and the hydration percentage.
-> Q: Your schedule over a day or two: mix, folds, bulk, shaping, cold proof, bake.
-> Q: What oven and vessel (Dutch oven, steel, steam tray)?
+| Ingredient | Weight |
+| ---------- | -----: |
+| Starter    |  100 g |
+| Flour      |  500 g |
+| Water      |  350 g |
+| Salt       |   10 g |
+| Oil        |   10 g |
 
-## What changed my bread the most
+The starter is half flour and half water, so counting it in, the dough is about 73% water and 1.8%
+salt, relative to the flour.
 
-> Q: The two or three changes that made the biggest difference, in order.
-> Q: Do you keep notes or measure anything (temperature, rise, timings)? If so, there could be a
-> small chart of loaf against variable here.
+I use a stand mixer:
 
-## Mistakes I keep making
+1. Mix everything except the salt for 2 minutes.
+2. Rest for 30 minutes.
+3. Add the salt and mix for 6 minutes.
+4. Three folds, 30 minutes apart.
+5. About 2 hours of bulk rise.
+6. Into the fridge overnight.
 
-> Q: The ones that still catch you out.
+## The bake
 
-## What it has in common with the rest of my life
-
-> Q: Only if it's true for you: does it feel like an experiment loop (change one thing, observe,
-> repeat)? Leave this section out if not.
+> Q: Oven temperature, what you bake it in (Dutch oven, tray, steam?) and for how long.
+> Q: How did it come out? Rise, crust, crumb. A photo of the loaf and a slice would be great.
+> Q: What will you change on the next one?
