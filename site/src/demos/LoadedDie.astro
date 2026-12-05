@@ -8,7 +8,7 @@ const percent = (p: number) => `${String(Math.round(p * 100))}%`;
 const faces = [1, 2, 3, 4, 5, 6];
 ---
 
-<figure data-wide data-loaded-die class="my-10 rounded-sm border border-rule px-5 py-6 sm:px-8">
+<figure data-wide data-loaded-die class="my-10 rounded-sm border border-rule bg-panel px-5 py-6 sm:px-8">
 	<figcaption class="font-sans text-xl font-bold">Load the die</figcaption>
 	<p class="mt-1 max-w-prose text-ink-soft">
 		Drag to make a six more likely. The other faces share what is left, and the average roll follows.
@@ -26,7 +26,7 @@ const faces = [1, 2, 3, 4, 5, 6];
 				<span data-chance class="font-sans text-sm text-ink-soft">
 					{percent(fair[index] ?? 0)}
 				</span>
-				<div data-bar class="w-full bg-ink" style={`height: ${String(heights[index] ?? 0)}%`} />
+				<div data-bar class="w-full bg-bar" style={`height: ${String(heights[index] ?? 0)}%`} />
 				<span class="font-sans">{face}</span>
 			</div>
 		))}

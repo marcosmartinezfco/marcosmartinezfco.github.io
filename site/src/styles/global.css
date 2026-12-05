@@ -11,6 +11,12 @@
 	--color-screen-text: #ece9e2;
 	--color-highlight: #f7d96f;
 	--color-link: #1d6a86;
+	--color-mark-text: #1c2333;
+	--color-band: #f5f6f2;
+	--color-band-text: #1c2333;
+	--color-band-soft: #4b5468;
+	--color-panel: #f5f6f2;
+	--color-bar: #1c2333;
 	--color-right: #2f7a3e;
 	--color-wrong: #b4373b;
 
@@ -41,6 +47,6 @@
 		@apply text-balance;
 	}
 	mark {
-		@apply bg-highlight text-ink box-decoration-clone px-1;
+		@apply bg-highlight text-mark-text box-decoration-clone px-1;
 	}
 }
