@@ -16,6 +16,10 @@ updates:
     directory: /site
     schedule:
       interval: weekly
+    ignore:
+      # astro check and typescript-eslint do not support TypeScript 7 yet; lift when they do.
+      - dependency-name: typescript
+        versions: [">=7"]
     groups:
       site:
         patterns: ["*"]
