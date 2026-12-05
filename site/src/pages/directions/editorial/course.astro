@@ -1,0 +1,34 @@
+---
+import Layout from '../../../directions/editorial/Layout.astro';
+import { lessonHref } from '../../../directions/editorial/paths';
+import Rows from '../../../directions/editorial/Rows.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { CURRENT_COURSE } from '../../../lib/site';
+
+const { courses, lessons } = await getCatalog();
+const course = courses.find((entry) => entry.id === CURRENT_COURSE);
+if (!course) throw new Error(`Missing course ${CURRENT_COURSE}`);
+const byId = new Map(lessons.map((entry) => [entry.id, entry]));
+const steps = course.lessons.flatMap((id, index) => {
+	const lesson = byId.get(id);
+	if (!lesson) return [];
+	return {
+		gutter: `Step ${String(index + 1)}`,
+		title: lesson.data.title,
+		href: lessonHref(id),
+		note: lesson.data.summary,
+		tag: lesson.data.kind === 'project' ? 'Project' : undefined,
+	};
+});
+---
+
+<Layout title={course.data.title} description={course.data.summary} section="courses">
+	<p class="font-sans text-sm text-ghost">A course in {String(steps.length)} steps</p>
+	<h1 class="mt-3 text-4xl leading-tight font-normal sm:text-5xl">{course.data.title}</h1>
+	<p class="mt-6 text-xl leading-relaxed text-ink-soft">{course.data.summary}</p>
+	<p class="mt-6 mb-14 leading-relaxed text-ink-soft">
+		Every step has a short video, a written explanation, something to play with and a notebook. Projects put
+		the steps before them to work.
+	</p>
+	<Rows label="Steps" rows={steps} />
+</Layout>

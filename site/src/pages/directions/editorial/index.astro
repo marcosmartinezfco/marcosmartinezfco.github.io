@@ -1,0 +1,83 @@
+---
+import Layout from '../../../directions/editorial/Layout.astro';
+import { ROOT } from '../../../directions/editorial/paths';
+import Rows from '../../../directions/editorial/Rows.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { isoDate, longDate } from '../../../lib/dates';
+import { CURRENT_COURSE, GITHUB_URL, LINKEDIN_URL } from '../../../lib/site';
+
+const { courses, writing } = await getCatalog();
+const course = courses.find((entry) => entry.id === CURRENT_COURSE);
+const posts = writing.slice(0, 5).map((post) => ({
+	gutter: longDate(post.data.date),
+	datetime: isoDate(post.data.date),
+	title: post.data.title,
+	href: `/writing/${post.id}/`,
+}));
+---
+
+<Layout
+	title="Marcos Martínez"
+	description="Marcos Martínez, a computer-science engineer relearning the maths of quant trading in public."
+	section="home"
+>
+	<h1 class="sr-only">Marcos Martínez</h1>
+	<p data-lede class="text-3xl leading-snug text-ink sm:text-4xl">
+		I’m Marcos, a computer-science engineer. These days I’m relearning the maths, probability and statistics
+		behind quant trading, and writing down what I find along the way.
+	</p>
+	<p class="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
+		My work history is on <a href={LINKEDIN_URL}>LinkedIn</a> and my code is on{' '}
+		<a href={GITHUB_URL}>GitHub</a>. This site is where the rest goes: the courses I write for myself and the
+		occasional post.
+	</p>
+
+	<section aria-labelledby="now" class="mt-24">
+		<h2 id="now" class="mb-6 font-sans text-sm font-medium text-ghost">
+			Now
+		</h2>
+		<p class="text-lg leading-relaxed">
+			Working through probability and expected value for quant trader interviews. Each idea gets a short
+			visual video, a written explanation of why it works, a demo to play with and a notebook to practise in.
+			The first project is pricing a dice game.
+		</p>
+	</section>
+
+	{course && (
+		<section aria-labelledby="courses" class="mt-20">
+			<h2 id="courses" class="mb-6 font-sans text-sm font-medium text-ghost">
+				Courses
+			</h2>
+			<Rows
+				label="Courses"
+				rows={[
+					{
+						gutter: `${String(course.lessons.length)} steps`,
+						title: course.data.title,
+						href: `${ROOT}/course/`,
+						note: course.data.summary,
+					},
+				]}
+			/>
+		</section>
+	)}
+
+	<section aria-labelledby="writing" class="mt-20">
+		<h2 id="writing" class="mb-6 font-sans text-sm font-medium text-ghost">
+			Writing
+		</h2>
+		{posts.length > 0 ? (
+			<Rows label="Latest posts" rows={posts} />
+		) : (
+			<p class="text-ink-soft">Nothing yet.</p>
+		)}
+	</section>
+</Layout>
+
+<style>
+	[data-lede] {
+		max-width: 30ch;
+		font-weight: 380;
+		letter-spacing: -0.01em;
+	}
+</style>

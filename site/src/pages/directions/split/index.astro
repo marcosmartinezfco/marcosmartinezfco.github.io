@@ -1,0 +1,127 @@
+---
+import SplitShell from '../../../directions/split/SplitShell.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { isoDate, longDate } from '../../../lib/dates';
+import { CURRENT_COURSE, GITHUB_URL, LINKEDIN_URL } from '../../../lib/site';
+
+const { courses, writing } = await getCatalog();
+const course = courses.find((entry) => entry.id === CURRENT_COURSE);
+const posts = writing.slice(0, 4);
+const elsewhere = [
+	{ label: 'LinkedIn', note: 'Work history and how to reach me', href: LINKEDIN_URL },
+	{ label: 'GitHub', note: 'This site, its courses and notebooks', href: GITHUB_URL },
+];
+---
+
+<SplitShell
+	title="Marcos Martínez"
+	description="Marcos Martínez: engineer, learning the maths of markets in public."
+	section="home"
+>
+	<p class="font-mono text-sm text-accent-text">Hi, I’m Marcos</p>
+	<h1 class="mt-4 font-sans text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
+		I’m a computer-science engineer, and I’m rebuilding my maths in the open.
+	</h1>
+	<p class="mt-6 max-w-2xl text-xl leading-relaxed text-ink-soft">
+		I can build things, but my probability and statistics got rusty. I want to be sharp for quant trader
+		interviews, so I’m learning it all again from zero, and writing down what I find along the way.
+	</p>
+	<p class="mt-8 flex flex-wrap gap-3 font-sans font-medium">
+		<a
+			href={LINKEDIN_URL}
+			class="rounded-md bg-accent px-4 py-2 text-on-accent no-underline hover:bg-ink hover:text-ground"
+		>
+			LinkedIn
+		</a>
+		<a
+			href="/about/"
+			class="rounded-md border border-plate px-4 py-2 text-ink no-underline hover:border-accent"
+		>
+			More about me
+		</a>
+	</p>
+
+	{course && (
+		<section aria-labelledby="now" class="mt-20 rounded-xl border border-plate bg-page p-6 sm:p-8">
+			<h2 id="now" class="flex items-center gap-2 font-mono text-sm text-ink-soft">
+				<span class="size-2 rounded-full bg-have" aria-hidden="true" />
+				Now
+			</h2>
+			<p class="mt-3 text-xl leading-relaxed">
+				Working through probability, expected value and variance: the core of every interview question about
+				games and bets.
+			</p>
+			<a
+				href="/directions/split/course/"
+				class="group mt-6 flex items-center justify-between gap-4 rounded-lg border border-plate px-4 py-3 font-sans no-underline hover:border-accent"
+			>
+				<span>
+					<span class="block text-sm text-ghost">Course</span>
+					<span class="font-semibold">{course.data.title}</span>
+				</span>
+				<span class="text-sm text-ink-soft group-hover:text-accent-text">
+					{course.lessons.length} steps →
+				</span>
+			</a>
+		</section>
+	)}
+
+	<section aria-labelledby="writing" class="mt-20">
+		<div class="flex items-baseline justify-between gap-4 font-sans">
+			<h2 id="writing" class="text-2xl font-semibold tracking-tight">
+				Writing
+			</h2>
+			<a href="/directions/split/writing/" class="text-sm text-ink-soft no-underline hover:text-accent-text">
+				All posts →
+			</a>
+		</div>
+		{posts.length === 0 ? (
+			<p class="mt-4 text-ink-soft">No posts yet.</p>
+		) : (
+			<ul class="mt-4 divide-y divide-plate border-y border-plate">
+				{posts.map((post) => (
+					<li>
+						<a
+							href={`/writing/${post.id}/`}
+							class="group grid gap-1 py-5 no-underline sm:grid-cols-4 sm:gap-6"
+						>
+							<time datetime={isoDate(post.data.date)} class="font-mono text-sm text-ghost sm:pt-1">
+								{longDate(post.data.date)}
+							</time>
+							<span class="sm:col-span-3">
+								<span class="block font-sans text-lg font-semibold group-hover:text-accent-text">
+									{post.data.title}
+								</span>
+								<span class="mt-1 block leading-relaxed text-ink-soft">{post.data.summary}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)}
+	</section>
+
+	<section aria-labelledby="elsewhere" class="mt-20">
+		<h2 id="elsewhere" class="font-sans text-2xl font-semibold tracking-tight">
+			Elsewhere
+		</h2>
+		<ul class="mt-4 grid gap-3 sm:grid-cols-2">
+			{elsewhere.map((item) => (
+				<li>
+					<a
+						href={item.href}
+						class="group block rounded-lg border border-plate bg-page px-5 py-4 font-sans no-underline hover:border-accent"
+					>
+						<span class="flex justify-between font-semibold">
+							{item.label}
+							<span class="text-ghost group-hover:text-accent-text" aria-hidden="true">
+								↗
+							</span>
+						</span>
+						<span class="mt-1 block text-sm text-ink-soft">{item.note}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</SplitShell>

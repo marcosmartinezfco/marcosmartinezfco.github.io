@@ -1,0 +1,32 @@
+---
+import { diceHistogram, histogramWidth } from './pixels';
+
+interface Props {
+	rows?: number;
+	barWidth?: number;
+}
+
+const { rows = 14, barWidth = 2 } = Astro.props;
+const cells = diceHistogram(rows, barWidth);
+const width = histogramWidth(barWidth);
+const tones = { solid: 'fill-ghost', dither: 'fill-line', mean: 'fill-accent' } as const;
+---
+
+<figure data-pixel-art>
+	<svg
+		viewBox={`0 0 ${String(width)} ${String(rows)}`}
+		class="h-auto w-full"
+		shape-rendering="crispEdges"
+		role="img"
+		aria-label="Pixel histogram of the total of three dice, from 3 to 18. It peaks in the middle, at 10 and 11, where the expected value of 10.5 sits."
+	>
+		{cells.map((cell) => (
+			<rect x={cell.x} y={cell.y} width="0.86" height="0.86" class={tones[cell.tone]} />
+		))}
+	</svg>
+	<figcaption class="mt-3 flex justify-between font-pixel text-xs text-ghost">
+		<span>3</span>
+		<span class="text-accent-text">E = 10.5</span>
+		<span>18</span>
+	</figcaption>
+</figure>

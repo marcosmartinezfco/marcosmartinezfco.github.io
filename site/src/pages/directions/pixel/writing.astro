@@ -1,0 +1,52 @@
+---
+import Label from '../../../directions/pixel/Label.astro';
+import PixelLayout from '../../../directions/pixel/PixelLayout.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { isoDate } from '../../../lib/dates';
+
+const { writing } = await getCatalog();
+---
+
+<PixelLayout title="Writing" section="writing">
+	<section class="pt-20 sm:pt-28" aria-labelledby="title">
+		<Label index="W">Writing</Label>
+		<h1 id="title" class="mt-8 font-pixel text-5xl leading-none sm:text-7xl">
+			Notes from
+			<br />
+			the way up
+		</h1>
+		<p class="mt-8 max-w-xl text-xl leading-relaxed text-ink-soft">
+			What I learn, what happens to me, and what I find interesting.
+		</p>
+	</section>
+
+	<ul class="mt-16 divide-y divide-plate border-y border-plate">
+		{writing.map((post) => (
+			<li>
+				<a href={`/writing/${post.id}/`} data-row class="group grid gap-2 py-8 no-underline">
+					<time datetime={isoDate(post.data.date)} class="font-pixel text-sm text-ghost">
+						{isoDate(post.data.date)}
+					</time>
+					<span>
+						<span class="flex flex-wrap items-center gap-3 text-2xl font-medium group-hover:text-accent-text">
+							{post.data.title}
+							{post.data.status === 'draft' && (
+								<span class="border border-line px-2 py-0.5 font-pixel text-xs text-ghost">DRAFT</span>
+							)}
+						</span>
+						<span class="mt-2 block max-w-2xl text-lg text-ink-soft">{post.data.summary}</span>
+					</span>
+				</a>
+			</li>
+		))}
+	</ul>
+	{writing.length === 0 && <p class="mt-8 text-ink-soft">No posts yet.</p>}
+</PixelLayout>
+
+<style>
+	@media (width >= 40rem) {
+		[data-row] {
+			grid-template-columns: 9rem 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,132 @@
+---
+import Panel from '../../../directions/terminal/Panel.astro';
+import TerminalShell from '../../../directions/terminal/TerminalShell.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { isoDate } from '../../../lib/dates';
+import { CURRENT_COURSE, GITHUB_URL, LINKEDIN_URL } from '../../../lib/site';
+
+const { courses, lessons, writing } = await getCatalog();
+const course = courses.find((entry) => entry.id === CURRENT_COURSE);
+const projects = lessons.filter(
+	(lesson) => course?.lessons.includes(lesson.id) && lesson.data.kind === 'project',
+).length;
+const profile = [
+	['Background', 'Computer science'],
+	['Studying', 'Probability and statistics'],
+	['Aiming at', 'Quant trader interviews'],
+	['Working', 'In public, on this site'],
+];
+const now = [
+	'Rebuilding probability and statistics from zero, one idea at a time.',
+	'Turning each idea into a short visual lesson with a demo and a notebook.',
+	'Writing down what I learn, and what happens along the way.',
+];
+---
+
+<TerminalShell title="Home" section="home">
+	<div data-home class="grid gap-4">
+		<section data-profile class="border border-line bg-page p-4 sm:p-8" aria-labelledby="name">
+			<p class="text-ghost">
+				<span class="text-accent-text">&gt;</span> whoami
+			</p>
+			<h1 id="name" class="mt-4 text-4xl leading-none font-extrabold tracking-tight sm:text-6xl">
+				Marcos Martínez
+			</h1>
+			<p class="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-ink-soft">
+				I'm a computer-science engineer whose maths got rusty. I'm sharpening probability and statistics for
+				quant trader interviews, and doing it in the open: what I learn becomes lessons, notebooks and posts
+				here.
+			</p>
+			<p class="mt-8 flex flex-wrap gap-3">
+				<a
+					href={LINKEDIN_URL}
+					class="border border-accent bg-accent px-3 py-1.5 font-bold text-on-accent no-underline hover:bg-page hover:text-accent-text"
+				>
+					LinkedIn
+				</a>
+				<a href={GITHUB_URL} class="border border-line px-3 py-1.5 no-underline hover:border-accent">
+					GitHub
+				</a>
+			</p>
+		</section>
+
+		<Panel title="Profile" id="profile">
+			<dl class="grid gap-y-2">
+				{profile.map(([label, value]) => (
+					<div class="flex justify-between gap-4 border-b border-plate pb-2 last:border-b-0 last:pb-0">
+						<dt class="text-ghost">{label}</dt>
+						<dd class="text-end">{value}</dd>
+					</div>
+				))}
+			</dl>
+		</Panel>
+
+		<Panel title="Now" id="now">
+			<ul class="grid gap-3">
+				{now.map((item) => (
+					<li class="flex gap-3">
+						<span class="text-accent-text" aria-hidden="true">
+							&gt;
+						</span>
+						<span>{item}</span>
+					</li>
+				))}
+			</ul>
+		</Panel>
+
+		{course && (
+			<Panel title="Courses" id="courses" code="current">
+				<a href="/directions/terminal/course/" class="group block no-underline">
+					<span class="flex flex-wrap items-baseline justify-between gap-2">
+						<span class="text-base font-bold group-hover:underline">{course.data.title}</span>
+						<span class="text-have tabular-nums">
+							{course.lessons.length} steps / {projects} project
+						</span>
+					</span>
+					<span class="mt-2 block font-serif text-base text-ink-soft">{course.data.summary}</span>
+				</a>
+			</Panel>
+		)}
+
+		<div data-writing>
+			<Panel title="Writing" id="writing" code="newest first">
+				{writing.length === 0 ? (
+					<p class="text-ghost">No posts yet.</p>
+				) : (
+					<table class="w-full border-collapse text-left">
+						<thead class="text-xs text-ghost uppercase">
+							<tr>
+								<th class="pr-4 pb-2 font-normal">Date</th>
+								<th class="pb-2 font-normal">Title</th>
+							</tr>
+						</thead>
+						<tbody>
+							{writing.slice(0, 5).map((post) => (
+								<tr class="border-t border-plate">
+									<td class="py-2 pr-4 align-top whitespace-nowrap text-ghost tabular-nums">
+										<time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
+									</td>
+									<td class="py-2">
+										<a href={`/writing/${post.id}/`}>{post.data.title}</a>
+										<span class="mt-1 block font-serif text-base text-ink-soft">{post.data.summary}</span>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				)}
+			</Panel>
+		</div>
+	</div>
+</TerminalShell>
+
+<style>
+	@media (width >= 64rem) {
+		[data-home] {
+			grid-template-columns: 2fr 1fr;
+		}
+		[data-writing] {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

@@ -1,0 +1,23 @@
+---
+import Layout from '../../../directions/editorial/Layout.astro';
+import Rows from '../../../directions/editorial/Rows.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { isoDate, longDate } from '../../../lib/dates';
+
+const { writing } = await getCatalog();
+const posts = writing.map((post) => ({
+	gutter: longDate(post.data.date),
+	datetime: isoDate(post.data.date),
+	title: post.data.title,
+	href: `/writing/${post.id}/`,
+	note: post.data.summary,
+}));
+---
+
+<Layout title="Writing" description="Posts by Marcos Martínez, newest first." section="writing">
+	<h1 class="text-4xl leading-tight font-normal">Writing</h1>
+	<p class="mt-4 mb-14 text-lg text-ink-soft">
+		Things I learned, things that happened, things I find interesting. Newest first.
+	</p>
+	{posts.length > 0 ? <Rows label="Posts" rows={posts} /> : <p class="text-ink-soft">Nothing yet.</p>}
+</Layout>

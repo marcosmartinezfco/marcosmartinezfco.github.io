@@ -28,6 +28,9 @@
 
 	--font-serif: 'Source Serif 4 Variable', Georgia, serif;
 	--font-sans: 'Archivo Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--font-geist: 'Geist Variable', system-ui, sans-serif;
+	--font-pixel: 'Geist Pixel', ui-monospace, monospace;
 
 	/* One stud: every alignment in the frame snaps to multiples of it. */
 	--spacing-stud: 1.5rem;

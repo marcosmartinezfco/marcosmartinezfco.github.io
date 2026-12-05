@@ -1,0 +1,93 @@
+---
+import Footer from '../../../directions/warm/Footer.astro';
+import Sketch from '../../../directions/warm/Sketch.astro';
+import WarmLayout from '../../../directions/warm/WarmLayout.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { CURRENT_COURSE } from '../../../lib/site';
+
+const { courses, lessons } = await getCatalog();
+const course = courses.find((entry) => entry.id === CURRENT_COURSE);
+if (!course) throw new Error(`Unknown course ${CURRENT_COURSE}`);
+const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+const steps = course.lessons.flatMap((id) => byId.get(id) ?? []);
+---
+
+<WarmLayout title={course.data.title} section="courses">
+	<section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-16 pb-20 sm:px-10" data-hero>
+		<div>
+			<p class="text-sm text-ink-soft">Course · {steps.length} steps</p>
+			<h1 class="mt-5 font-serif text-5xl leading-tight font-light tracking-tight sm:text-7xl">
+				{course.data.title}
+			</h1>
+			<p class="mt-8 max-w-xl font-serif text-xl leading-relaxed text-ink-soft">{course.data.summary}</p>
+			<p class="mt-8 text-sm text-ink-soft">
+				<span data-done-count>0</span> of {steps.length} done
+			</p>
+		</div>
+		<div class="mx-auto w-full max-w-sm">
+			<Sketch kind="converge" label="Dots wandering, then settling on a dashed line" />
+		</div>
+	</section>
+
+	<section class="bg-page">
+		<ol class="mx-auto max-w-6xl px-6 py-16 sm:px-10">
+			{steps.map((lesson, index) => (
+				<li class="border-b border-plate last:border-b-0">
+					<a
+						href={
+							lesson.id.endsWith('/expected-value') ? '/directions/warm/lesson/' : `/courses/${lesson.id}/`
+						}
+						class="grid items-baseline gap-x-8 gap-y-2 py-8 no-underline hover:text-accent-text"
+						data-row
+					>
+						<span class="font-serif text-3xl font-light text-ghost">
+							{String(index + 1).padStart(2, '0')}
+						</span>
+						<span>
+							<span class="block font-serif text-2xl">{lesson.data.title}</span>
+							<span class="mt-2 block max-w-2xl text-ink-soft">{lesson.data.summary}</span>
+						</span>
+						<span class="flex flex-wrap gap-2 text-xs">
+							{lesson.data.kind === 'project' && (
+								<span class="rounded-full bg-accent px-3 py-1 text-on-accent">Project</span>
+							)}
+							{lesson.notebooks.length > 0 && (
+								<span class="rounded-full border border-line px-3 py-1 text-ink-soft">Notebook</span>
+							)}
+							<span data-done={lesson.id} hidden class="rounded-full bg-have px-3 py-1 text-mark-text">
+								Done
+							</span>
+						</span>
+					</a>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<Footer slot="footer" />
+</WarmLayout>
+
+<script>
+	let done = 0;
+	for (const tag of document.querySelectorAll<HTMLElement>('[data-done]')) {
+		if (localStorage.getItem(`done:${tag.dataset.done ?? ''}`) === '1') {
+			tag.hidden = false;
+			done += 1;
+		}
+	}
+	const count = document.querySelector('[data-done-count]');
+	if (count) count.textContent = String(done);
+</script>
+
+<style>
+	@media (width >= 64rem) {
+		[data-hero] {
+			grid-template-columns: 1.6fr 1fr;
+		}
+	}
+	@media (width >= 48rem) {
+		[data-row] {
+			grid-template-columns: 4rem 1fr auto;
+		}
+	}
+</style>

@@ -1,0 +1,139 @@
+---
+import Footer from '../../../directions/warm/Footer.astro';
+import Sketch from '../../../directions/warm/Sketch.astro';
+import WarmLayout from '../../../directions/warm/WarmLayout.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { isoDate, longDate } from '../../../lib/dates';
+import { CURRENT_COURSE, GITHUB_URL, LINKEDIN_URL } from '../../../lib/site';
+
+const { courses, writing } = await getCatalog();
+const course = courses.find((entry) => entry.id === CURRENT_COURSE);
+const posts = writing.slice(0, 3);
+---
+
+<WarmLayout title="Home" section="about">
+	<section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-16 pb-24 sm:px-10 lg:pt-28" data-hero>
+		<div>
+			<p class="text-sm text-ink-soft">Hi, I’m Marcos.</p>
+			<h1 class="mt-5 font-serif text-5xl leading-tight font-light tracking-tight sm:text-7xl">
+				I build software, and I’m relearning the maths behind markets.
+			</h1>
+			<p class="mt-8 max-w-xl font-serif text-xl leading-relaxed text-ink-soft">
+				I studied computer science. My maths and statistics got rusty, so I’m rebuilding them from zero for
+				quant trader interviews, and writing down what I learn along the way.
+			</p>
+			<p class="mt-10 flex flex-wrap items-center gap-4 text-sm">
+				<a
+					href={LINKEDIN_URL}
+					class="rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent no-underline hover:bg-ink"
+				>
+					Find me on LinkedIn
+				</a>
+				<a
+					href={GITHUB_URL}
+					class="rounded-full border border-line px-5 py-2.5 text-ink no-underline hover:border-ink"
+				>
+					GitHub
+				</a>
+			</p>
+		</div>
+		<div class="mx-auto w-full max-w-md">
+			<Sketch kind="curve" label="A bell curve drawn in a single tangerine line" />
+		</div>
+	</section>
+
+	<section class="bg-page">
+		<div class="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10" data-two>
+			<h2 class="font-serif text-4xl leading-tight font-light">What I’m up to now</h2>
+			<div class="grid gap-10">
+				<div data-now>
+					<Sketch kind="die" label="A die drawn in ink, one pip in tangerine" />
+					<div>
+						<p class="text-sm text-accent-text">Learning</p>
+						<p class="mt-2 font-serif text-xl leading-relaxed">
+							Probability, expected value and variance, the core of every quant interview, until I can explain
+							them in plain words.
+						</p>
+					</div>
+				</div>
+				<div data-now>
+					<Sketch kind="converge" label="Dots wandering, then settling on a dashed line" />
+					<div>
+						<p class="text-sm text-accent-text">Building</p>
+						<p class="mt-2 font-serif text-xl leading-relaxed">
+							This site: short visual lessons, demos to play with and notebooks to practise in, all in the
+							open.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10" data-two>
+		<div>
+			<h2 class="font-serif text-4xl leading-tight font-light">Writing</h2>
+			<a href="/directions/warm/writing/" class="mt-4 inline-block text-sm text-ink-soft">
+				All posts
+			</a>
+		</div>
+		<ul class="divide-y divide-plate border-y border-plate">
+			{posts.map((post) => (
+				<li class="py-6">
+					<time datetime={isoDate(post.data.date)} class="text-sm text-ghost">
+						{longDate(post.data.date)}
+					</time>
+					<a
+						href={`/writing/${post.id}/`}
+						class="mt-1 block font-serif text-2xl no-underline hover:underline"
+					>
+						{post.data.title}
+					</a>
+					<p class="mt-2 text-ink-soft">{post.data.summary}</p>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	{course && (
+		<section class="bg-page">
+			<div class="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10" data-two>
+				<h2 class="font-serif text-4xl leading-tight font-light">Courses</h2>
+				<a
+					href="/directions/warm/course/"
+					class="group block rounded-2xl border border-plate p-8 no-underline hover:border-accent"
+				>
+					<span class="rounded-full border border-line px-3 py-1 text-xs text-ink-soft">
+						{course.lessons.length} lessons · in progress
+					</span>
+					<span class="mt-5 block font-serif text-3xl">{course.data.title}</span>
+					<span class="mt-3 block max-w-lg text-ink-soft">{course.data.summary}</span>
+					<span class="mt-6 block text-sm text-accent-text">Open the course →</span>
+				</a>
+			</div>
+		</section>
+	)}
+
+	<Footer slot="footer" />
+</WarmLayout>
+
+<style>
+	@media (width >= 64rem) {
+		[data-hero] {
+			grid-template-columns: 1.4fr 1fr;
+		}
+		[data-two] {
+			grid-template-columns: 1fr 2fr;
+		}
+	}
+	[data-now] {
+		display: grid;
+		gap: 1.5rem;
+		align-items: center;
+	}
+	@media (width >= 40rem) {
+		[data-now] {
+			grid-template-columns: 12rem 1fr;
+		}
+	}
+</style>

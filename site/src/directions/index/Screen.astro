@@ -1,0 +1,22 @@
+---
+/** The video slot: a flat black frame with a hairline, labelled in mono until the video exists. */
+import VideoEmbed from '../../components/VideoEmbed.astro';
+
+interface Props {
+	youtube?: string | undefined;
+	title: string;
+}
+
+const { youtube, title } = Astro.props;
+---
+
+{youtube ? (
+	<VideoEmbed youtube={youtube} title={title} />
+) : (
+	<figure class="relative aspect-video border border-plate bg-screen" aria-label="Lesson video">
+		<figcaption class="absolute bottom-4 left-4 font-mono text-xs tracking-widest text-screen-text uppercase">
+			Video coming soon
+		</figcaption>
+		<span class="absolute top-4 right-4 size-2 bg-accent" aria-hidden="true"></span>
+	</figure>
+)}

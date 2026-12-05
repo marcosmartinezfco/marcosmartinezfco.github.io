@@ -1,0 +1,19 @@
+---
+/** One row of the page grid: a small numbered label on the left, content on the right. */
+interface Props {
+	number: string;
+	label: string;
+	id?: string;
+}
+
+const { number, label, id } = Astro.props;
+---
+
+<section class="mt-20 grid grid-cols-12 gap-x-6 gap-y-4 border-t border-plate pt-4" aria-labelledby={id}>
+	<h2 id={id} class="col-span-12 font-mono text-xs tracking-widest text-ghost uppercase lg:col-span-3">
+		<span class="text-ink-soft">{number}</span>&ensp;{label}
+	</h2>
+	<div class="col-span-12 lg:col-span-9">
+		<slot />
+	</div>
+</section>

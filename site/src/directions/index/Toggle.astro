@@ -1,0 +1,40 @@
+---
+/** "Mark as done", stored only in this browser. */
+interface Props {
+	lessonId: string;
+}
+
+const { lessonId } = Astro.props;
+---
+
+<button
+	type="button"
+	data-toggle={lessonId}
+	aria-pressed="false"
+	class="cursor-pointer font-mono text-xs tracking-widest uppercase hover:text-accent-text aria-pressed:text-have"
+>
+	[
+	<span data-mark class="inline-block w-2 text-center">
+		&ensp;
+	</span>
+	] Done
+</button>
+
+<script>
+	const toggles = document.querySelectorAll<HTMLButtonElement>('[data-toggle]');
+	toggles.forEach((toggle) => {
+		const storageKey = `done:${toggle.dataset.toggle ?? ''}`;
+		const render = () => {
+			const isDone = localStorage.getItem(storageKey) === '1';
+			toggle.ariaPressed = String(isDone);
+			const mark = toggle.querySelector('[data-mark]');
+			if (mark) mark.textContent = isDone ? '×' : ' ';
+		};
+		render();
+		toggle.addEventListener('click', () => {
+			if (localStorage.getItem(storageKey) === '1') localStorage.removeItem(storageKey);
+			else localStorage.setItem(storageKey, '1');
+			render();
+		});
+	});
+</script>

@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/source-serif-4';
+import 'katex/dist/katex.min.css';
+import '../../styles/global.css';
+
+import { GITHUB_URL, LINKEDIN_URL } from '../../lib/site';
+
+interface Props {
+	title: string;
+	section?: 'home' | 'about' | 'courses' | 'writing';
+}
+
+const { title, section } = Astro.props;
+const base = '/directions/index';
+const links = [
+	{ id: 'about', label: 'About', href: `${base}/` },
+	{ id: 'courses', label: 'Courses', href: `${base}/course/` },
+	{ id: 'writing', label: 'Writing', href: `${base}/writing/` },
+];
+---
+
+<html lang="en" data-direction="index">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{section === 'home' ? title : `${title} — Marcos Martínez`}</title>
+	</head>
+	<body class="flex min-h-screen flex-col font-sans">
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-page focus:p-2"
+		>
+			Skip to the content
+		</a>
+		<header class="mx-auto grid w-full max-w-7xl grid-cols-12 gap-x-6 px-6 pt-6 font-mono text-xs uppercase sm:px-10">
+			<a
+				href={`${base}/`}
+				class:list={[
+					'col-span-6 tracking-widest no-underline hover:text-accent-text sm:col-span-3',
+					section === 'home' && 'invisible',
+				]}
+			>
+				Marcos Martínez
+			</a>
+			<nav class="col-span-6 flex justify-end gap-6 sm:col-span-9" aria-label="Main">
+				{links.map((link) => (
+					<a
+						href={link.href}
+						aria-current={section === link.id ? 'page' : undefined}
+						class:list={[
+							'tracking-widest no-underline hover:text-accent-text',
+							section === link.id ? 'text-ink' : 'text-ink-soft',
+						]}
+					>
+						{link.label}
+					</a>
+				))}
+			</nav>
+		</header>
+
+		<main id="main" class="mx-auto w-full max-w-7xl grow px-6 pb-32 sm:px-10">
+			<slot />
+		</main>
+
+		<footer class="mx-auto w-full max-w-7xl px-6 pb-8 font-mono text-xs text-ghost sm:px-10">
+			<div class="grid grid-cols-12 gap-x-6 border-t border-plate pt-4">
+				<p class="col-span-12 sm:col-span-6">Marcos Martínez, learning in public</p>
+				<p class="col-span-12 flex gap-6 pt-2 sm:col-span-6 sm:justify-end sm:pt-0">
+					<a href={LINKEDIN_URL} class="text-ghost no-underline hover:text-accent-text">
+						LinkedIn ↗
+					</a>
+					<a href={GITHUB_URL} class="text-ghost no-underline hover:text-accent-text">
+						GitHub ↗
+					</a>
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	/* This direction drops the stud grid: flat ground, hairlines only. */
+	html[data-direction='index'] {
+		background-image: none;
+	}
+	html[data-direction='index'] a:hover {
+		text-decoration-color: var(--color-accent);
+	}
+</style>
