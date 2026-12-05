@@ -4,7 +4,7 @@ My personal site and learning space: courses I make for myself, each lesson a sh
 with a written explanation, interactive demos and Jupyter notebooks to try things; plus writing (a blog) and my
 CV. The first course prepares for quantitative finance interviews.
 
-Live at **https://marcosmartinezfco.github.io**.
+Live at **https://marcosmartinezfco.xyz**.
 
 ## How the repo is laid out
 
