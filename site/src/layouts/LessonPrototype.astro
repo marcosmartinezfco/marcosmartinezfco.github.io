@@ -1,8 +1,5 @@
 ---
-import '@fontsource-variable/archivo';
-import '@fontsource-variable/source-serif-4';
-import 'katex/dist/katex.min.css';
-import '../styles/global.css';
+import PrototypeShell from './PrototypeShell.astro';
 
 interface Part {
 	name: string;
@@ -25,109 +22,69 @@ const { title, summary, course, step, steps, parts, next } = Astro.props.frontma
 const newParts = parts.filter((part) => !part.have).length;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{title} — Marcos Martínez</title>
-	</head>
-	<body class="min-h-screen">
+<PrototypeShell title={title} section="courses">
+	<section data-step-head class="mt-16 grid items-start gap-stud" aria-labelledby="title">
+		<p class="font-sans">
+			<span class="block text-step font-black tracking-tighter" aria-hidden="true">
+				{step}
+			</span>
+			<span class="mt-stud block">
+				<a href="/prototype/courses/quant-interviews/">{course}</a>, step {step} of {steps}
+			</span>
+		</p>
+		<div>
+			<h1 id="title" class="font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+				{title}
+			</h1>
+			<p class="mt-stud max-w-md text-xl leading-relaxed">{summary}</p>
+		</div>
+		<aside class="relative border-3 border-line bg-page p-stud font-sans" aria-label="Concepts in this step">
+			<h2 class="font-bold">Pieces for this step</h2>
+			<ul class="mt-3 grid gap-3">
+				{parts.map((part) => (
+					<li class:list={['flex items-center gap-3', part.have ? 'text-ghost' : 'font-bold']}>
+						<span
+							class:list={[
+								'size-6 border-2',
+								part.have ? 'border-ghost bg-have opacity-50' : 'border-line bg-accent',
+							]}
+						/>
+						<span class="grow">{part.name}</span>
+						<span class:list={['text-sm', !part.have && 'text-accent-text']}>
+							{part.have ? 'have it' : 'new'}
+						</span>
+					</li>
+				))}
+			</ul>
+			<p class="absolute right-0 -bottom-8 border-3 border-line bg-have px-2 py-0.5 text-sm font-bold text-mark-text">
+				{newParts} new {newParts === 1 ? 'piece' : 'pieces'}
+			</p>
+		</aside>
+	</section>
+
+	<figure class="mt-20 border-3 border-line bg-screen" aria-label="Lesson video">
+		<div class="flex aspect-video flex-col items-center justify-center gap-3 px-6 text-center">
+			<p class="font-sans text-3xl font-bold text-screen-text sm:text-5xl">{title}</p>
+			<p class="border-t-2 border-highlight pt-3 font-sans text-screen-text">Video coming soon</p>
+		</div>
+	</figure>
+
+	<article
+		data-lesson
+		class="mt-stud grid gap-x-12 border-3 border-line bg-page px-stud py-8 sm:px-12 sm:py-12"
+	>
+		<slot />
+	</article>
+
+	<nav class="mt-stud flex justify-end font-sans" aria-label="Next step">
 		<a
-			href="#lesson"
-			class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-page focus:p-2"
+			href="/prototype/courses/quant-interviews/"
+			class="border-3 border-line bg-have px-4 py-2 font-bold text-mark-text no-underline hover:bg-page"
 		>
-			Skip to the lesson
+			Step {step + 1}: {next}
 		</a>
-		<header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-stud pt-stud font-sans">
-			<a href="/" class="text-xl font-black whitespace-nowrap no-underline">
-				Marcos Martínez
-			</a>
-			<nav class="flex gap-stud font-medium">
-				<a href="/courses/" aria-current="page">
-					Courses
-				</a>
-				<a href="/notes/" class="no-underline hover:underline">
-					Notes
-				</a>
-				<a href="/blog/" class="no-underline hover:underline">
-					Blog
-				</a>
-				<a href="/about/" class="no-underline hover:underline">
-					About
-				</a>
-			</nav>
-		</header>
-
-		<main class="mx-auto max-w-6xl px-stud pb-24">
-			<section data-step-head class="mt-16 grid items-start gap-stud" aria-labelledby="title">
-				<p class="font-sans">
-					<span class="block text-step font-black tracking-tighter" aria-hidden="true">
-						{step}
-					</span>
-					<span class="mt-stud block">
-						<a href="/courses/">{course}</a>, step {step} of {steps}
-					</span>
-				</p>
-				<div>
-					<h1 id="title" class="font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
-						{title}
-					</h1>
-					<p class="mt-stud max-w-md text-xl leading-relaxed">{summary}</p>
-				</div>
-				<aside
-					class="relative border-3 border-ink bg-page p-stud font-sans"
-					aria-label="Concepts in this step"
-				>
-					<h2 class="font-bold">Pieces for this step</h2>
-					<ul class="mt-3 grid gap-3">
-						{parts.map((part) => (
-							<li class:list={['flex items-center gap-3', part.have ? 'text-ghost' : 'font-bold']}>
-								<span
-									class:list={[
-										'size-6 border-2',
-										part.have ? 'border-ghost bg-build opacity-50' : 'border-ink bg-brick',
-									]}
-								/>
-								<span class="grow">{part.name}</span>
-								<span class:list={['text-sm', !part.have && 'text-brick']}>
-									{part.have ? 'have it' : 'new'}
-								</span>
-							</li>
-						))}
-					</ul>
-					<p class="absolute right-0 -bottom-8 border-3 border-ink bg-build px-2 py-0.5 text-sm font-bold">
-						{newParts} new {newParts === 1 ? 'piece' : 'pieces'}
-					</p>
-				</aside>
-			</section>
-
-			<figure class="mt-20 border-3 border-ink bg-screen" aria-label="Lesson video">
-				<div class="flex aspect-video flex-col items-center justify-center gap-3 px-6 text-center">
-					<p class="font-sans text-3xl font-bold text-screen-text sm:text-5xl">{title}</p>
-					<p class="border-t-2 border-build pt-3 font-sans text-screen-text">Video coming soon</p>
-				</div>
-			</figure>
-
-			<article
-				id="lesson"
-				data-lesson
-				class="mt-stud grid gap-x-12 border-3 border-ink bg-page px-stud py-8 sm:px-12 sm:py-12"
-			>
-				<slot />
-			</article>
-
-			<nav class="mt-stud flex justify-end font-sans" aria-label="Next step">
-				<a
-					href="/courses/"
-					class="border-3 border-ink bg-build px-4 py-2 font-bold no-underline hover:bg-page"
-				>
-					Step {step + 1}: {next}
-				</a>
-			</nav>
-		</main>
-	</body>
-</html>
+	</nav>
+</PrototypeShell>
 
 <style>
 	@reference '../styles/global.css';

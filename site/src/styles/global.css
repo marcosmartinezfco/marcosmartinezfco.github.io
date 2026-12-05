@@ -9,14 +9,19 @@
 	--color-page: #ffffff;
 	--color-ink: #111111;
 	--color-ink-soft: #3d4a55;
-	--color-ghost: #5f6d78;
+	--color-ghost: #45525d;
 	--color-plate: #d9d9d9;
-	--color-brick: #d0021b;
-	--color-build: #ffd500;
+	--color-line: #111111;
+	--color-accent: #d0021b;
+	--color-accent-text: #d0021b;
+	--color-on-accent: #ffffff;
+	--color-have: #ffd500;
 	--color-link: #0b5cad;
+	--color-highlight: #ffd500;
+	--color-mark-text: #111111;
+	--color-dot: rgb(17 17 17 / 0.1);
 	--color-screen: #000000;
 	--color-screen-text: #ece9e2;
-	--color-highlight: #ffd500;
 	--color-right: #2f7a3e;
 	--color-wrong: #b4373b;
 
@@ -32,21 +37,21 @@
 @layer base {
 	html {
 		@apply bg-ground text-ink font-serif antialiased;
-		background-image: radial-gradient(circle, rgb(17 17 17 / 0.1) 2.5px, transparent 3px);
+		background-image: radial-gradient(circle, var(--color-dot) 2.5px, transparent 3px);
 		background-size: var(--spacing-stud) var(--spacing-stud);
 		background-position: calc(var(--spacing-stud) / 2) calc(var(--spacing-stud) / 2);
 	}
 	::selection {
-		@apply bg-build text-ink;
+		@apply bg-highlight text-mark-text;
 	}
 	a {
 		@apply text-ink underline decoration-2 underline-offset-4;
 	}
 	a:hover {
-		@apply decoration-brick;
+		@apply decoration-accent;
 	}
 	:focus-visible {
-		@apply outline-brick outline-3 outline-offset-2;
+		@apply outline-accent outline-3 outline-offset-2;
 	}
 	p,
 	li,
@@ -58,6 +63,6 @@
 		@apply text-balance;
 	}
 	mark {
-		@apply bg-highlight text-ink box-decoration-clone px-1;
+		@apply bg-highlight text-mark-text box-decoration-clone px-1;
 	}
 }

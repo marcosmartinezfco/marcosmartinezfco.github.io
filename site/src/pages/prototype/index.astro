@@ -1,0 +1,114 @@
+---
+import PrototypeShell from '../../layouts/PrototypeShell.astro';
+
+const steps = [
+	{ number: 1, title: 'Expected value', state: 'current' },
+	{ number: 2, title: 'Variance', state: 'next' },
+	{ number: 3, title: 'Conditional probability', state: 'next' },
+];
+
+const lessonParts = [
+	{ verb: 'Watch', what: 'a short animated video that shows the idea instead of telling it.' },
+	{ verb: 'Read', what: 'why it works, in plain words, with the maths written out.' },
+	{ verb: 'Play', what: 'demos and plots on the page you can drag and change.' },
+	{ verb: 'Practise', what: 'a notebook to try it for real, then a project.' },
+];
+
+const posts = [
+	{ title: 'Why I’m relearning the maths', href: '/prototype/blog/hello/' },
+	{ title: 'Notes from setting up this site', href: '/prototype/blog/' },
+];
+---
+
+<PrototypeShell title="Marcos Martínez" section="home">
+	<section class="mt-16 grid items-end gap-stud lg:grid-cols-2" aria-labelledby="intro">
+		<div>
+			<h1 id="intro" class="font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+				Learning the maths of quant trading, in public.
+			</h1>
+		</div>
+		<div>
+			<p class="max-w-md text-xl leading-relaxed">
+				I’m Marcos, a computer-science engineer. My maths and statistics got rusty, so I’m rebuilding them
+				from zero for quant trader interviews, one visual lesson at a time, and putting every step here.
+			</p>
+			<p class="mt-stud flex flex-wrap gap-stud font-sans font-bold">
+				<a
+					href="https://www.linkedin.com/"
+					class="border-3 border-line bg-have px-4 py-2 text-mark-text no-underline hover:bg-page hover:text-ink"
+				>
+					LinkedIn
+				</a>
+				<a href="https://github.com/marcosmartinezfco" class="px-1 py-2">
+					GitHub
+				</a>
+			</p>
+		</div>
+	</section>
+
+	<section class="mt-20 border-3 border-line bg-page p-stud sm:p-12" aria-labelledby="current-course">
+		<div class="flex flex-wrap items-baseline justify-between gap-4">
+			<h2 id="current-course" class="font-sans text-3xl font-black tracking-tight">
+				Current course
+			</h2>
+			<a href="/prototype/courses/quant-interviews/" class="font-sans">
+				Quant interviews
+			</a>
+		</div>
+		<p class="mt-3 max-w-xl text-lg leading-relaxed text-ink-soft">
+			The maths quant trader interviews test, from expected value up. Three steps so far.
+		</p>
+		<ol class="mt-8 grid gap-stud sm:grid-cols-3">
+			{steps.map((step) => (
+				<li
+					class:list={[
+						'border-3 p-stud font-sans',
+						step.state === 'current' ? 'border-line bg-accent text-on-accent' : 'border-plate text-ghost',
+					]}
+				>
+					<span class="block text-6xl leading-none font-black tracking-tighter">{step.number}</span>
+					<span class="mt-3 block text-lg font-bold">
+						{step.state === 'current' ? (
+							<a href="/prototype/lesson/" class="text-on-accent">
+								{step.title}
+							</a>
+						) : (
+							step.title
+						)}
+					</span>
+					<span class="mt-1 block text-sm">{step.state === 'current' ? 'You are here' : 'Coming up'}</span>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="mt-20 grid gap-stud lg:grid-cols-2">
+		<div aria-labelledby="each-lesson">
+			<h2 id="each-lesson" class="font-sans text-3xl font-black tracking-tight">
+				Every lesson gives you
+			</h2>
+			<dl class="mt-6 grid gap-4 text-lg leading-relaxed">
+				{lessonParts.map((part) => (
+					<div>
+						<dt class="inline font-sans font-black">{part.verb}:</dt>
+						<dd class="inline"> {part.what}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+		<div class="border-3 border-line bg-page p-stud" aria-labelledby="latest-posts">
+			<h2 id="latest-posts" class="font-sans text-3xl font-black tracking-tight">
+				Latest from the blog
+			</h2>
+			<ul class="mt-6 grid gap-3 text-lg">
+				{posts.map((post) => (
+					<li>
+						<a href={post.href} class="text-link">
+							{post.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+</PrototypeShell>

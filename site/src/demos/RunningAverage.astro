@@ -1,0 +1,89 @@
+---
+import { rollDice, runningAverage } from './running-average';
+
+// Drawn at build time: a fixed seed keeps the picture the same on every build.
+const rolls = 2000;
+const averages = runningAverage(rollDice(2025, rolls));
+const width = 640;
+const height = 260;
+const pad = { left: 48, right: 16, top: 16, bottom: 40 };
+const yMin = 1;
+const yMax = 6;
+const x = (index: number) => pad.left + (index / (rolls - 1)) * (width - pad.left - pad.right);
+const y = (value: number) => pad.top + ((yMax - value) / (yMax - yMin)) * (height - pad.top - pad.bottom);
+const path = averages
+	.map((value, index) => `${index === 0 ? 'M' : 'L'}${x(index).toFixed(1)},${y(value).toFixed(1)}`)
+	.join('');
+const finalAverage = (averages.at(-1) ?? 0).toFixed(2);
+const ticks = [1, 2, 3, 4, 5, 6];
+---
+
+<figure data-wide class="my-10 border-3 border-line bg-page p-stud">
+	<svg
+		viewBox={`0 0 ${String(width)} ${String(height)}`}
+		class="h-auto w-full font-sans"
+		role="img"
+		aria-label={`Running average of ${String(rolls)} fair die rolls. It swings widely over the first rolls, then settles near 3.5, ending at ${finalAverage}.`}
+	>
+		{ticks.map((tick) => (
+			<g class="text-plate">
+				<line
+					x1={pad.left}
+					x2={width - pad.right}
+					y1={y(tick)}
+					y2={y(tick)}
+					class="stroke-current"
+					stroke-width="1"
+				/>
+				<text x={pad.left - 10} y={y(tick) + 4} text-anchor="end" class="fill-current text-sm text-ink-soft">
+					{tick}
+				</text>
+			</g>
+		))}
+		<line
+			x1={pad.left}
+			x2={width - pad.right}
+			y1={y(3.5)}
+			y2={y(3.5)}
+			class="stroke-current text-ink-soft"
+			stroke-width="2"
+			stroke-dasharray="6 5"
+		/>
+		<text
+			x={width - pad.right}
+			y={y(3.5) - 8}
+			text-anchor="end"
+			class="fill-current text-sm font-bold text-ink-soft"
+		>
+			3.5
+		</text>
+		<path
+			d={path}
+			fill="none"
+			class="stroke-current text-accent-text"
+			stroke-width="2.5"
+			stroke-linejoin="round"
+		/>
+		<text
+			x={(width + pad.left) / 2}
+			y={height - 8}
+			text-anchor="middle"
+			class="fill-current text-sm text-ink-soft"
+		>
+			rolls
+		</text>
+		<text
+			x={14}
+			y={(height - pad.bottom + pad.top) / 2}
+			text-anchor="middle"
+			transform={`rotate(-90 14 ${String((height - pad.bottom + pad.top) / 2)})`}
+			class="fill-current text-sm text-ink-soft"
+		>
+			average
+		</text>
+	</svg>
+	<figcaption class="mt-3 font-sans text-ink-soft">
+		{rolls} rolls of a fair die. The average jumps around at first, then settles on 3.5 (it ends at{' '}
+		{finalAverage}).
+	</figcaption>
+</figure>

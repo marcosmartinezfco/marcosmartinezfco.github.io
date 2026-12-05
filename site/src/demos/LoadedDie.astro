@@ -8,7 +8,7 @@ const percent = (p: number) => `${String(Math.round(p * 100))}%`;
 const faces = [1, 2, 3, 4, 5, 6];
 ---
 
-<figure data-wide data-loaded-die class="my-10 border-3 border-ink bg-ground px-5 py-6 sm:px-8">
+<figure data-wide data-loaded-die class="my-10 border-3 border-line bg-ground px-5 py-6 sm:px-8">
 	<figcaption class="font-sans text-xl font-bold">Load the die</figcaption>
 	<p class="mt-1 max-w-prose">
 		Drag to make a six more likely. The other faces share what is left, and the average roll follows.
@@ -22,7 +22,7 @@ const faces = [1, 2, 3, 4, 5, 6];
 			max="0.9"
 			step="0.01"
 			value={1 / 6}
-			class="w-56 accent-brick"
+			class="w-56 accent-accent"
 		/>
 		<output data-p-six class="tabular-nums">
 			17%
@@ -36,7 +36,7 @@ const faces = [1, 2, 3, 4, 5, 6];
 				</span>
 				<div
 					data-bar
-					class:list={['w-full border-2 border-ink', face === 6 ? 'bg-brick' : 'bg-build']}
+					class:list={['w-full border-2 border-line', face === 6 ? 'bg-accent' : 'bg-have']}
 					style={`height: ${String(heights[index] ?? 0)}%`}
 				/>
 				<span class="font-sans">{face}</span>

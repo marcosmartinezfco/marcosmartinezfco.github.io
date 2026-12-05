@@ -1,0 +1,148 @@
+---
+import PrototypeShell from '../../../layouts/PrototypeShell.astro';
+
+type Status = 'done' | 'here' | 'next';
+
+interface Step {
+	number: number;
+	title: string;
+	adds: string[];
+	builtOn: string[];
+	status: Status;
+	length: string;
+	href?: string;
+	project?: boolean;
+}
+
+const steps: Step[] = [
+	{
+		number: 1,
+		title: 'Expected value',
+		adds: ['Expected value'],
+		builtOn: ['Probability', 'Random variable'],
+		status: 'here',
+		length: 'Video 6 min',
+		href: '/prototype/lesson/',
+	},
+	{
+		number: 2,
+		title: 'Variance',
+		adds: ['Variance', 'Standard deviation'],
+		builtOn: ['Expected value'],
+		status: 'next',
+		length: 'Video 7 min',
+	},
+	{
+		number: 3,
+		title: 'Conditional probability',
+		adds: ['Conditional probability'],
+		builtOn: ['Probability', 'Expected value'],
+		status: 'next',
+		length: 'Video 8 min',
+	},
+	{
+		number: 4,
+		title: 'Project: price a dice game',
+		adds: ['Pricing a game'],
+		builtOn: ['Expected value', 'Variance', 'Conditional probability'],
+		status: 'next',
+		length: 'Notebook, about 1 hour',
+		project: true,
+	},
+];
+
+const statusLabel: Record<Status, string> = { done: 'Done', here: 'You are here', next: 'Next' };
+const done = steps.filter((step) => step.status === 'done').length;
+---
+
+<PrototypeShell title="Quant interviews" section="courses">
+	<p class="mt-16 font-sans">
+		<a href="/prototype/courses/">Courses</a>, set 1
+	</p>
+	<h1 class="mt-3 font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+		Quant interviews
+	</h1>
+	<p class="mt-stud max-w-xl text-xl leading-relaxed">
+		The maths quant trader interviews test, from rusty to ready.
+	</p>
+
+	<div class="mt-stud max-w-xl font-sans">
+		<p>
+			{done} of {steps.length} steps done
+		</p>
+		<div class="mt-2 flex gap-1" aria-hidden="true">
+			{steps.map((step) => (
+				<span class:list={['h-3 flex-1 border-2 border-line', step.status === 'done' && 'bg-have']} />
+			))}
+		</div>
+	</div>
+
+	<ol class="mt-16 grid gap-stud" aria-label="Steps">
+		{steps.map((step) => (
+			<li
+				data-step
+				class:list={[
+					'grid gap-stud border-3 border-line bg-page p-stud sm:p-8',
+					step.status === 'here' && 'outline-4 outline-offset-4 outline-accent',
+				]}
+			>
+				<p class="font-sans text-step font-black tracking-tighter" aria-hidden="true">
+					{step.number}
+				</p>
+				<div>
+					<p class="flex flex-wrap gap-x-stud font-sans text-ink-soft">
+						<span class:list={['font-bold', step.status === 'here' ? 'text-accent-text' : 'text-ink']}>
+							{statusLabel[step.status]}
+						</span>
+						<span>{step.length}</span>
+					</p>
+					<h2 class="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
+						{step.href ? <a href={step.href}>{step.title}</a> : step.title}
+					</h2>
+					{step.project && (
+						<p class="mt-2 max-w-prose text-lg">
+							Notebook-led: put the first three steps to work on one problem.
+						</p>
+					)}
+				</div>
+				<ul class="grid content-start gap-2 font-sans" aria-label={`Pieces in step ${String(step.number)}`}>
+					{step.builtOn.map((piece) => (
+						<li class="flex items-center gap-3 text-ghost">
+							<span class="size-5 border-2 border-plate bg-have opacity-50" />
+							<span class="grow">{piece}</span>
+							<span class="text-sm">have it</span>
+						</li>
+					))}
+					{step.adds.map((piece) => (
+						<li class="flex items-center gap-3 font-bold">
+							<span class="size-5 border-2 border-line bg-accent" />
+							<span class="grow">{piece}</span>
+							<span class="text-sm text-accent-text">new</span>
+						</li>
+					))}
+				</ul>
+			</li>
+		))}
+	</ol>
+
+	<section
+		class="mt-16 border-3 border-line bg-highlight p-stud text-mark-text sm:p-8"
+		aria-labelledby="finish"
+	>
+		<h2 id="finish" class="font-sans text-3xl font-black tracking-tight">
+			When the build is done
+		</h2>
+		<p class="mt-3 max-w-prose text-lg leading-relaxed">
+			You can solve expected-value and probability interview questions, and explain why each answer is right.
+		</p>
+	</section>
+</PrototypeShell>
+
+<style>
+	@media (width >= 64rem) {
+		/* Step numeral, step title, pieces list: one row of the instruction booklet. */
+		[data-step] {
+			grid-template-columns: 8rem 1fr 18rem;
+		}
+	}
+</style>
