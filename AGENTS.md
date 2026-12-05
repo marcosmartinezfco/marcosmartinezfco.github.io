@@ -23,6 +23,13 @@ English.
 Only the top-level entries listed in `openspec/specs/repo-layout/spec.md` may exist; the layout
 check fails on anything else. Never commit generated output (builds, rendered media, caches).
 
+## Code quality
+
+Follow `openspec/specs/code-quality/spec.md`. Its limits (complexity 10, 60 lines per function, 300
+per file, nesting 3, 3 parameters), house rules (named exports, no barrel files, no `console`) and
+token-only Tailwind classes are enforced by ruff, ty, ESLint, knip and jscpd. Fix the code, not the
+rule; a disable comment needs a reason.
+
 ## Workflow
 
 1. Start with `openspec list` and read the active change.
@@ -50,7 +57,7 @@ Run and show the output of:
 ```bash
 uv run pre-commit run --all-files
 uv run pytest
-pnpm -C site test && pnpm -C site check && pnpm -C site knip && pnpm -C site build
+pnpm -C site test && pnpm -C site check && pnpm -C site lint && pnpm -C site knip && pnpm -C site dupes && pnpm -C site build
 ```
 
 Plus `uv run python tools/run_notebooks.py <changed notebooks>` when notebooks changed. Name every

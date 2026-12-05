@@ -2,7 +2,7 @@
 
 ### Requirement: Machines enforce what they can
 Every rule in this spec that a tool can check SHALL be checked by that tool in pre-commit (fast checks
-on commit, type-aware checks on push) and in the `build-and-check` CI job. A rule SHALL be disabled
+on commit, type-aware checks on push) and in CI. A rule SHALL be disabled
 for a line or file only with a comment that gives the reason; a blanket disable of a whole rule set is
 not allowed.
 
@@ -13,7 +13,8 @@ not allowed.
 
 #### Scenario: Disable without a reason
 - **WHEN** a line disables a lint rule without a reason after it
-- **THEN** the lint fails (`eslint-comments/require-description` for TypeScript, `PGH004` for Python)
+- **THEN** ESLint fails (`eslint-comments/require-description`); in Python a blanket `# noqa`
+  without a rule code fails ruff (`PGH004`)
 
 ### Requirement: Strictest TypeScript settings
 `site/tsconfig.json` SHALL extend Astro's `strictest` preset and enable at least `strict`,
@@ -75,17 +76,18 @@ NOT be committed.
 - **THEN** the lint fix on commit sorts them
 
 ### Requirement: Token-only Tailwind classes
-Once the design tokens exist (`personal-site` task 2.5), `eslint-plugin-better-tailwindcss` SHALL
-reject unregistered classes (including Tailwind's default palette, which is switched off), arbitrary
-values, and duplicate or conflicting classes on one element. Prettier SHALL sort classes.
+`eslint-plugin-better-tailwindcss` SHALL reject unknown classes, arbitrary values, and duplicate or
+conflicting classes on one element. Once the design tokens exist (`personal-site` task 2.5) and
+Tailwind's default palette is switched off, its classes become unknown too. Prettier SHALL sort
+classes.
 
 #### Scenario: Conflicting classes
 - **WHEN** an element has both `p-2` and `p-4`
 - **THEN** the lint fails and names both classes
 
 ### Requirement: No dead code
-knip SHALL run in strict mode over `site/` and fail on unused files, exports, exported types, and
-dependencies, and on dependencies used but not declared. Python unused imports, variables and
+knip SHALL run over `site/` and fail on unused files, exports, exported types, and dependencies, and
+on dependencies used but not declared. Python unused imports, variables and
 arguments SHALL fail ruff (`F401`, `F841`, `ARG`).
 
 #### Scenario: Leftover helper

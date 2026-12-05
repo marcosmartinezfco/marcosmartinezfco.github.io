@@ -19,7 +19,7 @@ tool, before push and in CI, from the first page onwards.
   ruff's own rules) with complexity 10; ty stays the type checker.
 - Written rules for what tools cannot judge: one job per module, no speculative abstractions,
   comments explain why, tests first, show check output before claiming done.
-- Pre-commit and the `build-and-check` CI job run all of it; `AGENTS.md` points to the spec.
+- Pre-commit and CI (one job per concern) run all of it; `AGENTS.md` points to the spec.
 
 ## Capabilities
 

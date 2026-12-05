@@ -10,31 +10,36 @@ permissions:
   contents: read
 
 jobs:
-  build-and-check:
-    name: build-and-check
+  hooks:
+    name: Pre-commit hooks
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: ./.github/actions/setup
         with:
-          enable-cache: true
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+          node: "true"
+      - name: Cache pre-commit hook environments
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          package_json_file: site/package.json
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: site/.nvmrc
-          cache: pnpm
-          cache-dependency-path: site/pnpm-lock.yaml
-      - run: uv sync --locked --all-groups
-      - run: pnpm -C site install --frozen-lockfile
-      - name: Pre-commit hooks (ruff, ty, prettier, layout, secrets, notebooks stripped)
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: Formatting, lint (ruff, ty, ESLint), layout, secrets, notebook outputs
         run: uv run pre-commit run --all-files --show-diff-on-failure
-      - run: uv run pytest
-      - run: pnpm -C site test
+
+  site:
+    name: "Website: types, dead code, tests, build"
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          node: "true"
       - run: pnpm -C site check
       - run: pnpm -C site knip
+      - run: pnpm -C site dupes
+      - run: pnpm -C site test
       - run: pnpm -C site build
       - name: Check internal links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
@@ -42,15 +47,23 @@ jobs:
           args: --offline --no-progress --root-dir ${{ github.workspace }}/site/dist 'site/dist/**/*.html'
           fail: true
 
+  tools:
+    name: "Python tools: tests"
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: uv run pytest
+
   notebooks:
-    name: Notebooks run end to end
+    name: "Notebooks: run end to end"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: uv sync --locked
+      - uses: ./.github/actions/setup
       - name: Pick notebooks
         id: pick
         run: |

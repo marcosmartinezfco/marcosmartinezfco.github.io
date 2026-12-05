@@ -44,6 +44,13 @@ repos:
         language: system
         files: ^site/
         exclude: ^site/pnpm-lock\.yaml$
+      - id: eslint
+        name: eslint (site)
+        # astro sync writes the content types ESLint needs (missing in a fresh checkout).
+        entry: bash -c 'cd site && pnpm exec astro sync >/dev/null && pnpm exec eslint --fix --max-warnings 0 "${@#site/}"' --
+        language: system
+        files: ^site/.*\.(ts|tsx|astro|js|mjs)$
+        require_serial: true # one astro sync at a time
       - id: site-test
         name: site unit tests
         entry: pnpm -C site test
@@ -64,6 +71,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^site/
+        stages: [pre-push]
+      - id: jscpd
+        name: jscpd (copy-paste)
+        entry: pnpm -C site dupes
+        language: system
+        pass_filenames: false
+        files: ^(site/src|tools)/
         stages: [pre-push]
       - id: site-build
         name: site build
