@@ -8,44 +8,48 @@ const percent = (p: number) => `${String(Math.round(p * 100))}%`;
 const faces = [1, 2, 3, 4, 5, 6];
 ---
 
-<figure data-wide data-loaded-die class="my-10 border-3 border-line bg-ground px-5 py-6 sm:px-8">
-	<figcaption class="font-sans text-xl font-bold">Load the die</figcaption>
-	<p class="mt-1 max-w-prose">
-		Drag to make a six more likely. The other faces share what is left, and the average roll follows.
-	</p>
-	<label class="mt-6 flex flex-wrap items-center gap-4 font-sans">
-		<span>Chance of a six</span>
-		<input
-			data-slider
-			type="range"
-			min="0.05"
-			max="0.9"
-			step="0.01"
-			value={1 / 6}
-			class="w-56 accent-accent"
-		/>
-		<output data-p-six class="tabular-nums">
-			17%
-		</output>
-	</label>
-	<div class="mt-6 flex h-48 items-end gap-2" role="img" aria-label="Bar chart of the chance of each face">
-		{faces.map((face, index) => (
-			<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
-				<span data-chance class="font-sans text-sm">
-					{percent(fair[index] ?? 0)}
-				</span>
-				<div
-					data-bar
-					class:list={['w-full border-2 border-line', face === 6 ? 'bg-accent' : 'bg-have']}
-					style={`height: ${String(heights[index] ?? 0)}%`}
-				/>
-				<span class="font-sans">{face}</span>
-			</div>
-		))}
+<figure data-wide data-loaded-die class="my-10 border border-peach bg-ground">
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Demo ] Load the die
+	</figcaption>
+	<div class="px-5 py-6 sm:px-8">
+		<p class="max-w-prose font-serif text-lg leading-relaxed">
+			Drag to make a six more likely. The other faces share what is left, and the average roll follows.
+		</p>
+		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
+			<span>Chance of a six</span>
+			<input
+				data-slider
+				type="range"
+				min="0.05"
+				max="0.9"
+				step="0.01"
+				value={1 / 6}
+				class="w-56 accent-peach"
+			/>
+			<output data-p-six class="text-peach tabular-nums">
+				17%
+			</output>
+		</label>
+		<div class="mt-6 flex h-48 items-end gap-2" role="img" aria-label="Bar chart of the chance of each face">
+			{faces.map((face, index) => (
+				<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
+					<span data-chance class="font-mono text-xs text-ghost">
+						{percent(fair[index] ?? 0)}
+					</span>
+					<div
+						data-bar
+						class:list={['w-full border border-peach', face === 6 ? 'bg-peach' : 'bg-ground']}
+						style={`height: ${String(heights[index] ?? 0)}%`}
+					/>
+					<span class="font-pixel text-peach">{face}</span>
+				</div>
+			))}
+		</div>
+		<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+			Average roll <mark data-expected>{expectedValue(fair).toFixed(2)}</mark>
+		</p>
 	</div>
-	<p class="mt-6 font-sans text-lg" aria-live="polite">
-		Average roll <mark data-expected>{expectedValue(fair).toFixed(2)}</mark>
-	</p>
 </figure>
 
 <script>

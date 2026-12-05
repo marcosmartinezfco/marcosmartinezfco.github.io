@@ -1,0 +1,170 @@
+---
+/**
+ * The page headline, choreographed on first load: the heavy word's letters slide up from behind a
+ * clip line, then the pixel words either slide up too or, with `scramble`, type themselves in like a
+ * terminal. Each word sits on its own clip line, so long names wrap word by word. Screen readers get
+ * the plain text from `aria-label`; without motion it simply shows.
+ */
+interface Props {
+	id: string;
+	label: string;
+	tag: string;
+	/** Heavy word(s); may be empty when the whole title is one word. */
+	lead: string;
+	pixel: string;
+	scramble?: boolean;
+	/** `compact` for a headline that shares its row with a figure. */
+	compact?: boolean;
+}
+
+const { id, label, tag, lead, pixel, scramble = false, compact = false } = Astro.props;
+const leadLetters = Array.from(lead);
+// The pixel words start once the heavy word is nearly up; their letters keep counting across words.
+const pixelStart = leadLetters.length + 3;
+const pixelWords = pixel.split(' ').reduce<{ letters: string[]; start: number }[]>((words, word) => {
+	const previous = words.at(-1);
+	const start = previous ? previous.start + previous.letters.length : pixelStart;
+	return [...words, { letters: Array.from(word), start }];
+}, []);
+const spoken = lead ? `${lead} ${pixel}` : pixel;
+---
+
+<p
+	data-enter
+	style="--enter: 1"
+	class="flex justify-between font-mono text-xs tracking-widest text-peach uppercase"
+>
+	<span>
+		/ <span data-scramble>{label}</span>
+	</span>
+	<span>[ {tag} ]</span>
+</p>
+<h1
+	id={id}
+	data-headline
+	data-compact={compact ? '' : undefined}
+	aria-label={spoken}
+	class="mt-6 font-black tracking-tighter text-peach"
+>
+	{lead && (
+		<span data-line aria-hidden="true">
+			{leadLetters.map((letter, index) => (
+				<span data-letter style={`--i: ${String(index)}`}>
+					{letter === ' ' ? ' ' : letter}
+				</span>
+			))}
+		</span>
+	)}{' '}
+	<span
+		data-pixel-word={scramble ? '' : undefined}
+		aria-hidden="true"
+		class="font-pixel font-normal tracking-normal"
+	>
+		{pixelWords.map(({ letters, start }) => (
+			<>
+				<span data-line>
+					{letters.map((letter, index) => (
+						<span
+							data-letter={scramble ? undefined : ''}
+							data-glyph-slot={scramble ? '' : undefined}
+							style={`--i: ${String(start + index)}`}
+						>
+							{letter}
+						</span>
+					))}
+				</span>{' '}
+			</>
+		))}
+	</span>
+</h1>
+
+<script>
+	import { scrambleFrame } from '../lib/scramble';
+
+	// Each pixel letter cycles random glyphs for 300 ms, then locks in, left to right.
+	const LOCK_MS = 300;
+	const STAGGER_MS = 45;
+	const START_MS = 380;
+
+	function scrambleWord(word: HTMLElement): void {
+		const slots = [...word.querySelectorAll<HTMLElement>('[data-glyph-slot]')];
+		slots.forEach((slot) => slot.setAttribute('data-glyph', scrambleFrame(slot.textContent, 0, Math.random)));
+		word.dataset.scrambling = '';
+		const began = performance.now();
+		const tick = (now: number): void => {
+			let running = false;
+			slots.forEach((slot, index) => {
+				const progress = (now - began - START_MS - index * STAGGER_MS) / LOCK_MS;
+				if (progress >= 1) {
+					slot.removeAttribute('data-glyph');
+					return;
+				}
+				running = true;
+				slot.setAttribute('data-glyph', scrambleFrame(slot.textContent, 0, Math.random));
+			});
+			if (running) requestAnimationFrame(tick);
+			else delete word.dataset.scrambling;
+		};
+		requestAnimationFrame(tick);
+	}
+
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll<HTMLElement>('[data-pixel-word]').forEach(scrambleWord);
+	}
+</script>
+
+<style>
+	[data-headline] {
+		font-size: clamp(3rem, 12vw, 11rem);
+		line-height: 0.85;
+	}
+	[data-headline][data-compact] {
+		font-size: clamp(3rem, 9vw, 6.5rem);
+	}
+	/* Each word sits on its own clip line, so letters can rise from below it. */
+	[data-line] {
+		display: inline-block;
+		overflow: hidden;
+		padding-bottom: 0.08em;
+		vertical-align: bottom;
+	}
+	[data-letter],
+	[data-glyph-slot] {
+		display: inline-block;
+		position: relative;
+	}
+	@keyframes letter-up {
+		from {
+			transform: translateY(105%);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-letter] {
+			animation: letter-up 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+			animation-delay: calc(var(--i) * 35ms);
+		}
+		/* While scrambling, the real letter keeps its width but is hidden under a random glyph. */
+		[data-scrambling] [data-glyph] {
+			overflow: hidden;
+			vertical-align: bottom;
+			-webkit-text-fill-color: transparent;
+		}
+		[data-scrambling] [data-glyph]::after {
+			content: attr(data-glyph);
+			position: absolute;
+			inset: 0;
+			-webkit-text-fill-color: var(--color-peach);
+			text-align: center;
+		}
+		[data-pixel-word] [data-glyph-slot] {
+			color: transparent;
+			animation: glyph-show 1ms linear both;
+			animation-delay: 380ms;
+		}
+		@keyframes glyph-show {
+			to {
+				color: var(--color-peach);
+			}
+		}
+	}
+</style>

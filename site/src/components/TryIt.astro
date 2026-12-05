@@ -1,5 +1,6 @@
 ---
 import type { NotebookLinks } from '../lib/notebooks';
+import Margin from './Margin.astro';
 
 interface Props {
 	notebooks: NotebookLinks[];
@@ -9,31 +10,34 @@ const { notebooks } = Astro.props;
 ---
 
 {notebooks.length > 0 && (
-	<section class="mt-stud border-3 border-line bg-page p-stud sm:p-12" aria-labelledby="try-it">
-		<h2 id="try-it" class="font-sans text-3xl font-black tracking-tight">
-			Try it
-		</h2>
-		<ul class="mt-stud grid gap-stud">
-			{notebooks.map((notebook) => (
-				<li class="border-2 border-plate p-stud">
-					<h3 class="font-sans text-xl font-bold">{notebook.title}</h3>
-					{notebook.description && <p class="mt-2 text-lg">{notebook.description}</p>}
-					<p class="mt-stud flex flex-wrap gap-3 font-sans">
-						<a
-							href={notebook.colab}
-							class="border-3 border-line bg-accent px-3 py-1 font-bold text-on-accent no-underline hover:bg-highlight"
-						>
-							Open in Colab
-						</a>
-						<a href={notebook.download} download={notebook.file} class="px-3 py-1">
-							Download
-						</a>
-						<a href={notebook.github} class="px-3 py-1">
-							View on GitHub
-						</a>
-					</p>
-				</li>
-			))}
-		</ul>
-	</section>
+	<div class="mt-16">
+		<Margin label="Try it">
+			<ul class="border-t border-plate">
+				{notebooks.map((notebook) => (
+					<li class="border-b border-plate py-5">
+						<h3 class="text-xl font-semibold tracking-tight">{notebook.title}</h3>
+						{notebook.description && (
+							<p class="mt-1 max-w-2xl font-serif text-lg leading-relaxed text-ink-soft">
+								{notebook.description}
+							</p>
+						)}
+						<p class="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs tracking-widest uppercase">
+							<a
+								href={notebook.colab}
+								class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
+							>
+								Open in Colab ↗
+							</a>
+							<a href={notebook.download} download={notebook.file} class="px-2 py-2.5 text-peach">
+								Download
+							</a>
+							<a href={notebook.github} class="px-2 py-2.5 text-peach">
+								View on GitHub ↗
+							</a>
+						</p>
+					</li>
+				))}
+			</ul>
+		</Margin>
+	</div>
 )}

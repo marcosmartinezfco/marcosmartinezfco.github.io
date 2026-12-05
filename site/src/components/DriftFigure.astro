@@ -1,0 +1,126 @@
+---
+import { contour, driftAt, toPath } from '../lib/drift';
+
+// The first frame is drawn at build time as SVG, so the figure shows before (or without) JavaScript.
+const width = 832;
+const height = 120;
+const lines = 14;
+const paths = Array.from({ length: lines }, (_, line) =>
+	toPath(contour({ line, lines, width, height, time: 0 })),
+);
+const marks = [0.12, 0.5, 0.88];
+---
+
+<figure data-drift class="mt-14 font-mono" aria-label="Wavy contour lines drifting slowly, like wood grain.">
+	<div class="relative">
+		<svg
+			data-still
+			viewBox={`0 0 ${String(width)} ${String(height)}`}
+			class="block h-auto w-full"
+			aria-hidden="true"
+		>
+			{paths.map((d, line) => (
+				<path
+					d={d}
+					fill="none"
+					stroke-width={line % 4 === 0 ? 1.4 : 0.8}
+					class:list={[line % 4 === 0 ? 'stroke-peach' : line % 2 === 0 ? 'stroke-pink' : 'stroke-lavender']}
+					opacity={line % 4 === 0 ? 0.95 : 0.35}
+				/>
+			))}
+			{marks.map((at) => (
+				<text x={at * width} y={height / 2 + 4} text-anchor="middle" class="fill-ink-soft font-mono text-xs">
+					+
+				</text>
+			))}
+		</svg>
+		<canvas data-live class="absolute inset-0 hidden h-full w-full" aria-hidden="true"></canvas>
+	</div>
+	<figcaption class="mt-3 border-t border-plate pt-2 text-end text-xs tracking-widest text-ghost uppercase">
+		Fig. 1 / drift <span data-drift-value>{driftAt(0).toFixed(3)}</span>
+	</figcaption>
+</figure>
+
+<script>
+	import { contour, type Cursor, driftAt } from '../lib/drift';
+
+	const LINES = 14;
+	const MARKS = [0.12, 0.5, 0.88];
+
+	function colours(element: HTMLElement): { peach: string; pink: string; lavender: string; mark: string } {
+		const style = getComputedStyle(element);
+		const read = (name: string): string => style.getPropertyValue(`--color-${name}`).trim();
+		return { peach: read('peach'), pink: read('pink'), lavender: read('lavender'), mark: read('ink-soft') };
+	}
+
+	function start(figure: HTMLElement): void {
+		const canvas = figure.querySelector<HTMLCanvasElement>('[data-live]');
+		const still = figure.querySelector<SVGElement>('[data-still]');
+		const label = figure.querySelector<HTMLElement>('[data-drift-value]');
+		const context = canvas?.getContext('2d');
+		if (!canvas || !still || !label || !context) return;
+
+		const palette = colours(figure);
+		let cursor: Cursor | undefined;
+		let width = 0;
+		let height = 0;
+		const resize = (): void => {
+			const box = canvas.getBoundingClientRect();
+			const ratio = window.devicePixelRatio || 1;
+			width = box.width;
+			height = box.height;
+			canvas.width = Math.round(width * ratio);
+			canvas.height = Math.round(height * ratio);
+			context.setTransform(ratio, 0, 0, ratio, 0, 0);
+		};
+
+		const draw = (time: number): void => {
+			context.clearRect(0, 0, width, height);
+			for (let line = 0; line < LINES; line += 1) {
+				const strong = line % 4 === 0;
+				context.strokeStyle = strong ? palette.peach : line % 2 === 0 ? palette.pink : palette.lavender;
+				context.globalAlpha = strong ? 0.95 : 0.35;
+				context.lineWidth = strong ? 1.4 : 0.8;
+				context.beginPath();
+				for (const [x, y] of contour({ line, lines: LINES, width, height, time, cursor }))
+					context.lineTo(x, y);
+				context.stroke();
+			}
+			context.globalAlpha = 1;
+			context.fillStyle = palette.mark;
+			context.font = '12px "JetBrains Mono Variable", monospace';
+			context.textAlign = 'center';
+			for (const at of MARKS) context.fillText('+', at * width, height / 2 + 4);
+		};
+
+		figure.addEventListener('pointermove', (event) => {
+			const box = canvas.getBoundingClientRect();
+			cursor = { x: event.clientX - box.left, y: event.clientY - box.top };
+		});
+		figure.addEventListener('pointerleave', () => {
+			cursor = undefined;
+		});
+
+		still.classList.add('invisible');
+		canvas.classList.remove('hidden');
+		resize();
+		window.addEventListener('resize', resize);
+		const began = performance.now();
+		let shown = 0;
+		const frame = (now: number): void => {
+			const time = (now - began) / 1000;
+			draw(time);
+			if (now - shown > 250) {
+				label.textContent = driftAt(time).toFixed(3);
+				shown = now;
+			}
+			requestAnimationFrame(frame);
+		};
+		requestAnimationFrame(frame);
+	}
+
+	// Visitors who ask for less motion keep the still, build-time frame.
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		for (const figure of document.querySelectorAll<HTMLElement>('[data-drift]')) start(figure);
+	}
+</script>

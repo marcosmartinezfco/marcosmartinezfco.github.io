@@ -1,13 +1,30 @@
 ---
+import Headline from '../components/Headline.astro';
+import Margin from '../components/Margin.astro';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Page not found" description="This page does not exist.">
-	<h1 class="mt-16 font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
-		Page not found
-	</h1>
-	<p class="mt-stud max-w-xl text-xl leading-relaxed">
-		There is nothing at this address. Try the <a href="/">home page</a> or the
-		<a href="/courses/">courses</a>.
-	</p>
+	<section class="pt-24 pb-12 sm:pt-32" aria-labelledby="title">
+		<Headline id="title" label="Error" tag="404" lead="Not" pixel="found" />
+	</section>
+	<div data-enter style="--enter: 8">
+		<Margin label="Try">
+			<p class="max-w-2xl font-serif text-xl leading-relaxed">
+				There is nothing at this address. Try the{' '}
+				<a href="/" class="text-peach">
+					home page
+				</a>
+				, the
+				<a href="/courses/" class="text-peach">
+					courses
+				</a>{' '}
+				or the
+				<a href="/writing/" class="text-peach">
+					writing
+				</a>
+				.
+			</p>
+		</Margin>
+	</div>
 </Base>

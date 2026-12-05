@@ -1,6 +1,12 @@
 ---
+import DiceArt from '../../../components/DiceArt.astro';
+import DiceFigure from '../../../components/DiceFigure.astro';
+import Fig from '../../../components/Fig.astro';
+import Headline from '../../../components/Headline.astro';
+import Margin from '../../../components/Margin.astro';
 import Base from '../../../layouts/Base.astro';
 import { getCatalog } from '../../../lib/catalog';
+import { splitTitle, two } from '../../../lib/site';
 
 export async function getStaticPaths() {
 	const { courses } = await getCatalog();
@@ -11,82 +17,132 @@ const { course: courseId = '' } = Astro.params;
 const { courses, lessons } = await getCatalog();
 const course = courses.find((entry) => entry.id === courseId);
 if (!course) throw new Error(`Unknown course ${courseId}`);
-const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
-const steps = course.lessons.flatMap((id, index) => {
-	const lesson = byId.get(id);
-	return lesson ? [{ ...lesson, number: index + 1 }] : [];
-});
+const byId = new Map(lessons.map((entry) => [entry.id, entry]));
+const steps = course.lessons.flatMap((id) => byId.get(id) ?? []);
+const { lead, pixel } = splitTitle(course.data.title);
+const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'notebook' : 'notebooks'}`;
 ---
 
 <Base title={course.data.title} description={course.data.summary} section="courses">
-	<p class="mt-16 font-sans">
-		<a href="/courses/">Courses</a>
-	</p>
-	<h1 class="mt-3 font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
-		{course.data.title}
-	</h1>
-	<p class="mt-stud max-w-xl text-xl leading-relaxed">{course.data.summary}</p>
-
-	<div class="mt-stud max-w-xl font-sans">
-		<p>
-			<span data-done-count>0</span> of {steps.length} steps done
-		</p>
-		<div class="mt-2 flex gap-1" aria-hidden="true">
-			{steps.map((step) => (
-				<span data-bar={step.id} class="h-3 flex-1 border-2 border-line" />
-			))}
+	<div data-course-head class="grid items-end gap-10 pt-24 pb-12 sm:pt-32">
+		<section aria-labelledby="title">
+			<Headline
+				id="title"
+				label="Course"
+				tag={`${two(steps.length)} steps`}
+				lead={lead}
+				pixel={pixel}
+				compact
+			/>
+			<div data-enter style="--enter: 8">
+				<p class="mt-8 max-w-xl font-serif text-xl leading-relaxed">{course.data.summary}</p>
+				<div class="mt-6 max-w-md font-mono text-xs tracking-widest uppercase">
+					<p class="flex gap-1" aria-hidden="true">
+						{steps.map((step) => (
+							<span data-progress-cell={step.id} class="h-2 grow border border-peach" />
+						))}
+					</p>
+					<p data-progress-label class="mt-2 text-peach">
+						0 of {steps.length} steps done
+					</p>
+				</div>
+			</div>
+		</section>
+		<div data-enter style="--enter: 10">
+			<Fig
+				label="Fig. 1"
+				caption="Totals of a few dice. Move across it to add dice: the pile turns into a bell curve."
+			>
+				<DiceArt />
+			</Fig>
 		</div>
 	</div>
 
-	<ol class="mt-16 grid gap-stud" aria-label="Steps">
-		{steps.map((step) => (
-			<li data-step class="grid gap-stud border-3 border-line bg-page p-stud sm:p-8">
-				<p class="font-sans text-step font-black tracking-tighter" aria-hidden="true">
-					{step.number}
-				</p>
-				<div>
-					<p class="flex flex-wrap gap-x-stud font-sans text-ink-soft">
-						{step.data.kind === 'project' && <span class="font-bold text-accent-text">Project</span>}
-						{step.data.duration && <span>Video {step.data.duration}</span>}
-						{step.notebooks.length > 0 && (
+	<div data-enter style="--enter: 12" class="grid gap-14">
+		<Margin label="Steps" number="01">
+			<ol class="border-t border-plate">
+				{steps.map((step, position) => (
+					<li data-course-step={step.id} class="border-b border-plate">
+						<a
+							href={`/courses/${step.id}/`}
+							data-step-link
+							class="group grid items-baseline gap-x-5 py-5 no-underline"
+						>
+							<span class="font-pixel text-2xl text-peach">{two(position + 1)}</span>
 							<span>
-								{step.notebooks.length} {step.notebooks.length === 1 ? 'notebook' : 'notebooks'}
+								<span class="text-2xl font-semibold tracking-tight group-hover:text-peach">
+									{step.data.title}
+								</span>
+								<span class="mt-1 block max-w-xl leading-relaxed text-ink-soft">{step.data.summary}</span>
 							</span>
-						)}
-						<span data-done-mark={step.id} hidden class="font-bold text-have">
-							Done ✓
-						</span>
-					</p>
-					<h2 class="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
-						<a href={`/courses/${step.id}/`}>{step.data.title}</a>
-					</h2>
-					<p class="mt-2 max-w-prose text-lg">{step.data.summary}</p>
-				</div>
-			</li>
-		))}
-	</ol>
+							<span class="font-mono text-xs tracking-widest uppercase">
+								<span class:list={[step.data.kind === 'project' ? 'text-pink' : 'text-lavender']}>
+									{step.data.kind}
+								</span>
+								{step.data.duration && <span class="block text-ghost">Video {step.data.duration}</span>}
+								{step.notebooks.length > 0 && (
+									<span class="block text-ghost">{notebookCount(step.notebooks.length)}</span>
+								)}
+								<span data-done-flag class="mt-1 block text-ghost">
+									[ ] to do
+								</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</Margin>
+
+		<Margin label="Try it" number="02">
+			<div class="max-w-2xl">
+				<Fig
+					label="Fig. 2"
+					caption="Roll three dice again and again: the totals settle on the exact shape, with an average near 10.5."
+				>
+					<DiceFigure />
+				</Fig>
+			</div>
+		</Margin>
+	</div>
 </Base>
 
 <script>
-	// Progress saved in this browser by the lesson pages' "Mark as done" button.
-	const isDone = (id: string) => localStorage.getItem(`done:${id}`) === '1';
-	let done = 0;
-	for (const mark of document.querySelectorAll<HTMLElement>('[data-done-mark]')) {
-		const id = mark.dataset.doneMark ?? '';
-		if (!isDone(id)) continue;
-		done += 1;
-		mark.hidden = false;
-		document.querySelector(`[data-bar="${id}"]`)?.classList.add('bg-have');
+	import { doneCount } from '../../../lib/keys';
+
+	// The browser record the lesson pages write when a lesson is marked done.
+	const isDone = (id: string): boolean => localStorage.getItem(`done:${id}`) === '1';
+	const rows = [...document.querySelectorAll<HTMLElement>('[data-course-step]')];
+	const ids = rows.map((row) => row.dataset.courseStep ?? '');
+	for (const row of rows.filter((item) => isDone(item.dataset.courseStep ?? ''))) {
+		const flag = row.querySelector('[data-done-flag]');
+		flag?.replaceChildren('[✓] done');
+		flag?.classList.replace('text-ghost', 'text-mint');
+		document
+			.querySelector(`[data-progress-cell="${row.dataset.courseStep ?? ''}"]`)
+			?.classList.add('bg-mint');
 	}
-	const count = document.querySelector('[data-done-count]');
-	if (count) count.textContent = String(done);
+	const label = document.querySelector('[data-progress-label]');
+	label?.replaceChildren(`${String(doneCount(ids, isDone))} of ${String(ids.length)} steps done`);
 </script>
 
 <style>
+	[data-step-link] {
+		grid-template-columns: 3rem 1fr;
+	}
+	[data-step-link] > :last-child {
+		grid-column: 2;
+	}
+	@media (width >= 40rem) {
+		[data-step-link] {
+			grid-template-columns: 3.5rem 1fr 8rem;
+		}
+		[data-step-link] > :last-child {
+			grid-column: auto;
+		}
+	}
 	@media (width >= 64rem) {
-		/* Step numeral beside the step: one row of the instruction booklet. */
-		[data-step] {
-			grid-template-columns: 8rem 1fr;
+		[data-course-head] {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
 		}
 	}
 </style>

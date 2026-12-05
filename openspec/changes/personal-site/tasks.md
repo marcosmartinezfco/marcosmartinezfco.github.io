@@ -35,7 +35,7 @@
 - [x] 4.4 Demo library in `site/src/demos/` with the first demo (probability slider redrawing a chart), keyboard and reduced-motion support
 - [x] 4.5 Writing list and post pages
 - [x] 4.6 Home page with recent lessons and posts
-- [x] 4.7 Light About page (short bio, LinkedIn and GitHub links); check no email or phone in the build
+- [x] 4.7 Home intro with LinkedIn and GitHub links, latest-six index and `/all/`; check no email or phone in the build
 - [x] 4.8 "Try it" notebook section (Open in Colab, download, view on GitHub) and project page layout
 
 ## 5. Launch

@@ -1,61 +1,75 @@
 # Design
 
-The look of the site, agreed on the prototype in PR #9. Tokens live in the `@theme` block of
-`site/src/styles/global.css`; this file explains them. Change both in the same pull request.
+The look of the site. Tokens live in the `@theme` block of `site/src/styles/global.css`; this file
+explains them. Change both in the same pull request.
 
 ## World
 
-A build-instruction booklet in a trading terminal. Lessons are steps: each shows its step number,
-the pieces you already have and the one new piece it adds, then the video, the explanation, things
-to play with and a notebook to practise in.
+A figure plate from a maths notebook, lit on a trading terminal. Pages are near-black under a faint
+peach dot grid; every figure, demo and video sits in a frame with a bracketed label like
+`[ FIG. 1 ]`. Lessons are numbered steps that show what you already have and the one new idea.
 
 ## Colour
 
-Colours are roles, not decoration. Each role has one token.
+Colours are roles, not decoration. Peach is the only accent.
 
 | Token | Value | Role |
 |---|---|---|
-| `ground` | `#1B1A1A` | Page background (Low Carbon Trade near-black), with a faint tangerine stud grid |
-| `page` | `#242121` | Panels: lesson body, cards, boxes |
+| `ground` | `#1B1A1A` | Page background, under a 1px peach dot grid (14%, every 1.5rem) |
+| `page` | `#242121` | Raised surfaces: notes, panels |
 | `ink` / `ink-soft` / `ghost` | `#F3EEE8` / `#CFC4BB` / `#A39790` | Text: main, secondary, muted |
-| `plate` / `line` | `#3D3734` / `#5D524C` | Quiet borders and keylines |
-| `accent` | `#FF9F5C` | Tangerine: what is new in a step, main actions, focus ring |
-| `on-accent` | `#1B1A1A` | Text on tangerine |
-| `have` | `#5CCC7D` | Emerald: pieces you already have, done lessons |
-| `link` | `#FFB27F` | Links inside lesson text |
-| `highlight` / `mark-text` | `#FF9F5C` / `#1B1A1A` | Marked key numbers and text selection |
-| `screen` / `screen-text` | `#000000` / `#ECE9E2` | Video frame, matching the black Manim videos |
-| `right` / `wrong` | `#2F7A3E` / `#B4373B` | Only for meaning: correct/incorrect, gain/loss |
+| `plate` / `line` | `#3D3734` / `#5D524C` | Quiet hairlines and keylines |
+| `peach` | `#FFB98A` | The accent: headings, what is new, main actions, focus, marked numbers, selection |
+| `mint` | `#8FD9BE` | What you already have, done steps, counts |
+| `pink` / `lavender` | `#FFB3B6` / `#E9A8DA` | Low Carbon Trade extras, used sparingly in figures |
+| `screen` | `#000000` | Video frame, matching the black Manim videos |
+| `correct` / `incorrect` | `#2F7A3E` / `#B4373B` | Reserved for meaning only: right/wrong, gain/loss |
 
-Extra accents, if ever needed, come from the Low Carbon Trade palette only: pink `#FF878C`,
-purple `#E472C2`.
+Text on peach uses `ground`.
 
 ## Type
 
-- Headings and interface: **Archivo** (variable), heavy weights (800–900), tight tracking.
-- Long text: **Source Serif 4** (variable), `text-lg`, relaxed leading, at most 65 characters a line.
-- Maths: KaTeX, rendered at build time.
-- Step numbers use the `text-step` size (9rem, line height 0.8).
+- Headings: **Geist** at heavy weight for the lead words, **Geist Pixel** for the last word. Big,
+  tight, left-aligned; the pixel word wraps to its own line.
+- Labels, captions, numbers, navigation: **JetBrains Mono**, small, uppercase, wide tracking.
+- Long text: **Source Serif 4**, relaxed leading, at most 65 characters a line.
+- Maths: KaTeX, rendered at build time; display equations scroll inside their own box.
 
-## Space and layout
+## Layout
 
-- One stud (`spacing-stud`, 1.5rem) is the unit; gaps and padding are multiples of it.
-- Content width at most `max-w-6xl`. Lesson text sits in a 65ch column with notes (`<aside>`) in
-  the right margin on wide screens; demos and plots (`data-wide`) span the full width.
-- Boxes have square corners and a 3px `line` border. No shadows, no rounded cards, no gradients.
+- Content width at most `max-w-6xl`, generous vertical space between sections.
+- Sections open with a mono label above a short hairline (`Margin`); on wide screens the label sits
+  in a left column and the content to its right.
+- Lesson text (`Prose`): label column, 65ch reading column, notes (`<aside>`) in the right margin;
+  demos and plots (`data-wide`) span both text columns. On phones everything stacks.
+- Square corners, 1px keylines. No shadows, rounded cards or gradients.
+
+## Pages
+
+- Header: `MMF` home link, then `[C] COURSES` and `[W] WRITING` (the letters are keyboard shortcuts).
+- Footer: one line, `© 2026 MMF` and `LinkedIn ↗ GitHub ↗`.
+- Home: the full name (Marcos in Geist, Martínez Francisco in Pixel) over a rippling dot field and
+  stacked bars (home only), the intro, the drift band figure, and the index of the latest six items
+  with `All →` to `/all/`.
+- Course: pixel-word title, synopsis and progress, `[ FIG. 1 ]` dice bell curve in the header, the
+  steps list, then `[ FIG. 2 ]` rolling dice.
+- Lesson: `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video,
+  the text with demos, Try it (Colab, download, GitHub), then previous, mark as done, next.
 
 ## Signature element
 
-The step header: a giant step number, the title, and a "Pieces for this step" box listing known
-pieces in muted emerald and the new piece in tangerine.
+The bracket-labelled figure frame, paired with the Geist + Geist Pixel heading.
 
 ## Demos and plots
 
-Demos are small Astro components in `site/src/demos/`, framed in a bordered panel, controlled with
-native inputs (keyboard ready), with a text description and a sensible state before their script
-runs. Plots are drawn at build time as SVG where possible, so they cost no JavaScript.
+Demos are small Astro components in `site/src/demos/`, framed with a `[ DEMO ]` or `[ PLOT ]`
+caption bar, controlled with native inputs, with a text description and a sensible state before
+their script runs. Plots are drawn as SVG and scale to their box.
 
 ## Motion
 
-Almost none: hover underlines and colour changes only. Respect `prefers-reduced-motion`; demos never
-animate on their own.
+- First load: heading letters slide up from a clip line, pixel words settle from scrambled glyphs,
+  and blocks below fade up in a short stagger.
+- Scroll: sections reveal once as they enter. Without JavaScript nothing is hidden.
+- Hover: colour changes only. `prefers-reduced-motion` turns all of it off; demos never animate on
+  their own.

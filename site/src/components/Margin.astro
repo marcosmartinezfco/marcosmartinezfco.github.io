@@ -1,0 +1,33 @@
+---
+/** A text section in man-page style: a peach mono label in the left margin, the content beside it. */
+interface Props {
+	label: string;
+	number?: string;
+}
+
+const { label, number } = Astro.props;
+const headingId = `section-${label.toLowerCase().split(' ').join('-')}`;
+---
+
+<section
+	data-margin
+	data-reveal
+	class="grid gap-x-10 gap-y-4 border-t border-plate pt-6"
+	aria-labelledby={headingId}
+>
+	<h2 id={headingId} class="flex gap-3 font-mono text-xs tracking-widest text-peach uppercase">
+		{number && <span class="text-ghost">{number}</span>}
+		<span data-scramble>{label}</span>
+	</h2>
+	<div class="min-w-0">
+		<slot />
+	</div>
+</section>
+
+<style>
+	@media (width >= 48rem) {
+		[data-margin] {
+			grid-template-columns: 11rem minmax(0, 1fr);
+		}
+	}
+</style>

@@ -1,23 +1,21 @@
 ## ADDED Requirements
 
 ### Requirement: Home page with real content
-The home page SHALL say in a few lines who I am and what the site is, and show real content: the
-latest published lessons and posts. It SHALL NOT use generic filler (stock slogans, placeholder
-feature cards, decorative gradients).
+The home page SHALL show my name, a short introduction (a London-based systematic trader who writes
+about markets, maths and code and builds courses), links to LinkedIn and GitHub, the drift band
+figure, and an index of the latest six items across posts, courses and lessons, newest first, with
+a link to `/all/`. `/all/` SHALL list every published item in the same index. It SHALL NOT use
+generic filler (stock slogans, placeholder feature cards, decorative gradients), and there is no
+separate About page.
 
 #### Scenario: First visit
 - **WHEN** a visitor opens `/`
-- **THEN** they see a short introduction and links to recent lessons and posts, each opening real
-  content
+- **THEN** they see my name, the introduction, LinkedIn and GitHub links and the six latest items,
+  each opening real content
 
-### Requirement: Light About page
-`/about/` SHALL be short: a few paragraphs on who I am, why I am building this site and what I am
-learning now, with links to LinkedIn and GitHub. It SHALL NOT hold a CV, an employment history or
-placeholder sections; LinkedIn is where the career details live.
-
-#### Scenario: Visitor wants my career details
-- **WHEN** a visitor on `/about/` wants my experience
-- **THEN** a LinkedIn link takes them there in one click
+#### Scenario: More than six items
+- **WHEN** more than six items are published
+- **THEN** the home index shows the latest six and `/all/` shows every one
 
 ### Requirement: No personal contact data exposed to scrapers
 The site SHALL NOT publish a phone number or a plain-text email address.
@@ -27,9 +25,10 @@ The site SHALL NOT publish a phone number or a plain-text email address.
 - **THEN** none is found
 
 ### Requirement: Shared navigation
-Every page SHALL share one header with the site name linking Home, then About, Courses and Writing
-in that order, and one footer with the LinkedIn and GitHub links.
+Every page SHALL share one header with the initials MMF linking Home, then Courses and Writing in
+that order, each with a one-key shortcut (C and W), and one footer line with the copyright and the
+LinkedIn and GitHub links.
 
 #### Scenario: Any page
 - **WHEN** a visitor is on any page
-- **THEN** they can reach About, Courses and Writing in one click
+- **THEN** they can reach Home, Courses and Writing in one click or one key press

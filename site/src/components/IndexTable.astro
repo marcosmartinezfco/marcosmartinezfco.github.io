@@ -1,0 +1,46 @@
+---
+/** Content as an index: date · title · kind · [↗], one hairline row each. */
+interface Row {
+	date: string;
+	title: string;
+	kind: string;
+	href: string;
+}
+interface Props {
+	rows: Row[];
+}
+const { rows } = Astro.props;
+const tint: Record<string, string> = { Writing: 'text-lavender', Course: 'text-mint', Project: 'text-pink' };
+---
+
+<ul class="mt-2">
+	{rows.map((row) => (
+		<li>
+			<a
+				href={row.href}
+				data-row
+				class="group grid items-baseline gap-x-6 gap-y-1 border-b border-plate py-4 no-underline hover:border-peach"
+			>
+				<span class="font-mono text-xs text-ghost">{row.date}</span>
+				<span class="text-xl font-medium tracking-tight group-hover:text-peach">{row.title}</span>
+				<span class:list={['font-mono text-xs tracking-widest uppercase', tint[row.kind] ?? 'text-peach']}>
+					{row.kind}
+				</span>
+				<span class="hidden font-mono text-xs text-peach sm:inline" aria-hidden="true">
+					[↗]
+				</span>
+			</a>
+		</li>
+	))}
+</ul>
+
+<style>
+	[data-row] {
+		grid-template-columns: 6.5rem 1fr;
+	}
+	@media (width >= 40rem) {
+		[data-row] {
+			grid-template-columns: 7rem 1fr 7rem auto;
+		}
+	}
+</style>

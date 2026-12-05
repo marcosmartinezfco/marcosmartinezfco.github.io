@@ -6,7 +6,7 @@ imports it.
 ## What this is
 
 A public personal site and learning platform: courses with short voiced Manim videos, written
-lessons with demos and notebooks, writing (the blog) and a light About page. Static Astro site on
+lessons with demos and notebooks, writing (the blog) and a home page with an index of everything. Static Astro site on
 GitHub Pages. Everything is in English.
 
 ## Where things live
@@ -43,7 +43,7 @@ rule; a disable comment needs a reason.
 
 ## Design work (anything visible)
 
-- Follow `DESIGN.md` (colour roles, type, layout, the step header); use the `frontend-design`
+- Follow `DESIGN.md` (colour roles, type, layout, figures, motion); use the `frontend-design`
   skill for new design decisions and record them there.
 - Use only the design tokens: no Tailwind default colours, no arbitrary values like `text-[#abc]`.
 - Screenshot the pages you changed at 375, 768 and 1440 px (Playwright), check them against

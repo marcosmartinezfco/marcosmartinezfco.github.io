@@ -2,7 +2,7 @@
 
 The current site is a 2022 resume template that is no longer maintained. It should become a personal
 learning space: courses I make for myself with short voiced videos, starting with preparation for
-quant interviews, plus a light About page and a blog called Writing. The site comes first, because the lesson
+quant interviews, plus a blog called Writing. The site comes first, because the lesson
 pipeline and the voice step (separate changes) need somewhere to publish to.
 
 ## What Changes
@@ -10,7 +10,7 @@ pipeline and the voice step (separate changes) need somewhere to publish to.
 - **BREAKING:** remove the old resume template (HTML, CSS, JS, fonts, images). It stays in git history.
 - New static site built with Astro, served at `marcosmartinezfco.github.io` (a custom domain can come
   later) and deployed to GitHub Pages by GitHub Actions on every push to `main`. Everything is in English.
-- Home page that introduces me and points to About, courses and writing.
+- Home page that introduces me, links LinkedIn and GitHub, and indexes the latest posts, courses and lessons (all of them at `/all/`).
 - Course pages: a course lists its lessons in study order. A lesson page embeds its YouTube video
   and goes further than the video: why the idea works, explained with easy examples, maths, and
   interactive demonstrations the reader can play with.
@@ -23,10 +23,9 @@ pipeline and the voice step (separate changes) need somewhere to publish to.
   (bigger notebooks that put several lessons together). Every notebook opens in one click (Google
   Colab), can be downloaded or run locally, and is run end to end in CI so it never breaks.
 - Writing: blog posts in Markdown.
-- A light About page that links to LinkedIn.
-- A modern, light editorial visual identity (calm type, generous space, restrained colour, our own
-  palette and signature element) with lesson videos shown in a dark frame so the Manim style looks
-  intentional. Prototyped and approved before it is locked in `DESIGN.md` and design tokens (the
+- A dark, quiet visual identity (heavy Geist with Geist Pixel headings, serif reading text, one
+  peach accent on a near-black dot grid, bracket-labelled figure frames) with lesson videos shown in
+  a black frame so the Manim style looks intentional. Prototyped and approved before it is locked in `DESIGN.md` and design tokens (the
   fixed list of colours, sizes and spacing agents may use), built with Tailwind CSS.
 - Repo setup for agents: `AGENTS.md`/`CLAUDE.md` telling every agent to use the design skills
   (Anthropic's `frontend-design`, Playwright screenshots, Impeccable's checker after a trial on one
@@ -46,7 +45,7 @@ pipeline and the voice step (separate changes) need somewhere to publish to.
 - `course-pages`: course, lesson and project pages, video embed, explanations, maths, interactive
   demos, notebooks to open or download, navigation between lessons.
 - `writing`: the blog section.
-- `about-page`: home and About.
+- `about-page`: home, the full index and shared navigation.
 
 ### Modified Capabilities
 

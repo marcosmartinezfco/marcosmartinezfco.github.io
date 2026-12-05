@@ -1,17 +1,15 @@
 ---
-import { dirname, resolve } from 'node:path';
-
-import { getEntry, render } from 'astro:content';
-
 import DoneButton from '../../../components/DoneButton.astro';
-import StepHeader from '../../../components/StepHeader.astro';
+import Headline from '../../../components/Headline.astro';
+import Prose from '../../../components/Prose.astro';
+import Tag from '../../../components/Tag.astro';
 import TryIt from '../../../components/TryIt.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import { demos } from '../../../demos/demos';
 import Base from '../../../layouts/Base.astro';
 import { getCatalog } from '../../../lib/catalog';
-import { neighbours, resolveRequire } from '../../../lib/course';
-import { notebookLinks } from '../../../lib/notebooks';
+import { loadLesson } from '../../../lib/lesson';
+import { splitTitle, two } from '../../../lib/site';
 
 export async function getStaticPaths() {
 	const { lessons } = await getCatalog();
@@ -22,116 +20,110 @@ export async function getStaticPaths() {
 }
 
 const { course: courseId = '', lesson: slug = '' } = Astro.params;
-const lessonId = `${courseId}/${slug}`;
-const { courses, lessons } = await getCatalog();
-const byId = new Map(lessons.map((entry) => [entry.id, entry]));
-const lesson = byId.get(lessonId);
-const course = courses.find((entry) => entry.id === courseId);
-const page = await getEntry('lessonPages', lessonId);
-if (!lesson || !course || !page) throw new Error(`Missing lesson ${lessonId}`);
-
-const { Content } = await render(page);
-const link = (id: string) => {
-	const entry = byId.get(id);
-	return entry ? { title: entry.data.title, href: `/courses/${id}/` } : undefined;
-};
-const have = lesson.data.requires.flatMap((required) => link(resolveRequire(course.id, required)) ?? []);
-const { step, previous, next } = neighbours(course.lessons, lessonId);
-const folder = dirname(resolve(lesson.filePath ?? ''));
-const notebooks = lesson.notebooks.map((file) => notebookLinks(folder, lessonId, file));
-const previousLink = previous ? link(previous) : undefined;
-const nextLink = next ? link(next) : undefined;
+const view = await loadLesson(`${courseId}/${slug}`);
+const { lesson, course, Content, step, steps, builtOn, previous, next, notebooks } = view;
+const { lead, pixel } = splitTitle(lesson.data.title);
+const project = lesson.data.kind === 'project';
 ---
 
 <Base title={lesson.data.title} description={lesson.data.summary} section="courses">
-	<StepHeader
-		step={step}
-		steps={course.lessons.length}
-		course={{ title: course.data.title, href: `/courses/${course.id}/` }}
-		title={lesson.data.title}
-		summary={lesson.data.summary}
-		project={lesson.data.kind === 'project'}
-		have={have}
-	/>
+	<section class="pt-20 pb-10 sm:pt-28" aria-labelledby="title">
+		<Headline
+			id="title"
+			label={`${project ? 'Project' : 'Step'} ${two(step)} of ${two(steps)}`}
+			tag={course.data.title}
+			lead={lead}
+			pixel={pixel}
+		/>
+	</section>
 
-	<VideoEmbed youtube={lesson.data.youtube} title={lesson.data.title} />
+	<div data-lesson-head data-enter style="--enter: 8" class="grid gap-8 border-t border-peach pt-8">
+		<div>
+			<p class="max-w-2xl font-serif text-xl leading-relaxed">{lesson.data.summary}</p>
+			<p class="mt-4 font-mono text-xs tracking-widest uppercase">
+				<a href={`/courses/${course.id}/`} class="text-peach">
+					← {course.data.title}
+				</a>
+			</p>
+		</div>
+		<div class="grid content-start gap-3">
+			{builtOn.length > 0 && (
+				<nav aria-labelledby="before">
+					<h2 id="before" class="font-mono text-xs tracking-widest text-ghost uppercase">
+						Before this
+					</h2>
+					<ul class="mt-2 grid gap-2">
+						{builtOn.map((piece) => (
+							<li class="flex items-center gap-3">
+								<Tag kind="have" />
+								<a href={piece.href} class="text-ink-soft">
+									{piece.title}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)}
+			<p class="flex items-center gap-3">
+				<Tag kind="new" />
+				<span class="font-semibold text-peach">{lesson.data.title}</span>
+			</p>
+		</div>
+	</div>
 
-	<article
-		data-lesson
-		class="mt-stud grid gap-x-12 border-3 border-line bg-page px-stud py-8 sm:px-12 sm:py-12"
-	>
-		{have.length > 0 && (
-			<nav aria-labelledby="before" class="col-start-1 font-sans">
-				<h2 id="before">Before this</h2>
-				<ul>
-					{have.map((piece) => (
-						<li>
-							<a href={piece.href}>{piece.title}</a>
-						</li>
-					))}
-				</ul>
-			</nav>
-		)}
-		<Content components={demos} />
-	</article>
+	<div data-enter style="--enter: 10" class="mt-14">
+		<VideoEmbed youtube={lesson.data.youtube} title={lesson.data.title} />
+	</div>
+
+	<div class="mt-16">
+		<Prose>
+			<Content components={demos} />
+		</Prose>
+	</div>
 
 	<TryIt notebooks={notebooks} />
 
-	<nav class="mt-stud flex flex-wrap items-center justify-between gap-stud font-sans" aria-label="Lessons">
-		{previousLink ? <a href={previousLink.href}>← {previousLink.title}</a> : <span />}
-		<DoneButton lessonId={lessonId} />
-		{nextLink ? (
-			<a
-				href={nextLink.href}
-				class="border-3 border-line bg-have px-4 py-2 font-bold text-mark-text no-underline hover:bg-page hover:text-ink"
-			>
-				Step {step + 1}: {nextLink.title}
-			</a>
-		) : (
-			<a href={`/courses/${course.id}/`}>Back to {course.data.title}</a>
-		)}
+	<nav
+		data-reveal
+		data-lesson-nav
+		class="mt-20 grid gap-4 border-t border-peach pt-6 font-mono text-xs tracking-widest uppercase"
+		aria-label="Lessons"
+	>
+		<p>
+			{previous && (
+				<a href={previous.href} class="text-peach no-underline hover:underline">
+					← {previous.title}
+				</a>
+			)}
+		</p>
+		<p>
+			<DoneButton lessonId={lesson.id} />
+		</p>
+		<p class="sm:text-end">
+			{next ? (
+				<a
+					href={next.href}
+					class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
+				>
+					Next: {next.title} →
+				</a>
+			) : (
+				<a href={`/courses/${course.id}/`} class="text-peach">
+					Back to {course.data.title}
+				</a>
+			)}
+		</p>
 	</nav>
 </Base>
 
 <style>
-	@reference '../../../styles/global.css';
-
-	/* Reading column of at most 65 characters, notes in the margin on wide screens. */
-	@media (width >= 64rem) {
-		[data-lesson] {
-			grid-template-columns: minmax(0, 65ch) 1fr;
+	@media (width >= 48rem) {
+		[data-lesson-head] {
+			grid-template-columns: 1fr 18rem;
 		}
-	}
-	[data-lesson] :global(h2) {
-		@apply col-start-1 mt-12 font-sans text-3xl font-black tracking-tight first:mt-0;
-	}
-	[data-lesson] :global(h3) {
-		@apply col-start-1 mt-8 font-sans text-xl font-bold;
-	}
-	[data-lesson] :global(p),
-	[data-lesson] :global(ul),
-	[data-lesson] :global(ol) {
-		@apply col-start-1 mt-5 text-lg leading-relaxed;
-	}
-	[data-lesson] :global(ul) {
-		@apply list-disc pl-6;
-	}
-	[data-lesson] :global(ol) {
-		@apply list-decimal pl-6;
-	}
-	[data-lesson] :global(li + li) {
-		@apply mt-2;
-	}
-	[data-lesson] :global(a) {
-		@apply text-link decoration-1 underline-offset-2;
-	}
-	[data-lesson] :global(.katex-display) {
-		@apply col-start-1 my-8 overflow-x-auto overflow-y-hidden py-1 text-base sm:text-lg;
-	}
-	[data-lesson] :global(aside) {
-		@apply border-plate text-ink-soft col-start-1 mt-5 border-2 p-4 font-sans lg:col-start-2 lg:row-span-2 lg:mt-14 lg:self-start;
-	}
-	[data-lesson] :global([data-wide]) {
-		@apply col-span-full;
+		[data-lesson-nav] {
+			grid-template-columns: 1fr auto 1fr;
+			align-items: center;
+		}
 	}
 </style>

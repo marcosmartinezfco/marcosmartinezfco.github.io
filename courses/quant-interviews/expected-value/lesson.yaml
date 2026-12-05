@@ -1,6 +1,6 @@
 title: Expected value
 summary: The number a game pays on average, and why interviewers ask for it before anything else.
 kind: lesson
-status: draft
+status: published
 requires:
   - probability

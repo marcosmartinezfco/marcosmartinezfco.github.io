@@ -1,7 +1,7 @@
 title: Price a dice game
 summary: Put a fair price on a game an interviewer describes, then check it by simulation.
 kind: project
-status: draft
+status: published
 requires:
   - expected-value
   - variance

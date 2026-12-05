@@ -1,102 +1,89 @@
 ---
+import Bars from '../components/Bars.astro';
+import DotField from '../components/DotField.astro';
+import DriftFigure from '../components/DriftFigure.astro';
+import Headline from '../components/Headline.astro';
+import IndexTable from '../components/IndexTable.astro';
+import Label from '../components/Label.astro';
 import Base from '../layouts/Base.astro';
-import { getCatalog } from '../lib/catalog';
-import { longDate } from '../lib/dates';
-import { CURRENT_COURSE, GITHUB_URL, LINKEDIN_URL } from '../lib/site';
+import { loadIndex } from '../lib/index-data';
+import { GITHUB_URL, LINKEDIN_URL } from '../lib/site';
 
-const { courses, lessons, writing } = await getCatalog();
-const course = courses.find((entry) => entry.id === CURRENT_COURSE);
-const steps = (course?.lessons ?? []).flatMap((id) => lessons.filter((lesson) => lesson.id === id));
-const posts = writing.slice(0, 3);
+const rows = await loadIndex();
+const latest = rows.slice(0, 6);
 ---
 
 <Base
-	title="Marcos Martínez"
-	description="Marcos Martínez learns the maths of quant trading in public: visual courses, demos and notebooks."
+	title="Marcos Martínez Francisco"
+	description="Marcos Martínez Francisco, a London-based systematic trader. Writing about markets, maths and code, and courses on the ideas behind them."
 	section="home"
 >
-	<section class="mt-16 grid items-end gap-stud lg:grid-cols-2" aria-labelledby="intro">
-		<h1 id="intro" class="font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
-			Learning the maths of quant trading, in public.
-		</h1>
-		<div>
-			<p class="max-w-md text-xl leading-relaxed">
-				I’m Marcos, a computer-science engineer. My maths and statistics got rusty, so I’m rebuilding them
-				from zero for quant trader interviews, one visual lesson at a time, and putting every step here.
-			</p>
-			<p class="mt-stud flex flex-wrap gap-stud font-sans font-bold">
-				<a
-					href={LINKEDIN_URL}
-					class="border-3 border-line bg-have px-4 py-2 text-mark-text no-underline hover:bg-page hover:text-ink"
-				>
-					LinkedIn
-				</a>
-				<a href={GITHUB_URL} class="px-1 py-2">
-					GitHub
-				</a>
-			</p>
+	<section data-hero class="relative -mx-5 mt-4 px-5 pt-24 pb-6 sm:pt-36" aria-labelledby="name">
+		<DotField />
+		<div class="relative">
+			<Headline id="name" label="Hello" tag="2026" lead="Marcos" pixel="Martínez Francisco" scramble />
 		</div>
 	</section>
+	<div style="--bars-start: 750ms">
+		<Bars />
+	</div>
 
-	{course && (
-		<section class="mt-20 border-3 border-line bg-page p-stud sm:p-12" aria-labelledby="current-course">
-			<div class="flex flex-wrap items-baseline justify-between gap-4">
-				<h2 id="current-course" class="font-sans text-3xl font-black tracking-tight">
-					Current course
-				</h2>
-				<a href={`/courses/${course.id}/`} class="font-sans">
-					{course.data.title}
-				</a>
-			</div>
-			<p class="mt-3 max-w-xl text-lg leading-relaxed text-ink-soft">{course.data.summary}</p>
-			<ol data-steps class="mt-8 grid gap-stud">
-				{steps.map((step, index) => (
-					<li class="border-3 border-line p-stud font-sans">
-						<span class="block text-6xl leading-none font-black tracking-tighter text-accent-text">
-							{index + 1}
-						</span>
-						<a href={`/courses/${step.id}/`} class="mt-3 block text-lg font-bold">
-							{step.data.title}
-						</a>
-						<span class="mt-1 block text-sm text-ink-soft">
-							{step.data.kind === 'project' ? 'Project' : 'Lesson'}
-						</span>
-					</li>
-				))}
-			</ol>
-		</section>
-	)}
-
-	<section class="mt-20 border-3 border-line bg-page p-stud sm:p-12" aria-labelledby="latest-posts">
-		<div class="flex flex-wrap items-baseline justify-between gap-4">
-			<h2 id="latest-posts" class="font-sans text-3xl font-black tracking-tight">
-				Latest writing
-			</h2>
-			<a href="/writing/" class="font-sans">
-				All posts
+	<section data-enter style="--enter: 18" class="mt-14 max-w-2xl" aria-label="Introduction">
+		<p class="font-serif text-xl leading-relaxed">
+			Hey, I'm Marcos — a London-based systematic trader. I write about markets, maths and code, and build
+			courses on the ideas behind them.
+		</p>
+		<p class="mt-6 flex flex-wrap gap-3 font-mono text-xs tracking-widest uppercase">
+			<a
+				href={LINKEDIN_URL}
+				class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
+			>
+				LinkedIn ↗
 			</a>
-		</div>
-		{posts.length === 0 ? (
-			<p class="mt-6 text-lg text-ink-soft">No posts yet.</p>
-		) : (
-			<ul class="mt-6 grid gap-4 text-lg">
-				{posts.map((post) => (
-					<li>
-						<a href={`/writing/${post.id}/`} class="text-link">
-							{post.data.title}
-						</a>
-						<span class="ml-2 font-sans text-sm text-ink-soft">{longDate(post.data.date)}</span>
-					</li>
-				))}
-			</ul>
-		)}
+			<a href={GITHUB_URL} class="border border-peach px-4 py-2.5 text-peach no-underline hover:bg-page">
+				GitHub ↗
+			</a>
+		</p>
+	</section>
+
+	<div data-enter style="--enter: 20">
+		<DriftFigure />
+	</div>
+
+	<section data-reveal class="mt-16" aria-labelledby="index-title">
+		<Label tag={`${String(latest.length)} of ${String(rows.length)}`}>Index</Label>
+		<h2 id="index-title" class="sr-only">
+			Writing, courses and lessons
+		</h2>
+		<IndexTable rows={latest} />
+		<p class="mt-4 text-end font-mono text-xs tracking-widest uppercase">
+			<a href="/all/" class="text-peach">
+				All →
+			</a>
+		</p>
 	</section>
 </Base>
 
 <style>
-	@media (width >= 40rem) {
-		[data-steps] {
-			grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	/* The dot grid washes in as a ripple from the name outward. */
+	@property --ripple {
+		syntax: '<percentage>';
+		inherits: false;
+		initial-value: 150%;
+	}
+	@keyframes ripple-out {
+		from {
+			--ripple: 0%;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-hero] :global([data-dot-field]) {
+			mask-image: radial-gradient(
+				circle at 25% 60%,
+				var(--color-ground) var(--ripple),
+				transparent calc(var(--ripple) + 12%)
+			);
+			animation: ripple-out 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 450ms both;
 		}
 	}
 </style>

@@ -1,0 +1,59 @@
+---
+/** Hero background: a dot grid whose dots swell, brighten and step aside around the pointer. */
+---
+
+<canvas data-dot-field class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
+
+<script>
+	import { dotResponse } from '../lib/dots';
+
+	const SPACING = 24;
+	const REACH = 140;
+
+	for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-dot-field]')) {
+		const context = canvas.getContext('2d');
+		const host = canvas.parentElement;
+		if (!context || !host) continue;
+		const peach = getComputedStyle(document.documentElement).getPropertyValue('--color-peach').trim();
+		const pointer = { x: -9999, y: -9999 };
+
+		const draw = () => {
+			const ratio = window.devicePixelRatio || 1;
+			const { width, height } = canvas.getBoundingClientRect();
+			canvas.width = width * ratio;
+			canvas.height = height * ratio;
+			context.setTransform(ratio, 0, 0, ratio, 0, 0);
+			context.fillStyle = peach;
+			for (let y = SPACING / 2; y < height; y += SPACING) {
+				for (let x = SPACING / 2; x < width; x += SPACING) {
+					const response = dotResponse(x - pointer.x, y - pointer.y, REACH);
+					context.globalAlpha = 0.18 + response.strength * 0.82;
+					context.beginPath();
+					context.arc(x + response.dx, y + response.dy, 1 + response.strength * 3, 0, Math.PI * 2);
+					context.fill();
+				}
+			}
+		};
+
+		draw();
+		window.addEventListener('resize', draw);
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+
+		let queued = false;
+		host.addEventListener('pointermove', (event) => {
+			const box = canvas.getBoundingClientRect();
+			pointer.x = event.clientX - box.left;
+			pointer.y = event.clientY - box.top;
+			if (queued) return;
+			queued = true;
+			requestAnimationFrame(() => {
+				queued = false;
+				draw();
+			});
+		});
+		host.addEventListener('pointerleave', () => {
+			pointer.x = -9999;
+			requestAnimationFrame(draw);
+		});
+	}
+</script>

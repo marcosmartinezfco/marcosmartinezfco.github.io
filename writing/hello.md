@@ -1,16 +1,16 @@
 ---
 title: Why I am building this site
 date: 2026-12-05
-summary: I studied computer science, not maths. This is where I fix that, in public.
-status: draft
+summary: A place for what I write about markets, maths and code, and the courses I build on them.
+status: published
 ---
 
-I studied computer science. I can build things, but my maths and statistics are rusty, and quant
-trader interviews test exactly those. I do not have a fancy master's degree, so I need to be sharp.
+I'm Marcos, a systematic trader based in London.
 
-This site is how I get there. Each course goes from zero to the level an interview expects, as
-directly as I can make it. Every lesson has a short visual video, a written explanation of why the
-idea works, small demos to play with, and a notebook to practise in. Projects come early, because
-using an idea is how it sticks.
+This site is where I put things I want to keep and share: writing about markets, maths and code,
+and courses on the ideas behind them. Each lesson has a short visual video, a written explanation
+of why the idea works, small demos to play with, and a notebook to try it yourself. Projects come
+early, because using an idea is how it sticks.
 
-I will also write here about what I learn along the way, and anything else I find interesting.
+The first course covers the probability and statistics that sit under trading: expected value,
+variance, and pricing simple games.

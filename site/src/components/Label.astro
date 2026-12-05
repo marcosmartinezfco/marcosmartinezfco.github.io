@@ -1,0 +1,17 @@
+---
+/** A tiny uppercase mono label like `/ NOW`, with an optional bracketed tag on the right. */
+interface Props {
+	tag?: string;
+}
+const { tag } = Astro.props;
+---
+
+<p class="flex items-baseline justify-between gap-4 border-b border-peach pb-2 font-mono text-xs tracking-widest text-peach uppercase">
+	<span>
+		/{' '}
+		<span data-scramble>
+			<slot />
+		</span>
+	</span>
+	{tag && <span>[ {tag} ]</span>}
+</p>
