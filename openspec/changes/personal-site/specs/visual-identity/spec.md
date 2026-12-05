@@ -1,16 +1,23 @@
 ## ADDED Requirements
 
-### Requirement: Light editorial look with dark video frames
-The site SHALL have a modern, light, editorial look: a warm light background, a confident heading
-typeface paired with a highly readable text face, generous spacing and restrained colour. It SHALL
-use its own palette and signature element, never another brand's colours, fonts or illustrations.
-Lesson videos SHALL sit in a dark frame, and the accent palette SHALL echo the videos' highlights
-(yellow, with green and red only for meaning such as right/wrong or gain/loss).
+### Requirement: Dark terminal look built like an instruction booklet
+The site SHALL have a dark, bold look: near-black pages (#1B1A1A) on a faint stud grid, warm light
+text, square keylines, a heavy sans-serif for headings and a readable serif for long text. Colour
+SHALL carry meaning: tangerine (#FF9F5C) marks what is new in a step and the main actions, emerald
+marks what the reader already has, and the owner's Low Carbon Trade palette (pink, purple) is the
+only source of extra accents. Lessons SHALL read like build instructions: a large step number, the
+pieces the step uses (had and new), then video, explanation, demos and practice. Lesson videos sit
+in a black frame that blends with the page.
 
 #### Scenario: Video on a lesson page
 - **WHEN** a lesson video plays inside its page
-- **THEN** it sits in a dark frame and the page's accents echo the video's colours, so the video
-  looks intentional rather than pasted in
+- **THEN** its black frame sits on the near-black page and the page's accents echo the video's
+  colours, so the video looks part of the page rather than pasted in
+
+#### Scenario: Step header
+- **WHEN** a visitor opens a lesson
+- **THEN** the header shows the step number, the course, and each piece the step uses, with new
+  pieces in tangerine and known pieces in muted emerald
 
 #### Scenario: Known AI-default look
 - **WHEN** the design plan matches a look listed as an AI default in the `frontend-design` skill

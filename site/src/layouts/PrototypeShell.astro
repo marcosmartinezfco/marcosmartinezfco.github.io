@@ -17,7 +17,7 @@ const links = [
 	{ id: 'blog', label: 'Blog', href: `${base}/blog/` },
 	{ id: 'about', label: 'About', href: `${base}/about/` },
 ];
-const themes = ['sky', 'lct', 'lct-sunset', 'lct-terminal', 'bloomberg', 'emerald-night'];
+const themes = ['lct-terminal', 'sky', 'lct', 'lct-sunset', 'bloomberg', 'emerald-night'];
 ---
 
 <html lang="en">
@@ -29,7 +29,7 @@ const themes = ['sky', 'lct', 'lct-sunset', 'lct-terminal', 'bloomberg', 'emeral
 		<script is:inline>
 			const picked = new URLSearchParams(location.search).get('theme');
 			if (picked && window.self === window.top) localStorage.setItem('theme', picked);
-			document.documentElement.dataset.theme = picked ?? localStorage.getItem('theme') ?? 'sky';
+			document.documentElement.dataset.theme = picked ?? localStorage.getItem('theme') ?? 'lct-terminal';
 		</script>
 	</head>
 	<body class="flex min-h-screen flex-col">

@@ -1,4 +1,21 @@
 /* Prototype only: candidate themes for the design review, switched with ?theme=<name>. */
+[data-theme='sky'] {
+	--color-ground: #9fd3ef;
+	--color-page: #ffffff;
+	--color-ink: #111111;
+	--color-ink-soft: #3d4a55;
+	--color-ghost: #45525d;
+	--color-plate: #d9d9d9;
+	--color-line: #111111;
+	--color-accent: #d0021b;
+	--color-accent-text: #d0021b;
+	--color-on-accent: #ffffff;
+	--color-have: #ffd500;
+	--color-link: #0b5cad;
+	--color-highlight: #ffd500;
+	--color-mark-text: #111111;
+	--color-dot: rgb(17 17 17 / 0.1);
+}
 [data-theme='lct'] {
 	--color-ground: #fff3ea;
 	--color-page: #ffffff;

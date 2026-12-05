@@ -14,7 +14,7 @@
 ## 2. Design (after 1.4; owner approval needed)
 
 - [ ] 2.1 Copy `frontend-design` into `.claude/skills/`; configure Playwright MCP in `.mcp.json`
-- [ ] 2.2 Design plan following the skill: light editorial palette with accents echoing the video colours, dark video frame, type pairing, scale, layout, signature element; checked against AI-default looks
+- [ ] 2.2 Design plan following the skill: dark terminal palette from Low Carbon Trade (near-black, tangerine new, emerald have), instruction-booklet step header, black video frame, type pairing, scale, layout, signature element; checked against AI-default looks
 - [ ] 2.3 One-page prototype (a lesson page with video placeholder, maths and one demo) with screenshots at 375, 768 and 1440 px
 - [ ] 2.4 Owner review; iterate until approved
 - [ ] 2.5 Write `DESIGN.md` and the `@theme` tokens in `site/src/styles/global.css` with Tailwind's default palette switched off; class lint forbidding unknown classes, arbitrary values and literal colours

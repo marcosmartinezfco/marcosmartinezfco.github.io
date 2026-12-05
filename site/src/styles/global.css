@@ -1,25 +1,26 @@
 @import 'tailwindcss';
 
 /* Design tokens: the only colours and fonts the site may use (openspec/specs/visual-identity).
-   World: a brick build-instruction booklet. Sky-blue pages on a stud grid, black keylines,
-   brick red for what a step adds, yellow for pieces you already have. */
+   World: a build-instruction booklet in a trading terminal, on the Low Carbon Trade palette.
+   Near-black pages on a faint stud grid, tangerine for what a step adds, emerald for pieces
+   you already have. */
 @theme {
 	--color-*: initial;
-	--color-ground: #9fd3ef;
-	--color-page: #ffffff;
-	--color-ink: #111111;
-	--color-ink-soft: #3d4a55;
-	--color-ghost: #45525d;
-	--color-plate: #d9d9d9;
-	--color-line: #111111;
-	--color-accent: #d0021b;
-	--color-accent-text: #d0021b;
-	--color-on-accent: #ffffff;
-	--color-have: #ffd500;
-	--color-link: #0b5cad;
-	--color-highlight: #ffd500;
-	--color-mark-text: #111111;
-	--color-dot: rgb(17 17 17 / 0.1);
+	--color-ground: #1b1a1a;
+	--color-page: #242121;
+	--color-ink: #f3eee8;
+	--color-ink-soft: #cfc4bb;
+	--color-ghost: #a39790;
+	--color-plate: #3d3734;
+	--color-line: #5d524c;
+	--color-accent: #ff9f5c;
+	--color-accent-text: #ff9f5c;
+	--color-on-accent: #1b1a1a;
+	--color-have: #5ccc7d;
+	--color-link: #ffb27f;
+	--color-highlight: #ff9f5c;
+	--color-mark-text: #1b1a1a;
+	--color-dot: rgb(255 159 92 / 0.1);
 	--color-screen: #000000;
 	--color-screen-text: #ece9e2;
 	--color-right: #2f7a3e;
