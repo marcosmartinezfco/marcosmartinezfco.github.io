@@ -26,33 +26,35 @@ const nodes = [
 			Flip a coin and watch the token move. Heads moves it right, tails sends it back to the start. The run
 			ends at DONE: two heads in a row.
 		</p>
-		<svg
-			viewBox="0 0 100 40"
-			class="mt-6 w-full max-w-2xl"
-			role="img"
-			aria-label="State diagram: START, ONE HEAD and DONE. Heads moves right, tails returns to START."
-		>
-			<line x1="25" y1="20" x2="40" y2="20" data-arrow />
-			<line x1="60" y1="20" x2="75" y2="20" data-arrow />
-			<path d="M50,8 C50,-2 15,-2 15,8" data-arrow fill="none" />
-			<text x="32" y="17" data-note>
-				heads
-			</text>
-			<text x="67" y="17" data-note>
-				heads
-			</text>
-			<text x="32" y="6" data-note>
-				tails
-			</text>
-			{nodes.map((node) => (
-				<g data-node={node.id} data-active={node.id === state}>
-					<rect x={node.x - 10} y="14" width="20" height="12" />
-					<text x={node.x} y="21.5" text-anchor="middle" data-label>
-						{node.label}
-					</text>
-				</g>
-			))}
-		</svg>
+		<div class="mt-6 overflow-x-auto">
+			<svg
+				viewBox="0 0 100 40"
+				class="w-full max-w-2xl min-w-md"
+				role="img"
+				aria-label="State diagram: START, ONE HEAD and DONE. Heads moves right, tails returns to START."
+			>
+				<line x1="25" y1="20" x2="40" y2="20" data-arrow />
+				<line x1="60" y1="20" x2="75" y2="20" data-arrow />
+				<path d="M50,8 C50,-2 15,-2 15,8" data-arrow fill="none" />
+				<text x="32" y="17" data-note>
+					heads
+				</text>
+				<text x="67" y="17" data-note>
+					heads
+				</text>
+				<text x="32" y="6" data-note>
+					tails
+				</text>
+				{nodes.map((node) => (
+					<g data-node={node.id} data-active={node.id === state}>
+						<rect x={node.x - 10} y="14" width="20" height="12" />
+						<text x={node.x} y="21.5" text-anchor="middle" data-label>
+							{node.label}
+						</text>
+					</g>
+				))}
+			</svg>
+		</div>
 		<div class="mt-4 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
 			<button data-flip type="button" class="border border-peach bg-peach px-3 py-1.5 text-ground">
 				Flip

@@ -104,20 +104,21 @@ const sliders = [
 		gap: 2px;
 		max-width: 40rem;
 	}
-	[data-dots] span {
+	/* The script rebuilds the dots, and new elements lack Astro's scope attribute, so match them globally. */
+	[data-dots] :global(span) {
 		aspect-ratio: 1;
 		border-radius: 50%;
 	}
-	[data-dots] [data-kind='true-positive'] {
+	[data-dots] :global([data-kind='true-positive']) {
 		background: var(--color-peach);
 	}
-	[data-dots] [data-kind='false-positive'] {
+	[data-dots] :global([data-kind='false-positive']) {
 		background: var(--color-ghost);
 	}
-	[data-dots] [data-kind='false-negative'] {
+	[data-dots] :global([data-kind='false-negative']) {
 		border: 1px solid var(--color-peach);
 	}
-	[data-dots] [data-kind='true-negative'] {
+	[data-dots] :global([data-kind='true-negative']) {
 		background: var(--color-plate);
 	}
 </style>
