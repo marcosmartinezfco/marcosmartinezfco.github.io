@@ -1,6 +1,6 @@
 ---
 title: What building Low Carbon Trade taught me
-date: 2026-12-05
+date: 2025-01-15
 summary: Two of us built a whole carbon exchange, end to end. The engineering was great. Nobody wanted to use it.
 status: draft
 ---
