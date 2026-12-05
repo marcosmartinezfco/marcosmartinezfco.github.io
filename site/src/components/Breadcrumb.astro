@@ -1,0 +1,35 @@
+---
+/**
+ * Where the page sits, as a clickable path in place of a headline label: Courses / Quant interviews /
+ * Step 02 of 28. The last crumb is the current page and is not a link.
+ */
+interface Crumb {
+	label: string;
+	href?: string;
+}
+
+interface Props {
+	crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" data-enter style="--enter: 1" class="font-mono text-xs">
+	<ol class="flex flex-wrap gap-x-2 gap-y-1 text-ghost">
+		{crumbs.map((crumb, index) => (
+			<li class="flex gap-2">
+				{index > 0 && <span aria-hidden="true">/</span>}
+				{crumb.href ? (
+					<a href={crumb.href} class="text-peach">
+						{crumb.label}
+					</a>
+				) : (
+					<span aria-current="page" class="text-ink-soft">
+						{crumb.label}
+					</span>
+				)}
+			</li>
+		))}
+	</ol>
+</nav>
