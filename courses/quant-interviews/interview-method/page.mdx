@@ -1,3 +1,70 @@
-## Coming soon
+## The method
 
-This step is being written. The roadmap is in the repository.
+Interview puzzles are short on purpose. The interviewer wants to watch how you think, so the route
+to the answer matters as much as the number at the end. The same few moves work on almost all of
+them:
+
+1. **Restate** the question and pin down the assumptions.
+2. **Guess** roughly before you calculate.
+3. **Try an extreme case** to see what can happen.
+4. **Draw it.** Many probability questions turn into an area.
+5. **Look for symmetry** that cuts the work in half.
+6. **Check** the answer against the guess and the extreme case, or simulate it.
+
+Say each move out loud as you make it.
+
+<aside>
+A wrong guess said out loud and then corrected still shows how you reason. Silence shows nothing.
+</aside>
+
+## A worked example
+
+**The question.** A stick of length 1 is broken at two points chosen at random. What is the
+probability that the three pieces make a triangle?
+
+**Restate.** The two break points $X$ and $Y$ are independent and uniform on $[0, 1]$. Three pieces
+make a triangle when each one is shorter than the other two together. The pieces add up to 1, so
+that means every piece is shorter than $\tfrac{1}{2}$.
+
+**Guess.** One long piece seems common, so less than a half.
+
+**Extreme case.** If both breaks land near the same end, two pieces are tiny and the third is almost
+the whole stick: no triangle.
+
+**Draw it.** Every stick is a point $(X, Y)$ in the unit square, and every point is equally likely.
+The probability is the area of the region where the pieces work.
+
+**Symmetry.** Take $X < Y$; the other half of the square is its mirror image. The pieces are $X$,
+$Y - X$ and $1 - Y$, and each must be under $\tfrac{1}{2}$:
+
+$$
+X < \tfrac{1}{2}, \qquad Y > \tfrac{1}{2}, \qquad Y - X < \tfrac{1}{2}
+$$
+
+That region is a triangle with corners $(0, \tfrac{1}{2})$, $(\tfrac{1}{2}, \tfrac{1}{2})$ and
+$(\tfrac{1}{2}, 1)$, so its area is $\tfrac{1}{8}$. The mirror half adds another $\tfrac{1}{8}$:
+
+$$
+P(\text{triangle}) = 2 \times \tfrac{1}{8} = \tfrac{1}{4}
+$$
+
+**Check.** A quarter is below the guess of a half, and it agrees with the extreme case. Breaking 800
+sticks at random lands close to it:
+
+<BrokenStick />
+
+## The moves behind most puzzles
+
+- **Complement.** Count what you don't want. The chance of at least one six in four rolls is
+  $1 - (\tfrac{5}{6})^4 \approx 0.52$.
+- **Small cases first.** Solve it for 2 or 3, spot the pattern, then generalise.
+- **Work backwards.** Start from the end of a game and decide each earlier move from there. The dice
+  game project prices a reroll this way.
+- **Simulate.** A few lines of numpy check an answer before you trust it. The notebook below does it
+  for this puzzle and gives you two more.
+
+## Summary
+
+- Restate, guess, try an extreme case, draw, use symmetry, check. Out loud.
+- Many probability puzzles are an area in a square once you draw them.
+- A simulation is the quickest way to know your answer is right.
