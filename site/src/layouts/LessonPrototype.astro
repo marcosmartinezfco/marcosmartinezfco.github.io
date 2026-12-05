@@ -1,16 +1,28 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/archivo';
 import '@fontsource-variable/source-serif-4';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import '../styles/palettes.css';
 
-interface Props {
-	frontmatter: { title: string; summary: string; course: string; position: string };
+interface Part {
+	name: string;
+	have: boolean;
 }
 
-const { title, summary, course, position } = Astro.props.frontmatter;
-const palettes = ['current', 'lct', 'lct-emerald', 'blueprint', 'manim-dark', 'sage', 'red-pen'];
+interface Props {
+	frontmatter: {
+		title: string;
+		summary: string;
+		course: string;
+		step: number;
+		steps: number;
+		parts: Part[];
+		next: string;
+	};
+}
+
+const { title, summary, course, step, steps, parts, next } = Astro.props.frontmatter;
+const newParts = parts.filter((part) => !part.have).length;
 ---
 
 <html lang="en">
@@ -19,73 +31,101 @@ const palettes = ['current', 'lct', 'lct-emerald', 'blueprint', 'manim-dark', 's
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title} — Marcos Martínez</title>
-		<script is:inline>
-			document.documentElement.dataset.palette =
-				new URLSearchParams(location.search).get('palette') ?? 'current';
-		</script>
 	</head>
 	<body class="min-h-screen">
 		<a
 			href="#lesson"
-			class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-paper focus:p-2"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-page focus:p-2"
 		>
 			Skip to the lesson
 		</a>
-		<div class="bg-band pb-12 text-band-text">
-			<header class="mx-auto flex max-w-5xl items-baseline justify-between gap-6 px-5 pt-6 font-sans">
-				<a href="/" class="text-lg font-bold whitespace-nowrap text-band-text no-underline">
-					Marcos Martínez
+		<header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-stud pt-stud font-sans">
+			<a href="/" class="text-xl font-black whitespace-nowrap no-underline">
+				Marcos Martínez
+			</a>
+			<nav class="flex gap-stud font-medium">
+				<a href="/courses/" aria-current="page">
+					Courses
 				</a>
-				<nav class="flex gap-4 sm:gap-5">
-					<a href="/courses/" class="text-band-soft no-underline hover:text-band-text">
-						Courses
-					</a>
-					<a href="/notes/" class="text-band-soft no-underline hover:text-band-text">
-						Notes
-					</a>
-					<a href="/about/" class="text-band-soft no-underline hover:text-band-text">
-						About
-					</a>
-				</nav>
-			</header>
+				<a href="/notes/" class="no-underline hover:underline">
+					Notes
+				</a>
+				<a href="/blog/" class="no-underline hover:underline">
+					Blog
+				</a>
+				<a href="/about/" class="no-underline hover:underline">
+					About
+				</a>
+			</nav>
+		</header>
 
-			<div class="mx-auto max-w-5xl px-5">
-				<p class="mt-14 font-sans text-band-soft">
-					<a href="/courses/" class="text-band-soft">
-						{course}
-					</a>
-					, {position}
+		<main class="mx-auto max-w-6xl px-stud pb-24">
+			<section data-step-head class="mt-16 grid items-start gap-stud" aria-labelledby="title">
+				<p class="font-sans">
+					<span class="block text-step font-black tracking-tighter" aria-hidden="true">
+						{step}
+					</span>
+					<span class="mt-stud block">
+						<a href="/courses/">{course}</a>, step {step} of {steps}
+					</span>
 				</p>
-				<h1 class="mt-2 max-w-3xl font-sans text-5xl leading-none font-bold tracking-tight sm:text-7xl">
-					{title}
-				</h1>
-				<p class="mt-5 max-w-2xl text-xl leading-relaxed text-band-soft">{summary}</p>
-			</div>
-		</div>
+				<div>
+					<h1 id="title" class="font-sans text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+						{title}
+					</h1>
+					<p class="mt-stud max-w-md text-xl leading-relaxed">{summary}</p>
+				</div>
+				<aside
+					class="relative border-3 border-ink bg-page p-stud font-sans"
+					aria-label="Concepts in this step"
+				>
+					<h2 class="font-bold">Pieces for this step</h2>
+					<ul class="mt-3 grid gap-3">
+						{parts.map((part) => (
+							<li class:list={['flex items-center gap-3', part.have ? 'text-ghost' : 'font-bold']}>
+								<span
+									class:list={[
+										'size-6 border-2',
+										part.have ? 'border-ghost bg-build opacity-50' : 'border-ink bg-brick',
+									]}
+								/>
+								<span class="grow">{part.name}</span>
+								<span class:list={['text-sm', !part.have && 'text-brick']}>
+									{part.have ? 'have it' : 'new'}
+								</span>
+							</li>
+						))}
+					</ul>
+					<p class="absolute right-0 -bottom-8 border-3 border-ink bg-build px-2 py-0.5 text-sm font-bold">
+						{newParts} new {newParts === 1 ? 'piece' : 'pieces'}
+					</p>
+				</aside>
+			</section>
 
-		<main class="mx-auto max-w-5xl px-5 pb-24">
-			<figure class="mt-10 overflow-hidden rounded-sm bg-screen" aria-label="Lesson video">
+			<figure class="mt-20 border-3 border-ink bg-screen" aria-label="Lesson video">
 				<div class="flex aspect-video flex-col items-center justify-center gap-3 px-6 text-center">
 					<p class="font-sans text-3xl font-bold text-screen-text sm:text-5xl">{title}</p>
-					<p class="border-t-2 border-highlight pt-3 font-sans text-screen-text">Video coming soon</p>
+					<p class="border-t-2 border-build pt-3 font-sans text-screen-text">Video coming soon</p>
 				</div>
 			</figure>
 
-			<article id="lesson" data-lesson class="mt-14 grid gap-x-12">
+			<article
+				id="lesson"
+				data-lesson
+				class="mt-stud grid gap-x-12 border-3 border-ink bg-page px-stud py-8 sm:px-12 sm:py-12"
+			>
 				<slot />
 			</article>
-		</main>
 
-		<nav
-			aria-label="Palette"
-			class="fixed right-3 bottom-3 flex flex-wrap gap-1 rounded-sm bg-ink p-1 font-sans text-sm"
-		>
-			{palettes.map((name) => (
-				<a href={`?palette=${name}`} class="px-2 py-1 text-paper no-underline hover:bg-ink-soft">
-					{name}
+			<nav class="mt-stud flex justify-end font-sans" aria-label="Next step">
+				<a
+					href="/courses/"
+					class="border-3 border-ink bg-build px-4 py-2 font-bold no-underline hover:bg-page"
+				>
+					Step {step + 1}: {next}
 				</a>
-			))}
-		</nav>
+			</nav>
+		</main>
 	</body>
 </html>
 
@@ -94,23 +134,30 @@ const palettes = ['current', 'lct', 'lct-emerald', 'blueprint', 'manim-dark', 's
 
 	/* Reading column of at most 65 characters, notes in the margin on wide screens. */
 	@media (width >= 64rem) {
+		/* Step numeral, title, parts box: the instruction-booklet header. */
+		[data-step-head] {
+			grid-template-columns: auto 1fr auto;
+		}
 		[data-lesson] {
 			grid-template-columns: minmax(0, 65ch) 1fr;
 		}
 	}
 	[data-lesson] :global(h2) {
-		@apply col-start-1 mt-12 font-sans text-3xl font-bold tracking-tight;
+		@apply col-start-1 mt-12 font-sans text-3xl font-black tracking-tight first:mt-0;
 	}
 	[data-lesson] :global(p),
 	[data-lesson] :global(ul),
 	[data-lesson] :global(ol) {
 		@apply col-start-1 mt-5 text-lg leading-relaxed;
 	}
+	[data-lesson] :global(a) {
+		@apply text-link decoration-1 underline-offset-2;
+	}
 	[data-lesson] :global(.katex-display) {
 		@apply col-start-1 my-8 overflow-x-auto overflow-y-hidden py-1 text-base sm:text-lg;
 	}
 	[data-lesson] :global(aside) {
-		@apply border-rule text-ink-soft col-start-1 mt-5 border-l-2 pl-4 font-sans lg:col-start-2 lg:row-span-2 lg:mt-12 lg:self-start;
+		@apply border-plate text-ink-soft col-start-1 mt-5 border-2 p-4 font-sans lg:col-start-2 lg:row-span-2 lg:mt-14 lg:self-start;
 	}
 	[data-lesson] :global([data-wide]) {
 		@apply col-span-full;

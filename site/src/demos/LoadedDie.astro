@@ -8,14 +8,22 @@ const percent = (p: number) => `${String(Math.round(p * 100))}%`;
 const faces = [1, 2, 3, 4, 5, 6];
 ---
 
-<figure data-wide data-loaded-die class="my-10 rounded-sm border border-rule bg-panel px-5 py-6 sm:px-8">
+<figure data-wide data-loaded-die class="my-10 border-3 border-ink bg-ground px-5 py-6 sm:px-8">
 	<figcaption class="font-sans text-xl font-bold">Load the die</figcaption>
-	<p class="mt-1 max-w-prose text-ink-soft">
+	<p class="mt-1 max-w-prose">
 		Drag to make a six more likely. The other faces share what is left, and the average roll follows.
 	</p>
 	<label class="mt-6 flex flex-wrap items-center gap-4 font-sans">
 		<span>Chance of a six</span>
-		<input data-slider type="range" min="0.05" max="0.9" step="0.01" value={1 / 6} class="w-56 accent-ink" />
+		<input
+			data-slider
+			type="range"
+			min="0.05"
+			max="0.9"
+			step="0.01"
+			value={1 / 6}
+			class="w-56 accent-brick"
+		/>
 		<output data-p-six class="tabular-nums">
 			17%
 		</output>
@@ -23,10 +31,14 @@ const faces = [1, 2, 3, 4, 5, 6];
 	<div class="mt-6 flex h-48 items-end gap-2" role="img" aria-label="Bar chart of the chance of each face">
 		{faces.map((face, index) => (
 			<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
-				<span data-chance class="font-sans text-sm text-ink-soft">
+				<span data-chance class="font-sans text-sm">
 					{percent(fair[index] ?? 0)}
 				</span>
-				<div data-bar class="w-full bg-bar" style={`height: ${String(heights[index] ?? 0)}%`} />
+				<div
+					data-bar
+					class:list={['w-full border-2 border-ink', face === 6 ? 'bg-brick' : 'bg-build']}
+					style={`height: ${String(heights[index] ?? 0)}%`}
+				/>
 				<span class="font-sans">{face}</span>
 			</div>
 		))}

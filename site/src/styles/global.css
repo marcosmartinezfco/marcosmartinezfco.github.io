@@ -1,41 +1,52 @@
 @import 'tailwindcss';
 
-/* Design tokens: the only colours and fonts the site may use (openspec/specs/visual-identity). */
+/* Design tokens: the only colours and fonts the site may use (openspec/specs/visual-identity).
+   World: a brick build-instruction booklet. Sky-blue pages on a stud grid, black keylines,
+   brick red for what a step adds, yellow for pieces you already have. */
 @theme {
 	--color-*: initial;
-	--color-paper: #f5f6f2;
-	--color-ink: #1c2333;
-	--color-ink-soft: #4b5468;
-	--color-rule: #d8dbd2;
+	--color-ground: #9fd3ef;
+	--color-page: #ffffff;
+	--color-ink: #111111;
+	--color-ink-soft: #3d4a55;
+	--color-ghost: #6b7a86;
+	--color-plate: #d9d9d9;
+	--color-brick: #d0021b;
+	--color-build: #ffd500;
+	--color-link: #0b5cad;
 	--color-screen: #000000;
 	--color-screen-text: #ece9e2;
-	--color-highlight: #f7d96f;
-	--color-link: #1d6a86;
-	--color-mark-text: #1c2333;
-	--color-band: #f5f6f2;
-	--color-band-text: #1c2333;
-	--color-band-soft: #4b5468;
-	--color-panel: #f5f6f2;
-	--color-bar: #1c2333;
+	--color-highlight: #ffd500;
 	--color-right: #2f7a3e;
 	--color-wrong: #b4373b;
 
 	--font-serif: 'Source Serif 4 Variable', Georgia, serif;
-	--font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+	--font-sans: 'Archivo Variable', system-ui, sans-serif;
+
+	/* One stud: every alignment in the frame snaps to multiples of it. */
+	--spacing-stud: 1.5rem;
+	--text-step: 9rem;
+	--text-step--line-height: 0.8;
 }
 
 @layer base {
 	html {
-		@apply bg-paper text-ink font-serif antialiased;
+		@apply bg-ground text-ink font-serif antialiased;
+		background-image: radial-gradient(circle, rgb(17 17 17 / 0.1) 2.5px, transparent 3px);
+		background-size: var(--spacing-stud) var(--spacing-stud);
+		background-position: calc(var(--spacing-stud) / 2) calc(var(--spacing-stud) / 2);
+	}
+	::selection {
+		@apply bg-build text-ink;
 	}
 	a {
-		@apply text-link underline decoration-1 underline-offset-2;
+		@apply text-ink underline decoration-2 underline-offset-4;
 	}
 	a:hover {
-		@apply decoration-2;
+		@apply decoration-brick;
 	}
 	:focus-visible {
-		@apply outline-link outline-2 outline-offset-2;
+		@apply outline-brick outline-3 outline-offset-2;
 	}
 	p,
 	li,
@@ -47,6 +58,6 @@
 		@apply text-balance;
 	}
 	mark {
-		@apply bg-highlight text-mark-text box-decoration-clone px-1;
+		@apply bg-highlight text-ink box-decoration-clone px-1;
 	}
 }
