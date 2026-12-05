@@ -9,17 +9,16 @@ Two of us built a whole exchange for carbon credits: a FIX order gateway, a matc
 order book in Redis, the infrastructure and the front end. It worked, and we were really proud of
 it. Nobody wanted to use it.
 
-> Q: Happy to name your co-founder (Diego, from the repos)? If so, how would he like to be
-> introduced?
-
 ## Why we started
 
 It started as an excuse. We wanted a live project: something real and end to end, not more theory.
 Low Carbon Trade was a trading platform for the voluntary carbon market, where companies and people
 buy credits to offset their emissions.
 
-> Q: The first repos are a blockchain on Cosmos SDK, before the FIX and Redis stack. Worth a line on
-> why you moved away from it, or leave it out?
+It didn't start as an exchange. The first idea was a crowdfunding platform on a blockchain, and the
+first thing we built was the chain itself, on Cosmos SDK. The exchange came after.
+
+The only money we raised was around 10k in cloud credits, from a pitching competition.
 
 ## What we built
 
@@ -56,6 +55,6 @@ Build less. Ask more, and talk to people more. And when the market moves, pivot 
 
 ## What it gave me
 
-It wasn't all a waste. It got me started in the trading world and helped me get my current job. It
+It wasn't all a waste. It got me started in the trading world. It
 was a good experience. I just wish it hadn't taken us so long to pivot, but it was our first
 startup.
