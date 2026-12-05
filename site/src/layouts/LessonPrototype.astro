@@ -19,6 +19,12 @@ const { title, summary, course, position } = Astro.props.frontmatter;
 		<title>{title} — Marcos Martínez</title>
 	</head>
 	<body class="min-h-screen">
+		<a
+			href="#lesson"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-paper focus:p-2"
+		>
+			Skip to the lesson
+		</a>
 		<header class="mx-auto flex max-w-5xl items-baseline justify-between gap-6 px-5 pt-6 font-sans">
 			<a href="/" class="text-lg font-bold whitespace-nowrap text-ink no-underline">
 				Marcos Martínez
@@ -55,7 +61,7 @@ const { title, summary, course, position } = Astro.props.frontmatter;
 				</div>
 			</figure>
 
-			<article data-lesson class="mt-14 grid gap-x-12">
+			<article id="lesson" data-lesson class="mt-14 grid gap-x-12">
 				<slot />
 			</article>
 		</main>
