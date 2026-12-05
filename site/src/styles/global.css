@@ -1,1 +1,37 @@
 @import 'tailwindcss';
+
+/* Design tokens: the only colours and fonts the site may use (openspec/specs/visual-identity). */
+@theme {
+	--color-*: initial;
+	--color-paper: #f5f6f2;
+	--color-ink: #1c2333;
+	--color-ink-soft: #4b5468;
+	--color-rule: #d8dbd2;
+	--color-screen: #000000;
+	--color-screen-text: #ece9e2;
+	--color-highlight: #f7d96f;
+	--color-link: #1d6a86;
+	--color-right: #2f7a3e;
+	--color-wrong: #b4373b;
+
+	--font-serif: 'Source Serif 4 Variable', Georgia, serif;
+	--font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+}
+
+@layer base {
+	html {
+		@apply bg-paper text-ink font-serif antialiased;
+	}
+	a {
+		@apply text-link underline decoration-1 underline-offset-2;
+	}
+	a:hover {
+		@apply decoration-2;
+	}
+	:focus-visible {
+		@apply outline-link outline-2 outline-offset-2;
+	}
+	mark {
+		@apply bg-highlight text-ink box-decoration-clone px-1;
+	}
+}

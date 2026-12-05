@@ -1,0 +1,36 @@
+---
+layout: ../layouts/LessonPrototype.astro
+title: Expected value
+summary: The number a game pays on average, and why interviewers ask for it before anything else.
+course: Quant interviews
+position: lesson 1 of 3
+---
+
+import LoadedDie from '../demos/LoadedDie.astro';
+
+## Why it works
+
+Play a game many times and the average payout settles on one number. That number is the expected
+value: each outcome weighted by how often it happens. For a fair die every face turns up a sixth of
+the time, so the average roll is <mark>3.5</mark>, a value the die never shows.
+
+$$
+E[X] = \sum_x x \, P(X = x) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5
+$$
+
+<aside>
+**Before this:** [Probability as long-run frequency](/courses/)
+
+An interviewer who asks "what is this game worth?" wants the expected value first, then the risk.
+
+</aside>
+
+Load the die and the average moves. Make a six come up half the time and the other faces share the
+remaining half, a tenth each. The six now pulls the average up to 4.5.
+
+<LoadedDie />
+
+## Try it
+
+[Simulate 100,000 rolls in a notebook](/courses/) and watch the running average settle on the
+exact value.

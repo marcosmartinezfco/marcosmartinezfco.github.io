@@ -1,0 +1,63 @@
+---
+import { barHeights, expectedValue, loadedDie } from './loaded-die';
+
+// Static first state (a fair die), so the demo reads correctly before its script loads.
+const fair = loadedDie(1 / 6);
+const heights = barHeights(fair);
+const percent = (p: number) => `${String(Math.round(p * 100))}%`;
+const faces = [1, 2, 3, 4, 5, 6];
+---
+
+<figure data-wide data-loaded-die class="my-10 rounded-sm border border-rule px-5 py-6 sm:px-8">
+	<figcaption class="font-sans text-xl font-bold">Load the die</figcaption>
+	<p class="mt-1 max-w-prose text-ink-soft">
+		Drag to make a six more likely. The other faces share what is left, and the average roll follows.
+	</p>
+	<label class="mt-6 flex flex-wrap items-center gap-4 font-sans">
+		<span>Chance of a six</span>
+		<input data-slider type="range" min="0.05" max="0.9" step="0.01" value={1 / 6} class="w-56 accent-ink" />
+		<output data-p-six class="tabular-nums">
+			17%
+		</output>
+	</label>
+	<div class="mt-6 flex h-48 items-end gap-2" aria-hidden="true">
+		{faces.map((face, index) => (
+			<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
+				<span data-chance class="font-sans text-sm text-ink-soft">
+					{percent(fair[index] ?? 0)}
+				</span>
+				<div data-bar class="w-full bg-ink" style={`height: ${String(heights[index] ?? 0)}%`} />
+				<span class="font-sans">{face}</span>
+			</div>
+		))}
+	</div>
+	<p class="mt-6 font-sans text-lg" aria-live="polite">
+		Average roll <mark data-expected>{expectedValue(fair).toFixed(2)}</mark>
+	</p>
+</figure>
+
+<script>
+	import { barHeights, expectedValue, loadedDie } from './loaded-die';
+
+	const percent = (p: number) => `${String(Math.round(p * 100))}%`;
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-loaded-die]')) {
+		const slider = root.querySelector<HTMLInputElement>('[data-slider]');
+		const pSixLabel = root.querySelector('[data-p-six]');
+		const expected = root.querySelector('[data-expected]');
+		const bars = [...root.querySelectorAll<HTMLElement>('[data-bar]')];
+		const chances = [...root.querySelectorAll('[data-chance]')];
+		slider?.addEventListener('input', () => {
+			const probabilities = loadedDie(Number(slider.value));
+			const heights = barHeights(probabilities);
+			bars.forEach((bar, index) => {
+				bar.style.height = `${String(heights[index] ?? 0)}%`;
+			});
+			chances.forEach((chance, index) => {
+				chance.textContent = percent(probabilities[index] ?? 0);
+			});
+			if (pSixLabel) pSixLabel.textContent = percent(Number(slider.value));
+			if (expected) expected.textContent = expectedValue(probabilities).toFixed(2);
+		});
+	}
+</script>

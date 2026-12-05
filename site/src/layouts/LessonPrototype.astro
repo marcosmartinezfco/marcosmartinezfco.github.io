@@ -1,0 +1,91 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/source-serif-4';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+interface Props {
+	frontmatter: { title: string; summary: string; course: string; position: string };
+}
+
+const { title, summary, course, position } = Astro.props.frontmatter;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title} — Marcos Martínez</title>
+	</head>
+	<body class="min-h-screen">
+		<header class="mx-auto flex max-w-5xl items-baseline justify-between gap-6 px-5 pt-6 font-sans">
+			<a href="/" class="text-lg font-bold whitespace-nowrap text-ink no-underline">
+				Marcos Martínez
+			</a>
+			<nav class="flex gap-4 text-ink-soft sm:gap-5">
+				<a href="/courses/" class="text-ink-soft no-underline hover:text-ink">
+					Courses
+				</a>
+				<a href="/notes/" class="text-ink-soft no-underline hover:text-ink">
+					Notes
+				</a>
+				<a href="/about/" class="text-ink-soft no-underline hover:text-ink">
+					About
+				</a>
+			</nav>
+		</header>
+
+		<main class="mx-auto max-w-5xl px-5 pb-24">
+			<p class="mt-14 font-sans text-ink-soft">
+				<a href="/courses/" class="text-ink-soft">
+					{course}
+				</a>
+				, {position}
+			</p>
+			<h1 class="mt-2 max-w-3xl font-sans text-5xl leading-none font-bold tracking-tight sm:text-7xl">
+				{title}
+			</h1>
+			<p class="mt-5 max-w-2xl text-xl leading-relaxed text-ink-soft">{summary}</p>
+
+			<figure class="mt-10 overflow-hidden rounded-sm bg-screen" aria-label="Lesson video">
+				<div class="flex aspect-video flex-col items-center justify-center gap-3 px-6 text-center">
+					<p class="font-sans text-3xl font-bold text-screen-text sm:text-5xl">{title}</p>
+					<p class="border-t-2 border-highlight pt-3 font-sans text-screen-text">Video coming soon</p>
+				</div>
+			</figure>
+
+			<article data-lesson class="mt-14 grid gap-x-12">
+				<slot />
+			</article>
+		</main>
+	</body>
+</html>
+
+<style>
+	@reference '../styles/global.css';
+
+	/* Reading column of at most 65 characters, notes in the margin on wide screens. */
+	@media (width >= 64rem) {
+		[data-lesson] {
+			grid-template-columns: minmax(0, 65ch) 1fr;
+		}
+	}
+	[data-lesson] :global(h2) {
+		@apply col-start-1 mt-12 font-sans text-3xl font-bold tracking-tight;
+	}
+	[data-lesson] :global(p),
+	[data-lesson] :global(ul),
+	[data-lesson] :global(ol) {
+		@apply col-start-1 mt-5 text-lg leading-relaxed;
+	}
+	[data-lesson] :global(.katex-display) {
+		@apply col-start-1 my-8 overflow-x-auto overflow-y-hidden py-1 text-base sm:text-xl;
+	}
+	[data-lesson] :global(aside) {
+		@apply border-rule text-ink-soft col-start-1 mt-5 border-l-2 pl-4 font-sans lg:col-start-2 lg:row-span-2 lg:mt-12 lg:self-start;
+	}
+	[data-lesson] :global([data-wide]) {
+		@apply col-span-full;
+	}
+</style>
