@@ -16,7 +16,7 @@ Each video SHALL be uploaded unlisted and embeddable, so it plays in the lesson 
 
 #### Scenario: Uploaded video
 - **WHEN** a lesson is uploaded
-- **THEN** the video is unlisted, has English captions and its description links the lesson page
+- **THEN** the video is unlisted and embeddable, has English captions and its description links the lesson page
 
 ### Requirement: Course playlist
 The videos SHALL be in one playlist named after the course, ordered by study order.
