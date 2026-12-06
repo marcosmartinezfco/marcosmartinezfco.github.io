@@ -1,0 +1,100 @@
+---
+import { correlation, fitMarketModel, simulateReturns } from './market-model';
+
+// 250 days drawn at build time from a fixed seed: the market's daily return is x, the signal's is y.
+// The slider sells that many units of the market against the signal and the dots move down with it.
+const points = simulateReturns(2026, 250, { alpha: 0.05, beta: 1.2 });
+const fit = fitMarketModel(points);
+const size = 100;
+const limit = 15;
+const toX = (value: number) => ((value + limit) / (2 * limit)) * size;
+const toY = (value: number) => size - ((value + limit) / (2 * limit)) * size;
+const encoded = JSON.stringify(points.map((point) => [point.market, point.signal]));
+---
+
+<figure
+	data-wide
+	data-beta-alpha
+	data-points={encoded}
+	data-limit={limit}
+	class="my-10 border border-peach bg-ground"
+>
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Demo ] Sell the market against a signal
+	</figcaption>
+	<div class="grid gap-6 px-5 pt-6 pb-4 sm:grid-cols-2 sm:px-8">
+		<svg
+			viewBox={`0 0 ${String(size)} ${String(size)}`}
+			class="aspect-square w-full max-w-sm border border-plate"
+			role="img"
+			aria-label={`250 days of returns, one dot each: market return across, signal return up. The dots slope upward with a beta of ${fit.beta.toFixed(2)}; selling that many units of the market flattens them.`}
+		>
+			<line
+				x1="0"
+				y1={toY(0)}
+				x2={size}
+				y2={toY(0)}
+				class="stroke-line"
+				vector-effect="non-scaling-stroke"
+			></line>
+			<line
+				x1={toX(0)}
+				y1="0"
+				x2={toX(0)}
+				y2={size}
+				class="stroke-line"
+				vector-effect="non-scaling-stroke"
+			></line>
+			{points.map((point) => (
+				<circle data-dot cx={toX(point.market)} cy={toY(point.signal)} r="0.8" class="fill-peach" />
+			))}
+		</svg>
+		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+			<label class="flex flex-wrap items-center gap-3 uppercase">
+				<span>Units of market sold</span>
+				<input data-slider type="range" min="0" max="2" step="0.05" value="0" class="w-40 accent-peach" />
+				<output data-ratio class="text-peach tabular-nums">
+					0.00
+				</output>
+			</label>
+			<p class="mt-4">x = market return, y = signal return, % a day</p>
+			<p class="mt-4 text-peach" aria-live="polite">
+				Beta left <span data-beta-left>{fit.beta.toFixed(2)}</span>
+			</p>
+			<p>
+				Correlation with the market <span data-corr>{correlation(points).toFixed(2)}</span>
+			</p>
+			<p>
+				Fitted beta {fit.beta.toFixed(2)}, alpha {fit.alpha.toFixed(2)} % a day
+			</p>
+		</div>
+	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		The signal was built with beta 1.2 and alpha 0.05. Selling the fitted beta leaves a flat cloud: no market
+		in it, and the same alpha.
+	</p>
+</figure>
+
+<script>
+	import { correlation, fitMarketModel, hedge } from './market-model';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-beta-alpha]')) {
+		const raw = JSON.parse(root.dataset.points ?? '[]') as [number, number][];
+		const limit = Number(root.dataset.limit);
+		const points = raw.map(([market, signal]) => ({ market, signal }));
+		const dots = [...root.querySelectorAll<SVGCircleElement>('[data-dot]')];
+		const slider = root.querySelector<HTMLInputElement>('[data-slider]');
+		const ratioLabel = root.querySelector('[data-ratio]');
+		const betaLeft = root.querySelector('[data-beta-left]');
+		const corr = root.querySelector('[data-corr]');
+		slider?.addEventListener('input', () => {
+			const hedged = hedge(points, Number(slider.value));
+			hedged.forEach((point, index) => {
+				dots[index]?.setAttribute('cy', String(100 - ((point.signal + limit) / (2 * limit)) * 100));
+			});
+			if (ratioLabel) ratioLabel.textContent = Number(slider.value).toFixed(2);
+			if (betaLeft) betaLeft.textContent = fitMarketModel(hedged).beta.toFixed(2);
+			if (corr) corr.textContent = correlation(hedged).toFixed(2);
+		});
+	}
+</script>

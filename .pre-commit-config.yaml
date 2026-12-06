@@ -1,6 +1,8 @@
 # Mirrors CI (.github/workflows/ci.yml). Install once: uv run pre-commit install
 default_install_hook_types: [pre-commit, pre-push]
 default_stages: [pre-commit]
+# Third-party skills are kept exactly as published.
+exclude: ^\.claude/skills/impeccable/
 
 repos:
   # Python: the same ruff and ty versions as CI, from uv.lock

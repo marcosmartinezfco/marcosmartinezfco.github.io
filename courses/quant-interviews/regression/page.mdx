@@ -1,3 +1,58 @@
-## Coming soon
+## A line through the cloud
 
-This step is being written. The roadmap is in the repository.
+**Regression** fits $y = \alpha + \beta x + \varepsilon$ by least squares: the line that makes the sum of squared vertical misses smallest. With one feature the answer is short:
+
+$$
+\hat\beta = \frac{\operatorname{cov}(x, y)}{\operatorname{var}(x)} = \rho\,\frac{\sigma_y}{\sigma_x},
+\qquad
+\hat\alpha = \bar y - \hat\beta\,\bar x
+$$
+
+$\rho$ is the correlation and $\sigma_x$, $\sigma_y$ the standard deviations. The slope is the correlation expressed in the units of the two variables. **R²** is the share of the variance of $y$ that the line explains, and with one feature $R^2 = \rho^2$.
+
+How sure is $\hat\beta$? Its **standard error** (the wobble from sample to sample) is $\hat\sigma/(\sqrt{n-1}\,s_x)$ when the noise has the same size everywhere, where $\hat\sigma$ is the standard deviation of the residuals and $s_x$ that of $x$. Returns break that assumption: calm and wild periods mix. **Robust (White) standard errors** let every point carry its own noise and stay honest when it changes size. The notebook builds both and shows the classical one coming out too small on such data.
+
+## A worked example
+
+Take $x = (1,2,3,4)$ and $y = (2,1,4,3)$. Both average $2.5$. The covariance sum is $3$ and the sum of squares of $x$ is $5$, so
+
+$$
+\hat\beta = \frac{3}{5} = 0.6,
+\qquad
+\hat\alpha = 2.5 - 0.6 \times 2.5 = 1,
+\qquad
+R^2 = \rho^2 = 0.6^2 = 0.36
+$$
+
+(The sum of squares of $y$ is also 5, so $\rho = 3/5$.)
+
+Real returns work the same way. The notebook regresses two years of daily Ether returns on Bitcoin's. The beta is $1.16$ and R² is $0.63$: Ether moves 16% more than Bitcoin on the same day, and the market explains about two thirds of its variance. The intercept, alpha, is small next to its standard error, so it cannot be told apart from zero.
+
+## Try it
+
+<RegressionLine />
+
+The pink point is far to the right of the others. Because the line pivots around the middle of the cloud, a point far out has a long lever, and moving it changes the slope a lot. This is **leverage**. Check outliers before you trust a slope.
+
+## The interview angle
+
+**"If $\operatorname{corr}(X, Y) = 0.5$, what is $\operatorname{corr}(X, X+Y)$?"** Assume $X$ and $Y$ have the same variance, say 1 (the answer depends on it). Then
+
+$$
+\operatorname{cov}(X, X+Y) = 1 + 0.5 = 1.5,
+\qquad
+\operatorname{var}(X+Y) = 1 + 1 + 2(0.5) = 3,
+\qquad
+\operatorname{corr} = \frac{1.5}{1 \cdot \sqrt{3}} = \frac{\sqrt{3}}{2} \approx 0.866
+$$
+
+In general $\sqrt{(1+\rho)/2}$. Check the extremes aloud: $\rho = 1$ gives 1 ($X+Y = 2X$) and $\rho = -1$ gives 0 ($X + Y = 0$ always).
+
+**"What does R² mean, and is a low R² bad?"** It is the share of variance explained. Daily returns are mostly noise, so a true relationship can have an R² of 0.2 and still be worth a lot.
+
+## Summary
+
+- $\hat\beta = \rho\,\sigma_y/\sigma_x$ and $R^2 = \rho^2$ for one feature.
+- The standard error says how much $\hat\beta$ would move on a new sample; use a robust one when noise changes size.
+- A far-out point has leverage and can drag the whole line.
+- Regressing on a market factor splits a return into beta (market part), alpha and a residual.
