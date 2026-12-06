@@ -1,0 +1,6 @@
+title: Betting and Kelly
+summary: How much to bet when you have an edge.
+kind: lesson
+status: draft
+requires:
+  - ch12-drill

@@ -1,0 +1,6 @@
+title: Drill · Markov chains
+summary: Timed problems for chapter 11, markov chains.
+kind: drill
+status: draft
+requires:
+  - markov-chains

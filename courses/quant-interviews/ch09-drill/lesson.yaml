@@ -1,0 +1,6 @@
+title: Drill · Conditional expectation
+summary: Timed problems for chapter 9, conditional expectation.
+kind: drill
+status: draft
+requires:
+  - ch08-drill

@@ -1,0 +1,6 @@
+title: Regression and beta
+summary: Regression, its assumptions, and beta.
+kind: lesson
+status: draft
+requires:
+  - estimators-and-tests

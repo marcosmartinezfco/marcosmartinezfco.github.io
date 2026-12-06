@@ -1,0 +1,6 @@
+title: Market making II
+summary: Adverse selection and inventory, with a bot to quote against.
+kind: lesson
+status: draft
+requires:
+  - market-making-1

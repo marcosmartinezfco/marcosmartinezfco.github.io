@@ -1,0 +1,6 @@
+title: Market making I
+summary: Fair value and width.
+kind: lesson
+status: draft
+requires:
+  - betting-and-kelly

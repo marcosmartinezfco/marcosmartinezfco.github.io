@@ -1,0 +1,6 @@
+title: Drill · Conditional probability
+summary: Timed problems for chapter 2, conditional probability.
+kind: drill
+status: draft
+requires:
+  - bayes

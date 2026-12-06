@@ -1,0 +1,6 @@
+title: Options basics
+summary: Payoffs, put-call parity and the Greeks.
+kind: lesson
+status: draft
+requires:
+  - ch04-drill

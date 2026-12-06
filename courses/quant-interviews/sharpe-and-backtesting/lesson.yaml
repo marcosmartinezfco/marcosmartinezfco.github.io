@@ -1,0 +1,6 @@
+title: Sharpe and honest backtesting
+summary: Should I trust this Sharpe?
+kind: lesson
+status: draft
+requires:
+  - estimators-and-tests
