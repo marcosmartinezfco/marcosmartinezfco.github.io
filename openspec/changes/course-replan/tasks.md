@@ -19,21 +19,20 @@
 Each chapter is one branch and one pull request, and goes through the review flow in `design.md`:
 1. **Design brief.** The lessons (2–4, one video each) and their ids, keeping an old id where the content matches. For each lesson: what its video covers, the opening question with its source, the result and the book's derivation, the variants, and the Green Book problems with spoken answers. Then the drill's sections and timed set.
 2. **Review the brief.** Opus reviewers (story, maths, sync) review the brief until a fresh reviewer finds nothing.
-3. **Build.** Sonnet builders write the pages, `script.md`, `scene.py`, tests and the drill notebook. Opus reviewers review the silent renders until clean, then the Opus gate checks the chapter.
-4. **Voice and publish.** Voice the videos and upload them unlisted, then publish the lessons and the drill.
-5. **Replace the old.** Do these in the same pull request:
+3. **Build the pages.** Sonnet builders write the pages and the drill notebook; Opus reviewers review them until clean.
+4. **Publish (website first).** Publish the lessons and the drill; lessons show "video coming soon", except that a new lesson an old lesson's reviewed video still covers MAY show that video (its `youtube` id) until its own is up. In the same pull request, replace the old:
    - remove the old lessons the chapter absorbs and add their `moved` entries;
    - repoint every remaining `requires` from removed ids to the new ones;
    - mark the part `interview: true`.
 
-   The upload tool deletes the replaced videos.
+5. **Videos, later.** Builders write `script.md`, `scene.py` and tests; Opus reviewers review the silent renders until clean, then the Opus gate checks the chapter; voice and upload. Each video appears on its page once up, and the upload tool then deletes the replaced old video.
 
 Check for each:
 - the pages meet Interview level;
 - the drill meets the Notebook standard and Timed problem set;
 - `tools/run_notebooks.py` passes;
 - the build passes;
-- the videos play on the pages;
+- once step 5 is done, the videos play on the pages;
 - the old URLs redirect.
 
 - [ ] 2.1 Ch. 0 · Method (Green Book ch. 2): the method, backward induction, how to drill with the mental-maths log and the misses log. Absorbs interview-method.

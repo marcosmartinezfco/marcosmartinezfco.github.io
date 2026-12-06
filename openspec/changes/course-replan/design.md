@@ -55,7 +55,8 @@ Every lesson, drill and video goes through the same flow, the one the owner chos
 2. **Build.** Builder agents on Sonnet write pages, scripts, scenes, tests and the drill notebook from the brief.
 3. **Review until clean.** Reviewer agents on Opus read the brief, page, script, scene and review sheets through three lenses (story, maths, picture–narration sync) and report without editing. A builder applies the reports, and a fresh reviewer reviews again until a round reports nothing (at most four rounds; what is left then goes to the owner).
 4. **Gate.** One Opus reviewer checks the whole part for consistency before it is voiced.
-5. **Voice, upload, publish.** Silent renders need no approval from the owner. The new upload replaces any old video, and the upload tool deletes the old one.
+5. **Website first.** A chapter's pages and drill are published as soon as their review is clean, so the learner can study them; its lessons show "video coming soon" until their videos are up.
+6. **Voice and upload.** Videos follow on their own schedule, through steps 2–4 for the silent renders and the gate. Silent renders need no approval from the owner. The new upload replaces any old video, and the upload tool deletes the old one.
 
 `lesson-pipeline`'s "Reviewed before voice" requirement states the same flow for videos.
 
