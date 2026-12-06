@@ -17,6 +17,7 @@ from manim import (
     LaggedStart,
     MathTex,
     Rectangle,
+    ReplacementTransform,
     Text,
     Triangle,
     VGroup,
@@ -176,10 +177,16 @@ class Indicators(LessonScene):
             *(Text(str(i + 1), font_size=22, color=GHOST).move_to(b) for i, b in enumerate(blocks))
         )
         self.say(Create(blocks), FadeIn(numbers))
+        chance = MathTex(
+            r"k\text{ faces seen}\ \Rightarrow\ \text{new face with chance }\tfrac{6-k}{6}",
+            color=MINT,
+            font_size=36,
+        ).move_to([0, 0.8, 0])
         rule = MathTex(
             r"k\text{ faces seen}\ \Rightarrow\ \tfrac{6}{6-k}\text{ rolls}", color=MINT, font_size=36
-        )
-        self.say(Write(rule.move_to([0, 0.8, 0])), FadeOut(ask))
+        ).move_to([0, 0.8, 0])
+        self.say(Write(chance), FadeOut(ask))
+        self.say(ReplacementTransform(chance, rule))
         self.say(*self.fill(blocks, numbers))
         self.say(*self.add_up(blocks))
         self.finale = VGroup(blocks, numbers, rule)
