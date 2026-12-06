@@ -8,7 +8,7 @@
 **Concepts used.**
 - Expected value of a die, 3.5, and a fair price as an average payout: TAUGHT IN STEP 5 (expected-value).
 - Variance as average square minus square of the average, and standard deviation: TAUGHT IN STEP 6 (variance).
-- Restate, work backwards, check by simulation: TAUGHT IN STEP 2 (interview-method).
+- Restate, check by simulation: TAUGHT IN STEP 2 (interview-method). Work backwards: TAUGHT IN STEP 9 (markov-chains).
 - The expected value of a case split, half the time one thing and half the other: TAUGHT IN STEP 5.
 - The plain die's variance, 91 over 6 minus 3.5 squared: TAUGHT IN STEP 6, recomputed here.
 - Fractions and squares: ASSUMED (school maths).

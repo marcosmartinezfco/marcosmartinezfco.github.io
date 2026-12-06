@@ -7,7 +7,7 @@
 
 **Concepts used.**
 - Expected value, and averaging over cases by their chances: TAUGHT IN STEP 5 (expected-value).
-- Working backwards and checking by simulation: TAUGHT IN STEP 2 (interview-method).
+- Working backwards: NAMED IN STEP 2, TAUGHT HERE. Checking by simulation: TAUGHT IN STEP 2 (interview-method).
 - Independence of fair coin flips: TAUGHT IN STEP 1 (probability).
 - Expected number of steps as a sum over the first step: TAUGHT HERE (first-step analysis).
 - States, Markov chain, absorbing state (done): TAUGHT HERE.
