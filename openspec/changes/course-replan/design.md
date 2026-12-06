@@ -32,7 +32,7 @@ The books already teach the theory well; the course makes them faster to study a
 | 5.1–5.2 | Markov chains; martingales and random walks |
 | 5.3 | dynamic programming |
 
-Chapters 6 and 10 have no Green Book section; their problems come from Blitzstein's exercises, *Heard on the Street* or a prep site, named as the source.
+Blitzstein ch. 11 has no martingales and works gambler's ruin in ch. 2 by first-step analysis, so ch. 11 teaches those from Green Book 5.2, named as the source. Chapters 6 and 10 have no Green Book section; their problems come from Blitzstein's exercises, *Heard on the Street* or a prep site, named as the source.
 
 The course gives what no single book does: the videos, problems tied to interview questions and solved aloud, the timed sets, the market-making and betting steps with a notebook opponent, the one project and its pitch, the mock kit and the routine.
 
@@ -41,13 +41,23 @@ A chapter needs 2–4 videos. Each video is its own lesson and the chapter is a 
 
 ### Interview level, written as checkable rules
 Interview level was judged by the owner watching step 1: a video that rebuilds what a probability is on dice is worth seconds in an interview, however well made. The rules are written so a build or a reviewer can check them:
-- the course opts in with `interview: true`;
+- a part opts in with `interview: true` once its steps meet the rules. A part is marked when its chapter is published, so the old lessons that stay live during the rollout are never held to rules they were not written for;
 - the first section is an interview question that names its source;
 - no `##` section is given to a definition or rule from a first university course;
 - the video's first narrated line poses the same question;
 - the page ends on sourced interview problems with spoken answers, then the summary.
 
 University basics take a sentence. Keeping the existing lessons because they were already made was rejected: that cost is already paid.
+
+### The review flow
+Every lesson, drill and video goes through the same flow, the one the owner chose:
+1. **Design first.** A brief per chapter (or per later part) sets the lessons and their ids, what each video covers, the opening questions with sources, the derivations, the variants, the interview problems with spoken answers, and the drill's sections and timed set.
+2. **Build.** Builder agents on Sonnet write pages, scripts, scenes, tests and the drill notebook from the brief.
+3. **Review until clean.** Reviewer agents on Opus read the brief, page, script, scene and review sheets through three lenses (story, maths, picture–narration sync) and report without editing. A builder applies the reports, and a fresh reviewer reviews again until a round reports nothing (at most four rounds; what is left then goes to the owner).
+4. **Gate.** One Opus reviewer checks the whole part for consistency before it is voiced.
+5. **Voice, upload, publish.** Silent renders need no approval from the owner. The new upload replaces any old video, and the upload tool deletes the old one.
+
+`lesson-pipeline`'s "Reviewed before voice" requirement states the same flow for videos.
 
 ### Drills, timed sets and the routine
 Each chapter's drill notebook holds the worked problems and exercises of the Notebook standard, then a timed set after the closing summary. Each answer in the set ends with an `assert` on its stated value, so `tools/run_notebooks.py` fails on a wrong answer, and the tool rejects an answer block without one.
@@ -109,7 +119,15 @@ From the owner's reading list, cut to what interviews or the project need. Chapt
 | ml-without-overfitting, linear-algebra, time-series | Later (drafts) |
 | prediction-market-calibration | removed (no interview asks for it) |
 
-Old Part 1 lessons stay published in their chapter's part until the chapter replaces them. The chapter then removes them, adds a `moved` entry and replaces the old video. Old Parts 2–4 lessons go offline at the restructure. Builders read their content from git history. Their redirects come when the absorbing lesson is published.
+Old Part 1 lessons stay published in their chapter's part until the chapter replaces them. An old lesson absorbed by two chapters sits in the later chapter's part (distributions in ch. 5, markov-chains in ch. 11), so it never sits in a part that has become an interview part. When a chapter is published, in the same pull request:
+- its old lessons are removed;
+- their `moved` entries are added;
+- the `requires` of every remaining lesson are repointed from removed ids to the new ones, so the build passes at every step;
+- the part is marked `interview: true`;
+- the new videos replace the old ones. Old Parts 2–4 lessons go offline at the restructure. Builders read their content from git history. Their redirects come when the absorbing lesson is published.
+
+### Archive order
+`lesson-pipeline` archives first. Both changes modify the Lesson folder requirement; this change restates it with `lesson-pipeline`'s video-file rows and scenario, plus the `drill` and `guide` kinds, so archiving it second keeps both.
 
 ### Both seat types until the recruiter says otherwise
 Nothing found describes a trader loop at a systematic fund for an experienced lateral hire. The plan covers prop-style games and systematic-fund skills. The question for the recruiter: do those seats use speed tests and market-making games, or strategy-and-risk discussions? The answer rebalances the later blocks; Block 1 is needed either way.
