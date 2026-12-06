@@ -30,11 +30,11 @@ describe('indexRows', () => {
 		const rows = indexRows([
 			{ title: 'Course', kind: 'Course', href: '/c/', note: '4 steps' },
 			{ title: 'Old post', kind: 'Writing', href: '/o/', date: new Date('2026-01-02') },
-			{ title: 'Lesson', kind: 'Lesson', href: '/l/', note: 'step 2/4' },
+			{ title: 'Second course', kind: 'Course', href: '/c2/', note: '28 steps' },
 			{ title: 'New post', kind: 'Writing', href: '/n/', date: new Date('2026-12-05') },
 		]);
-		expect(rows.map((row) => row.title)).toEqual(['New post', 'Old post', 'Course', 'Lesson']);
-		expect(rows.map((row) => row.date)).toEqual(['2026-12-05', '2026-01-02', '4 steps', 'step 2/4']);
+		expect(rows.map((row) => row.title)).toEqual(['New post', 'Old post', 'Course', 'Second course']);
+		expect(rows.map((row) => row.date)).toEqual(['2026-12-05', '2026-01-02', '4 steps', '28 steps']);
 	});
 });
 
