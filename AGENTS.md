@@ -60,7 +60,9 @@ uv run pytest
 pnpm -C site test && pnpm -C site check && pnpm -C site lint && pnpm -C site knip && pnpm -C site dupes && pnpm -C site build
 ```
 
-Plus `uv run python tools/run_notebooks.py <changed notebooks>` when notebooks changed. Name every
+Plus `uv run python tools/run_notebooks.py <changed notebooks>` when notebooks changed, and
+`.claude/skills/impeccable/scripts/impeccable detect site/dist` when anything visible changed: fix
+what it finds, or record a deliberate exception and its reason under "Audit" in `DESIGN.md`. Name every
 failure you see, even one you did not cause.
 
 ## Astro notes
