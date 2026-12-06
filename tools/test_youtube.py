@@ -1,5 +1,6 @@
 """Uploading lesson videos (spec `youtube-upload`), with the YouTube API and the Keychain faked."""
 
+import builtins
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,7 @@ from httplib2 import Response
 
 import voice
 
-LESSONS = ["probability", "counting"]
+LESSONS = ["probability", "counting", "bayes"]
 COURSE = {"title": "Quant interviews", "parts": [{"title": "Part 1", "lessons": LESSONS}]}
 
 
@@ -33,6 +34,7 @@ class Resource:
         self.prefix = prefix
         self.bodies: list[dict[str, Any]] = []
         self.error: Exception | None = None
+        self.delete_error: Exception | None = None
         self.deleted: list[str] = []
 
     def insert(self, part: str, body: dict[str, Any], media_body: Any = None) -> Call:  # noqa: ARG002
@@ -40,14 +42,46 @@ class Resource:
         return Call({"id": f"{self.prefix}{len(self.bodies):08d}"}, self.error)
 
     def delete(self, id: str) -> Call:  # noqa: A002 - the API's name
-        self.deleted.append(id)
-        return Call({})
+        if not self.delete_error:
+            self.deleted.append(id)
+        return Call({}, self.delete_error)
+
+
+class Playlist(Resource):
+    """Playlist items, kept in order: what YouTube would show."""
+
+    def __init__(self) -> None:
+        super().__init__("item")
+        self.shown: list[tuple[str, str]] = []  # (item id, video id)
+
+    def insert(self, part: str, body: dict[str, Any], media_body: Any = None) -> Call:
+        call = super().insert(part, body, media_body)
+        if not self.error:
+            snippet = body["snippet"]
+            self.shown.insert(snippet["position"], (call.result["id"], snippet["resourceId"]["videoId"]))
+        return call
+
+    def delete(self, id: str) -> Call:  # noqa: A002 - the API's name
+        self.shown = [item for item in self.shown if item[0] != id]
+        return super().delete(id)
+
+    def videos(self) -> builtins.list[str]:
+        return [vid for _, vid in self.shown]
+
+    def list(self, part: str, playlistId: str, maxResults: int, **query: Any) -> Call:  # noqa: ARG002, N803
+        video = query.get("videoId")
+        items = [
+            {"id": item, "snippet": {"resourceId": {"videoId": vid}}}
+            for item, vid in self.shown
+            if video in (None, vid)
+        ]
+        return Call({"items": items})
 
 
 class FakeYouTube:
     def __init__(self) -> None:
         self.video, self.playlist = Resource("vid"), Resource("PL")
-        self.item, self.caption = Resource("item"), Resource("cap")
+        self.item, self.caption = Playlist(), Resource("cap")
 
     def videos(self) -> Resource:
         return self.video
@@ -55,7 +89,7 @@ class FakeYouTube:
     def playlists(self) -> Resource:
         return self.playlist
 
-    def playlistItems(self) -> Resource:  # noqa: N802 - the API's name
+    def playlistItems(self) -> Playlist:  # noqa: N802 - the API's name
         return self.item
 
     def captions(self) -> Resource:
@@ -122,7 +156,9 @@ def test_quota_stop_saves_the_record(course: Path) -> None:
     media = voiced(course, "probability")
     api = FakeYouTube()
     api.caption.error = quota()
-    assert "tomorrow" in upload(api, course, "probability")
+    said = upload(api, course, "probability")
+    assert "tomorrow" in said
+    assert "quotaExceeded" in said
     record = yaml.safe_load((course / "videos.yaml").read_text())
     assert record["lessons"]["probability"]["video"] == "vid00000001"
     assert "captions" not in record["lessons"]["probability"]
@@ -184,7 +220,7 @@ def test_new_take_replaces_the_old_video(course: Path) -> None:
     assert record["lessons"]["probability"]["video"] == "vid00000003"
     assert "replaces" not in record["lessons"]["probability"]
     assert api.video.deleted == ["vid00000001"]
-    assert api.item.bodies[-1]["snippet"]["position"] == 0  # back in front of step 2
+    assert api.item.videos() == ["vid00000003", "vid00000002"]  # in front of step 2, old entry gone
     assert yaml.safe_load((course / "probability/lesson.yaml").read_text())["youtube"] == "vid00000003"
     assert not media.exists()
 
@@ -199,3 +235,39 @@ def test_old_video_kept_until_the_new_one_is_complete(course: Path) -> None:
     assert api.video.deleted == []
     record = yaml.safe_load((course / "videos.yaml").read_text())
     assert record["lessons"]["probability"]["replaces"] == "vid00000001"
+
+
+def test_quota_during_the_delete_only_deletes_on_rerun(course: Path) -> None:
+    voiced(course, "probability")
+    api = FakeYouTube()
+    upload(api, course, "probability")
+    voiced(course, "probability")
+    api.video.delete_error = quota()
+    upload(api, course, "probability")
+    api.video.delete_error = None
+    upload(api, course, "probability")
+    assert api.video.deleted == ["vid00000001"]
+    assert len(api.video.bodies) == 2
+    assert api.item.videos() == ["vid00000002"]
+
+
+def test_old_video_already_gone_counts_as_deleted(course: Path) -> None:
+    voiced(course, "probability")
+    api = FakeYouTube()
+    upload(api, course, "probability")
+    voiced(course, "probability")
+    api.video.delete_error = HttpError(Response({"status": 404}), b"videoNotFound")
+    assert "uploaded: probability" in upload(api, course, "probability")
+    assert "replaces" not in yaml.safe_load((course / "videos.yaml").read_text())["lessons"]["probability"]
+
+
+def test_replaced_out_of_study_order(course: Path) -> None:
+    for lesson in LESSONS:
+        voiced(course, lesson)
+    api = FakeYouTube()
+    upload(api, course, *LESSONS)
+    voiced(course, "bayes")
+    upload(api, course, "bayes")
+    voiced(course, "probability")
+    upload(api, course, "probability")
+    assert api.item.videos() == ["vid00000005", "vid00000002", "vid00000004"]
