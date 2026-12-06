@@ -1,3 +1,56 @@
-## Coming soon
+## Matrices as data
 
-This step is being written. The roadmap is in the repository.
+Put the data in a table: $n$ rows (observations) and $p$ columns (features). That table is a matrix $X$. Most of quant statistics is two ideas about matrices.
+
+**Least squares.** To predict an outcome $\mathbf{y}$ from the columns of $X$, choose coefficients $\boldsymbol\beta$ that make $\|\mathbf{y} - X\boldsymbol\beta\|^2$ smallest. Setting the gradient to zero gives the **normal equations**
+
+$$
+X^\top X\,\boldsymbol\beta = X^\top\mathbf{y}
+\qquad\Rightarrow\qquad
+\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf{y}
+$$
+
+The prediction $\hat{\mathbf{y}} = X\hat{\boldsymbol\beta}$ is the **projection** of $\mathbf{y}$ onto the span of the columns: the closest point to $\mathbf{y}$ that the features can build. The leftover $\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}$ is perpendicular to every column, $X^\top\mathbf{e} = \mathbf{0}$.
+
+**The covariance matrix.** Subtract each column's mean to get $X_c$. Then $\Sigma = X_c^\top X_c/(n-1)$ holds every variance on its diagonal and every covariance off it. An **eigenvector** $\mathbf{v}$ of $\Sigma$ is a direction it only stretches, $\Sigma\mathbf{v} = \lambda\mathbf{v}$, and the **eigenvalue** $\lambda$ is the variance of the data along $\mathbf{v}$. The eigenvalues add up to the total variance, $\operatorname{tr}\Sigma$.
+
+**Principal component analysis (PCA)** uses the eigenvectors as new axes, largest variance first.
+
+## A worked example
+
+Fit $y = b_0 + b_1 x$ through $(1,1)$, $(2,3)$, $(3,2)$. With a column of ones for the intercept:
+
+$$
+X^\top X = \begin{pmatrix} 3 & 6 \\ 6 & 14 \end{pmatrix},\quad
+X^\top\mathbf{y} = \begin{pmatrix} 6 \\ 13 \end{pmatrix},\quad
+\hat{\boldsymbol\beta} = \frac{1}{6}\begin{pmatrix} 14 & -6 \\ -6 & 3 \end{pmatrix}\begin{pmatrix} 6 \\ 13 \end{pmatrix} = \begin{pmatrix} 1 \\ 0.5 \end{pmatrix}
+$$
+
+The residuals are $-0.5, 1, -0.5$. They add to 0 and are perpendicular to $x$: $-0.5 + 2 - 1.5 = 0$.
+
+Now a covariance matrix $\Sigma = \begin{pmatrix} 4 & 2 \\ 2 & 3 \end{pmatrix}$. Its eigenvalues solve $\lambda^2 - 7\lambda + 8 = 0$ (trace 7, determinant 8):
+
+$$
+\lambda = \frac{7 \pm \sqrt{17}}{2} \approx 5.56,\ 1.44
+$$
+
+The first axis carries $5.56/7 = 79.5\%$ of the variance and leans $\tfrac12\arctan 4 \approx 37.98^\circ$ from the x axis. The plot below draws 300 points with exactly this covariance.
+
+<PrincipalAxes />
+
+## When least squares fails
+
+$X^\top X$ cannot be inverted when one column is a combination of the others (a column repeated, or the same quantity in dollars and in euros), or when there are more columns than rows. Nearly collinear columns are worse because they hide: the inverse exists, but a tiny change in the data swings the coefficients. The fit can stay good while the credit between the two features is arbitrary.
+
+## The interview angle
+
+**"Write the least-squares solution in matrix form. When does it fail?"** $\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf{y}$. It fails, or becomes unstable, when columns are collinear or nearly so, and when $p > n$. Say what you would do: drop or combine columns, or add a penalty (ridge regression).
+
+**"What does the first principal component of stock returns usually represent?"** The market. All its loadings share a sign, so it is roughly an average of the stocks, and it carries the largest share of the variance. The later components are usually sectors or styles. The notebook runs PCA on a year of daily returns of six large crypto coins: the first component carries about two thirds of the variance, every loading is positive, and its scores correlate at 0.998 with the equal-weighted average return.
+
+## Summary
+
+- Least squares: $\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf{y}$; the fit is a projection and the residuals are perpendicular to the columns.
+- It breaks when columns are collinear: $X^\top X$ is singular.
+- The covariance matrix $\Sigma = X_c^\top X_c/(n-1)$; its eigenvalues are the variances along perpendicular axes and add up to the trace.
+- PCA takes those axes. For returns, the first is the market.

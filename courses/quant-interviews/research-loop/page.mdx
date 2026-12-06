@@ -1,3 +1,64 @@
-## Coming soon
+## The loop
 
-This step is being written. The roadmap is in the repository.
+Every research project in this course follows five steps, in this order:
+
+1. **Question.** One sentence that a test can answer.
+2. **Hypothesis.** What you expect, and the rule that would make you drop it. Write the rule down before you see the result.
+3. **Data.** Where it comes from, which sample, which units, and what the sample leaves out.
+4. **Test.** The one you named in step 2, run once, plus a count of everything else you tried.
+5. **Write-up.** What you found, including "nothing".
+
+Keep a **research log** next to it: a dated list of what you did and why. When someone asks you to walk through a project, the log is the answer.
+
+<aside>
+A result of "no evidence" is a finished project. An interviewer learns more from a clean negative result than from a fragile positive one.
+</aside>
+
+Two traps in the data spoil more projects than bad statistics.
+
+**Look-ahead bias** is using information that did not exist yet when the decision was made. The usual cause is an off-by-one error: a signal built from the close of a bar is traded during that same bar, so it already contains the return it is supposed to predict.
+
+**Survivorship bias** is studying only what is still around to study. A list of today's biggest coins leaves out the ones that failed. A set of resolved prediction markets leaves out the ones cancelled or still open. Both filters change the answer, so the write-up names them.
+
+A third trap is counting. If you test $m$ ideas at level $\alpha$, the chance that at least one passes by luck is $1 - (1 - \alpha)^m$. For four ideas at 5% that is $1 - 0.95^4 \approx 0.185$. The **Bonferroni** rule tests each idea at $\alpha / m$, which keeps the chance of any false alarm at or below $\alpha$.
+
+**Where the data come from.**
+
+- **Crypto:** the Binance public archive (`data.binance.vision`) holds monthly files of bars. Check the time unit (older files use milliseconds, 2025 files microseconds), duplicates and gaps before you trust a file.
+- **Prediction markets:** Polymarket's public API lists markets and their price histories. Of the 300 busiest markets that ended in 2025, 295 were clean Yes/No markets; only 14% of those resolved Yes. Averages over this sample describe mostly "Will X happen?" questions that did not happen.
+
+## A worked example
+
+**Question.** Does a 5-minute Bitcoin return help predict the next one?
+
+**Hypothesis.** The lag-1 autocorrelation $\rho$ of 5-minute returns is not zero. If $\rho = 0$ and there are $n$ returns, the sample autocorrelation $r$ gives $z = r\sqrt{n}$, which is close to a standard normal. Rule: reject $\rho = 0$ when the two-sided $p$-value is below 0.05.
+
+**Data.** Binance spot `BTCUSDT`, 1-minute bars for 8 to 14 January 2024, resampled to 5 minutes. That gives $n = 2015$ returns.
+
+**Test.** The sample autocorrelation is $r = -0.1015$, so
+
+$$
+z = r\sqrt{n} = -0.1015 \times \sqrt{2015} \approx -4.56, \qquad p \approx 5 \times 10^{-6}
+$$
+
+Reject $\rho = 0$: after an up move, a down move tends to follow. The $p$-value assumes independent returns with equal variance. Volatility clustering and the ETF day break that assumption, so the $p$-value overstates the evidence.
+
+**Write-up.** The week contains 10 January 2024, when the first US spot Bitcoin funds were approved and prices swung both ways. One week and one news event cannot show the pattern is general, and the correlation is small. Checking the same question at four bar sizes (1, 5, 15 and 60 minutes) is four tests, so each is judged at $0.05 / 4 = 0.0125$. The first three bar sizes pass that threshold; the 60-minute one has $p = 0.41$. Adding a 30-minute bar makes five tests and a threshold of 0.01; the 30-minute value ($p = 0.84$) does not pass.
+
+Now the look-ahead trap. Following the last 5-minute move, with the position set from the same bar's return, earns 14.8 basis points a bar on average, a sure thing by construction: its profit is the size of the move. Set from the previous bar only, it earns $-0.58$ basis points a bar. The honest number is slightly negative, which matches the negative autocorrelation above, but at $t \approx -1.1$ it cannot be told from zero.
+
+<LookAhead />
+
+## The interview angle
+
+"Walk me through a research project you did." The five steps are the answer. Say the question in a sentence, state the hypothesis and your rule, name the data and what it leaves out, give the result with its size and uncertainty, and say how many things you tried. Then volunteer the weakest point yourself, such as the one-week sample above.
+
+A follow-up will often be "How do you know there is no look-ahead?" Answer with the position-lag habit: the position used for a bar is always the one decided before that bar.
+
+## Summary
+
+- Question, hypothesis with a rejection rule, data, test, write-up; keep a log.
+- A signal known at the close of bar $t$ earns the return of bar $t+1$, never of bar $t$.
+- $m$ tests at level $\alpha$ give a false alarm with probability $1 - (1 - \alpha)^m$; Bonferroni tests each at $\alpha / m$.
+- Check units, gaps and duplicates in crypto data, and say what filters removed from prediction-market data.
+- A well-reported "no effect" beats a fragile "effect".

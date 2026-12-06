@@ -1,0 +1,107 @@
+---
+import { calibrationBins, simulateMarkets } from './calibration';
+import DemoFrame from './DemoFrame.astro';
+
+// Static first state (a calibrated market), so the demo reads correctly before its script loads.
+const markets = simulateMarkets(2026, 3000, 1);
+const bins = calibrationBins(markets);
+const size = 100;
+const dots = (list: typeof bins) =>
+	list.map((bin) => ({
+		x: bin.meanPrice * size,
+		y: size - bin.frequency * size,
+		r: 1 + Math.sqrt(bin.count) / 12,
+	}));
+---
+
+<div data-calibration data-slope="1">
+	<DemoFrame
+		label="Demo"
+		title="Bend the calibration curve"
+		caption="3000 simulated markets with the same prices every time. Each dot is a price bin; its size is the number of markets in it."
+	>
+		<p class="max-w-prose font-serif text-lg leading-relaxed">
+			A calibrated market sits on the diagonal: events priced at 70% happen 70% of the time. Move the slider
+			to make the prices timid or overconfident.
+		</p>
+		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
+			<span>True log-odds = slope × priced log-odds</span>
+			<input
+				id="calibration-slider"
+				data-slider
+				type="range"
+				min="0.5"
+				max="1.6"
+				step="0.1"
+				value="1"
+				class="w-56 accent-peach"
+			/>
+			<output for="calibration-slider" aria-live="polite" data-slope-label class="text-peach tabular-nums">
+				1.0
+			</output>
+		</label>
+		<div class="mt-6 grid gap-6 sm:grid-cols-2">
+			<svg
+				viewBox={`-6 -6 ${String(size + 12)} ${String(size + 12)}`}
+				class="aspect-square w-full max-w-sm border border-plate"
+				role="img"
+				data-curve
+				aria-label="Calibration curve. The x axis is the market price, the y axis how often the event happened. With slope 1 the dots follow the diagonal."
+			>
+				<line
+					x1="0"
+					y1={size}
+					x2={size}
+					y2="0"
+					class="stroke-line"
+					stroke-dasharray="3 3"
+					vector-effect="non-scaling-stroke"
+				></line>
+				<g data-dots>
+					{dots(bins).map((dot) => (
+						<circle cx={dot.x} cy={dot.y} r={dot.r} class="fill-peach" />
+					))}
+				</g>
+			</svg>
+			<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+				<p>x = price, 0 to 100%</p>
+				<p>y = share of events that happened</p>
+				<p class="mt-4">Slope above 1: likely events happen more often than priced.</p>
+				<p>Slope below 1: likely events happen less often than priced.</p>
+			</div>
+		</div>
+	</DemoFrame>
+</div>
+
+<script>
+	import { calibrationBins, simulateMarkets } from './calibration';
+
+	const size = 100;
+	const svgNs = 'http://www.w3.org/2000/svg';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-calibration]')) {
+		const slider = root.querySelector<HTMLInputElement>('[data-slider]');
+		const label = root.querySelector('[data-slope-label]');
+		const group = root.querySelector('[data-dots]');
+		const curve = root.querySelector('[data-curve]');
+		slider?.addEventListener('input', () => {
+			const slope = Number(slider.value);
+			const bins = calibrationBins(simulateMarkets(2026, 3000, slope));
+			group?.replaceChildren(
+				...bins.map((bin) => {
+					const dot = document.createElementNS(svgNs, 'circle');
+					dot.setAttribute('cx', String(bin.meanPrice * size));
+					dot.setAttribute('cy', String(size - bin.frequency * size));
+					dot.setAttribute('r', String(1 + Math.sqrt(bin.count) / 12));
+					dot.setAttribute('class', 'fill-peach');
+					return dot;
+				}),
+			);
+			if (label) label.textContent = slope.toFixed(1);
+			curve?.setAttribute(
+				'aria-label',
+				`Calibration curve. The x axis is the market price, the y axis how often the event happened. With slope ${slope.toFixed(1)} the dots ${slope === 1 ? 'follow the diagonal' : slope > 1 ? 'lie above the diagonal at high prices' : 'lie below the diagonal at high prices'}.`,
+			);
+		});
+	}
+</script>

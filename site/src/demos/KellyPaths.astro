@@ -1,0 +1,102 @@
+---
+import { coinFlips, combinedSharpe, growthRate, wealthPath } from './kelly';
+
+// One run of 200 bets on a coin that lands heads 60% of the time at even odds, drawn at build time from a
+// fixed seed. Every bet size sees the same flips; wealth is drawn on a log scale.
+const p = 0.6;
+const bets = 200;
+const flips = coinFlips(2026, bets, p);
+const fractions = [
+	{ f: 0.1, tone: 'stroke-lavender' },
+	{ f: 0.2, tone: 'stroke-peach' },
+	{ f: 0.4, tone: 'stroke-mint' },
+	{ f: 0.6, tone: 'stroke-pink' },
+];
+const paths = fractions.map(({ f, tone }) => ({
+	f,
+	tone,
+	logs: [0, ...wealthPath(flips, f).map(Math.log)],
+	rate: growthRate(p, f),
+}));
+const all = paths.flatMap((path) => path.logs);
+const low = Math.min(...all);
+const high = Math.max(...all);
+const width = 200;
+const height = 100;
+const toX = (index: number) => (index / bets) * width;
+const toY = (value: number) => height - ((value - low) / (high - low)) * height;
+const line = (logs: number[]) =>
+	logs.map((value, index) => `${String(toX(index))},${String(toY(value))}`).join(' ');
+const sharpeStart = combinedSharpe(1, 1, 0);
+---
+
+<figure data-wide data-kelly class="my-10 border border-peach bg-ground">
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Plot ] Wealth for different bet sizes
+	</figcaption>
+	<div class="grid gap-6 px-5 pt-6 pb-4 sm:grid-cols-2 sm:px-8">
+		<svg
+			viewBox={`0 0 ${String(width)} ${String(height)}`}
+			class="w-full border border-plate"
+			role="img"
+			aria-label={`Log wealth over ${String(bets)} bets for four bet sizes, 10%, 20%, 40% and 60% of wealth. The 20% line climbs fastest in the long run; the 60% line ends far below where it started.`}
+		>
+			<line
+				x1="0"
+				y1={toY(0)}
+				x2={width}
+				y2={toY(0)}
+				class="stroke-line"
+				stroke-dasharray="2 2"
+				vector-effect="non-scaling-stroke"
+			></line>
+			{paths.map((path) => (
+				<polyline points={line(path.logs)} fill="none" class={path.tone} vector-effect="non-scaling-stroke" />
+			))}
+		</svg>
+		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+			<p>
+				Bet each time, same {bets} flips, p = {p}
+			</p>
+			{paths.map((path) => (
+				<p class="mt-2">
+					<span class={path.tone.replace('stroke-', 'text-')}>■</span> bet {Math.round(path.f * 100)}% of
+					wealth: growth {(path.rate * 100).toFixed(2)}% a bet
+				</p>
+			))}
+			<p class="mt-4 text-peach">
+				Kelly (20%) has the best growth rate. Double it and the growth is below zero.
+			</p>
+		</div>
+	</div>
+	<div class="border-t border-plate px-5 py-4 font-mono text-xs tracking-wide text-ink-soft sm:px-8">
+		<label class="flex flex-wrap items-center gap-3 uppercase">
+			<span>Two signals, each Sharpe 1: correlation</span>
+			<input data-rho type="range" min="0" max="0.95" step="0.05" value="0" class="w-40 accent-peach" />
+			<output data-rho-label class="text-peach tabular-nums">
+				0.00
+			</output>
+		</label>
+		<p class="mt-2" aria-live="polite">
+			Best combined Sharpe <mark data-combined>{sharpeStart.toFixed(2)}</mark>
+		</p>
+	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		Log wealth; the dashed line is the starting wealth. Betting too much loses even with an edge.
+	</p>
+</figure>
+
+<script>
+	import { combinedSharpe } from './kelly';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-kelly]')) {
+		const slider = root.querySelector<HTMLInputElement>('[data-rho]');
+		const label = root.querySelector('[data-rho-label]');
+		const combined = root.querySelector('[data-combined]');
+		slider?.addEventListener('input', () => {
+			const rho = Number(slider.value);
+			if (label) label.textContent = rho.toFixed(2);
+			if (combined) combined.textContent = combinedSharpe(1, 1, rho).toFixed(2);
+		});
+	}
+</script>

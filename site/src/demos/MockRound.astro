@@ -1,0 +1,118 @@
+---
+import { formatClock, PRACTICE_DAY, schedule } from './mock-round';
+
+// The static table works without a script; the buttons add a clock that follows the rounds.
+const slots = schedule(PRACTICE_DAY);
+const total = slots.at(-1)?.end ?? 0;
+---
+
+<figure
+	data-wide
+	data-mock-round
+	data-slots={JSON.stringify(slots)}
+	class="my-10 border border-peach bg-ground"
+>
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Demo ] A 60-minute practice day
+	</figcaption>
+	<div class="px-5 py-6 sm:px-8">
+		<table class="w-full max-w-xl font-mono text-xs tracking-wide">
+			<thead>
+				<tr class="text-left text-ghost uppercase">
+					<th class="pb-2 font-normal">Round</th>
+					<th class="pb-2 font-normal">Minutes</th>
+					<th class="pb-2 font-normal">Clock</th>
+				</tr>
+			</thead>
+			<tbody>
+				{slots.map((slot) => (
+					<tr data-slot class="border-t border-plate">
+						<td class="py-1.5">{slot.name}</td>
+						<td class="py-1.5">{(slot.end - slot.start) / 60}</td>
+						<td class="py-1.5 tabular-nums">
+							{formatClock(slot.start)} to {formatClock(slot.end)}
+						</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+		<div data-controls hidden>
+			<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+				<span data-round>Press start</span>
+				<mark data-left class="ml-3 tabular-nums">
+					{formatClock(total)}
+				</mark>
+			</p>
+			<div class="mt-4 flex gap-3 font-mono text-xs tracking-widest uppercase">
+				<button data-start type="button" class="border border-peach px-3 py-1.5 text-peach hover:bg-plate">
+					Start
+				</button>
+				<button data-pause type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
+					Pause
+				</button>
+				<button data-reset type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
+					Reset
+				</button>
+			</div>
+		</div>
+	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		Rounds follow each other with no breaks, as on a real interview day. Stop at the bell, even mid-answer.
+	</p>
+</figure>
+
+<style>
+	[data-slot] {
+		color: var(--color-ink-soft);
+	}
+	[data-slot][data-active] {
+		color: var(--color-peach);
+	}
+</style>
+
+<script>
+	import { formatClock, roundAt, type Slot } from './mock-round';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-mock-round]')) {
+		const slots = JSON.parse(root.dataset.slots ?? '[]') as Slot[];
+		const total = slots.at(-1)?.end ?? 0;
+		const rows = [...root.querySelectorAll<HTMLElement>('[data-slot]')];
+		const roundLabel = root.querySelector('[data-round]');
+		const leftLabel = root.querySelector('[data-left]');
+		let elapsed = 0;
+		let begun = false;
+		let timer: number | undefined;
+		root.querySelector<HTMLElement>('[data-controls]')?.removeAttribute('hidden');
+
+		const show = () => {
+			const index = begun ? roundAt(slots, elapsed) : -1;
+			const slot = slots[index];
+			rows.forEach((row, rowIndex) => {
+				row.toggleAttribute('data-active', rowIndex === index);
+			});
+			if (roundLabel) roundLabel.textContent = !begun ? 'Press start' : slot ? slot.name : 'Done';
+			if (leftLabel) leftLabel.textContent = formatClock(slot ? slot.end - elapsed : begun ? 0 : total);
+		};
+		const stop = () => {
+			window.clearInterval(timer);
+			timer = undefined;
+		};
+		root.querySelector('[data-start]')?.addEventListener('click', () => {
+			if (timer !== undefined || elapsed >= total) return;
+			begun = true;
+			show();
+			timer = window.setInterval(() => {
+				elapsed += 1;
+				show();
+				if (elapsed >= total) stop();
+			}, 1000);
+		});
+		root.querySelector('[data-pause]')?.addEventListener('click', stop);
+		root.querySelector('[data-reset]')?.addEventListener('click', () => {
+			stop();
+			elapsed = 0;
+			begun = false;
+			show();
+		});
+	}
+</script>
