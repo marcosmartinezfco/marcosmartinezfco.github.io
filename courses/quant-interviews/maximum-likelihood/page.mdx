@@ -1,3 +1,56 @@
-## Coming soon
+## From data to an estimate
 
-This step is being written. The roadmap is in the repository.
+An **estimator** is a rule that turns data into a guess for an unknown number $\theta$, such as a coin's chance of heads or a strategy's average return. Two things make it good:
+
+- **Bias**: the average of $\hat\theta$ over many datasets, minus the truth. Zero means right on average.
+- **Standard error**: how much one estimate wobbles from dataset to dataset. The sample mean has $\sigma/\sqrt{n}$.
+
+Measuring spread around the sample mean instead of the true mean makes deviations a little too small. The variance with $1/n$ has an average of $\tfrac{n-1}{n}\sigma^2$, which is why the sample variance divides by $n - 1$.
+
+**Maximum likelihood** is the standard way to build an estimator. The **likelihood** $L(\theta)$ is the probability of the data you saw, seen as a function of $\theta$. Pick the $\theta$ that makes the data most likely. In practice, maximise the **log-likelihood** $\ell(\theta) = \ln L(\theta)$: it peaks in the same place and turns products into sums.
+
+## A worked example
+
+**You saw 7 heads in 10 flips. What is your best estimate of $p$, and how sure are you?**
+
+The probability of the data is proportional to $p^7(1-p)^3$. Take logs and set the derivative to zero:
+
+$$
+\ell(p) = 7\ln p + 3\ln(1-p),
+\qquad
+\ell'(p) = \frac{7}{p} - \frac{3}{1-p} = 0
+\;\Rightarrow\;
+\hat p = \frac{7}{10}
+$$
+
+For how sure, use the standard error of a proportion:
+
+$$
+\operatorname{SE}(\hat p) = \sqrt{\frac{\hat p(1-\hat p)}{n}} = \sqrt{\frac{0.7 \times 0.3}{10}} \approx 0.145
+$$
+
+The rule of thumb $\hat p \pm 1.96\operatorname{SE}$ gives $0.42$ to $0.98$. With 10 flips that is crude, because it nearly reaches 1. A better interval keeps every $p$ whose likelihood is at least $e^{-1.92} \approx 0.15$ of the peak, which gives about $0.39$ to $0.92$.
+
+## Try it
+
+<LikelihoodCurve />
+
+Always 70% heads. The curve narrows like $1/\sqrt{n}$: ten times the flips makes it about three times narrower. The data barely move the peak; they make you more certain about it.
+
+## Fitting returns
+
+Maximum likelihood also chooses between models. The notebook fits a normal and a Student-$t$ distribution to two years of daily Bitcoin returns by maximising each likelihood. The $t$ has a third parameter that controls how fat the tails are, and it fits clearly better even after the penalty for that extra parameter (a lower AIC). The fitted degrees of freedom are about 3.6, a heavy tail.
+
+## The interview angle
+
+**"You saw 7 heads in 10 flips. Best estimate of $p$, and how sure are you?"** $\hat p = 0.7$ by maximum likelihood. The standard error is $0.145$, so the data are compatible with a fair coin: $0.5$ is about 1.4 standard errors below the estimate. Say that 10 flips cannot separate $0.5$ from $0.7$.
+
+**"Why does the sample variance divide by $n - 1$?"** Deviations measured from the sample mean are too small on average, by a factor $(n-1)/n$. Dividing by $n - 1$ corrects it.
+
+## Summary
+
+- Bias is the average error of an estimator; standard error is its wobble.
+- The likelihood is the probability of the data as a function of the parameter; the estimate maximises it.
+- For $k$ heads in $n$ flips, $\hat p = k/n$ and $\operatorname{SE} = \sqrt{\hat p(1-\hat p)/n}$.
+- More data narrow the likelihood like $1/\sqrt{n}$.
+- Compare models by their maximised log-likelihood, penalised for the number of parameters.

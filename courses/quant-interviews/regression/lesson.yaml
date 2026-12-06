@@ -1,7 +1,7 @@
 title: Regression
 summary: Least squares, R² and robust standard errors, with returns regressed on a market factor.
 kind: lesson
-status: draft
+status: published
 requires:
   - linear-algebra
   - hypothesis-tests
