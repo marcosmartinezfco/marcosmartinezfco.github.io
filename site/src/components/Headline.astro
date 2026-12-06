@@ -7,7 +7,8 @@
  */
 interface Props {
 	id: string;
-	label: string;
+	/** Optional small label above the headline; pages with a breadcrumb leave it out. */
+	label?: string;
 	/** Optional bracketed note on the right of the label row. */
 	tag?: string;
 	/** Heavy word(s); may be empty when the whole title is one word. */
@@ -36,16 +37,20 @@ const pixelWords = toWords(pixel, lead.replaceAll(' ', '').length + 3);
 const spoken = lead ? `${lead} ${pixel}` : pixel;
 ---
 
-<p
-	data-enter
-	style="--enter: 1"
-	class="flex justify-between font-mono text-xs tracking-widest text-peach uppercase"
->
-	<span>
-		/ <span data-scramble>{label}</span>
-	</span>
-	{tag && <span>[ {tag} ]</span>}
-</p>
+{(label ?? tag) && (
+	<p
+		data-enter
+		style="--enter: 1"
+		class="flex justify-between font-mono text-xs tracking-widest text-peach uppercase"
+	>
+		{label && (
+			<span>
+				/ <span data-scramble>{label}</span>
+			</span>
+		)}
+		{tag && <span>[ {tag} ]</span>}
+	</p>
+)}
 <h1
 	id={id}
 	data-headline

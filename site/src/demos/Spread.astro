@@ -1,0 +1,37 @@
+---
+import { games, mean, variance } from './spread';
+
+const faces = [1, 2, 3, 4, 5, 6];
+---
+
+<figure data-wide class="my-10 border border-peach bg-ground">
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Plot ] Same average, different spread
+	</figcaption>
+	<div class="grid gap-8 px-5 py-6 sm:grid-cols-2 sm:px-8">
+		{games.map((game) => (
+			<div>
+				<p class="font-mono text-xs tracking-widest text-peach uppercase">{game.name}</p>
+				<div
+					class="mt-3 flex h-40 items-end gap-2"
+					role="img"
+					aria-label={`Payout chances for ${game.name}: average ${mean(game.chances).toFixed(1)}, variance ${variance(game.chances).toFixed(2)}`}
+				>
+					{game.chances.map((chance, index) => (
+						<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
+							<div class="w-full border border-peach bg-peach" style={`height: ${String(chance * 80)}%`} />
+							<span class="font-pixel text-peach">{faces[index]}</span>
+						</div>
+					))}
+				</div>
+				<p class="mt-3 font-mono text-xs tracking-widest text-ink-soft uppercase">
+					Average {mean(game.chances).toFixed(1)} · Variance <mark>{variance(game.chances).toFixed(2)}</mark>
+				</p>
+			</div>
+		))}
+	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		Both games pay 3.5 on average. The coin pays only 1 or 6, so its payouts sit further from 3.5 and its
+		variance is more than twice as big.
+	</p>
+</figure>

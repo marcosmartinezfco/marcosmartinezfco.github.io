@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from '../../../components/Breadcrumb.astro';
 import DoneButton from '../../../components/DoneButton.astro';
 import Headline from '../../../components/Headline.astro';
 import Prose from '../../../components/Prose.astro';
@@ -28,23 +29,19 @@ const project = lesson.data.kind === 'project';
 
 <Base title={lesson.data.title} description={lesson.data.summary} section="courses">
 	<section class="pt-20 pb-10 sm:pt-28" aria-labelledby="title">
-		<Headline
-			id="title"
-			label={`${project ? 'Project' : 'Step'} ${two(step)} of ${two(steps)}`}
-			tag={course.data.title}
-			lead={lead}
-			pixel={pixel}
+		<Breadcrumb
+			crumbs={[
+				{ label: 'Courses', href: '/courses/' },
+				{ label: course.data.title, href: `/courses/${course.id}/` },
+				{ label: `${project ? 'Project' : 'Step'} ${two(step)} of ${two(steps)}` },
+			]}
 		/>
+		<Headline id="title" lead={lead} pixel={pixel} />
 	</section>
 
 	<div data-lesson-head data-enter style="--enter: 8" class="grid gap-8 border-t border-peach pt-8">
 		<div>
 			<p class="max-w-2xl font-serif text-xl leading-relaxed">{lesson.data.summary}</p>
-			<p class="mt-4 font-mono text-xs tracking-widest uppercase">
-				<a href={`/courses/${course.id}/`} class="text-peach">
-					← {course.data.title}
-				</a>
-			</p>
 		</div>
 		<div class="grid content-start gap-3">
 			{builtOn.length > 0 && (

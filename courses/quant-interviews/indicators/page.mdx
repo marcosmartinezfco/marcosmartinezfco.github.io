@@ -1,3 +1,79 @@
-## Coming soon
+## Why it works
 
-This step is being written. The roadmap is in the repository.
+Some counts are hard to model whole and easy in pieces. An **indicator** is a piece that is 1 when
+something happens and 0 when it does not, so its expected value is just the probability of the
+event:
+
+$$
+E[I] = 1 \cdot P(\text{event}) + 0 \cdot \big(1 - P(\text{event})\big) = P(\text{event})
+$$
+
+If a count is a sum of indicators, $X = I_1 + I_2 + \dots + I_n$, then expectations add. This is
+**linearity of expectation**:
+
+$$
+E[X] = E[I_1] + E[I_2] + \dots + E[I_n]
+$$
+
+<aside>
+Linearity holds even when the pieces depend on each other. That is the whole trick: you never need
+to understand how they interact.
+</aside>
+
+## A worked example
+
+**The question.** One hundred people leave their hats at the door and each takes one at random on
+the way out. What is the expected number of people who get their own hat?
+
+Let $I_i = 1$ if person $i$ gets their own hat. Any hat is equally likely to go to any person, so
+$P(I_i = 1) = \frac{1}{100}$ and
+
+$$
+E[\text{matches}] = 100 \times \frac{1}{100} = 1
+$$
+
+With $n$ people it is $n \times \frac{1}{n} = 1$ for every $n$. The indicators are not independent
+(if 99 people have their own hat the last one must too), and the answer does not care.
+
+The plot shuffles 100 hats 5,000 times. The count is usually 0 or 1, sometimes 2 or 3, and the
+average sits at 1.
+
+<Hats />
+
+## Another piece-by-piece count: collecting every face
+
+**The question.** How many rolls of a die until every face has shown?
+
+Split the wait into stages. Once you have seen $k$ different faces, each roll shows a new one with
+probability $\frac{6 - k}{6}$, so that stage lasts $\frac{6}{6 - k}$ rolls on average (a wait for a
+success of chance $p$ lasts $\frac{1}{p}$ on average, the geometric distribution, in the next lesson).
+Add the stages:
+
+$$
+\frac{6}{6} + \frac{6}{5} + \frac{6}{4} + \frac{6}{3} + \frac{6}{2} + \frac{6}{1} = 6\left(1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6}\right) = 14.7
+$$
+
+For $n$ faces the answer is $n\left(1 + \frac{1}{2} + \dots + \frac{1}{n}\right)$. This is the
+**coupon collector** problem. A test and the notebook both check 14.7 by simulation.
+
+## The interview angle
+
+**Hats.** "A hundred hats are shuffled and handed back. What is the expected number of
+matches?" The answer is 1, and the interviewer is waiting to see whether you reach for indicators
+or start counting permutations.
+
+The same move solves a whole family:
+
+- Expected number of different faces in 6 rolls: $6\left(1 - (\frac{5}{6})^6\right) \approx 3.99$.
+- Expected number of pairs of neighbouring coin flips that match, in 10 flips: $9 \times \frac{1}{2} = 4.5$.
+- Expected number of birthday-matching pairs among 20 people: $\binom{20}{2} \times \frac{1}{365} \approx 0.521$.
+
+The notebook computes and simulates each of them. Whenever a question asks for the expected size of
+a count, ask what the yes/no pieces are.
+
+## Summary
+
+- An indicator is 1 or 0, and $E[I]$ is the probability of its event.
+- Linearity: the expected value of a sum is the sum of the expected values, dependent or not.
+- Hats: the expected number of matches is 1, whatever the number of hats.
+- Coupon collector: all six faces of a die take 14.7 rolls on average.
