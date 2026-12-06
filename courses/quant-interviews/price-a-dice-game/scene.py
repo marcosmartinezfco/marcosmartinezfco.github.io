@@ -142,15 +142,12 @@ class PriceADiceGame(LessonScene):
             tex(r"\text{keep: } \tfrac{4+5+6}{3} = 5", PEACH),
             tex(r"\text{reroll: } 3.5", MINT),
             tex(rf"\tfrac{{5 + {REROLL}}}{{2}} = {price(3):.2f}", PEACH, 44),
-            words("simulate it", INK),
-            words("try every rule: reroll at most k", INK, 28),
         ]
         for i, row in enumerate(rows):
             row.move_to(RIGHT * 3.6 + UP * (1.8 - 0.8 * i))
         mean = DashedLine(self.axes.c2p(0, price(3)), self.axes.c2p(7, price(3)), color=PEACH)
         self.say(Indicate(VGroup(*self.bars[3:]), color=INK), Write(rows[0]), Write(rows[1]))
         self.say(Write(rows[2]), Create(mean))
-        self.say(FadeIn(rows[3]), FadeIn(rows[4]))
         swing = words("the other half: the swing", INK, 30).move_to(RIGHT * 3.6 + UP * 1.8)
         self.say(FadeOut(*rows), FadeIn(swing))
         parts = [
@@ -166,7 +163,9 @@ class PriceADiceGame(LessonScene):
             row.move_to(RIGHT * 3.6 + UP * (0.7 - 0.9 * i))
         for row in parts:
             self.say(Write(row))
-        self.method_group = VGroup(self.axes.x_axis, self.bars, line, tag, names, mean, swing, *parts)
+        check = words("check: simulate, and try every k", INK, 26).move_to(RIGHT * 3.6 + DOWN * 3.0)
+        self.say(FadeIn(check))
+        self.method_group = VGroup(self.axes.x_axis, self.bars, line, tag, names, mean, swing, check, *parts)
 
     def result(self) -> None:
         big = tex(rf"\pounds{price(3):.2f}", PEACH, 110)
@@ -203,7 +202,7 @@ class PriceADiceGame(LessonScene):
         names = VGroup(
             *(words(f"{k}", GHOST, 24).move_to(axes.c2p(k + 0.5, 0) + DOWN * 0.3) for k in range(7))
         )
-        title = words("price of 'reroll at most k'", GHOST, 26).next_to(axes, UP, 0.3)
+        title = words("price when you reroll a first roll of at most k", GHOST, 26).next_to(axes, UP, 0.3)
         values = VGroup(*(words(f"{price(k):.2f}", INK, 22).next_to(b, UP, 0.1) for k, b in enumerate(bars)))
         return VGroup(bars, names, title, values)
 
@@ -215,17 +214,19 @@ class PriceADiceGame(LessonScene):
                 PEACH,
                 44,
             ),
-            tex(rf"\text{{plain die: }} \operatorname{{Var}} \approx {plain_variance():.2f}", GHOST, 38),
+            tex(rf"\text{{plain die: }} \tfrac{{91}}{{6}} - 3.5^2 \approx {plain_variance():.2f}", GHOST, 38),
         ).arrange(DOWN, buff=0.6)
+        smaller = words("smaller: low payouts replaced by averages", MINT, 30).next_to(rows, DOWN, 0.6)
         self.say(FadeOut(rules), Write(rows[0]))
         self.say(FadeIn(rows[1]))
+        self.say(FadeIn(smaller))
         final = tex(
             rf"\tfrac{{5+6}}{{6}} + \tfrac{{4}}{{6}} \times 4.25 = "
             rf"\tfrac{{14}}{{3}} \approx \pounds{two_rerolls():.2f}",
             PEACH,
             44,
         )
-        self.say(FadeOut(rows), *self.second_reroll())
+        self.say(FadeOut(rows, smaller), *self.second_reroll())
         self.say(FadeOut(self.second), Write(final))
         self.final = final
 
@@ -246,6 +247,7 @@ class PriceADiceGame(LessonScene):
         sd = variance() ** 0.5
         card = tex(rf"\pounds{price(3):.2f} \pm \pounds{sd:.2f}", PEACH, 80).shift(UP * 1.4)
         self.say(FadeOut(self.final), Write(card))
+        self.say(Indicate(card, color=INK))
         steps = words("work backwards  →  compare with the next roll  →  simulate", INK, 32).next_to(
             card, DOWN, 0.9
         )
@@ -258,4 +260,3 @@ class PriceADiceGame(LessonScene):
         ends = VGroup(Dot(line.c2p(1, 0), color=INK), Dot(line.c2p(6, 0), color=INK))
         note = words("one game: £1 to £6", INK, 28).next_to(line, DOWN, 0.5)
         self.say(Create(line.x_axis), FadeIn(dot, ends, note))
-        self.say(Indicate(dot, color=INK, scale_factor=2))
