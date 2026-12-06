@@ -25,22 +25,26 @@ a simple crypto trend rule, so you can follow the method and swap in your own pr
 
 Lead with the answer to the question, even when the answer is "no".
 
-**2. Run the four checks an interviewer asks about.** Have a number for each:
+**2. Run the four checks an interviewer asks about.** Have a number for each. The notebook computes all of them
+on one sample, 2021-04-13 to 2025-12-31 (1,724 days, from the first day a 100-day lookback can be held):
 
 - **Look-ahead.** Is the position decided before the return it earns? Break the timing on purpose and show how big the
-  leak would be. In the notebook, the honest net Sharpe ratio is 0.25; letting positions earn the same day's return
-  gives 2.42.
-- **Costs.** What is the net result? With 10 basis points per trade, the gross Sharpe ratio of 0.33 becomes 0.25, at
-  about 42 position changes a year. The net return falls to zero at a cost of 0.42% per trade.
-- **Multiple testing.** How many variants did you try? Five lookbacks were available; the best, 10 days, has a Sharpe
-  ratio of 0.86 and a permutation $p$-value of 0.107 tested alone. Tested fairly against the best of five on shifted
-  positions, $p = 0.329$.
-- **Capacity.** How much can it hold? ETH/USDT on Binance traded a median of 1,186 million USDT a day, so a 10 million
-  position is 0.84% of a day and a 100 million one is 8.43%.
+  leak would be. In the notebook, the honest net Sharpe ratio is 0.11; letting positions earn the same day's return
+  gives 2.48.
+- **Costs.** What is the net result? With 10 basis points per trade, the gross Sharpe ratio of 0.19 becomes 0.11, at
+  about 42 position changes a year. The net return falls to zero at a cost of 0.24% per trade.
+- **Multiple testing.** How many variants did you try? Five lookbacks were available; the best, 50 days, has a Sharpe
+  ratio of 0.68 and a permutation $p$-value of 0.115 tested alone. Tested fairly against the best of five on shifted
+  positions, $p = 0.292$.
+- **Capacity.** How much can it hold? ETH/USDT on Binance traded a median of 1,152 million USDT a day, so a 10 million
+  position is 0.87% of a day and a 100 million one is 8.68%.
 
 The notebook's permutation test shifts the positions by a random number of days. The shifted positions keep their
 pattern (how often they trade, how long they hold) and lose their timing with the returns. Comparing the real
-result with many shifted ones says how often chance alone does as well.
+result with many shifted ones says how often chance alone does as well. This is a test of timing only. The shifted
+positions of the 20-day rule have an average Sharpe ratio of 0.21, above zero, because a book that is long about
+half the time on a drifting asset earns part of the drift whatever its timing. The test does not ask whether the
+strategy beats zero.
 
 **3. Draw one chart.** The strategy's running net return against the 5% to 95% band of the same positions
 on random other days. If the line leaves the band, the timing mattered. In the plot below, a simulated strategy with a
@@ -53,13 +57,13 @@ less. Keep time for questions.
 
 ## Result
 
-The notebook's honest pitch for the 20-day ETH trend rule is a negative one. Net of costs its Sharpe ratio is 0.25,
-buy and hold has 0.75, and its permutation $p$-value is 0.70. On the chart the strategy ends its sample at a running
-total of 0.66, inside the band whose 95% line ends at 2.60, while buy and hold ends at 2.97. The data gives no
-evidence that the rule's timing matters.
+The notebook's honest pitch for the 20-day ETH trend rule is a negative one. Net of costs its Sharpe ratio is 0.11,
+buy and hold has 0.47, and its permutation $p$-value is 0.60. On the chart the strategy ends the sample at a running
+total of 0.27 and stays inside the band on every day; the 95% line of the band ends at 1.99, and buy and hold ends at
+1.70. The data gives no evidence that the rule's timing matters.
 
 That is a good pitch. It states the question, shows the checks, and says plainly what the data does and does not
-support. An interviewer who hears "I tried five variants, the best looks like 0.86, and fairly tested it is not
+support. An interviewer who hears "I tried five variants, the best looks like 0.68, and fairly tested it is not
 distinguishable from luck" has heard the habit they are hiring for.
 
 A template for the five minutes:

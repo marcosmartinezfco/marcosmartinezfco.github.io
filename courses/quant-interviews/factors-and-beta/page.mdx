@@ -56,19 +56,23 @@ cloud flattens when you sell its beta, and the alpha stays.
 ## On real crypto data
 
 The notebook runs this on five coins (BTC, ETH, SOL, BNB, XRP against USDT, Binance's public archive,
-2021-01-01 to 2025-12-31). The market is the equal-weighted average of the five. The signal holds ETH for the
-next day when its last 20 days' return is positive. Results:
+2021-01-01 to 2025-12-31). The market is the equal-weighted average of the other four coins; ETH, the signal's own
+asset, is left out so it does not explain itself. The signal holds ETH for the next day when its last 20 days'
+return is positive. Results:
 
-- Beta to the market is 0.41, and the market explains 30% of the signal's variance.
-- Alpha is −18.2% a year, with a $t$-statistic of −0.92: the data cannot tell it from zero.
-- The signal's Sharpe ratio is 0.33. Hedged against the market it is −0.41. The market's own Sharpe ratio over the
-  period was 1.21.
+- Beta to the market is 0.36, and the market explains 25% of the signal's variance.
+- Alpha is −16.4% a year, with a $t$-statistic of −0.79: the data cannot tell it from zero.
+- The signal's Sharpe ratio is 0.33. Hedged with the beta from the whole sample it is −0.36. The market's own
+  Sharpe ratio over the period was 1.28.
+- Hedged with a beta estimated on past days only, as a live hedge would be, it is −0.17 (the first 90 days, which
+  have too little history, are dropped, so this is not the same sample).
 
 The signal looked fine and its profit was the market's. A long-short version, ETH against BTC, has a beta of
 0.02 on the same market: little market left in it.
 
-One point catches people. Estimating beta on the whole sample uses days after the one being hedged. A hedge you could run
-live estimates beta on past days only. In the notebook that version ends at the same beta, 0.41.
+One point catches people. Estimating beta on the whole sample uses days after the one being hedged, so the
+past-only hedge is the one to quote. In the notebook the past-only beta ends at the same value as the full-sample
+one, 0.36.
 
 ## In the interview
 
@@ -88,4 +92,4 @@ zero beta and still be bad?" (yes, zero beta says nothing about whether alpha is
 - Beta is $\operatorname{Cov}(r, m)/\operatorname{Var}(m)$; alpha is the average return left after subtracting $\beta m$.
 - A signal that is long the market earns the market's return through beta. That is not skill.
 - Neutralise with $r - \beta m$, with beta estimated on past data when you simulate a live hedge.
-- Judge alpha by its $t$-statistic. Here the trend signal's alpha is −18.2% a year at $t = -0.92$.
+- Judge alpha by its $t$-statistic. Here the trend signal's alpha is −16.4% a year at $t = -0.79$.

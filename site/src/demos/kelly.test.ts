@@ -17,6 +17,12 @@ describe('Kelly', () => {
 		expect(growthRate(0.6, 0.4)).toBeCloseTo(-0.002447, 6);
 	});
 
+	it('has zero growth near a bet of 0.39, a little under twice Kelly, for p = 0.6', () => {
+		expect(growthRate(0.6, 0.38)).toBeGreaterThan(0);
+		expect(growthRate(0.6, 0.39)).toBeCloseTo(0, 3);
+		expect(growthRate(0.6, 0.4)).toBeLessThan(0);
+	});
+
 	it('has its best growth at the Kelly fraction', () => {
 		const grid = Array.from({ length: 99 }, (_, index) => (index + 1) / 100);
 		const best = grid.reduce((a, b) => (growthRate(0.6, a) >= growthRate(0.6, b) ? a : b));

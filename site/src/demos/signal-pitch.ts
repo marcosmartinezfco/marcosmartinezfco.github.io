@@ -69,7 +69,7 @@ export function summarise({ positions, returns }: Backtest, runs: number, seed: 
 	};
 }
 
-/** Share of shifted-signal paths that end at or above the strategy's final total. */
+/** Permutation p-value: (k + 1) / (runs + 1), where k shifted-signal paths end at or above the strategy's final total. */
 export function shiftedPValue({ positions, returns }: Backtest, runs: number, seed: number): number {
 	const random = mulberry32(seed);
 	const days = positions.length;
@@ -79,5 +79,5 @@ export function shiftedPValue({ positions, returns }: Backtest, runs: number, se
 		const shift = MIN_SHIFT + Math.floor(random() * (days - 2 * MIN_SHIFT));
 		if ((cumulative(shiftPositions(positions, shift), returns).at(-1) ?? 0) >= final) beaten++;
 	}
-	return beaten / runs;
+	return (beaten + 1) / (runs + 1);
 }

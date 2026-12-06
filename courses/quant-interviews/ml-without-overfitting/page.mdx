@@ -57,7 +57,7 @@ The correlation between forecast and outcome should be close to zero. It is not,
 | shuffled 5-fold | 0.28 |
 | walk-forward, 5-day gap | 0.07 |
 
-The model learned nothing. The shuffled split let it look the answers up.
+The model learned nothing. The shuffled split let it look the answers up. The 0.07 is within chance for overlapping labels, which make the effective sample much smaller than 1,500 days. The leak comes from the shuffle: in the notebook a walk-forward split with no gap scores the same 0.07, so the purge only removes the few days at the boundary.
 
 On real data the notebook predicts ETH's return over the next 5 days from 7 features (past 1-, 5- and 20-day
 returns of ETH and BTC, and ETH's 20-day volatility), Binance daily closes, 2021 to 2025. Ridge and lasso have

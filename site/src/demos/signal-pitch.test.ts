@@ -35,6 +35,7 @@ describe('signal pitch summary', () => {
 		const { strategy, upper } = summarise(backtest, 200, 7);
 		expect(strategy.at(-1)).toBeGreaterThan(upper.at(-1) ?? Number.POSITIVE_INFINITY);
 		expect(shiftedPValue(backtest, 200, 7)).toBeLessThan(0.05);
+		expect(shiftedPValue(backtest, 200, 7)).toBeGreaterThanOrEqual(1 / 201);
 	});
 
 	it('gives a large p-value to positions that carry no edge', () => {

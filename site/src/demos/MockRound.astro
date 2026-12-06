@@ -26,7 +26,7 @@ const total = slots.at(-1)?.end ?? 0;
 			</thead>
 			<tbody>
 				{slots.map((slot) => (
-					<tr data-slot class="border-t border-plate text-ink-soft">
+					<tr data-slot class="border-t border-plate">
 						<td class="py-1.5">{slot.name}</td>
 						<td class="py-1.5">{(slot.end - slot.start) / 60}</td>
 						<td class="py-1.5 tabular-nums">
@@ -36,28 +36,39 @@ const total = slots.at(-1)?.end ?? 0;
 				))}
 			</tbody>
 		</table>
-		<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-			<span data-round>Press start</span>
-			<mark data-left class="ml-3 tabular-nums">
-				{formatClock(total)}
-			</mark>
-		</p>
-		<div class="mt-4 flex gap-3 font-mono text-xs tracking-widest uppercase">
-			<button data-start type="button" class="border border-peach px-3 py-1.5 text-peach hover:bg-plate">
-				Start
-			</button>
-			<button data-pause type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
-				Pause
-			</button>
-			<button data-reset type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
-				Reset
-			</button>
+		<div data-controls hidden>
+			<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+				<span data-round>Press start</span>
+				<mark data-left class="ml-3 tabular-nums">
+					{formatClock(total)}
+				</mark>
+			</p>
+			<div class="mt-4 flex gap-3 font-mono text-xs tracking-widest uppercase">
+				<button data-start type="button" class="border border-peach px-3 py-1.5 text-peach hover:bg-plate">
+					Start
+				</button>
+				<button data-pause type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
+					Pause
+				</button>
+				<button data-reset type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
+					Reset
+				</button>
+			</div>
 		</div>
 	</div>
 	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
 		Rounds follow each other with no breaks, as on a real interview day. Stop at the bell, even mid-answer.
 	</p>
 </figure>
+
+<style>
+	[data-slot] {
+		color: var(--color-ink-soft);
+	}
+	[data-slot][data-active] {
+		color: var(--color-peach);
+	}
+</style>
 
 <script>
 	import { formatClock, roundAt, type Slot } from './mock-round';
@@ -69,16 +80,18 @@ const total = slots.at(-1)?.end ?? 0;
 		const roundLabel = root.querySelector('[data-round]');
 		const leftLabel = root.querySelector('[data-left]');
 		let elapsed = 0;
+		let begun = false;
 		let timer: number | undefined;
+		root.querySelector<HTMLElement>('[data-controls]')?.removeAttribute('hidden');
 
 		const show = () => {
-			const index = roundAt(slots, elapsed);
+			const index = begun ? roundAt(slots, elapsed) : -1;
 			const slot = slots[index];
 			rows.forEach((row, rowIndex) => {
-				row.classList.toggle('text-peach', rowIndex === index);
+				row.toggleAttribute('data-active', rowIndex === index);
 			});
-			if (roundLabel) roundLabel.textContent = slot ? slot.name : elapsed >= total ? 'Done' : 'Press start';
-			if (leftLabel) leftLabel.textContent = formatClock((slot ? slot.end : total) - elapsed);
+			if (roundLabel) roundLabel.textContent = !begun ? 'Press start' : slot ? slot.name : 'Done';
+			if (leftLabel) leftLabel.textContent = formatClock(slot ? slot.end - elapsed : begun ? 0 : total);
 		};
 		const stop = () => {
 			window.clearInterval(timer);
@@ -86,6 +99,8 @@ const total = slots.at(-1)?.end ?? 0;
 		};
 		root.querySelector('[data-start]')?.addEventListener('click', () => {
 			if (timer !== undefined || elapsed >= total) return;
+			begun = true;
+			show();
 			timer = window.setInterval(() => {
 				elapsed += 1;
 				show();
@@ -96,6 +111,7 @@ const total = slots.at(-1)?.end ?? 0;
 		root.querySelector('[data-reset]')?.addEventListener('click', () => {
 			stop();
 			elapsed = 0;
+			begun = false;
 			show();
 		});
 	}
