@@ -42,8 +42,18 @@ and the run ends at DONE.
 <Walk />
 
 For longer chains write the equations as a matrix. If $Q$ holds the chances of moving between the
-unfinished states, the expected steps $\mathbf{e}$ solve $(I - Q)\,\mathbf{e} = \mathbf{1}$. The
-notebook solves two heads, three heads (14 flips) and a gambler's ruin with it.
+unfinished states, the expected steps $\mathbf{e}$ solve $(I - Q)\,\mathbf{e} = \mathbf{1}$. For two
+heads, the states are "fresh" and "one head", and
+
+$$
+Q = \begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & 0 \end{pmatrix}, \qquad
+(I - Q)\,\mathbf{e} = \mathbf{1} \iff
+\begin{cases} E_0 = 1 + \tfrac12 E_1 + \tfrac12 E_0 \\ E_1 = 1 + \tfrac12 E_0 \end{cases}
+\iff \mathbf{e} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}.
+$$
+
+Each row is one of the equations above. The notebook solves two heads, three heads (14 flips) and a
+gambler's ruin this way.
 
 ## The interview angle
 
@@ -58,8 +68,11 @@ time, because the flip right after the first head decides it. The expected wait 
 a race are different questions.
 
 Another favourite is the gambler's ruin. Start with £3, bet £1 on fair coin flips, and stop at £0 or
-£10. The chance of reaching £10 is $\frac{3}{10}$ and the expected number of bets is $3 \times 7 = 21$.
-The notebook checks all of these by simulation.
+£10. The game is fair, so your average fortune stays at £3 however long you play. At the end it is
+£10 with chance $w$ and £0 otherwise, so $10w = 3$ and $w = \frac{3}{10}$. The expected number of bets
+is the start times the distance to the goal, $3 \times (10 - 3) = 21$, a result worth remembering
+(check: from £1 aiming for £2 it gives one bet). The notebook checks all of these by solving the
+equations.
 
 ## Summary
 

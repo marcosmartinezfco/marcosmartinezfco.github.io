@@ -5,7 +5,8 @@
 
 Credentials live only in the login Keychain. `courses/<course>/videos.yaml` records what is done,
 so a rerun after the daily quota only does what is left. A finished lesson gets `youtube` and
-`duration` in its `lesson.yaml`, and its media folder in `/tmp` is deleted.
+`duration` in its `lesson.yaml`, and its media folder in `/tmp` is deleted. A new voiced take of a
+finished lesson replaces its video: the old one is deleted once the new one is complete.
 """
 
 import getpass
@@ -33,6 +34,7 @@ NOTE = "The narration is AI-generated from my own script, in a voice I designed.
 QUOTA = ("quotaExceeded", "uploadLimitExceeded", "dailyLimitExceeded")
 PASSING = {409, 500, 502, 503, 504}  # YouTube errors that go away on their own
 WAIT = 30  # seconds before trying a passing error again
+GONE = 404  # a video deleted already, by hand or by an earlier run
 # YouTube refuses < and > in descriptions; the full-width signs read the same
 ANGLES = str.maketrans({"<": "\N{FULLWIDTH LESS-THAN SIGN}", ">": "\N{FULLWIDTH GREATER-THAN SIGN}"})
 
@@ -44,7 +46,7 @@ class UploadError(Exception):
 
 
 class QuotaExceededError(Exception):
-    """YouTube's daily quota is spent."""
+    """A YouTube daily limit is spent; the message is the reason YouTube gave."""
 
 
 def keychain(item: str) -> str:
@@ -65,8 +67,9 @@ def run(request: Any, tries: int = 4) -> dict[str, Any]:
         try:
             result: dict[str, Any] = request.execute()
         except HttpError as e:
-            if any(word in str(e.content) for word in QUOTA):
-                raise QuotaExceededError from e
+            reason = next((word for word in QUOTA if word in str(e.content)), None)
+            if reason:
+                raise QuotaExceededError(reason) from e
             if e.resp.status not in PASSING or attempt == tries - 1:
                 raise
             time.sleep(WAIT * (attempt + 1))
@@ -138,10 +141,39 @@ class Course:
             self.save()
         return str(self.record["playlist"])
 
+    def items(self, video: str | None = None) -> list[dict[str, Any]]:
+        """The playlist's items as YouTube has them, in order; only one video's if `video` is given."""
+        query: dict[str, Any] = {"part": "snippet", "playlistId": self.playlist(), "maxResults": 50}
+        if video:
+            query["videoId"] = video
+        found: list[dict[str, Any]] = []
+        while True:
+            page = run(self.api.playlistItems().list(**query))
+            found += page["items"]
+            if "nextPageToken" not in page:
+                return found
+            query["pageToken"] = page["nextPageToken"]
+
     def position(self, lesson: str) -> int:
-        """Where the lesson goes in the playlist: after the earlier steps already in it."""
-        earlier = self.order[: self.order.index(lesson)]
-        return sum(bool(self.record["lessons"].get(other, {}).get("playlist")) for other in earlier)
+        """Where the lesson goes in the playlist: after the items of earlier steps."""
+        earlier = set(self.order[: self.order.index(lesson)])
+        owner = {
+            video: name
+            for name, entry in self.record["lessons"].items()
+            for video in (entry.get("video"), entry.get("replaces"))
+            if video
+        }
+        return sum(owner.get(item["snippet"]["resourceId"]["videoId"]) in earlier for item in self.items())
+
+    def remove(self, video: str) -> None:
+        """Take a replaced video out of the playlist and delete it; one already gone counts as deleted."""
+        for item in self.items(video):
+            run(self.api.playlistItems().delete(id=item["id"]))
+        try:
+            run(self.api.videos().delete(id=video))
+        except HttpError as e:
+            if e.resp.status != GONE:
+                raise
 
     def finish(self, lesson: str) -> None:
         """Do whatever is left for one lesson: video, playlist entry, captions; then update and clean."""
@@ -173,7 +205,17 @@ class Course:
             entry["captions"] = True
             self.save()
         set_video(self.folder / lesson, entry["video"], entry["duration"])
+        if "replaces" in entry:  # the new version is fully up: the old one goes
+            self.remove(entry["replaces"])
+            del entry["replaces"]
+            self.save()
         shutil.rmtree(media, ignore_errors=True)
+
+    def start_replacing(self, lesson: str) -> None:
+        """A new voiced take of a finished lesson: upload it afresh, remembering the old video to delete."""
+        old = self.record["lessons"][lesson]
+        self.record["lessons"][lesson] = {"replaces": old["video"]}
+        self.save()
 
 
 def upload(api: Any, lesson_dirs: Sequence[Path], media: Media) -> str:
@@ -181,15 +223,18 @@ def upload(api: Any, lesson_dirs: Sequence[Path], media: Media) -> str:
     course = Course(api, lesson_dirs[0].resolve().parent, media)
     done, missing = [], []
     for lesson in sorted((d.name for d in lesson_dirs), key=course.order.index):
-        recorded = "video" in course.record["lessons"].get(lesson, {})
-        if not recorded and not (media_dir(course.folder / lesson) / "voiced.mp4").is_file():
+        entry = course.record["lessons"].get(lesson, {})
+        voiced = (media_dir(course.folder / lesson) / "voiced.mp4").is_file()
+        if "video" not in entry and not voiced:
             missing.append(lesson)
             continue
+        if voiced and entry.get("captions") and "replaces" not in entry:  # a new take of a finished lesson
+            course.start_replacing(lesson)
         try:
             course.finish(lesson)
-        except QuotaExceededError:
+        except QuotaExceededError as e:
             course.save()
-            spent = f"YouTube's daily quota is spent at {lesson}: run again tomorrow"
+            spent = f"YouTube's daily limit ({e}) is spent at {lesson}: run again tomorrow"
             return f"{spent}. Done: {', '.join(done) or 'none'}"
         done.append(lesson)
     note = f"; not voiced yet: {', '.join(missing)}" if missing else ""

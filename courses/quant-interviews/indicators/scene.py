@@ -17,6 +17,7 @@ from manim import (
     LaggedStart,
     MathTex,
     Rectangle,
+    ReplacementTransform,
     Text,
     Triangle,
     VGroup,
@@ -115,7 +116,7 @@ class Indicators(LessonScene):
         probe = self.dots[0]
         self.say(
             *(d.animate.set_fill(opacity=0) for d in lit),
-            Indicate(probe, color=MINT, scale_factor=1.8),
+            probe.animate.set_stroke(MINT, 6),
             FadeOut(count),
         )
         chance = MathTex(r"P(\text{on})=\tfrac1{100}", color=INK).move_to([PANEL, 1.5, 0])
@@ -130,13 +131,25 @@ class Indicators(LessonScene):
         self.say(Write(mean))
         rule = MathTex(r"E[X]=E[I_1]+\dots+E[I_n]", color=MINT, font_size=38).move_to([PANEL, 0.5, 0])
         self.say(Write(rule))
-        self.say(Indicate(self.dots, color=LAVENDER, scale_factor=1.1))
+        self.say(Indicate(rule, color=PEACH))
+        forced = Text("99 on ⇒ the 100th is on", font_size=28, color=LAVENDER).move_to([PANEL, -0.8, 0])
+        self.say(
+            LaggedStart(*(d.animate.set_fill(LAVENDER, 0.9) for d in self.dots), lag_ratio=0.02),
+            FadeIn(forced),
+            run_time=3,
+        )
         slices = VGroup(
             *(Rectangle(width=0.05, height=0.5, stroke_color=PEACH, stroke_width=1) for _ in range(HATS))
         )
         slices.arrange(buff=0).set_fill(PEACH, 0.9).move_to([PANEL, -0.8, 0])
         one = Text("= one full light", font_size=28, color=PEACH).next_to(slices, DOWN, 0.2)
-        self.say(LaggedStart(*(FadeIn(s) for s in slices), lag_ratio=0.02), FadeIn(one), run_time=3)
+        self.say(
+            LaggedStart(*(FadeIn(s) for s in slices), lag_ratio=0.02),
+            FadeIn(one),
+            FadeOut(forced),
+            *(d.animate.set_fill(PEACH, 0.2) for d in self.dots),
+            run_time=3,
+        )
         general = MathTex(r"n\cdot\tfrac1n=1", color=INK).move_to([PANEL, -2.6, 0])
         self.say(Write(general))
         self.shown = VGroup(self.dots, define, mean, rule, slices, one, general)
@@ -167,33 +180,37 @@ class Indicators(LessonScene):
         )
         hats.move_to([0, 0.3, 0])
         self.say(FadeOut(self.shown), Write(hats))
-        ask = Text("rolls until every face has shown?", font_size=40, color=INK).move_to([0, 1.8, 0])
+        ask = Text("rolls until every face has shown?", font_size=40, color=INK).move_to([0, 2.6, 0])
         self.say(FadeOut(hats), FadeIn(ask))
         stages = coupon_stages()
         blocks = VGroup(*(Rectangle(width=float(s) * 0.7, height=0.8, stroke_color=PLATE) for s in stages))
         blocks.arrange(buff=0.04).move_to([0, -0.4, 0])
-        numbers = VGroup(
-            *(Text(str(i + 1), font_size=22, color=GHOST).move_to(b) for i, b in enumerate(blocks))
-        )
+        numbers = VGroup(*(Text(f"k={i}", font_size=18, color=INK).move_to(b) for i, b in enumerate(blocks)))
         self.say(Create(blocks), FadeIn(numbers))
+        chance = MathTex(
+            r"k\text{ faces seen}\ \Rightarrow\ \text{new face with chance }\tfrac{6-k}{6}",
+            color=MINT,
+            font_size=36,
+        ).move_to([0, 1.5, 0])
         rule = MathTex(
             r"k\text{ faces seen}\ \Rightarrow\ \tfrac{6}{6-k}\text{ rolls}", color=MINT, font_size=36
-        )
-        self.say(Write(rule.move_to([0, 0.8, 0])), FadeOut(ask))
-        self.say(*self.fill(blocks, numbers))
+        ).move_to([0, 1.5, 0])
+        self.say(Write(chance), FadeOut(ask))
+        self.say(ReplacementTransform(chance, rule))
+        self.say(*self.fill(blocks))
         self.say(*self.add_up(blocks))
         self.finale = VGroup(blocks, numbers, rule)
 
-    def fill(self, blocks: VGroup, numbers: VGroup) -> list:
+    def fill(self, blocks: VGroup) -> list:
         fractions = VGroup(
             *(
-                MathTex(rf"\tfrac6{{{6 - k}}}", color=INK, font_size=36).next_to(b, UP, 0.15)
-                for k, b in enumerate(blocks)
+                MathTex(f"{float(stage):g}", color=INK, font_size=40).next_to(b, UP, 0.15)
+                for stage, b in zip(coupon_stages(), blocks, strict=True)
             )
         )
         self.fractions = fractions
-        fills = [b.animate.set_fill(PEACH if k == FACES - 1 else MINT, 0.7) for k, b in enumerate(blocks)]
-        return [*fills, FadeIn(fractions), FadeOut(numbers)]
+        fills = [b.animate.set_fill(PEACH if k == FACES - 1 else MINT, 0.3) for k, b in enumerate(blocks)]
+        return [*fills, FadeIn(fractions)]
 
     def add_up(self, blocks: VGroup) -> list:
         brace = Brace(blocks, DOWN, color=PEACH)

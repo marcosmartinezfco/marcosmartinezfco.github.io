@@ -21,9 +21,10 @@
 
 ## 4. Videos, part by part (one branch and pull request per part)
 
-For each step: script, scene and test; silent render reviewed by Marcos; then voice and upload for the whole part.
+For each step: design, script, scene and test by a builder; review rounds until clean; the part's gate; then voice and upload for the whole part.
 
-- [x] 4.1 Part 1, steps 2–10 (interview method to price a dice game). Check: nine videos uploaded, pages show them.
+- [x] 4.0 Review process: `.claude/agents/video-builder.md`, `.claude/agents/video-reviewer.md`, `tools/review_sheet.py` (one frame per subtitle with its line). Check: the review sheet's tests pass and it runs on step 1.
+- [ ] 4.1 Part 1, steps 1–10 (probability to price a dice game), designed and reviewed until clean, gate passed, then re-voiced and uploaded; the old uploads deleted. Check: ten reviewed videos uploaded, pages show them, the old ids are gone.
 - [ ] 4.2 Part 2, steps 11–18 (optimisation to is the edge real). Check: eight videos uploaded, pages show them.
 - [ ] 4.3 Part 3, steps 19–23 (research loop to crypto signal). Check: five videos uploaded, pages show them.
 - [ ] 4.4 Part 4, steps 24–28 (factors to research presentation). Check: five videos uploaded, pages show them.

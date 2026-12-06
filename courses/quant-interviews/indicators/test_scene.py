@@ -43,6 +43,11 @@ def test_coupon_collector_matches_the_page() -> None:
     assert float(scene.coupon_total()) == pytest.approx(14.7)
 
 
+def test_fifty_hats_mostly_give_zero_to_two_matches() -> None:
+    share = scene.shares(scene.matches(scene.LARGE))
+    assert sum(share[k] for k in (0, 1, 2)) > 0.9
+
+
 def test_script_has_the_six_lesson_sections() -> None:
     headings = [line for line in (HERE / "script.md").read_text().splitlines() if line.startswith("## ")]
     assert [h.split(". ", 1)[1] for h in headings] == [
@@ -53,7 +58,7 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 30
+    assert len(script_lines(HERE)) == 32
 
 
 def test_scene_uses_only_the_palette() -> None:

@@ -21,6 +21,7 @@ from manim import (
     Polygon,
     Rectangle,
     Square,
+    Succession,
     Text,
     Transform,
     VGroup,
@@ -144,6 +145,8 @@ class InterviewMethod(LessonScene):
         return ([FadeOut(old)] if old is not None else []) + [FadeIn(new)]
 
     def question(self) -> None:
+        first = Text("A puzzle you have never seen.\nWhat do you do?", font_size=44, color=INK)
+        first.move_to(DOWN * 0.5)
         text = Text(
             "Break a stick at two random points.\nDo the three pieces\nmake a triangle?",
             font_size=40,
@@ -153,15 +156,24 @@ class InterviewMethod(LessonScene):
         whole = Line(
             STICK_AT + LEFT * STICK_LEN / 2, STICK_AT + RIGHT * STICK_LEN / 2, color=INK, stroke_width=10
         )
-        self.say(Write(text), Create(whole), run_time=2)
         self.stick = stick(0.35, 0.8)
-        self.say(FadeTransform(whole, self.stick))
-        self.say(Indicate(text, color=PEACH))
+        self.say(Write(first))
+        self.say(
+            FadeOut(first),
+            Write(text),
+            Succession(Create(whole), FadeTransform(whole, self.stick)),
+            run_time=3,
+        )
         self.say(FadeOut(text), FadeIn(self.rows))
-        self.keep(self.stick)
+        plan = Text("1  the stick\n2  a dice game", font_size=34, color=PEACH, line_spacing=1.3).move_to(
+            CENTRE
+        )
+        self.say(FadeIn(plan), Indicate(self.stick, color=PEACH))
+        self.keep(self.stick, plan)
+        self.note = plan
 
     def intuition(self) -> None:
-        both = MathTex(r"X, Y \sim \text{uniform on } [0, 1]", color=INK, font_size=38).move_to(CENTRE)
+        both = MathTex(r"X, Y:\ \text{any point equally likely}", color=INK, font_size=38).move_to(CENTRE)
         self.say(*self.focus(0), *self.swap(both))
         half = MathTex(r"\text{every piece} < \tfrac12", color=MINT, font_size=44).move_to(CENTRE)
         self.say(*self.swap(half))
@@ -229,7 +241,7 @@ class InterviewMethod(LessonScene):
 
     def duel(self) -> None:
         turns = MathTex(r"A \to B \to A \to B \cdots", color=INK, font_size=48).move_to(CENTRE + UP * 1.5)
-        self.say(self.clear(), FadeIn(turns))
+        self.say(self.clear(), FadeIn(turns), *self.focus(-1))
         ask = MathTex(r"P(\text{Alice wins}) = a", color=INK, font_size=44).move_to(CENTRE + DOWN * 0.3)
         self.say(Write(ask))
         guess = Text("guess: a little over a half", font_size=30, color=PEACH).next_to(ask, DOWN, 0.5)

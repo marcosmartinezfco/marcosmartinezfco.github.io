@@ -58,6 +58,17 @@ Scenes SHALL use the shared style in `tools/video_style.py`: Manim's black backg
 - **WHEN** a scene sets a colour that is not in `tools/video_style.py`
 - **THEN** the scene's test fails and names the colour
 
+### Requirement: Design before the scene
+Before any scene code, a lesson's `script.md` SHALL open, above its first `##` heading, with a design: the learning targets ("After this video you can …"), every concept the narration uses marked taught here, taught in step N (earlier in the course order) or assumed (school maths), and the thread: one line per section saying what it does and how it leads to the next. The opening question SHALL be the thread: each section works toward answering it or says aloud why it is a detour, and the video ends by answering it.
+
+#### Scenario: Unbridged jump
+- **WHEN** a section starts on a topic the previous line did not lead to
+- **THEN** a reviewer reports it, and the line that bridges it is added before voicing
+
+#### Scenario: Concept from a later step
+- **WHEN** the narration uses a concept the design marks as taught in a later step, or does not list
+- **THEN** a reviewer reports it
+
 ### Requirement: Reviewed before voice
 A lesson's video SHALL be rendered silent, with subtitles, at low quality, and SHALL be voiced only after review: builder agents (`.claude/agents/video-builder.md`) write the design, script and scene; reviewer agents on Opus (`.claude/agents/video-reviewer.md`) read the design, script, scene, page and review sheets (`tools/review_sheet.py`: one frame at the end of each subtitle, with the line under it) through three lenses (story, maths, picture-narration sync) and report without editing; a builder applies the reports; a fresh reviewer reviews again until a round reports nothing, at most four rounds, after which what is left goes to Marcos. Before a part is voiced, one Opus gate reviewer checks the whole part for consistency. The voiced take SHALL be the 4K render. Marcos MAY ask for changes after upload; a changed video goes through the same review, and its new upload replaces the old one, which is deleted.
 
