@@ -1,7 +1,7 @@
 title: Backtesting honestly
 summary: Costs, out-of-sample tests and walk-forward, and how backtests flatter you.
 kind: lesson
-status: draft
+status: published
 requires:
   - research-loop
   - time-series

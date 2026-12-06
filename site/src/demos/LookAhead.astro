@@ -1,0 +1,46 @@
+---
+import DemoFrame from './DemoFrame.astro';
+import { equityCurve, honestPositions, noiseReturns, peekingPositions } from './look-ahead';
+import { linePath } from './plot-path';
+
+// Drawn at build time from a fixed seed. The returns are pure noise: no rule can predict them.
+const returns = noiseReturns(2026, 1000);
+const peeking = equityCurve(peekingPositions(returns), returns);
+const honest = equityCurve(honestPositions(returns), returns);
+const box = { width: 640, height: 240, yMin: -2, yMax: Math.ceil(Math.max(...peeking)) };
+const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(0)}%`;
+---
+
+<DemoFrame
+	label="Plot"
+	title="Same noise, with and without a peek"
+	caption={`1000 bars of random returns. The peeking rule ends at ${percent(peeking.at(-1))}, the honest one at ${percent(honest.at(-1))}.`}
+>
+	<svg
+		viewBox={`0 0 ${String(box.width)} ${String(box.height)}`}
+		preserveAspectRatio="none"
+		class="h-56 w-full overflow-visible sm:h-64"
+		role="img"
+		aria-label={`Two profit curves on random returns. The rule that reads the current bar climbs steadily to ${percent(peeking.at(-1))}. The rule that reads only the previous bar wanders around zero and ends at ${percent(honest.at(-1))}.`}
+	>
+		<path
+			d={linePath(peeking, box)}
+			fill="none"
+			class="stroke-peach"
+			stroke-width="2"
+			vector-effect="non-scaling-stroke"
+		></path>
+		<path
+			d={linePath(honest, box)}
+			fill="none"
+			class="stroke-mint"
+			stroke-width="2"
+			vector-effect="non-scaling-stroke"
+		></path>
+	</svg>
+	<p class="mt-4 font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+		<span class="text-peach">■</span> position set from the same bar's return (look-ahead)
+		<br />
+		<span class="text-mint">■</span> position set from the previous bar's return
+	</p>
+</DemoFrame>

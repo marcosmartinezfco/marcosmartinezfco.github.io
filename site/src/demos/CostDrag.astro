@@ -1,0 +1,98 @@
+---
+import { breakEvenCost, netEquity, simulateStrategy } from './cost-drag';
+import DemoFrame from './DemoFrame.astro';
+import { linePath } from './plot-path';
+
+// Static first state (no costs), so the demo reads correctly before its script loads.
+const strategy = simulateStrategy(2026, 2000, 0.04);
+const maxCost = 0.0003;
+const top = netEquity(strategy, 0);
+const bottom = netEquity(strategy, maxCost);
+const box = {
+	width: 640,
+	height: 220,
+	yMin: Math.floor(Math.min(...bottom) * 10) / 10,
+	yMax: Math.ceil(Math.max(...top) * 10) / 10,
+};
+const breakEvenBps = (breakEvenCost(strategy) * 10000).toFixed(1);
+const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(1)}%`;
+---
+
+<div data-cost-drag data-strategy={JSON.stringify(strategy)} data-box={JSON.stringify(box)}>
+	<DemoFrame
+		label="Demo"
+		title="The same trades, before and after costs"
+		caption={`2000 hourly bars of a weak signal that flips position about every other bar. Break-even cost: ${breakEvenBps} bp per unit traded.`}
+	>
+		<p class="max-w-prose font-serif text-lg leading-relaxed">
+			The signal has a small real edge on every bar. Raise the cost of each trade and watch the profit shrink,
+			then turn negative.
+		</p>
+		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
+			<span>Cost per unit traded</span>
+			<input
+				id="cost-slider"
+				data-slider
+				type="range"
+				min="0"
+				max="3"
+				step="0.1"
+				value="0"
+				class="w-56 accent-peach"
+			/>
+			<output for="cost-slider" aria-live="polite" data-bps class="text-peach tabular-nums">
+				0.0 bp
+			</output>
+		</label>
+		<svg
+			viewBox={`0 0 ${String(box.width)} ${String(box.height)}`}
+			preserveAspectRatio="none"
+			class="mt-6 h-48 w-full overflow-visible sm:h-56"
+			role="img"
+			aria-label={`Profit curve of a high-turnover strategy. With no costs it ends at ${percent(top.at(-1))}; at 3 bp per unit traded it ends at ${percent(bottom.at(-1))}.`}
+		>
+			<line
+				x1="0"
+				x2={box.width}
+				y1={(box.yMax / (box.yMax - box.yMin)) * box.height}
+				y2={(box.yMax / (box.yMax - box.yMin)) * box.height}
+				class="stroke-plate"
+				vector-effect="non-scaling-stroke"
+			></line>
+			<path
+				data-line
+				d={linePath(top, box)}
+				fill="none"
+				class="stroke-peach"
+				stroke-width="2"
+				vector-effect="non-scaling-stroke"
+			></path>
+		</svg>
+		<p class="mt-4 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+			Final profit <mark data-final>{percent(top.at(-1))}</mark>
+		</p>
+	</DemoFrame>
+</div>
+
+<script>
+	import { netEquity, type Strategy } from './cost-drag';
+	import { linePath, type PlotBox } from './plot-path';
+
+	const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(1)}%`;
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-cost-drag]')) {
+		const slider = root.querySelector<HTMLInputElement>('[data-slider]');
+		const label = root.querySelector('[data-bps]');
+		const line = root.querySelector('[data-line]');
+		const final = root.querySelector('[data-final]');
+		const strategy = JSON.parse(root.dataset['strategy'] ?? '{}') as Strategy;
+		const box = JSON.parse(root.dataset['box'] ?? '{}') as PlotBox;
+		slider?.addEventListener('input', () => {
+			const bps = Number(slider.value);
+			const curve = netEquity(strategy, bps / 10000);
+			line?.setAttribute('d', linePath(curve, box));
+			if (label) label.textContent = `${bps.toFixed(1)} bp`;
+			if (final) final.textContent = percent(curve.at(-1));
+		});
+	}
+</script>

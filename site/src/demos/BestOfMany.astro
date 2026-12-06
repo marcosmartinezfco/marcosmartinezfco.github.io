@@ -1,0 +1,45 @@
+---
+import { bestInSample, randomTrials } from './best-of-many';
+import DemoFrame from './DemoFrame.astro';
+
+// Drawn at build time from a fixed seed. Each dot is a strategy made of noise: its Sharpe ratio on the
+// first half-year (x) and on the second half-year (y).
+const trials = randomTrials(2026, 200);
+const best = bestInSample(trials);
+const reach = 5;
+const size = 100;
+const px = (value: number) => ((value + reach) / (2 * reach)) * size;
+const py = (value: number) => size - px(value);
+---
+
+<DemoFrame
+	label="Plot"
+	title="Pick the best of 200 noise strategies"
+	caption={`The best in-sample Sharpe ratio is ${best.inSample.toFixed(1)}. On the next half-year the same strategy scores ${best.outOfSample.toFixed(1)}. Generic noise, 252 trading days a year.`}
+>
+	<div class="grid gap-6 sm:grid-cols-2">
+		<svg
+			viewBox={`0 0 ${String(size)} ${String(size)}`}
+			class="aspect-square w-full max-w-sm border border-plate"
+			role="img"
+			aria-label={`200 strategies made of noise, one dot each. The in-sample Sharpe ratio runs left to right and the out-of-sample one bottom to top. The dots form a round cloud centred on zero, so the best in-sample strategy, at ${best.inSample.toFixed(1)}, has an out-of-sample Sharpe ratio of ${best.outOfSample.toFixed(1)}.`}
+		>
+			<line x1="50" x2="50" y1="0" y2={size} class="stroke-plate" vector-effect="non-scaling-stroke"></line>
+			<line x1="0" x2={size} y1="50" y2="50" class="stroke-plate" vector-effect="non-scaling-stroke"></line>
+			{trials.map((trial) => (
+				<circle cx={px(trial.inSample)} cy={py(trial.outOfSample)} r="0.8" class="fill-line" />
+			))}
+			<circle cx={px(best.inSample)} cy={py(best.outOfSample)} r="1.8" class="fill-peach" />
+		</svg>
+		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+			<p>x = Sharpe ratio on the half-year used to choose</p>
+			<p>y = Sharpe ratio on the half-year after</p>
+			<p class="mt-4">
+				<span class="text-peach">■</span> the strategy that looked best
+			</p>
+			<p>
+				<span class="text-line">■</span> the other 199
+			</p>
+		</div>
+	</div>
+</DemoFrame>
