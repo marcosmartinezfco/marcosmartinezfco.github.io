@@ -3,4 +3,5 @@ summary: Binomial, geometric, Poisson and normal, and where each one shows up.
 kind: lesson
 status: published
 requires:
+  - counting
   - variance
