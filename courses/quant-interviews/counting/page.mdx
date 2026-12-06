@@ -1,3 +1,93 @@
-## Coming soon
+## Why counting comes first
 
-This step is being written. The roadmap is in the repository.
+When every outcome is equally likely, a probability is a ratio of counts:
+
+$$
+P(\text{event}) = \frac{\text{outcomes where the event happens}}{\text{all outcomes}}
+$$
+
+So most of the work is counting without listing. Three tools cover almost everything.
+
+**Permutations: order matters.** Picking $k$ of $n$ different things in order gives the first pick
+$n$ options, the second $n - 1$, and so on:
+
+$$
+P(n, k) = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}
+$$
+
+where $n! = n \times (n-1) \times \dots \times 1$ is "n factorial". Five runners and three medals:
+$5 \times 4 \times 3 = 60$ podiums.
+
+**Combinations: order does not matter.** Each group of $k$ shows up $k!$ times in the ordered
+count, once per ordering, so divide it out:
+
+$$
+\binom{n}{k} = \frac{n!}{k!\,(n-k)!}
+$$
+
+read "n choose k". Choosing 3 of the 5 runners for a team: $\frac{60}{3!} = 10$.
+
+**Stars and bars: sharing identical items.** To share $k$ identical items among $n$ people, line
+the items up as stars and place $n - 1$ bars between them to mark where one person's share ends.
+The number of arrangements is the number of ways to choose the bar positions:
+
+$$
+\binom{k + n - 1}{k}
+$$
+
+Three items among five people: $\binom{7}{3} = 35$. Ten £1 coins among three people:
+$\binom{12}{10} = 66$.
+
+<aside>
+Ask one question first: does the order matter? If yes, permutations. If no, combinations. Most
+counting errors are a missed factor of $k!$.
+</aside>
+
+## A worked example
+
+**The question.** How many 5-card hands from a 52-card deck are a full house: three cards of one
+rank and two of another?
+
+Build the hand in steps and multiply the choices:
+
+1. The rank of the three: 13 ways.
+2. Which 3 of its 4 suits: $\binom{4}{3} = 4$.
+3. The rank of the pair, different from the first: 12 ways.
+4. Which 2 of its 4 suits: $\binom{4}{2} = 6$.
+
+$$
+13 \times 4 \times 12 \times 6 = 3744
+$$
+
+There are $\binom{52}{5} = 2{,}598{,}960$ hands in total, so
+
+$$
+P(\text{full house}) = \frac{3744}{2{,}598{,}960} \approx 0.00144
+$$
+
+about one hand in 694. A test lists all 2,598,960 hands and finds 3,744 full houses, and the
+notebook does the same in Python.
+
+Try other values of $n$ and $k$ and compare the three counts:
+
+<Counting />
+
+## The interview angle
+
+**Full house.** "How many 5-card hands are a full house?" Build it in steps, say whether order
+matters at each step, and sanity-check the size: a rare hand should be a tiny share of the total.
+
+Two follow-ups come up often, and the notebook checks both by brute force: a flush (all five cards
+in one suit) is $4 \times \binom{13}{5} = 5148$ hands, and two pair is
+$\binom{13}{2}\binom{4}{2}^2 \times 44 = 123{,}552$ hands.
+
+When a count is too big to list, shrink the problem to something you can list, check the formula
+there, then scale it up.
+
+## Summary
+
+- With equally likely outcomes, a probability is a count divided by a count.
+- $P(n, k) = \frac{n!}{(n-k)!}$ when order matters; $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ when it does not.
+- Sharing $k$ identical items among $n$ people: $\binom{k+n-1}{k}$.
+- Build a hand in steps and multiply: a full house is $13 \times 4 \times 12 \times 6 = 3744$ of 2,598,960 hands.
+- Check a formula by listing every case on a small version.

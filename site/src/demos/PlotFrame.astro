@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** The framed box every plot and demo sits in: a bracketed caption bar, a body and a text caption. */
+interface Props extends HTMLAttributes<'figure'> {
+	kind?: 'Plot' | 'Demo';
+	title: string;
+	caption?: string;
+}
+const { kind = 'Plot', title, caption, ...attributes } = Astro.props;
+---
+
+<figure data-wide data-plot class="my-10 border border-peach bg-ground" {...attributes}>
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ {kind} ] {title}
+	</figcaption>
+	<div class="px-5 py-6 sm:px-8">
+		<slot />
+	</div>
+	{caption && <p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">{caption}</p>}
+</figure>
+
+<style is:global>
+	[data-plot] svg text {
+		font-size: 3.5px;
+		fill: var(--color-ghost);
+	}
+</style>

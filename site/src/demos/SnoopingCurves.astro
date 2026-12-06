@@ -1,0 +1,53 @@
+---
+import PlotFrame from './PlotFrame.astro';
+import { bestP, searchNoise } from './snooping';
+import { linePath, type Point, scaler } from './svg';
+
+// Drawn at build time from a fixed seed: 200 strategies with no edge, one year of daily returns.
+const strategies = 200;
+const search = searchNoise(9, strategies, 252);
+const lowest = Math.min(...search.curves.flat());
+const highest = Math.max(...search.curves.flat());
+const toX = scaler([0, 50], [8, 98]);
+const toY = scaler([lowest, highest], [52, 4]);
+const paths = search.curves.map((curve) =>
+	linePath(curve.map((value, week): Point => [toX(week), toY(value)])),
+);
+const bestZ = search.zScores[search.best] ?? 0;
+const bestEnd = search.curves[search.best]?.at(-1) ?? 0;
+---
+
+<PlotFrame
+	title="Two hundred strategies, none with an edge"
+	caption={`Daily returns are random with mean zero. The brightest line is the one with the best z-score, ${bestZ.toFixed(2)} (p = ${bestP(search).toFixed(3)}); it ends the year ${bestEnd.toFixed(0)}% up.`}
+>
+	<svg
+		viewBox="0 0 100 60"
+		class="w-full max-w-2xl border border-plate"
+		role="img"
+		aria-label={`Cumulative returns of ${String(strategies)} random strategies over one year. They fan out around zero, and the best one ends ${bestEnd.toFixed(0)} percent up with a z-score of ${bestZ.toFixed(2)}.`}
+	>
+		<line
+			x1="8"
+			y1={toY(0)}
+			x2="98"
+			y2={toY(0)}
+			class="stroke-line"
+			vector-effect="non-scaling-stroke"
+		></line>
+		{paths.map((path, index) => (
+			<path
+				d={path}
+				class:list={['fill-none', index === search.best ? 'stroke-peach' : 'stroke-line']}
+				stroke-width={index === search.best ? 1.6 : 0.5}
+				stroke-opacity={index === search.best ? 1 : 0.6}
+			/>
+		))}
+		<text x="8" y="58">
+			start
+		</text>
+		<text x="98" y="58" text-anchor="end">
+			one year
+		</text>
+	</svg>
+</PlotFrame>

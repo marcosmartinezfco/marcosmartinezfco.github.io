@@ -66,7 +66,9 @@ for `tools/` and lessons.
 - Accessibility with `@axe-core/playwright` on the sample pages, which also takes the 375/768/1440
   screenshots uploaded as a workflow artifact.
 - `tools/check_layout.py` for the allowed top-level entries and banned files (also a pre-commit hook).
-- The Tailwind class lint for the token rule; Impeccable `detect` after the trial.
+- The Tailwind class lint for the token rule. Impeccable `detect` stays a local audit, not a CI gate:
+  the trial found real issues (eyebrow labels, cramped tags) but most hits were false positives on
+  keyline rows and KaTeX, so its ignores and their reasons live in `DESIGN.md`.
 
 ### Deploy
 `actions/upload-pages-artifact` + `actions/deploy-pages` on push to `main`, Pages source set to

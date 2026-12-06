@@ -1,0 +1,79 @@
+---
+import PlotFrame from './PlotFrame.astro';
+import { basePoints, regressionView } from './regression-fit';
+
+// Static first state (the movable point on the true line), so the demo reads correctly before its script loads.
+const base = basePoints(2026);
+const view = regressionView(base, 5.5);
+const fitText = (fit: { slope: number; intercept: number; r2: number }) =>
+	`slope ${fit.slope.toFixed(2)} · intercept ${fit.intercept.toFixed(2)} · R² ${fit.r2.toFixed(2)}`;
+---
+
+<PlotFrame
+	data-regression
+	kind="Demo"
+	title="One point against the line"
+	caption="Twenty points around y = 1 + 0.5x, plus one point far to the right (the pink dot). Its height decides how much the fitted line tilts."
+>
+	<p class="max-w-prose font-serif text-lg leading-relaxed">
+		Drag the height of the pink point. A point far from the others has leverage: the line follows it.
+	</p>
+	<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
+		<span>Height of the pink point</span>
+		<input data-slider type="range" min="-4" max="10" step="0.5" value="5.5" class="w-56 accent-peach" />
+		<output data-height class="text-peach tabular-nums">
+			5.5
+		</output>
+	</label>
+	<svg
+		viewBox="0 0 100 58"
+		class="mt-6 w-full max-w-2xl border border-plate"
+		role="img"
+		aria-label="Scatter of 21 points with the least-squares line through them. The last point, far right, can be moved up and down."
+	>
+		<line
+			data-line
+			x1={view.line[0][0]}
+			y1={view.line[0][1]}
+			x2={view.line[1][0]}
+			y2={view.line[1][1]}
+			class="stroke-peach"
+			vector-effect="non-scaling-stroke"
+		></line>
+		{view.dots.map(([x, y], index) => (
+			<circle
+				data-dot={index === view.dots.length - 1 ? 'movable' : undefined}
+				cx={x}
+				cy={y}
+				r={index === view.dots.length - 1 ? 1.6 : 1}
+				class={index === view.dots.length - 1 ? 'fill-pink' : 'fill-ink-soft'}
+			/>
+		))}
+	</svg>
+	<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+		<mark data-fit>{fitText(view.fit)}</mark>
+	</p>
+</PlotFrame>
+
+<script>
+	import { basePoints, regressionView } from './regression-fit';
+
+	const base = basePoints(2026);
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-regression]')) {
+		const slider = root.querySelector<HTMLInputElement>('[data-slider]');
+		slider?.addEventListener('input', () => {
+			const view = regressionView(base, Number(slider.value));
+			const line = root.querySelector('[data-line]');
+			line?.setAttribute('y1', String(view.line[0][1]));
+			line?.setAttribute('y2', String(view.line[1][1]));
+			root.querySelector('[data-dot="movable"]')?.setAttribute('cy', String(view.dots.at(-1)?.[1] ?? 0));
+			const height = root.querySelector('[data-height]');
+			if (height) height.textContent = slider.value;
+			const fit = root.querySelector('[data-fit]');
+			if (fit) {
+				fit.textContent = `slope ${view.fit.slope.toFixed(2)} · intercept ${view.fit.intercept.toFixed(2)} · R² ${view.fit.r2.toFixed(2)}`;
+			}
+		});
+	}
+</script>

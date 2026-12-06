@@ -1,3 +1,31 @@
-## Coming soon
+## Goal
 
-This step is being written. The roadmap is in the repository.
+You are handed a backtest: "I tried 30 moving-average rules on Bitcoin and this one has a Sharpe ratio of 1.11." Decide whether its edge survives honest testing, and write the verdict in a few plain sentences.
+
+The notebook runs the whole case on four years of real daily Bitcoin prices (2022 to 2025), downloaded from Binance's public archive when it runs. The rule family is "hold Bitcoin when yesterday's close is above its $w$-day average", for $w = 10, 20, \dots, 300$, with a cost of $0.1\%$ per change of position.
+
+## Lessons used
+
+- **Maximum likelihood** and the **central limit theorem**: a standard error is the wobble of an estimate, and averages are close to normal.
+- **Hypothesis tests and multiple testing**: $t$-statistics, $p$-values, and what picking the best of 30 does to them.
+- **Regression**: splitting a return into market (beta) and alpha, with robust standard errors.
+- **The bootstrap and the Sharpe ratio**: an honest interval around a Sharpe ratio.
+
+## Steps
+
+1. **Run the backtests.** Compute the Sharpe ratio of all 30 rules and take the best. The 120-day average wins with a Sharpe of 1.11. Holding Bitcoin over the same four years has a Sharpe of 0.57.
+2. **Ask whether it is luck.** On its own, the winner has $t = 2.21$ and a $p$-value of $0.027$. But it is the best of 30, so the Bonferroni-adjusted $p$ is $\min(1,\ 30 \times 0.027) = 0.80$. A simulation is more direct: draw 30 strategies with no edge and the same volatility, and record the best Sharpe. Repeat 2,000 times. Their 95th percentile, the luck ceiling, is $1.49$, and a third of the runs reach 1.11 or more.
+3. **Put an interval around it.** Resample the winner's returns in blocks of 20 days, 5,000 times. The 95% interval for the Sharpe ratio is $0.12$ to $2.01$, with a standard error of about $0.5$, in line with $1/\sqrt{4}$.
+4. **Remove the market.** Regress the winner's daily return on Bitcoin's. Beta is $0.44$: the rule holds the coin part of the time. Alpha is about 25% a year, with a robust $t$-statistic of $1.96$.
+
+<LuckCeiling backtest={1.11} strategies={30} />
+
+The plot shows step 2: how high the best of 30 strategies with no edge reaches over four years. The pink line is the backtest.
+
+## Result
+
+The edge is not proven. The Sharpe of 1.11 sits inside what luck produces when you pick the best of 30: it is close to the typical winner among strategies with no edge, and below the 95% ceiling of $1.49$. The Bonferroni-adjusted $p$ is $0.80$. The interval stays above zero (barely, at $0.12$), the alpha $t$-statistic is borderline, and the first and second halves of the window agree (Sharpe $1.13$ and $1.11$). So there may be something there, but this backtest cannot show it.
+
+The 30 rules overlap, so they are worth fewer than 30 independent tries. The notebook repeats the ceiling for 10 and 5 tries (about $1.28$ and $1.17$), and the verdict holds: the Sharpe is below all three.
+
+What was not checked: other assets, other periods, trading capacity, and slippage beyond the flat cost. A real verdict says so, and says what evidence would change it: more history, or a fresh period that was not used to choose the rule.

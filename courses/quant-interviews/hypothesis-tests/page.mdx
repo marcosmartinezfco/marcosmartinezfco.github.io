@@ -1,3 +1,53 @@
-## Coming soon
+## Surprising, if nothing is going on
 
-This step is being written. The roadmap is in the repository.
+A **hypothesis test** asks whether your data would be surprising if nothing were going on. The **null hypothesis** $H_0$ is "nothing is going on", here that the true mean return is zero. The **test statistic** measures the distance from $H_0$ in units of noise:
+
+$$
+t = \frac{\bar r}{s/\sqrt{n}}
+$$
+
+$\bar r$ is the average return, $s$ the standard deviation of the returns and $n$ the number of observations. The **p-value** is the probability, if $H_0$ were true, of a result at least as extreme as yours. It is not the probability that the strategy is useless.
+
+A test can also miss a real edge. **Power** is the probability that the test finds an edge that exists. A strategy with true annual Sharpe ratio $S$, watched for $Y$ years, has an expected $t$ of about $S\sqrt{Y}$. At the 5% level you reject when $|t| > 1.96$.
+
+## A worked example
+
+A strategy averages $0.05\%$ a day with a daily standard deviation of $1\%$ over 252 days:
+
+$$
+t = \frac{0.05\%}{1\%/\sqrt{252}} = \frac{0.05}{0.063} = 0.79,
+\qquad
+p = 2\,(1 - \Phi(0.79)) \approx 0.43
+$$
+
+Nothing to see. Now the power. A true Sharpe of 1 over one year has an expected $t$ of 1, so the test rejects only about 17% of the time. For 80% power you need an expected $t$ of $1.96 + 0.84 = 2.80$, so $Y = (2.80/S)^2$: 7.84 years at Sharpe 1.
+
+Now the problem that matters most. If $H_0$ is true, a $p$-value is uniform between 0 and 1. Try $m$ useless ideas, and the chance that at least one gets $p \le \alpha$ is
+
+$$
+1 - (1 - \alpha)^m
+$$
+
+For $m = 200$ and $\alpha = 0.01$ that is $1 - 0.99^{200} = 1 - 0.134 = 0.866$.
+
+## Try it
+
+<SnoopingCurves />
+
+Two hundred strategies with no edge at all. Pick the best by hindsight and it looks like a find: $z = 2.61$, $p = 0.009$, and about 40% a year.
+
+## The interview angle
+
+**"You tried 200 signals and the best has $p = 0.01$. Is it real?"** Probably not. With 200 tries you expect $200 \times 0.01 = 2$ signals at that level by luck, and the chance of at least one is 87%. Correct for the number of tries:
+
+- **Bonferroni**: require $p \le \alpha/m = 0.05/200 = 0.00025$. The best signal fails it. A cruder way to say the same: the adjusted $p$ is $200 \times 0.01 = 2$, which caps at 1.
+- **Benjamini-Hochberg** controls the share of false discoveries rather than the chance of any, and finds more real effects. The notebook builds both.
+
+Then say what you would do next: test on data you did not use to pick the signal, and count every idea you tried, not only the winner.
+
+## Summary
+
+- $t = \bar r/(s/\sqrt{n})$; the $p$-value is the chance of a result this extreme if there is no edge.
+- Power is low for realistic Sharpe ratios: a true Sharpe of 1 needs about 8 years for 80% power.
+- Testing $m$ ideas gives at least one false winner with probability $1 - (1-\alpha)^m$.
+- Divide the threshold by the number of tries (Bonferroni) or control the false discovery rate (Benjamini-Hochberg).
