@@ -1,0 +1,73 @@
+## ADDED Requirements
+
+### Requirement: Script as subtitles
+Each lesson's narration SHALL live in `script.md` in its lesson folder: a title, then one `##` heading per section of the video, and under each heading one line per subtitle. Every line SHALL be one subtitle and one voice clip, in English, with numbers written the way they are read. `scene.py` SHALL read the lines from `script.md`, so the narration has a single source.
+
+#### Scenario: Line becomes a subtitle
+- **WHEN** a lesson is rendered
+- **THEN** its `.srt` has one entry per line of `script.md`, in order, with the line's exact text
+
+#### Scenario: Narration edited
+- **WHEN** a line of `script.md` changes and the scene is rendered again
+- **THEN** the video's subtitle and later its voice clip change with it, with no edit to `scene.py`
+
+### Requirement: Line timing
+Each line SHALL be on screen for at least its word count divided by `WORDS_PER_SECOND` (2.5) plus `PAUSE` (0.3 s); a scene MAY hold a line longer for an animation and SHALL NOT show it for less.
+
+#### Scenario: Short slot
+- **WHEN** a scene gives a line less time than its word count needs
+- **THEN** the scene's test fails and names the line
+
+### Requirement: Teach, don't state
+Every formula a video uses SHALL appear only after the steps that derive it on screen, or after a simulation or picture that shows it holding. Every video SHALL contain at least one demonstration: an animated simulation, a geometric picture or a step-by-step count. A video's length SHALL be set by its argument, not by a target.
+
+#### Scenario: Formula without a derivation
+- **WHEN** a script states a formula that no earlier line or animation derives or demonstrates
+- **THEN** the video is not ready for review
+
+#### Scenario: No demonstration
+- **WHEN** a video has no simulation, picture or step-by-step count
+- **THEN** the video is not ready for review
+
+### Requirement: Video shapes
+A lesson video SHALL follow, in order: the question (an interview-style question the idea answers), intuition, derivation, demonstration, back to the question (answered with the method), and a recap that repeats the page's summary and points to the page's demos and notebook. A project video SHALL follow: goal, method, result (with its uncertainty), and what it means. Each video SHALL cover what the plan in this change's `design.md` lists for its step.
+
+#### Scenario: Lesson video
+- **WHEN** a lesson's script is reviewed
+- **THEN** its `##` sections are the six lesson sections, in order
+
+#### Scenario: Project video
+- **WHEN** a project's script is reviewed
+- **THEN** its `##` sections are goal, method, result and what it means
+
+### Requirement: Numbers checked against the page
+Every number a video states or shows SHALL be computed in `scene.py` from the same inputs the page and notebook use, and `test_scene.py` in the lesson folder SHALL check each against the value on the page.
+
+#### Scenario: Number drifts
+- **WHEN** a page's number changes and the scene still says the old one
+- **THEN** `test_scene.py` fails and names the number
+
+#### Scenario: Tests run in CI
+- **WHEN** a pull request touches a lesson's `script.md`, `scene.py` or `test_scene.py`
+- **THEN** CI runs its `test_scene.py` without rendering
+
+### Requirement: Course look
+Scenes SHALL use the shared style in `tools/video_style.py`: Manim's black background, the site's colours (`ink` text, `ghost` secondary text, `peach` for what is new and the marked result, `mint` for what the learner already has, `lavender` and `pink` for further series, `correct` and `incorrect` only for right and wrong), Geist for text, Geist Mono for numbers and LaTeX for maths. Videos SHALL be 16:9 at 3840×2160 and 60 fps, with on-screen text in English and no burned-in subtitles.
+
+#### Scenario: Off-palette colour
+- **WHEN** a scene sets a colour that is not in `tools/video_style.py`
+- **THEN** the scene's test fails and names the colour
+
+### Requirement: Silent review before voice
+A lesson's video SHALL be rendered with subtitles and no voice first, and voiced only after Marcos has approved the silent render. Renders while iterating MAY use low quality; the voiced take SHALL be the 4K render.
+
+#### Scenario: Voice before approval
+- **WHEN** a silent render has not been approved
+- **THEN** no voice is generated for it
+
+### Requirement: Media outside the repo
+Renders, voice clips and voiced videos SHALL be written under `/tmp/quant-interviews/<lesson-id>/`, never inside the repository, and SHALL be deleted once the lesson's video is uploaded with its captions.
+
+#### Scenario: After upload
+- **WHEN** a lesson's video and captions are uploaded
+- **THEN** its folder under `/tmp/quant-interviews/` no longer exists
