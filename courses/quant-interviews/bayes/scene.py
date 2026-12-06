@@ -143,7 +143,7 @@ class Bayes(LessonScene):
         test = Text("test: 99% accurate\n1 person in 100 is sick", font_size=40, color=INK, line_spacing=1.2)
         test.move_to(UP * 1.8)
         ask = MathTex(r"P(\text{sick} \mid +) = \,?", color=PEACH, font_size=54).move_to(DOWN * 0.3)
-        guess = Text("99%?", font_size=44, color=GHOST).move_to(DOWN * 1.8)
+        guess = Text("99%?", font_size=44, color=GHOST).move_to(RIGHT * 4.0 + DOWN * 0.3)
         rule = (
             VGroup(
                 MathTex(r"P(+ \mid \text{sick}) = 0.99", color=INK, font_size=44),
@@ -153,10 +153,10 @@ class Bayes(LessonScene):
             .move_to(DOWN * 1.6)
         )
         self.say(Write(test), run_time=2)
+        self.say(FadeIn(rule))
         self.say(Write(ask))
         self.say(Succession(FadeIn(guess), Indicate(guess, color=PEACH)), run_time=2)
-        self.say(FadeOut(guess), FadeIn(rule))
-        self.keep(test, ask, rule)
+        self.keep(test, ask, rule, guess)
 
     def intuition(self) -> None:
         stages = [picture(people_image(s)) for s in range(5)]
@@ -199,7 +199,9 @@ class Bayes(LessonScene):
     def conditional_and_bayes(self) -> None:
         cond = MathTex(r"P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}", color=INK, font_size=46)
         cond.move_to(SIDE + UP * 1.6)
-        self.say(self.clear(), Write(cond))
+        legend = Text("A = sick    B = positive", font_size=28, color=GHOST).move_to(SIDE + UP * 0.6)
+        self.say(self.clear(), Write(cond), FadeIn(legend))
+        self.say(Indicate(cond, color=PEACH))
         hit = f"{float(SENS):.2f} \\times {float(PRIOR):.2f}"
         miss = f"{float(1 - SPEC):.2f} \\times {float(1 - PRIOR):.2f}"
         top = MathTex(
@@ -219,7 +221,7 @@ class Bayes(LessonScene):
         ).move_to(SIDE + DOWN * 2.0)
         tex_part(rule, "P(B \\mid A)", MINT)
         tex_part(rule, "P(A)", LAVENDER)
-        self.keep(cond, top, rule)
+        self.keep(cond, legend, top, rule)
         self.say(Write(rule))
         self.say(Indicate(rule, color=PEACH))
 
@@ -269,9 +271,13 @@ class Bayes(LessonScene):
         times = VGroup(*(MathTex(r"\text{odds} \times 99", color=GHOST, font_size=36) for _ in range(2)))
         for label, upper, lower in zip(times, bars[:2], bars[1:], strict=True):
             label.move_to((upper.get_bottom() + lower.get_top()) / 2)
+        odds = [Text(t, font_size=28, color=GHOST) for t in ("odds 1 to 99", "1 to 1", "99 to 1")]
+        for label, b in zip(odds, bars, strict=True):
+            label.move_to(b.get_left() + LEFT * 1.3)
+        self.say(FadeIn(odds[0]))
         self.say(FadeIn(times))
-        self.say(FadeIn(bars[2], tags[2]))
-        self.keep(bars, tags, times)
+        self.say(FadeIn(odds[1], odds[2], bars[2], tags[2]))
+        self.keep(bars, tags, times, *odds)
 
     def recap(self) -> None:
         points = [

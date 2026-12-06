@@ -17,7 +17,7 @@ Every line under a `##` heading is one subtitle and one voice clip, in order; `s
 - Percent and fractions: ASSUMED (school maths).
 
 **Thread.**
-1. The question: a positive result on a ninety-nine percent accurate test, one person in a hundred sick: what is the chance of being sick? The tempting answer is ninety-nine percent; we hold it and count instead.
+1. The question: a ninety-nine percent accurate test, one person in a hundred sick, and a positive result: what is the chance of being sick? The tempting answer is ninety-nine percent; we hold it and count instead.
 2. Intuition: ten thousand people as dots; keep only the positives, since that is what we know.
 3. Derivation: the count is conditional probability, and the same count written with the prior is Bayes' rule.
 4. Demonstration: a weaker test, to see what drives the answer; the formula agrees with the count.
@@ -27,13 +27,13 @@ Every line under a `##` heading is one subtitle and one voice clip, in order; `s
 ## 1. The question
 
 A medical test is ninety-nine percent accurate. One person in a hundred has the condition.
+Accurate here means ninety-nine percent of sick people test positive, and ninety-nine percent of healthy people test negative.
 You test positive. What is the chance that you are sick, given that positive result?
 Your first guess is probably ninety-nine percent. Hold on to it, and let us count instead.
-Accurate here means ninety-nine percent of sick people test positive, and ninety-nine percent of healthy people test negative.
 
 ## 2. Intuition
 
-Picture ten thousand people, one dot each.
+Picture ten thousand people, one dot each, and count them like in step 3.
 One in a hundred is sick. That is one hundred people, one column of the picture.
 Test everyone. Ninety-nine of the hundred sick people test positive.
 Among the nine thousand nine hundred healthy people, one percent also test positive. That is ninety-nine people.
@@ -44,7 +44,8 @@ Only the positives remain: ninety-nine sick, and ninety-nine healthy.
 
 Of the one hundred ninety-eight positives, ninety-nine are sick. That is ninety-nine over one hundred ninety-eight, exactly one half.
 A positive result is a coin flip. The healthy group is ninety-nine times bigger, so its small share of mistakes matches the sick group's successes.
-Now read the formula off the picture. Given a positive, we count only within the positives. That is a conditional probability.
+Now read the formula off the picture, with A meaning sick and B meaning a positive test.
+Given B, we count only within the positives. That is a conditional probability.
 The top is the true positives: the chance of being sick, times the chance of testing positive when sick. The bottom is all positives.
 That is Bayes' rule. The prior is what you believed before the test: here, one in a hundred.
 Bayes' rule multiplies the prior by how likely the evidence is if the story is true, and divides by how likely the evidence is overall.
@@ -55,15 +56,16 @@ To see what drives the answer, make the test weaker: ninety percent accurate for
 Ninety of the hundred sick people test positive. Ten percent of the healthy, nine hundred ninety people, also test positive.
 Regroup the positives. Only ninety of them are sick, out of one thousand eighty.
 The formula agrees: ninety over one thousand eighty is one in twelve.
-A test that sounds strong, on a rare condition, still gives mostly false alarms.
+A test that sounds strong, on a rare condition, still gives mostly false alarms: rarity, not accuracy, drives the answer.
 
 ## 5. Back to the question
 
 Back to the first test. Before the result, the chance of being sick is the prior: one in a hundred.
 After one positive, the posterior is one half, not ninety-nine percent.
 The accuracy alone is not enough. The answer also depends on how rare the condition is.
-Say what a second independent positive would do. Odds compare sick to healthy, and each positive multiplies them by ninety-nine.
-Starting from odds of one to ninety-nine, one positive gives one to one, and two give ninety-nine to one: ninety-nine over a hundred, zero point nine nine.
+Say what a second independent positive would do. Odds compare sick to healthy: here, one to ninety-nine.
+A positive favours sick by ninety-nine to one, ninety-nine percent against one percent, and an independent test can use that same multiplier again.
+One positive gives one to one, and two give ninety-nine to one: ninety-nine over a hundred, zero point nine nine.
 
 ## 6. Recap
 
