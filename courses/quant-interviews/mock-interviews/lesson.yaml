@@ -4,3 +4,4 @@ kind: lesson
 status: published
 requires:
   - interview-method
+  - factors-and-beta

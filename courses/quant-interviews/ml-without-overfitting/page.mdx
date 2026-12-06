@@ -37,7 +37,7 @@ $$
 
 Day $t$ and day $t+1$ share $h - 1$ of their $h$ returns. After shuffling, a test day's neighbours are in the
 training set with almost the same label and almost the same features. A flexible model recognises them and
-repeats what it saw. That is memory, not forecasting.
+repeats what it saw. The model remembers the labels. It does not forecast.
 
 The fix has two parts. **Walk-forward** validation trains only on the past and tests on the block that follows.
 **Purging** drops the last $h$ days of training before each test block, so no training label overlaps the test

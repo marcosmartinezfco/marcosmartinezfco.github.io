@@ -58,7 +58,7 @@ cloud flattens when you sell its beta, and the alpha stays.
 The notebook runs this on five coins (BTC, ETH, SOL, BNB, XRP against USDT, Binance's public archive,
 2021-01-01 to 2025-12-31). The market is the equal-weighted average of the other four coins; ETH, the signal's own
 asset, is left out so it does not explain itself. The signal holds ETH for the next day when its last 20 days'
-return is positive. Results:
+return is positive. All the numbers below are before trading costs, which would only lower them. Results:
 
 - Beta to the market is 0.36, and the market explains 25% of the signal's variance.
 - Alpha is −16.4% a year, with a $t$-statistic of −0.79: the data cannot tell it from zero.
@@ -79,7 +79,7 @@ one, 0.36.
 **"Your signal makes money. How do you know it isn't just market beta?"**
 
 1. Regress the signal's returns on the market (and on other factors you would expect, such as size or momentum).
-2. Look at the intercept: its size and its $t$-statistic, not its sign.
+2. Look at the intercept: its size and its $t$-statistic.
 3. Neutralise, and check what is left: the hedged Sharpe ratio and the correlation with the market.
 4. Say how you estimated beta, and that the hedge uses past data only.
 

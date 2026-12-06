@@ -38,7 +38,7 @@ The data are two years of simulated daily returns with a true Sharpe of 1.5. Eac
 
 If returns come in clumps (trends, volatile stretches), resample **blocks** of consecutive days instead of single days. Single-day resampling destroys the clumps and makes the interval too narrow.
 
-The notebook runs this on a real strategy: hold Bitcoin while it is above its 50-day average, from 2023 to 2025, before costs. Its Sharpe ratio is $1.63$ over three years. The formula gives a standard error of $0.58$ and an interval of $0.49$ to $2.76$. The bootstrap agrees. These are numbers before costs, so the verdict is an upper bound. The edge looks real, though it is also one backtest of one idea on one asset in a rising market.
+The notebook runs this on a real strategy: hold Bitcoin while it is above its 50-day average, from 2023 to 2025, before costs. Its Sharpe ratio is $1.63$ over three years; buying and holding Bitcoin over the same days gives $1.42$. The formula gives a standard error of $0.58$ and an interval of $0.49$ to $2.76$. The bootstrap agrees. These are numbers before costs, so the verdict is an upper bound. The Sharpe is clearly positive, but holding Bitcoin did almost as well and costs are not included, so this does not show an edge over holding. It is also one backtest of one idea on one asset in a rising market.
 
 ## The interview angle
 
