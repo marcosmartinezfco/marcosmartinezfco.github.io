@@ -7,7 +7,7 @@
 - [ ] 1.5 Restructure `courses/quant-interviews/course.yaml`:
   - the routine (daily drill, from week 10 a weekly mock); no part is marked `interview` yet;
   - one part per Block 1 chapter (0–12) with weeks and resources as in `design.md`. Each part holds its old Part 1 lessons, still published, and a draft drill stub (`chNN-drill`). Distributions sits in ch. 5 and markov-chains in ch. 11, the later of the two chapters that absorb each;
-  - draft parts for Trading games, Statistics for traders, Systematic-fund toolkit and Interview mode, with draft stubs for their steps (`kind: guide` for the Interview mode steps);
+  - draft parts for Research track, Trading games, Statistics for traders, Systematic-fund toolkit and Interview mode, with draft stubs for their steps (`kind: guide` for the Interview mode steps);
   - a "Later" part of drafts: ml-without-overfitting, linear-algebra, time-series;
   - the other old Parts 2–4 folders removed, as mapped in `design.md`;
   - the `requires` of every remaining lesson and stub repointed to ids that still exist (for example ml-without-overfitting and time-series, which required removed lessons).
@@ -55,8 +55,9 @@ Check for each:
 Each block starts with a design brief that sets its lessons, drills and readings. It then goes through the same flow and the same checks as group 2, one pull request per part. That includes the `moved` entries, the repointed `requires` and the `interview` mark (guides are exempt from Interview level and timed sets).
 
 - [ ] 3.1 Trading games: betting and Kelly (from sizing), market making I (fair value and width), market making II (adverse selection, inventory, a notebook bot to quote against), estimation and Fermi questions.
-- [ ] 3.2 Statistics for traders: estimators, tests and multiple testing (from maximum-likelihood and hypothesis-tests); regression and beta (from regression, factors-and-beta and the matrix OLS of linear-algebra).
-- [ ] 3.3 Systematic-fund toolkit: Sharpe and honest backtesting (from bootstrap-sharpe and honest-backtesting); options basics; the research project on futures or equities (from crypto-signal, edge-or-luck, research-loop and a section of time-series).
+- [ ] 3.2 Statistics for traders: estimators, tests and multiple testing (from maximum-likelihood and hypothesis-tests); regression and beta (from regression, factors-and-beta and the matrix OLS of linear-algebra); cross-validation and regularisation (ISLP ch. 5–6).
+- [ ] 3.0 Research track, stage by stage as in `design.md` (from crypto-signal, edge-or-luck, research-loop and a section of time-series). Each stage is published, reviewed clean, before its weeks start (stage 1 by week 7).
+- [ ] 3.3 Systematic-fund toolkit: Sharpe and honest backtesting (from bootstrap-sharpe and honest-backtesting); options basics.
 - [ ] 3.4 Interview mode, as guides: the mock-interview kit (from mock-interviews), the pitch and career story (from research-presentation), firm playbooks with test formats and sources.
 
 ## 4. Close

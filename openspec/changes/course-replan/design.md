@@ -82,18 +82,28 @@ The plan runs 26 weeks at 10–15 hours a week, about 310 hours, split roughly a
 | Block 1 | 1–10 |
 | Trading games | 11–15 |
 | Statistics for traders | 14–17 |
-| Systematic-fund toolkit | 16–23 (project 16–23, two to three hours a week) |
+| Research track | 7–23 (about two hours a week) |
+| Systematic-fund toolkit | 16–21 |
 | Interview mode | 10–26 (weekly mocks from week 10, two a week from week 20, pitch weeks 21–22, playbooks and firm sample tests weeks 22–24) |
 
 Block 1 takes four weeks more than the fit review's six. Trading games therefore start in week 11, and live games need a partner by week 13.
 
+### Research track from week 7
+The owner's current seat runs the trading platform: no research, no PnL. Experienced hires at systematic funds are judged on research they can defend, so the job, not only the interview, needs a project. It runs in parallel at about two hours a week, but each stage starts only once the chapters it needs are done, so the owner has the minimum maths first:
+1. Weeks 7–9, data and returns (needs ch. 4–6: expectation, variance, moments): daily futures or equity data, cleaned and aligned with pandas; returns, volatility, skew, resampling. pandas is learnt here by using it, not in a separate course.
+2. Weeks 9–13, first signals (needs ch. 7 and 10: correlation, LLN and CLT): a simple trend or carry signal, lag-1 autocorrelation, stationarity (from time-series).
+3. Weeks 14–19, testing, alongside Statistics for traders: t-statistics, multiple testing, regression on the market (beta), cross-validation.
+4. Weeks 18–23, backtest and write-up: costs, out-of-sample, Sharpe, the research template (from research-loop), and the pitch.
+
+The track is a normal part, not an interview part: its steps are projects with notebooks, exempt from Interview level. Each stage is published, reviewed clean, before its weeks start.
+
 ### Reading for later blocks
 From the owner's reading list, cut to what interviews or the project need. Chapters are cited only where known; otherwise by topic.
 - Trading games: Harris, *Trading and Exchanges* (dealers and bid–ask spreads); TraderMath and TradingInterview.com for market-making games.
-- Statistics for traders: James et al., *ISLP* ch. 3 and 5 (regression, resampling); Ruppert & Matteson (regression and resampling chapters).
+- Statistics for traders: James et al., *ISLP* ch. 3, 5 and 6 (regression, resampling and cross-validation, regularisation); Ruppert & Matteson (regression and resampling chapters).
 - Systematic-fund toolkit: Chan, *Quantitative Trading* (backtesting); López de Prado, *Advances in Financial Machine Learning* ch. 7, 11, 12 and 14; Grinold & Kahn (information ratio, fundamental law); Narang, *Inside the Black Box*, one read before week 16; Hull or Natenberg and Green Book ch. 6 (options and Greeks sections) for options.
 - Interview mode: Crack, *Heard on the Street*, and Mosteller, *Fifty Challenging Problems in Probability*, for breadth.
-- Later: *ISLP* ch. 6 and 10, for machine learning.
+- Later: *ISLP* ch. 10, for machine learning.
 
 ### Where the old lessons go
 

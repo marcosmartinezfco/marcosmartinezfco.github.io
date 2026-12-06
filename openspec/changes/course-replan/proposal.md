@@ -29,8 +29,9 @@ The owner already has a reading list that covers the theory well. What he needs 
 
 - **Later blocks** keep the same format and are planned in less detail; each gets its design brief when the block before it is done:
   - **Trading games** (weeks 11–15): betting and Kelly, market making in two steps with a notebook bot to quote against, estimation and Fermi questions.
-  - **Statistics for traders** (weeks 14–17): estimators, tests and multiple testing in one step; regression and beta.
-  - **Systematic-fund toolkit** (weeks 16–23): Sharpe and honest backtesting, options basics, one research project on futures or equities.
+  - **Statistics for traders** (weeks 14–17): estimators, tests and multiple testing in one step; regression and beta; cross-validation and regularisation.
+  - **Research track** (weeks 7–23, about two hours a week alongside everything else): one research project on futures or equities, started once chapters 0–6 give the minimum maths, and built in stages as the rest arrives: data, returns and pandas first, then signals, tests, a backtest and the write-up.
+  - **Systematic-fund toolkit** (weeks 16–21): Sharpe and honest backtesting, options basics.
   - **Interview mode** (weeks 10–26): a mock-interview kit, the project pitch and career story, firm playbooks. Weekly mocks start in week 10.
   - **Later** (after a first offer, hidden drafts): machine learning without overfitting, linear algebra and PCA, time-series depth.
 - **Routine on the course page:** a daily drill of about 25 minutes (mental arithmetic, two timed problems, re-solving yesterday's misses from the misses log) and, from week 10, one mock a week. Each part heading shows its weeks and the chapters to read.
