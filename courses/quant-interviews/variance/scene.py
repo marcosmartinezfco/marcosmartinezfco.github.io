@@ -148,7 +148,9 @@ class Variance(LessonScene):
         self.say(FadeIn(same))
         self.say(Write(a), Write(b), run_time=2)
         self.say(Indicate(same, color=PEACH))
-        self.asked = VGroup(a, b, same)
+        wide = Text("Then: 100 dice added up. How wide is the total?", font_size=34, color=PEACH)
+        self.say(FadeIn(wide.move_to([0, -2.3, 0])))
+        self.asked = VGroup(a, b, same, wide)
 
     def chart(
         self, pmf: Pmf, colour: object, title: str, side: float, geometry: tuple = (UNIT, 5, 0.5)
@@ -214,7 +216,9 @@ class Variance(LessonScene):
         twice = self.chart(doubled_die(), LAVENDER, "one die doubled, 2X", 1, NARROW)
         for pair, pmf in ((two, two_dice()), (twice, doubled_die())):
             pair.add(self.variance_note(pmf, pair[3].get_center()[0]))
-        self.say(FadeOut(old), FadeIn(two))
+        bridge = Text("add games: X + Y      scale a game: 2X", font_size=36, color=PEACH)
+        self.say(FadeOut(old), FadeIn(bridge))
+        self.say(FadeOut(bridge), FadeIn(two))
         self.say(FadeIn(twice))
         self.say(Indicate(two[2], color=INK), Indicate(twice[2], color=INK))
         self.hundred_dice(VGroup(two, twice))

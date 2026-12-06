@@ -2,11 +2,33 @@
 
 Every line under a `##` heading is one subtitle and one voice clip, in order; `scene.py` reads them from this file.
 
+**Learning targets.** After this video you can:
+- say what variance is, the average squared distance from the expected value, and compute it for a die and a coin;
+- use the shortcut, the average of the squares minus the square of the average, and turn it into a standard deviation;
+- add variances of independent games, scale them by the square, and size the total of a hundred dice.
+
+**Concepts used.**
+- Expected value, balance point: TAUGHT IN STEP 5.
+- Independent rolls: TAUGHT IN STEP 1 (probability).
+- Distance, squares, areas: ASSUMED (school maths).
+- Variance, standard deviation: TAUGHT HERE.
+- Variance of a sum, of a scaled game: TAUGHT HERE.
+- The hump the totals pile into: only shown, its name and why TAUGHT IN STEPS 8 and 18.
+
+**Thread.** The opening question is "same average, so which game is riskier, and how wide is the total of a hundred dice?".
+1. The question: two games, one average; riskier is the first question, the hundred dice the second.
+2. Intuition: same balance point, different spread; we need a number for the spread.
+3. Derivation: distances, squared so they cannot cancel, averaged: that number is the variance, with a shortcut and its square root.
+4. Demonstration: a hundred dice are a hundred games added, so first see how variance behaves when games are added or scaled, then simulate the hundred.
+5. Back to the question: variance ranks the coin above the die; the rules size the hundred dice.
+6. Recap, and the notebook.
+
 ## 1. The question
 
 Two games both pay three point five on average.
 Game A is a fair die. Game B is a coin that pays one pound on heads and six pounds on tails.
-Same average, so are they equally risky? And what happens when you add up a hundred dice?
+Same average, so are they equally risky? That is the first question.
+The second: add up a hundred dice. How widely does the total swing?
 
 ## 2. Intuition
 
@@ -18,7 +40,7 @@ Same balance point, very different spread. Variance puts a number on that spread
 ## 3. Derivation
 
 Measure how far each outcome sits from the average. The coin is two point five away, either side.
-Distance can be above or below, so we square it. Each outcome gets a square.
+Distances above and below would cancel out, so we square each one. Each outcome gets a square.
 The coin's two squares both have area six point two five.
 The die's squares run from six point two five down to point two five. Their average area is thirty-five over twelve, about two point nine two.
 Variance is this average squared distance. A shortcut: the average of the squares, minus the square of the average.
@@ -26,11 +48,12 @@ For the die, ninety-one over six minus three point five squared. The square root
 
 ## 4. Demonstration
 
-Now add things up. Two separate dice give a total with variance thirty-five over six, about five point eight three.
+A hundred dice are a hundred games added together. So first: how does variance behave when we add, or scale?
+Take two separate dice. Their total has variance thirty-five over six, about five point eight three.
 One die doubled has variance four times thirty-five over twelve, about eleven point six seven.
 Both average seven, but a doubled die copies its own error, while two dice partly cancel.
 Now a hundred dice. Roll them all, add them up, and repeat. Here are fifty repeats.
-After three thousand repeats, the totals pile into a bell centred at three hundred fifty.
+After three thousand repeats, the totals pile into a hump centred at three hundred fifty.
 
 ## 5. Back to the question
 
@@ -38,7 +61,7 @@ Back to the games. The coin's variance is six point two five, more than twice th
 Same average, but the coin is the riskier game.
 Now the hundred dice. The mean is one hundred times three point five: three hundred fifty.
 Independent variances add: one hundred times thirty-five over twelve, about two hundred ninety-one point seven.
-The standard deviation is the square root: about seventeen point oh eight. That is the width of the bell.
+The standard deviation is the square root: about seventeen point oh eight. That is the width of the hump.
 The mean grows with the number of dice, but the spread only with its square root.
 
 ## 6. Recap
