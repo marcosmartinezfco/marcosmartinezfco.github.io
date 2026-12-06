@@ -2,6 +2,27 @@
 
 Every line under a `##` heading is one subtitle and one voice clip, in order; `scene.py` reads them from this file.
 
+**Learning targets.** After this video you can:
+- say what the expected value of a game is: each outcome times its chance, added up;
+- turn it into an expected profit and the fair price of a game;
+- explain why one play proves nothing but the average of many plays settles on it.
+
+**Concepts used.**
+- Chance of a die face, one sixth: TAUGHT IN STEP 1 (probability).
+- Average, adding fractions: ASSUMED (school maths).
+- Expected value, weighting an outcome by its chance: TAUGHT HERE.
+- Expected profit, fair price: TAUGHT HERE.
+- The average of many plays settling down: TAUGHT HERE, by watching it.
+- Spread of a game: named only, TAUGHT IN STEP 6.
+
+**Thread.** The opening question is "is paying four pounds for a die worth it?".
+1. The question: the casino offer; to answer it we need the average payout of a die.
+2. Intuition: the die's faces as weights on a line; the average is where they balance.
+3. Derivation: the balance point becomes the rule value times chance; loading the die shows the chances are what move it; back to the fair die.
+4. Demonstration: that was arithmetic, so we play the real die and watch the average settle at three point five, then compare it with the stake.
+5. Back to the question: payout minus stake is the answer, and zero profit gives the fair price.
+6. Recap, and the spread as the next step.
+
 ## 1. The question
 
 A casino lets you pay four pounds to roll a die and keep the pounds shown.
@@ -22,15 +43,17 @@ Each face counts as its value times its chance.
 One times one sixth, plus two times one sixth, and so on up to six times one sixth.
 Add them: twenty-one over six, which is three point five.
 That is the rule: multiply each outcome by its probability, and add up.
-Load the die, so a six comes up half the time and the other faces share the rest. The balance point slides to four point five.
+Is the rule really about the chances? Load the die: a six comes up half the time, and the other faces share the rest, a tenth each.
+The balance point slides to four point five, because the six now counts more.
+So the average depends on the chances. Our casino die is fair, so its average stays at three point five.
 
 ## 4. Demonstration
 
-Now play the game many times, and keep the average payout so far.
+That was arithmetic. Does real play agree? Here is the fair die rolled forty times, one dot per payout.
 A single play jumps anywhere from one to six.
-The average so far settles close to three point five.
-Each play costs four pounds, so the profit per play settles close to minus fifty pence.
-The gap between the stake and the average payout is the loss.
+Now keep the average of all the plays so far, over two thousand rolls. It settles close to three point five.
+The casino charges four pounds a play, so mark that stake on the same picture.
+The gap between the stake and the average payout is what you lose each play: about fifty pence.
 
 ## 5. Back to the question
 
@@ -44,5 +67,5 @@ A game is fair when the expected profit is zero, so the fair price is three poun
 The expected value is the long-run average: each outcome times its probability, added up.
 It need not be a value the game can actually produce.
 Expected profit is the expected payout minus the stake, and a game is fair when it is zero.
-Say the expected value first, then the spread.
+Say the expected value first, then the spread, which is the next step.
 The page has the loaded die and the running average, and the notebook has the exercises.
