@@ -140,20 +140,21 @@ class Counting(LessonScene):
         cards = hand_of_cards().move_to(DOWN * 0.7)
         total = MathTex(rf"\binom{{52}}{{5}} = {digits(hands())}", color=PEACH, font_size=44)
         total.move_to(DOWN * 2.8)
+        runners = VGroup(
+            *(VGroup(Circle(0.28, color=GHOST), Text(r, font_size=24, color=INK)) for r in RUNNERS)
+        ).arrange(RIGHT, buff=0.5)
+        self.runners = runners.move_to(UP * 0.6)
         self.keep(text, cards, total)
         self.say(Write(text), run_time=2)
         self.say(FadeIn(cards))
         self.say(Write(total))
-        self.say(Indicate(total, color=INK))
+        self.say(FadeOut(text, cards, total), FadeIn(runners))
 
     def intuition(self) -> None:
-        runners = VGroup(
-            *(VGroup(Circle(0.28, color=GHOST), Text(r, font_size=24, color=INK)) for r in RUNNERS)
-        ).arrange(RIGHT, buff=0.5)
-        runners.move_to(RIGHT * 2.4 + UP * 2.8)
+        runners = self.runners
         product = MathTex(r"5 \times 4 \times 3", r"= 60", color=PEACH, font_size=38)
         product.move_to(LEFT_COLUMN + UP * 1.6)
-        self.say(self.clear(), FadeIn(runners), Write(product[0]))
+        self.say(self.clear(), runners.animate.move_to(RIGHT * 2.4 + UP * 2.8), Write(product[0]))
         chips = VGroup(*(chip(p, i) for i, p in enumerate(podiums())))
         self.keep(runners, product, chips)
         self.say(FadeIn(chips), FadeIn(product[1]), run_time=2)
@@ -168,10 +169,8 @@ class Counting(LessonScene):
         ]
         self.say(LaggedStart(*moves, lag_ratio=0.02), run_time=4)
         six = MathTex(r"3! = 6", color=MINT, font_size=38).move_to(LEFT_COLUMN + DOWN * 0.8)
-        ten = MathTex(rf"\frac{{60}}{{6}} = {len(teams())}", color=PEACH, font_size=44).move_to(
-            LEFT_COLUMN + DOWN * 2.0
-        )
-        self.keep(six, ten)
+        ten = MathTex(rf"\frac{{60}}{{6}} = {len(teams())}", color=PEACH, font_size=44)
+        self.keep(six, ten.move_to(LEFT_COLUMN + DOWN * 2.0))
         self.say(FadeIn(six), Write(ten))
 
     def team_colour(self, podium: tuple[str, ...]) -> object:
@@ -179,10 +178,11 @@ class Counting(LessonScene):
         return PEACH if index == 0 else (GHOST if index % 2 else INK)
 
     def derivation(self) -> None:
-        perm = MathTex(r"P(n, k) = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}", color=INK, font_size=42).move_to(
-            RIGHT * 1.0 + UP * 1.6
-        )
-        self.say(self.clear(), Write(perm))
+        perm = MathTex(
+            r"P(n, k) = n(n-1)\cdots(n-k+1)", r"= \frac{n!}{(n-k)!}", color=INK, font_size=42
+        ).move_to(RIGHT * 1.0 + UP * 1.6)
+        self.say(self.clear(), Write(perm[0]))
+        self.say(Write(perm[1]))
         choose = MathTex(r"\binom{n}{k} = \frac{n!}{", r"k!", r"\,(n-k)!}", color=INK, font_size=42).move_to(
             RIGHT * 1.0 + UP * 0.2
         )
@@ -190,7 +190,6 @@ class Counting(LessonScene):
         example.move_to(RIGHT * 1.0 + DOWN * 1.4)
         self.keep(perm, choose, example)
         self.say(Write(choose), FadeIn(example))
-        self.stars_and_bars()
         order = (
             VGroup(
                 Text("order matters: permutations", font_size=32, color=PEACH),
@@ -201,20 +200,23 @@ class Counting(LessonScene):
         )
         self.keep(order)
         self.say(FadeIn(order))
+        self.stars_and_bars()
+        self.small_case()
 
     def stars_and_bars(self) -> None:
+        third = Text("third tool: stars and bars", font_size=36, color=MINT).move_to(RIGHT * 1.0 + UP * 3.0)
+        self.say(self.clear(), FadeIn(third))
         coins = VGroup(*(Dot(radius=0.18, color=PEACH) for _ in range(3))).arrange(RIGHT, buff=0.4)
         people = Text("3 coins, 5 people", font_size=34, color=INK)
-        VGroup(coins, people).arrange(DOWN, buff=0.3).move_to(RIGHT * 1.0 + UP * 2.0)
-        self.say(self.clear(), FadeIn(coins, people))
+        VGroup(coins, people).arrange(DOWN, buff=0.3).move_to(RIGHT * 1.0 + UP * 1.6)
         rows = arrangements(3, 5)
         row = star_row(rows[3]).move_to(RIGHT * 1.0 + DOWN * 0.1)
-        self.say(FadeIn(row))
+        self.say(FadeIn(coins, people, row))
         other, last = star_row(rows[20]).move_to(row), star_row(rows[30]).move_to(row)
         self.say(Succession(Transform(row, other), Transform(row, last)), run_time=2)
         total = MathTex(rf"\binom{{7}}{{3}} = {sharing_count(3, 5)}", color=PEACH, font_size=46)
         total.move_to(RIGHT * 1.0 + DOWN * 1.5)
-        self.keep(coins, people, row, total)
+        self.keep(third, coins, people, row, total)
         self.say(Write(total))
 
     def demonstration(self) -> None:
@@ -250,36 +252,35 @@ class Counting(LessonScene):
         return row.arrange(RIGHT, buff=0.3).move_to(RIGHT * 2.5 + at)
 
     def back_to_question(self) -> None:
+        answer = MathTex(rf"{digits(full_houses())} \text{{ full houses}}", color=PEACH, font_size=52)
+        answer.move_to(UP * 2.6)
         total = MathTex(rf"\binom{{52}}{{5}} = {digits(hands())}", color=INK, font_size=46)
-        total.move_to(UP * 2.2)
-        self.say(self.clear(), Write(total))
+        total.move_to(UP * 1.4)
+        self.say(self.clear(), Write(answer), Write(total))
+        self.say(Indicate(total, color=PEACH))
         chance = MathTex(
             rf"P = \frac{{{digits(full_houses())}}}{{{digits(hands())}}} \approx {full_house_chance():.5f}",
             color=PEACH,
             font_size=46,
-        ).move_to(UP * 0.7)
+        )
         self.say(Write(chance))
-        bar = Rectangle(width=8, height=0.5, color=GHOST, stroke_width=3).move_to(DOWN * 0.8)
-        sliver = Rectangle(
-            width=8 / round(1 / full_house_chance()), height=0.5, color=PEACH, stroke_width=3
-        ).set_fill(PEACH, 1)
+        bar = Rectangle(width=8, height=0.5, color=GHOST, stroke_width=3).move_to(DOWN * 1.5)
+        sliver = Rectangle(width=0.06, height=0.5, color=PEACH, stroke_width=3).set_fill(PEACH, 1)
         sliver.move_to(bar.get_left(), aligned_edge=LEFT)
         tag = Text(f"1 in {round(1 / full_house_chance())}", font_size=30, color=PEACH).next_to(
             bar, DOWN, 0.3
         )
         self.say(FadeIn(bar, sliver, tag))
-        self.keep(total, chance, bar, sliver, tag)
-        self.small_case()
+        self.keep(answer, total, chance, bar, sliver, tag)
+        self.say(Indicate(answer, color=INK))
 
     def small_case(self) -> None:
         title = Text("3 coins, 2 people", font_size=36, color=INK).move_to(UP * 2.4)
         self.say(self.clear(), FadeIn(title))
         rows = VGroup(*(star_row(r) for r in arrangements(3, 2))).arrange_in_grid(2, 2, buff=(1.2, 0.4))
         rows.move_to(LEFT * 1.5 + DOWN * 0.4)
-        check = MathTex(rf"\binom{{4}}{{3}} = {sharing_count(3, 2)}", color=PEACH, font_size=46).move_to(
-            RIGHT * 3.5
-        )
-        self.keep(title, rows, check)
+        check = MathTex(rf"\binom{{4}}{{3}} = {sharing_count(3, 2)}", color=PEACH, font_size=46)
+        self.keep(title, rows, check.move_to(RIGHT * 3.5))
         self.say(FadeIn(rows), Write(check), run_time=2)
 
     def recap(self) -> None:
@@ -294,7 +295,5 @@ class Counting(LessonScene):
         more = Text("Page: the counting demo · Notebook: the exercises", font_size=28, color=PEACH)
         more.next_to(rows, DOWN, 0.8)
         self.say(self.clear(), FadeIn(rows[0]))
-        self.say(FadeIn(rows[1]))
-        self.say(FadeIn(rows[2]))
-        self.say(FadeIn(rows[3]))
-        self.say(FadeIn(more))
+        for row in (*rows[1:], more):
+            self.say(FadeIn(row))

@@ -53,7 +53,7 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 30
+    assert len(script_lines(HERE)) == 33
 
 
 def test_scene_uses_only_the_palette() -> None:
