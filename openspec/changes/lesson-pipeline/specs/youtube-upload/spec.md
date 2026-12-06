@@ -12,7 +12,7 @@
 - **THEN** the tool stops and names the item
 
 ### Requirement: Upload settings
-Each video SHALL be uploaded unlisted, so it plays in the lesson page but is not listed on the channel or in search, category Education, with `containsSyntheticMedia` true, the title `Quant interviews NN · <lesson title>` (NN the step number), and a description holding the lesson summary, the lesson page URL and a line saying the narration is AI-generated. English captions SHALL be uploaded from the lesson's `.srt`. Only Marcos SHALL make a video public.
+Each video SHALL be uploaded unlisted and embeddable, so it plays in the lesson page but is not listed on the channel or in search, category Education, with `containsSyntheticMedia` true, the title `Quant interviews NN · <lesson title>` (NN the step number), and a description holding the lesson summary, the lesson page URL and a line saying the narration is AI-generated. English captions SHALL be uploaded from the lesson's `.srt`. Only Marcos SHALL make a video public.
 
 #### Scenario: Uploaded video
 - **WHEN** a lesson is uploaded

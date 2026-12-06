@@ -123,6 +123,7 @@ class Course:
             },
             "status": {
                 "privacyStatus": PRIVACY,
+                "embeddable": True,  # the lesson page plays it
                 "selfDeclaredMadeForKids": False,
                 "containsSyntheticMedia": True,
             },

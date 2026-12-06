@@ -104,6 +104,7 @@ def test_video_is_unlisted_and_links_the_page(course: Path) -> None:
     assert youtube.NOTE in body["snippet"]["description"]
     assert body["status"]["privacyStatus"] == "unlisted"
     assert body["status"]["containsSyntheticMedia"] is True
+    assert body["status"]["embeddable"] is True
     assert api.caption.bodies[0]["snippet"]["language"] == "en"
 
 

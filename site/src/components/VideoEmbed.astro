@@ -41,6 +41,8 @@ const { youtube, title } = Astro.props;
 			frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video ?? ''}?autoplay=1`;
 			frame.title = button.dataset.title ?? 'Lesson video';
 			frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			// YouTube refuses to play an embed that sends no referrer.
+			frame.referrerPolicy = 'strict-origin-when-cross-origin';
 			frame.className = 'aspect-video w-full';
 			button.replaceWith(frame);
 		});
