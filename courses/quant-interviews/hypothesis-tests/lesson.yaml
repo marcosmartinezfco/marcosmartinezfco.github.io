@@ -1,6 +1,6 @@
 title: Hypothesis tests and multiple testing
 summary: p-values, power, and why testing many ideas finds false winners.
 kind: lesson
-status: draft
+status: published
 requires:
   - maximum-likelihood

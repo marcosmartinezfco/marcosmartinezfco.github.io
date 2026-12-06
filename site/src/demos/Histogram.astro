@@ -1,0 +1,48 @@
+---
+import { scaler } from './svg';
+
+/** Bars for `counts` spread over `range`, with vertical marker lines at values in the same units. */
+interface Props {
+	counts: number[];
+	range: [number, number];
+	markers: { value: number; tone: 'pink' | 'mint' }[];
+	label: string;
+	axis: string;
+}
+const { counts, range, markers, label, axis } = Astro.props;
+
+const toX = scaler(range, [8, 98]);
+const toY = scaler([0, Math.max(...counts) * 1.1], [50, 4]);
+const binWidth = 90 / counts.length;
+const clamp = (value: number) => Math.min(range[1], Math.max(range[0], value));
+---
+
+<svg viewBox="0 0 100 58" class="w-full max-w-2xl border border-plate" role="img" aria-label={label}>
+	{counts.map((count, index) => (
+		<rect
+			x={8 + index * binWidth + 0.2}
+			y={toY(count)}
+			width={binWidth - 0.4}
+			height={50 - toY(count)}
+			class="fill-peach"
+			fill-opacity="0.45"
+		/>
+	))}
+	<line x1="8" y1="50" x2="98" y2="50" class="stroke-line" vector-effect="non-scaling-stroke"></line>
+	{markers.map(({ value, tone }) => (
+		<line
+			x1={toX(clamp(value))}
+			y1="4"
+			x2={toX(clamp(value))}
+			y2="50"
+			class={tone === 'pink' ? 'stroke-pink' : 'stroke-mint'}
+			vector-effect="non-scaling-stroke"
+		/>
+	))}
+	<text x="8" y="55">
+		{axis} {range[0]}
+	</text>
+	<text x="98" y="55" text-anchor="end">
+		{range[1]}
+	</text>
+</svg>
