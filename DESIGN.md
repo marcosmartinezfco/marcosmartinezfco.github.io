@@ -21,11 +21,14 @@ Colours are roles, not decoration. Peach is the only accent.
 | `plate` / `line` | `#3D3734` / `#5D524C` | Quiet hairlines and keylines |
 | `peach` | `#FFB98A` | The accent: headings, what is new, main actions, focus, marked numbers, selection |
 | `mint` | `#8FD9BE` | What you already have, done steps, counts |
-| `pink` / `lavender` | `#FFB3B6` / `#E9A8DA` | Low Carbon Trade extras, used sparingly in figures |
+| `pink` / `lavender` | `#FFB3B6` / `#E9A8DA` | Kind colours (below) and the drift figure |
 | `screen` | `#000000` | Video frame, matching the black Manim videos |
 | `correct` / `incorrect` | `#2F7A3E` / `#B4373B` | Reserved for meaning only: right/wrong, gain/loss |
 
 Text on peach uses `ground`.
+
+Kind colours, one mapping (`lib/kind-colour.ts`) used on the home index, `/all/` and the course step
+list: writing is lavender, course is mint, lesson is peach, project is pink.
 
 ## Type
 
@@ -43,6 +46,8 @@ Text on peach uses `ground`.
   in a left column and the content to its right.
 - Lesson text (`Prose`): label column, 65ch reading column, notes (`<aside>`) in the right margin;
   demos and plots (`data-wide`) span both text columns. On phones everything stacks.
+- Touch targets: on phones (below 40rem) every small link answers taps in a box at least 44px tall
+  without growing visually; mark the link `data-tap` (the rule lives in `global.css`).
 - Square corners, 1px keylines. No shadows, rounded cards or gradients.
 - Above a page title: a breadcrumb (`Courses / Quant interviews / Step 02 of 28`) on course and
   lesson pages; a plain mono section label on the index pages (All, Courses, Writing, 404); nothing
@@ -53,13 +58,15 @@ Text on peach uses `ground`.
 - Header: `MMF` home link, then `[C] COURSES` and `[W] WRITING` (the letters are keyboard shortcuts).
 - Footer: one line, `© MMF` and `LinkedIn ↗ GitHub ↗`.
 - Home: the full name (Marcos in Geist, Martínez Francisco in Pixel) over a rippling dot field and
-  stacked bars (home only), the intro, the drift band figure, and the index of the latest six items
+  stacked bars (home only), the intro with three quiet buttons (`LinkedIn ↗` solid, `GitHub ↗` and `Courses →` outlined; the internal link has no ↗), the drift band figure (at least 9rem tall on phones), and the index of the latest six items
   with `All →` to `/all/`.
 - Course: pixel-word title, synopsis and progress, `[ FIG. 1 ]` dice bell curve in the header, the
   steps grouped under peach mono part labels (`PART 1 · PROBABILITY`) with step numbers running
-  across parts, then `[ FIG. 2 ]` rolling dice.
-- Lesson: breadcrumb ending in `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video,
-  the text with demos, Try it (Colab, download, GitHub), then previous, mark as done, next.
+  across parts; each row shows the kind and notebook count on one line (`LESSON · 1 NOTEBOOK`) and a
+  mint `✓ done` marker once the step is marked done (no marker without JavaScript), then `[ FIG. 2 ]` rolling dice.
+- Lesson: breadcrumb ending in `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video (when there is none, a one-line strip under the `[ VIDEO ]` bar reading `▶ video coming
+  soon`; the full 16:9 box only for a real video), the text with demos, the `Summary` section set off by a
+  plate hairline and extra space, Try it (Colab, download, GitHub), then previous, mark as done, next.
 
 ## Signature element
 

@@ -12,11 +12,12 @@ const marks = [0.12, 0.5, 0.88];
 ---
 
 <figure data-drift class="mt-14 font-mono" aria-label="Wavy contour lines drifting slowly, like wood grain.">
-	<div class="relative">
+	<div class="relative h-36 sm:h-auto">
 		<svg
 			data-still
 			viewBox={`0 0 ${String(width)} ${String(height)}`}
-			class="block h-auto w-full"
+			preserveAspectRatio="none"
+			class="block size-full sm:h-auto"
 			aria-hidden="true"
 		>
 			{paths.map((d, line) => (
@@ -29,7 +30,12 @@ const marks = [0.12, 0.5, 0.88];
 				/>
 			))}
 			{marks.map((at) => (
-				<text x={at * width} y={height / 2 + 4} text-anchor="middle" class="fill-ink-soft font-mono text-xs">
+				<text
+					x={at * width}
+					y={height / 2 + 4}
+					text-anchor="middle"
+					class="fill-ink-soft font-mono text-xs max-sm:hidden"
+				>
 					+
 				</text>
 			))}
@@ -40,6 +46,13 @@ const marks = [0.12, 0.5, 0.88];
 		Fig. 1 / drift <span data-drift-value>{driftAt(0).toFixed(3)}</span>
 	</figcaption>
 </figure>
+
+<style>
+	/* On phones the figure is taller than its drawing: lines stretch, their weight must not. */
+	[data-still] path {
+		vector-effect: non-scaling-stroke;
+	}
+</style>
 
 <script>
 	import { contour, type Cursor, driftAt } from '../lib/drift';

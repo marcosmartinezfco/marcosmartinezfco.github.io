@@ -49,6 +49,7 @@ const bindings = JSON.stringify(Object.fromEntries(menu.map((item) => [item.key,
 							<li>
 								<a
 									href={item.href}
+									data-tap
 									aria-keyshortcuts={item.key}
 									aria-current={section === item.id ? 'page' : undefined}
 									class:list={[
@@ -84,6 +85,7 @@ const bindings = JSON.stringify(Object.fromEntries(menu.map((item) => [item.key,
 						href={LINKEDIN_URL}
 						target="_blank"
 						rel="noopener noreferrer"
+						data-tap
 						class="text-peach no-underline hover:underline"
 					>
 						LinkedIn ↗
@@ -92,6 +94,7 @@ const bindings = JSON.stringify(Object.fromEntries(menu.map((item) => [item.key,
 						href={GITHUB_URL}
 						target="_blank"
 						rel="noopener noreferrer"
+						data-tap
 						class="text-peach no-underline hover:underline"
 					>
 						GitHub ↗

@@ -62,3 +62,19 @@
 		@apply bg-peach text-ground box-decoration-clone px-1;
 	}
 }
+
+/* Touch targets: on phones a `data-tap` link answers taps in a box at least 44px tall, without changing
+   how it looks. The box is invisible and centred on the link. */
+@media (width < 40rem) {
+	[data-tap] {
+		position: relative;
+	}
+	[data-tap]::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		top: 50%;
+		height: max(100%, 2.75rem);
+		transform: translateY(-50%);
+	}
+}

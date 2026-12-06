@@ -88,7 +88,7 @@ const project = lesson.data.kind === 'project';
 	>
 		<p>
 			{previous && (
-				<a href={previous.href} class="text-peach no-underline hover:underline">
+				<a href={previous.href} data-tap class="text-peach no-underline hover:underline">
 					← {previous.title}
 				</a>
 			)}
@@ -100,12 +100,13 @@ const project = lesson.data.kind === 'project';
 			{next ? (
 				<a
 					href={next.href}
-					class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
+					data-tap
+					class="inline-block border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
 				>
 					Next: {next.title} →
 				</a>
 			) : (
-				<a href={`/courses/${course.id}/`} class="text-peach">
+				<a href={`/courses/${course.id}/`} data-tap class="text-peach">
 					Back to {course.data.title}
 				</a>
 			)}

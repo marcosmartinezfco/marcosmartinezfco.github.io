@@ -7,6 +7,7 @@ import Headline from '../../../components/Headline.astro';
 import Margin from '../../../components/Margin.astro';
 import Base from '../../../layouts/Base.astro';
 import { getCatalog } from '../../../lib/catalog';
+import { kindColour } from '../../../lib/kind-colour';
 import { splitTitle, two } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -83,17 +84,15 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 												</span>
 											</span>
 											<span class="font-mono text-xs tracking-widest uppercase">
-												<span class:list={[step.data.kind === 'project' ? 'text-pink' : 'text-lavender']}>
-													{step.data.kind}
-												</span>
+												<span class={kindColour(step.data.kind)}>{step.data.kind}</span>
+												{step.notebooks.length > 0 && (
+													<span class="text-ghost"> · {notebookCount(step.notebooks.length)}</span>
+												)}
 												{step.data.duration && (
 													<span class="block text-ghost">Video {step.data.duration}</span>
 												)}
-												{step.notebooks.length > 0 && (
-													<span class="block text-ghost">{notebookCount(step.notebooks.length)}</span>
-												)}
-												<span data-done-flag class="mt-1 block text-ghost">
-													[ ] to do
+												<span data-done-flag aria-hidden="true" class="invisible mt-1 block text-mint">
+													✓ done
 												</span>
 											</span>
 										</a>
@@ -127,8 +126,8 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 	const ids = rows.map((row) => row.dataset.courseStep ?? '');
 	for (const row of rows.filter((item) => isDone(item.dataset.courseStep ?? ''))) {
 		const flag = row.querySelector('[data-done-flag]');
-		flag?.replaceChildren('[✓] done');
-		flag?.classList.replace('text-ghost', 'text-mint');
+		flag?.classList.remove('invisible');
+		flag?.removeAttribute('aria-hidden');
 		document
 			.querySelector(`[data-progress-cell="${row.dataset.courseStep ?? ''}"]`)
 			?.classList.add('bg-mint');
@@ -146,7 +145,7 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 	}
 	@media (width >= 40rem) {
 		[data-step-link] {
-			grid-template-columns: 3.5rem 1fr 8rem;
+			grid-template-columns: 3.5rem 1fr 11rem;
 		}
 		[data-step-link] > :last-child {
 			grid-column: auto;

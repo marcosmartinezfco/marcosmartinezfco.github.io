@@ -1,13 +1,13 @@
-/** The landing index: posts, courses and lessons merged into one table, newest first. */
+/** The landing index: posts and courses merged into one table, newest first. */
 import { isoDate } from './dates';
 
-type IndexKind = 'Writing' | 'Course' | 'Lesson' | 'Project';
+type IndexKind = 'Writing' | 'Course';
 
 export interface IndexItem {
 	title: string;
 	kind: IndexKind;
 	href: string;
-	/** Items without a date (courses, lessons) sort after dated ones and show `note` instead. */
+	/** Items without a date (courses) sort after dated ones and show `note` instead. */
 	date?: Date;
 	note?: string;
 }

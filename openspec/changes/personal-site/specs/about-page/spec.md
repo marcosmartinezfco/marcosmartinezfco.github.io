@@ -3,7 +3,7 @@
 ### Requirement: Home page with real content
 The home page SHALL show my name, a short introduction (a London-based systematic trader who writes
 about markets, maths and code and builds courses), links to LinkedIn and GitHub, the drift band
-figure, and an index of the latest six items across posts, courses and lessons, newest first, with
+figure, and an index of the latest six items across posts and courses (one row per course, not per lesson), newest first, with
 a link to `/all/`. `/all/` SHALL list every published item in the same index. It SHALL NOT use
 generic filler (stock slogans, placeholder feature cards, decorative gradients), and there is no
 separate About page.
