@@ -1,23 +1,175 @@
-## ADDED Requirements
+## MODIFIED Requirements
 
-### Requirement: Timed problem set
-Every published lesson and project SHALL end its notebook with a timed problem set: five to ten interview-style problems on the lesson's ideas, each with a target time, at least one of them a follow-up that changes a rule of an earlier problem, and each answer folded under a "Show the answer" box like the exercise solutions, holding the answer and the one-line way to say it aloud. The set SHALL name, by chapter or page, an outside source with more problems of the same kind.
+### Requirement: Course folder
+Each course SHALL be a folder `courses/<course-id>/` with a `course.yaml` holding `title`, `summary`,
+`status` (`draft` or `published`) and `parts`: an ordered list of parts, each with a `title` and
+`lessons`, the ordered list of its lesson ids. The study order is the parts in order, then the
+lessons in order within each part. Ids are lowercase kebab-case.
 
-#### Scenario: Learner drills a lesson
-- **WHEN** a learner finishes a lesson's notebook
-- **THEN** they find five to ten timed problems with target times, folded answers, a rule-change follow-up and a pointer to more problems
+`course.yaml` MAY also hold:
+- `interview: true`, which makes it an interview course, bound by the Interview level and Timed problem set requirements;
+- `routine`: recurring practice, each item with `task`, `minutes`, `every` (`day` or `week`) and an optional `from_week`;
+- per part, `weeks` (first and last week, as two integers) and `resources` (each with `title`, `chapters` and `use`, a short line on what it is for);
+- `moved`: a map from a lesson id that no longer exists to the lesson of the same course that replaced it.
 
-#### Scenario: Wrong answer in a set
-- **WHEN** a folded answer's code raises an error or disagrees with the stated answer
+#### Scenario: Study order
+- **WHEN** the site builds a course
+- **THEN** its lessons appear part by part, in the order of `parts` and of each part's `lessons`
+
+#### Scenario: Lesson folder not listed
+- **WHEN** a lesson folder exists but its id is missing from every part, or a part names a folder
+  that does not exist
+- **THEN** the build fails and names the course and the id
+
+#### Scenario: Lesson in two parts
+- **WHEN** the same lesson id appears in two parts, or twice in one part
+- **THEN** the build fails and names the course and the id
+
+#### Scenario: Wrong study-plan field
+- **WHEN** a part's `weeks` is not two integers with the first no larger than the second, or a `routine` item lacks `task`, `minutes` or `every`
+- **THEN** the build fails and names the course and the field
+
+### Requirement: Lesson folder
+Each lesson SHALL be a folder `courses/<course-id>/<lesson-id>/` containing:
+
+| File | Holds | Read by |
+|---|---|---|
+| `lesson.yaml` | `title`, `summary`, `kind` (`lesson`, `project`, `drill` or `guide`), `status`, `requires` (lesson ids it builds on, `<course-id>/<lesson-id>` for another course), optional `youtube` (video id), optional `duration` | site, pipeline |
+| `page.mdx` | The written lesson, following the Lesson page structure | site |
+| `*.ipynb` (optional, any number) | Hands-on notebooks: exercises, experiments; a project's main work; a drill's problems | site, CI |
+| `script.md`, `scene.py`, tests | Narration, Manim scene and checks of every stated number | pipeline (defined in the `lesson-pipeline` change) |
+
+A `drill` is the problem-set step that closes a part. A `guide` is a step that teaches a practice rather than an idea, such as how to run a mock interview.
+
+#### Scenario: Valid lesson
+- **WHEN** a lesson has `lesson.yaml` with every required field and a `page.mdx`
+- **THEN** the build makes its page
+
+#### Scenario: Missing or wrong field
+- **WHEN** `lesson.yaml` lacks a required field or a field has the wrong type
+- **THEN** the build fails and names the file and the field
+
+#### Scenario: Unknown prerequisite
+- **WHEN** `requires` names a lesson that does not exist
+- **THEN** the build fails and names both lessons
+
+### Requirement: Lesson page structure
+A lesson's `page.mdx` SHALL use these sections, in order, as `##` headings: the idea in plain words
+with its maths ("Why it works" or a title naming the idea), a worked example with the numbers worked
+in LaTeX, at least one demo or plot from `site/src/demos/` that the reader can explore, the
+interview angle (a typical question and how the idea answers it), and a "Summary" of three to five
+bullets.
+
+In an interview course a lesson page SHALL instead use, in order:
+1. the interview question, with its source;
+2. the result and why it holds, derived or proved by a story as the course's book does;
+3. two or three worked variants;
+4. the interview problems, each with the answer as it would be said aloud;
+5. a "Summary" of three to five bullets.
+
+It MAY embed demos from `site/src/demos/`.
+
+The other kinds use these structures:
+- A project page SHALL state the goal, the lessons it uses, its steps and its result.
+- A drill page SHALL name the chapters to read, the sources of its problems and the target times.
+- A guide page has no fixed sections.
+
+Every number on a page SHALL be checked by a test, by the lesson's notebook or by its part's drill notebook.
+
+#### Scenario: Lesson page
+- **WHEN** a lesson of a course that is not an interview course is published
+- **THEN** its page has the idea, a worked example, a demo or plot, the interview angle and a summary
+
+#### Scenario: Interview lesson page
+- **WHEN** a lesson of an interview course is published
+- **THEN** its `##` sections are, in order, the question with its source, the result and why it holds, worked variants, interview problems with spoken answers, and the summary
+
+#### Scenario: Number on a page
+- **WHEN** a page states a computed number
+- **THEN** a test in `site/src/demos/`, a cell of the lesson's notebook or a cell of its part's drill notebook computes the same number
+
+### Requirement: Notebook standard
+Every published project and drill SHALL have a notebook that a learner can follow alone. So SHALL every published lesson of a course that is not an interview course; in an interview course the part's drill holds the notebook for its lessons.
+
+A notebook SHALL open with:
+- a title;
+- two or three lines on what it covers (in a drill: the chapters to read, then the interview question each section answers);
+- a "You will learn to" list;
+- a time estimate.
+
+Then it SHALL have one numbered section per idea of the page (in a drill, per lesson of its part). Each section has:
+- a short explanation and its formula in LaTeX, every symbol defined;
+- a worked example in LaTeX and then in code;
+- a "What to notice" line;
+- a "Why this way?" note wherever a choice is made;
+- an exercise with a hint and an empty code cell.
+
+It SHALL end with a summary of the key formulas. In an interview course, a timed problem set follows the summary.
+
+There SHALL be three to five exercises per notebook, increasing in difficulty. Each solution SHALL sit under a visible "### Solution"
+heading cell, in the next markdown cell, which opens with `<details>` and
+`<summary><b>Show the solution</b></summary>`, explains why the answer comes out that way, and holds the code in a fenced Python block. Exercises
+SHALL suggest new variable names so a learner never overwrites a name a later cell needs.
+
+#### Scenario: Learner opens a notebook
+- **WHEN** a learner opens a notebook in VS Code, JupyterLab, Colab or on GitHub
+- **THEN** every solution shows as a closed "Show the solution" box right after its exercise
+
+#### Scenario: Wrong solution
+- **WHEN** a folded solution's code raises an error
 - **THEN** `tools/run_notebooks.py` fails and names the notebook and the cell
 
+#### Scenario: Interview lesson without a notebook
+- **WHEN** a published lesson of an interview course has no notebook and its part ends with a published drill
+- **THEN** the build passes
+
+## ADDED Requirements
+
 ### Requirement: Interview level
-In a course that prepares for interviews, every lesson SHALL open on a real interview question at the level firms ask, teach the one tool that answers it, work two or three variants of it (a changed rule, the interviewer's follow-up), and end with the answer as it would be said aloud. Ideas the learner met at university SHALL take a sentence, not a section. The page, the notebook and the video SHALL follow the same question.
+Every lesson of an interview course SHALL meet these rules. Projects, drills and guides are exempt.
+- Its first `##` section SHALL pose an interview question and name its source: a firm, a book with its chapter or section, or a prep site.
+- No `##` section SHALL be given to a definition or a rule taught in a first university course. Such ideas take a sentence.
+- The first narrated line of its `script.md` SHALL pose the same question.
+- Its interview problems SHALL each name their source.
 
 #### Scenario: Lesson opens
 - **WHEN** a learner starts a lesson of an interview course
-- **THEN** the first thing they meet is an interview question, not a definition
+- **THEN** the first thing they meet is an interview question with its source, not a definition
 
 #### Scenario: Basics
 - **WHEN** a lesson needs a basic rule, such as adding the chances of outcomes that cannot happen together
-- **THEN** it states the rule in a sentence and moves on to the interview question
+- **THEN** it states the rule in a sentence inside another section and moves on
+
+#### Scenario: Video opens on the same question
+- **WHEN** a lesson of an interview course has a video
+- **THEN** the first narrated line of its `script.md` poses the question its page opens on
+
+### Requirement: Timed problem set
+Every published drill and project of an interview course SHALL have a timed problem set after the closing summary of its notebook:
+- five to ten interview-style problems, each with a target time;
+- at least one follow-up that changes a rule of an earlier problem;
+- each answer folded in the next markdown cell, which opens with `<details>` and `<summary><b>Show the answer</b></summary>` and holds the answer, the one-line way to say it aloud and a fenced Python block that ends with an `assert` on the stated value (with a tolerance for non-integer values);
+- the name of an outside source with more problems of the same kind, by chapter or section.
+
+#### Scenario: Learner drills a chapter
+- **WHEN** a learner reaches the end of a drill's notebook
+- **THEN** they find five to ten timed problems with target times, folded answers, a rule-change follow-up and a pointer to more problems
+
+#### Scenario: Wrong answer in a set
+- **WHEN** an answer's code raises an error or its `assert` fails
+- **THEN** `tools/run_notebooks.py` fails and names the notebook and the cell
+
+#### Scenario: Answer without a check
+- **WHEN** a "Show the answer" block's last Python statement is not an `assert`
+- **THEN** `tools/run_notebooks.py` fails and names the notebook and the cell
+
+### Requirement: Parts close on a drill
+In an interview course, every part that has a published lesson SHALL end with a drill or a project.
+
+#### Scenario: Part without its drill
+- **WHEN** a part of an interview course has a published lesson and its last step is neither a drill nor a project
+- **THEN** the build fails and names the course and the part
+
+#### Scenario: Drill without a notebook
+- **WHEN** a drill is published and its folder has no `.ipynb`
+- **THEN** the build fails and names the drill
