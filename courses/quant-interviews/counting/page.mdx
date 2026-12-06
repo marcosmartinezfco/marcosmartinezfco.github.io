@@ -1,93 +1,116 @@
-## Why counting comes first
+## A robot crosses a grid
 
-When every outcome is equally likely, a probability is a ratio of counts:
+A robot walks on a grid from the bottom-left corner to the point four across and four up, one step
+right or up at a time. How many different routes are there? How many avoid the centre point $(2,2)$?
 
-$$
-P(\text{event}) = \frac{\text{outcomes where the event happens}}{\text{all outcomes}}
-$$
+*Source:* path counting is reported at SIG on prep sites (JobTestPrep's sample is a robot path with
+step constraints). This is the plain grid version, not that question itself. The tool is Blitzstein &
+Hwang, *Introduction to Probability*, section 1.4 (how to count).
 
-So most of the work is counting without listing. Three tools cover almost everything.
+## The result and why it holds
 
-**Permutations: order matters.** Picking $k$ of $n$ different things in order gives the first pick
-$n$ options, the second $n - 1$, and so on:
+Independent choices multiply: if one choice has $a$ options and another has $b$, together they have
+$ab$.
 
-$$
-P(n, k) = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}
-$$
-
-where $n! = n \times (n-1) \times \dots \times 1$ is "n factorial". Five runners and three medals:
-$5 \times 4 \times 3 = 60$ podiums.
-
-**Combinations: order does not matter.** Each group of $k$ shows up $k!$ times in the ordered
-count, once per ordering, so divide it out:
+**The routes.** A route is a word of four R and four U. Choose which 4 of the 8 positions are R and
+the rest are U:
 
 $$
-\binom{n}{k} = \frac{n!}{k!\,(n-k)!}
+\binom{8}{4} = 70
 $$
 
-read "n choose k". Choosing 3 of the 5 runners for a team: $\frac{60}{3!} = 10$.
+Through the centre: 6 ways in, 6 ways out, so $\binom{4}{2}\binom{4}{2} = 36$ routes pass through
+$(2,2)$ and $70 - 36 = 34$ avoid it.
 
-**Stars and bars: sharing identical items.** To share $k$ identical items among $n$ people, line
-the items up as stars and place $n - 1$ bars between them to mark where one person's share ends.
-The number of arrangements is the number of ways to choose the bar positions:
+**Story proofs.** Blitzstein proves identities by telling a story that counts the same thing two ways.
 
-$$
-\binom{k + n - 1}{k}
-$$
+- $\binom{n}{k} = \binom{n}{n-k}$: choosing the $k$ positions that are R is the same as choosing the
+  $n-k$ that are U (or: choose $k$ people to include, or $n-k$ to leave out).
+- $k\binom{n}{k} = n\binom{n-1}{k-1}$: pick a committee of $k$ and a chair among them, or pick the chair
+  first and then the other $k-1$ members.
+- $\sum_k \binom{n}{k} = 2^n$: every subset of $n$ things is in or out.
+- Pascal's rule, $\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}$: fix one person; the committee
+  either leaves them out or includes them. On the grid it reads: routes to a point = routes to the
+  point on its left + routes to the point below. The rabbit below uses the same move.
 
-Three items among five people: $\binom{7}{3} = 35$. Ten £1 coins among three people:
-$\binom{12}{10} = 66$.
+**The sampling table.** Draw $k = 3$ from $n = 5$ items. Two questions decide the count: does order
+matter, and is an item put back?
 
-<aside>
-Ask one question first: does the order matter? If yes, permutations. If no, combinations. A
-missed factor of $k!$ is the usual slip.
-</aside>
+| | with replacement | without replacement |
+|---|---|---|
+| order matters | $n^k = 125$ | $\frac{n!}{(n-k)!} = 60$ |
+| order does not matter | $\binom{n+k-1}{k} = 35$ | $\binom{n}{k} = 10$ |
 
-## A worked example
-
-**The question.** How many 5-card hands from a 52-card deck are a full house: three cards of one
-rank and two of another?
-
-Build the hand in steps and multiply the choices:
-
-1. The rank of the three: 13 ways.
-2. Which 3 of its 4 suits: $\binom{4}{3} = 4$.
-3. The rank of the pair, different from the first: 12 ways.
-4. Which 2 of its 4 suits: $\binom{4}{2} = 6$.
-
-$$
-13 \times 4 \times 12 \times 6 = 3744
-$$
-
-There are $\binom{52}{5} = 2{,}598{,}960$ hands in total, so
-
-$$
-P(\text{full house}) = \frac{3744}{2{,}598{,}960} \approx 0.00144
-$$
-
-about one hand in 694. A test lists all 2,598,960 hands and finds 3,744 full houses, and the
-notebook does the same in Python.
-
-Try other values of $n$ and $k$ and compare the three counts:
+The 35 is Bose-Einstein, or stars and bars: a multiset of size $k$ is an arrangement of $k$ stars and
+$n-1$ bars.
 
 <Counting />
 
-## The interview angle
+**The trap.** Those 35 multisets are *not* equally likely when you draw with replacement. From
+$\{a,b,c\}$, three draws give 10 multisets. $\{a,a,a\}$ has probability $\frac{1}{27}$, each of the 6
+multisets like $\{a,a,b\}$ has $\frac{3}{27}$, and $\{a,b,c\}$ has $\frac{6}{27}$. Check:
+$3 \cdot \frac{1}{27} + 6 \cdot \frac{3}{27} + \frac{6}{27} = 1$. So counting multisets is a tool for
+counting, not for probabilities. Equally likely outcomes are the next lesson's subject.
 
-**Full house.** "How many 5-card hands are a full house?" Build it in steps, say whether order
-matters at each step, and sanity-check the size: a rare hand should be a tiny share of the total.
+## Worked variants
 
-Two follow-ups come up often, and the notebook checks both by brute force: a flush (all five cards
-in one suit) is $4 \times \binom{13}{5} = 5148$ hands, and two pair is
-$\binom{13}{2}\binom{4}{2}^2 \times 44 = 123{,}552$ hands.
+**1. Sharing sweets.** Split 10 identical sweets among 4 children: $\binom{13}{3} = 286$. Each child
+at least one: give one each first, then split 6, so $\binom{9}{3} = 84$.
 
-When a count is too big to list, shrink the problem to something you can list, check the formula
-there, then scale it up.
+**2. Vandermonde by story.** A committee of $r$ from $m$ men and $n$ women. Count by the number of
+men $k$ and sum, or count directly:
+
+$$
+\sum_k \binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}
+$$
+
+With $m = 5$, $n = 7$, $r = 4$ both sides are 495 $= \binom{12}{4}$. The special case
+$\sum_k \binom{n}{k}^2 = \binom{2n}{n}$ gives 252 for $n = 5$.
+
+**3. Overcounting.** Split 8 people into 4 unordered pairs (Blitzstein 1.4 to 1.5, the partnerships
+example). Line up all 8, then divide by the order inside each pair and the order of the pairs:
+$\frac{8!}{2^4\,4!} = 105$. Or build it: the first person picks a partner in 7 ways, the next
+unpaired person in 5, and so on, $7 \times 5 \times 3 \times 1 = 105$. In general
+$\frac{(2n)!}{2^n\,n!}$. The same divide-out move counts the arrangements of MISSISSIPPI:
+$\frac{11!}{4!\,4!\,2!} = 34{,}650$.
+
+## Interview problems
+
+**The robot.** Path counting reported at SIG on prep sites. Answer: 70 routes, 34 avoid the centre.
+
+> "A route is eight letters, four R and four U, so C(8,4) = 70. Through the centre: 6 ways in, 6
+> ways out, 36. 70 minus 36 is 34."
+
+**Hopping rabbit.** Green Book ch. 4. A rabbit climbs a 10-step staircase, 1 or 2 steps at a time.
+Answer: 89.
+
+> "Count by the number of double hops j: choose which of the 10 minus j hops are doubles, C(10-j, j).
+> Sum over j: 1 + 9 + 28 + 35 + 15 + 1 = 89. It is also the Fibonacci recursion, ways(n) =
+> ways(n-1) + ways(n-2): the same 'routes to here = routes from the left + routes from below' move
+> as the grid."
+
+**Make a market on the sum of three dice.** Reported on prep sites. How many of the 216 outcomes
+give a sum of 10? Answer: 27, so $\frac{1}{8}$.
+
+> "Ten split into three parts of at least one is C(9,2) = 36. A part of seven or more: pick the
+> die, give it six extra, split the remaining three: 3 times C(3,2) = 9. Two parts above six cannot
+> happen, so nothing to add back. 36 minus 9 is 27 of 216, one eighth."
+
+**Poker hands.** Blitzstein ch. 1 exercises and Green Book ch. 4. A full house is 3,744 of 2,598,960
+hands (1 in 694); a flush including straight flushes is 5,148; two pair is 123,552.
+
+> "Rank of the triple, which three suits, rank of the pair, which two suits: 13 times 4 times 12
+> times 6."
+
+**Sweets.** Blitzstein 1.4 (Bose-Einstein). 10 identical sweets to 4 children, each at least one.
+Answer: 84.
+
+> "Give one each, six left, four children, three bars: C(9,3)."
 
 ## Summary
 
-- With equally likely outcomes, a probability is a count divided by a count.
-- $P(n, k) = \frac{n!}{(n-k)!}$ when order matters; $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ when it does not.
-- Sharing $k$ identical items among $n$ people: $\binom{k+n-1}{k}$.
-- Build a hand in steps and multiply: a full house is $13 \times 4 \times 12 \times 6 = 3744$ of 2,598,960 hands.
-- Check a formula by listing every case on a small version.
+- Independent choices multiply; to count routes, choose which positions are R: $\binom{8}{4} = 70$.
+- Story proofs count one thing two ways: $\binom{n}{k} = \binom{n}{n-k}$, Pascal's rule, Vandermonde.
+- Sampling: $n^k$, $\frac{n!}{(n-k)!}$, $\binom{n}{k}$, and $\binom{n+k-1}{k}$ with replacement and no order.
+- Multisets drawn with replacement are not equally likely: counting them is not a probability.
+- When you over-count, divide out what the count repeats: $\frac{(2n)!}{2^n\,n!}$ pairings.

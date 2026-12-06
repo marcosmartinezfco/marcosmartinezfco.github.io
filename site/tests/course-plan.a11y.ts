@@ -17,6 +17,6 @@ test('step numbers run across parts, and parts with only drafts stay hidden', as
 	await expect(page.locator('[data-part]', { hasText: 'Ch. 3' })).toHaveCount(0);
 	const steps = page.locator('[data-course-step]');
 	const ids = await steps.evaluateAll((items) => items.map((item) => item.getAttribute('data-course-step')));
-	const index = ids.indexOf('quant-interviews/probability');
+	const index = ids.indexOf('quant-interviews/counting');
 	await expect(steps.nth(index)).toContainText(String(index + 1).padStart(2, '0'));
 });
