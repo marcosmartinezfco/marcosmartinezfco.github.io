@@ -1,0 +1,88 @@
+---
+import { countPairs, events, pairs } from './dice-pairs';
+
+// Static first state: the first event, so the demo reads before its script loads.
+const names = Object.keys(events);
+const first = names[0] ?? '';
+const lit = (name: string) => pairs.map((pair) => events[name]?.(pair) ?? false);
+const start = lit(first);
+const table = Object.fromEntries(names.map((name) => [name, lit(name)]));
+---
+
+<figure
+	data-wide
+	data-dice-pairs
+	data-table={JSON.stringify(table)}
+	class="my-10 border border-peach bg-ground"
+>
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Demo ] Count the pairs
+	</figcaption>
+	<div class="px-5 py-6 sm:px-8">
+		<p class="max-w-prose font-serif text-lg leading-relaxed">
+			Two dice make 36 equally likely pairs. Pick an event and the pairs that make it true light up; the
+			probability is how many, out of 36.
+		</p>
+		<label class="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs tracking-widest uppercase">
+			<span>Event</span>
+			<select data-event class="border border-line bg-ground px-2 py-1 text-ink">
+				{names.map((name) => (
+					<option value={name}>{name}</option>
+				))}
+			</select>
+		</label>
+		<div data-grid class="mt-6">
+			{pairs.map((pair, index) => (
+				<span data-cell data-lit={start[index]}>
+					{pair[0]}·{pair[1]}
+				</span>
+			))}
+		</div>
+		<p class="mt-4 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+			<mark data-count>{countPairs(first)}</mark> pairs out of 36 =
+			<mark data-share>{(countPairs(first) / 36).toFixed(3)}</mark>
+		</p>
+	</div>
+</figure>
+
+<style>
+	[data-grid] {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		gap: 2px;
+		max-width: 24rem;
+	}
+	[data-cell] {
+		display: grid;
+		place-items: center;
+		padding: 0.4rem 0;
+		border: 1px solid var(--color-plate);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--color-ghost);
+	}
+	[data-cell][data-lit='true'] {
+		background: var(--color-peach);
+		border-color: var(--color-peach);
+		color: var(--color-ground);
+	}
+</style>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-dice-pairs]')) {
+		const table = JSON.parse(root.dataset['table'] ?? '{}') as Record<string, boolean[]>;
+		const select = root.querySelector<HTMLSelectElement>('[data-event]');
+		const cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')];
+		select?.addEventListener('change', () => {
+			const lit = table[select.value] ?? [];
+			cells.forEach((cell, index) => {
+				cell.dataset['lit'] = String(lit[index] ?? false);
+			});
+			const count = lit.filter(Boolean).length;
+			const countOut = root.querySelector('[data-count]');
+			const shareOut = root.querySelector('[data-share]');
+			if (countOut) countOut.textContent = String(count);
+			if (shareOut) shareOut.textContent = (count / 36).toFixed(3);
+		});
+	}
+</script>
