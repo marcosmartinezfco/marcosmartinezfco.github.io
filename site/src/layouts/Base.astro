@@ -40,7 +40,11 @@ const bindings = JSON.stringify(Object.fromEntries(menu.map((item) => [item.key,
 		</a>
 		<header data-enter style="--enter: 0" class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-5">
 			<div class="flex flex-wrap items-center justify-between gap-4">
-				<a href="/" class="flex items-center gap-3 no-underline" aria-label="Marcos Martínez Francisco, home">
+				<a
+					href="/"
+					class="flex items-center gap-3 no-underline"
+					aria-label="MMF, Marcos Martínez Francisco, home"
+				>
 					<span class="font-pixel text-lg text-peach">MMF</span>
 				</a>
 				<nav aria-label="Main">
@@ -59,7 +63,7 @@ const bindings = JSON.stringify(Object.fromEntries(menu.map((item) => [item.key,
 											: 'border-plate text-peach hover:border-peach',
 									]}
 								>
-									<span class="opacity-70">[{item.key}]</span> {item.label}
+									<span class:list={[section !== item.id && 'opacity-70']}>[{item.key}]</span> {item.label}
 								</a>
 							</li>
 						))}

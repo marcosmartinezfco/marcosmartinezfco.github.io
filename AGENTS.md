@@ -58,6 +58,7 @@ Run and show the output of:
 uv run pre-commit run --all-files
 uv run pytest
 pnpm -C site test && pnpm -C site check && pnpm -C site lint && pnpm -C site knip && pnpm -C site dupes && pnpm -C site build
+pnpm -C site a11y   # axe checks on a sample of built pages; needs the build above
 ```
 
 Plus `uv run python tools/run_notebooks.py <changed notebooks>` when notebooks changed, and
