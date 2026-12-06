@@ -31,12 +31,7 @@ const table = Object.fromEntries(names.map((name) => [name, lit(name)]));
 				))}
 			</select>
 		</label>
-		<div
-			data-grid
-			class="mt-6"
-			role="img"
-			aria-label="A 6 by 6 grid of dice pairs, first die down the rows and second die across the columns"
-		>
+		<div data-grid class="mt-6">
 			{pairs.map((pair, index) => (
 				<span data-cell data-lit={start[index]}>
 					{pair[0]}·{pair[1]}

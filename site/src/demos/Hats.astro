@@ -10,7 +10,7 @@ const tallest = Math.max(...boxes);
 const label = (index: number) => (index === boxes.length - 1 ? `${String(index)}+` : String(index));
 ---
 
-<figure data-wide class="my-10 border border-peach bg-ground">
+<figure data-wide data-hats class="my-10 border border-peach bg-ground">
 	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
 		[ Plot ] Hats back with the right owner
 	</figcaption>
@@ -35,8 +35,34 @@ const label = (index: number) => (index === boxes.length - 1 ? `${String(index)}
 			Matches in one shuffle. Average over {trials} shuffles: <mark>{average}</mark>
 		</p>
 	</div>
+	<div class="flex flex-wrap items-center gap-4 border-t border-plate px-5 py-3 font-mono text-xs tracking-widest uppercase sm:px-8">
+		<button data-shuffle hidden type="button" class="border border-peach bg-peach px-3 py-1.5 text-ground">
+			Shuffle
+		</button>
+		<span data-shuffle-output aria-live="polite" class="text-ink-soft"></span>
+	</div>
 	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
 		{trials} shuffles of 100 hats. Most shuffles have none or one match, a few have more, and the average sits
 		at 1.
 	</p>
 </figure>
+
+<script>
+	import { addShuffle, emptyTally } from './hats';
+	import { mulberry32 } from './random';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-hats]')) {
+		const random = mulberry32(99);
+		const button = root.querySelector<HTMLButtonElement>('[data-shuffle]');
+		const output = root.querySelector('[data-shuffle-output]');
+		let tally = emptyTally;
+		if (button) button.hidden = false;
+		button?.addEventListener('click', () => {
+			tally = addShuffle(random, 100, tally);
+			const average = (tally.total / tally.shuffles).toFixed(2);
+			if (output) {
+				output.textContent = `Shuffle ${String(tally.shuffles)}: ${String(tally.latest)} matches. Running average ${average}`;
+			}
+		});
+	}
+</script>

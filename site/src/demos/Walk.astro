@@ -1,15 +1,5 @@
 ---
-import { flipSequence, nextState, type State } from './markov';
-
-// Static first state: the chain at rest, plus one example run drawn at build time from a fixed seed.
-const example = flipSequence(7, 40);
-let state: State = 0;
-const run: boolean[] = [];
-for (const heads of example) {
-	if (state === 2) break;
-	state = nextState(state, heads);
-	run.push(heads);
-}
+// Static first state: the chain at rest, token on START, no flips yet.
 const nodes = [
 	{ id: 0, label: 'START', x: 15 },
 	{ id: 1, label: 'ONE HEAD', x: 50 },
@@ -46,7 +36,7 @@ const nodes = [
 					tails
 				</text>
 				{nodes.map((node) => (
-					<g data-node={node.id} data-active={node.id === state}>
+					<g data-node={node.id} data-active={node.id === 0}>
 						<rect x={node.x - 10} y="14" width="20" height="12" />
 						<text x={node.x} y="21.5" text-anchor="middle" data-label>
 							{node.label}
@@ -56,22 +46,24 @@ const nodes = [
 			</svg>
 		</div>
 		<div class="mt-4 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
-			<button data-flip type="button" class="border border-peach bg-peach px-3 py-1.5 text-ground">
+			<button data-flip hidden type="button" class="border border-peach bg-peach px-3 py-1.5 text-ground">
 				Flip
 			</button>
-			<button data-reset type="button" class="border border-line px-3 py-1.5">
+			<button data-reset hidden type="button" class="border border-line px-3 py-1.5">
 				Reset
 			</button>
-			<span aria-live="polite">
-				Flips <mark data-count>{run.length}</mark>
+			<span>
+				Flips <mark data-count>0</mark>
 			</span>
 		</div>
-		<p data-sequence class="mt-4 min-h-6 font-mono text-sm tracking-widest text-ink-soft">
-			{run.map((heads) => (heads ? 'H' : 'T')).join(' ')}
-		</p>
+		<p
+			data-sequence
+			aria-live="polite"
+			class="mt-4 min-h-6 font-mono text-sm tracking-widest text-ink-soft"
+		></p>
 	</div>
 	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		Example run from a fixed seed: {run.length} flips to reach DONE. On average it takes 6.
+		Each run ends at DONE. On average it takes 6 flips.
 	</p>
 </figure>
 
@@ -134,7 +126,10 @@ const nodes = [
 			state = nextState(state, heads);
 			draw();
 		};
+		for (const button of root.querySelectorAll<HTMLElement>('[data-flip], [data-reset]'))
+			button.hidden = false;
 		root.querySelector('[data-flip]')?.addEventListener('click', flip);
 		root.querySelector('[data-reset]')?.addEventListener('click', reset);
+		draw();
 	}
 </script>

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { couponExpectation, histogram, matchCounts, matches, rollsToSeeAllFaces, shuffledHats } from './hats';
+import {
+	addShuffle,
+	couponExpectation,
+	emptyTally,
+	histogram,
+	matchCounts,
+	matches,
+	rollsToSeeAllFaces,
+	shuffledHats,
+} from './hats';
 import { mulberry32 } from './random';
 
 const average = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -27,6 +36,24 @@ describe('hats', () => {
 
 	it('puts everything above the last box in it', () => {
 		expect(histogram([0, 1, 7, 9], 2)).toEqual([1, 1, 2]);
+	});
+
+	it('adds one shuffle at a time to a running tally', () => {
+		const random = mulberry32(4);
+		let tally = emptyTally;
+		for (let step = 1; step <= 3; step++) {
+			const next = addShuffle(random, 100, tally);
+			expect(next.shuffles).toBe(step);
+			expect(next.total).toBe(tally.total + next.latest);
+			tally = next;
+		}
+	});
+
+	it('settles near 1 match per shuffle after many shuffles', () => {
+		const random = mulberry32(5);
+		let tally = emptyTally;
+		for (let step = 0; step < 5000; step++) tally = addShuffle(random, 100, tally);
+		expect(tally.total / tally.shuffles).toBeCloseTo(1, 1);
 	});
 
 	it('needs 14.7 rolls to see all six faces', () => {

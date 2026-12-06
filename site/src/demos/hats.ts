@@ -26,6 +26,21 @@ export function histogram(counts: number[], top: number): number[] {
 	return boxes;
 }
 
+/** A running tally of shuffles: how many were drawn and the matches in the latest and in all of them. */
+export interface Tally {
+	shuffles: number;
+	latest: number;
+	total: number;
+}
+
+export const emptyTally: Tally = { shuffles: 0, latest: 0, total: 0 };
+
+/** Draw one more shuffle of `n` hats and add its matches to the tally. */
+export function addShuffle(random: () => number, n: number, tally: Tally): Tally {
+	const latest = matches(shuffledHats(random, n));
+	return { shuffles: tally.shuffles + 1, latest, total: tally.total + latest };
+}
+
 /** Rolls of a fair die until every face has shown, from a fixed seed. */
 export function rollsToSeeAllFaces(random: () => number, faces: number): number {
 	const seen = new Set<number>();

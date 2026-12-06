@@ -77,6 +77,10 @@ const slider = (key: 'first' | 'second') => {
 			<mark data-variance>{shape.variance.toFixed(2)}</mark>
 		</p>
 	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		Bars are scaled to the tallest, so heights compare within one shape. The normal shows a density. Values
+		above {GRID - 1} are cut off, which matters for the geometric when p is small.
+	</p>
 </figure>
 
 <script>
