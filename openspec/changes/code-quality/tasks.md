@@ -20,4 +20,4 @@
 - [x] 4.1 Pre-commit stages as in `design.md` (fast on commit, type-aware on push)
 - [x] 4.2 Add the new checks to CI (jobs `lint`, `test`, `build`)
 - [x] 4.3 `AGENTS.md` links to the spec and lists the commands; README lists the checks
-- [ ] 4.4 Archive this change with its spec merged into `openspec/specs/`
+- [x] 4.4 Archive this change with its spec merged into `openspec/specs/`
