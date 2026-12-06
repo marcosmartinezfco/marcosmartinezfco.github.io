@@ -24,7 +24,7 @@ The plot shows step 2: how high the best of 30 strategies with no edge reaches o
 
 ## Result
 
-The edge is not proven. The Sharpe of 1.11 sits inside what luck produces when you pick the best of 30: it is close to the typical winner among strategies with no edge, and below the 95% ceiling of $1.49$. The Bonferroni-adjusted $p$ is $0.80$. The interval stays above zero (barely, at $0.12$), the alpha $t$-statistic is borderline, and the first and second halves of the window agree (Sharpe $1.13$ and $1.11$). So there may be something there, but this backtest cannot show it.
+The edge is not proven. The Sharpe of 1.11 sits inside what luck produces when you pick the best of 30: it is close to the typical winner among strategies with no edge, and below the 95% ceiling of $1.49$. The Bonferroni-adjusted $p$ is $0.80$. The interval stays above zero (barely, at $0.12$), the alpha $t$-statistic is borderline, and the first and second halves of the window agree (Sharpe $1.13$ and $1.11$, both inside the window used to pick the rule). So there may be something there, but this backtest cannot show it.
 
 The 30 rules overlap, so they are worth fewer than 30 independent tries. The notebook repeats the ceiling for 10 and 5 tries (about $1.28$ and $1.17$), and the verdict holds: the Sharpe is below all three.
 
