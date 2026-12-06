@@ -87,7 +87,7 @@ parts:
   - ch04-drill
 - title: Ch. 5 · Continuous random variables
   weeks:
-  - 4
+  - 5
   - 5
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
@@ -116,7 +116,7 @@ parts:
 - title: Ch. 7 · Joint distributions
   weeks:
   - 6
-  - 7
+  - 6
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: ch. 7
@@ -141,7 +141,7 @@ parts:
   - ch08-drill
 - title: Ch. 9 · Conditional expectation
   weeks:
-  - 8
+  - 7
   - 8
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
@@ -155,7 +155,7 @@ parts:
 - title: Ch. 10 · Inequalities and limit theorems
   weeks:
   - 8
-  - 9
+  - 8
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: ch. 10
@@ -168,7 +168,7 @@ parts:
 - title: Ch. 11 · Markov chains
   weeks:
   - 9
-  - 10
+  - 9
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: ch. 11
@@ -185,8 +185,8 @@ parts:
   - 10
   resources:
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
-    chapters: ch. 4
-    use: mixed problems with rule changes
+    chapters: mixed
+    use: problems from several sections, with rule changes
   lessons:
   - price-a-dice-game
   - ch12-drill
