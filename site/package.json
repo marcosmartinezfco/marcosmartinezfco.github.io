@@ -14,6 +14,7 @@
 		"knip": "knip",
 		"lint": "astro sync && eslint --max-warnings 0 .",
 		"dupes": "jscpd",
+		"a11y": "playwright test",
 		"screenshot": "playwright screenshot --channel chrome --full-page"
 	},
 	"dependencies": {
@@ -32,6 +33,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@axe-core/playwright": "^4.14.1",
 		"@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.65.2",

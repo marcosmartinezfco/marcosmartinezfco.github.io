@@ -19,7 +19,7 @@
 - [x] 2.4 Owner review; iterate until approved
 - [x] 2.5 Write `DESIGN.md` and the `@theme` tokens in `site/src/styles/global.css` with Tailwind's default palette switched off; class lint forbidding unknown classes, arbitrary values and literal colours
 - [x] 2.6 Trial Impeccable `detect` on the prototype; record the decision in `design.md` and add it to CI if accepted
-- [ ] 2.7 Accessibility and screenshot job in CI (`@axe-core/playwright` on the sample pages)
+- [x] 2.7 Accessibility and screenshot job in CI (`@axe-core/playwright` on the sample pages)
 
 ## 3. Shared parts (after 2.5)
 

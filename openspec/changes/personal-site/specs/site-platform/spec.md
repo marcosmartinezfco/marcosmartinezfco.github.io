@@ -31,7 +31,7 @@ the old "deploy from branch" source and the old resume template are removed.
 Every pull request SHALL run these checks in CI, and a failing check SHALL block the merge:
 the site builds; `astro check` (types and content schemas) passes; no internal link is broken;
 the layout check passes; every changed notebook runs end to end; automated accessibility checks pass on a sample of pages (home, a course,
-a lesson, a note, About); the design checks of `visual-identity` pass.
+a lesson, a post, the full index, 404); the design checks of `visual-identity` pass.
 
 #### Scenario: Broken internal link
 - **WHEN** a page links to a path that does not exist in the build
