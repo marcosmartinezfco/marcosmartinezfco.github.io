@@ -262,7 +262,7 @@ class Variance(LessonScene):
         var_text = MathTex(
             rf"{DICE}\times\tfrac{{35}}{{12}}\approx{float(dice_sum_variance()):.1f}", color=PEACH
         ).move_to([0, 2.7, 0])
-        self.say(FadeOut(mean_text), Write(var_text))
+        self.say(FadeOut(mean_text), Write(var_text), hold=1.0)
         sd = dice_sum_std()
         band = VGroup(
             *(DashedLine([s * sd * 0.1, -0.6, 0], [s * sd * 0.1, 1.6, 0], color=LAVENDER) for s in (-1, 1))

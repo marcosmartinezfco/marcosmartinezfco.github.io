@@ -32,8 +32,9 @@ MONO = "Menlo"  # code and printouts
 WORDS_PER_SECOND = 2.5  # the slowest a line may be read (spec minimum)
 PAUSE = 0.3  # silence after each line
 # The narrator's pace, fitted in Derivada on this voice: seconds per word, per pause mark, per line,
-# plus a margin for the spread from line to line. Scripts spell numbers as they are said.
-PER_WORD, PER_PAUSE, PER_LINE, MARGIN = 0.25, 0.35, 0.8, 0.8
+# plus a margin for the spread from line to line (1.2 s: lines dense with spelled-out numbers ran
+# up to 0.4 s over 0.8 in Part 1). Scripts spell numbers as they are said.
+PER_WORD, PER_PAUSE, PER_LINE, MARGIN = 0.25, 0.35, 0.8, 1.2
 PAUSE_MARK = re.compile(r"[,:;()—]")
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 # Manim's own colour names, which would bypass the palette.
