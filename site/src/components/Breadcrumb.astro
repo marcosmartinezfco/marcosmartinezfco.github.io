@@ -21,7 +21,7 @@ const { crumbs } = Astro.props;
 			<li class="flex gap-2">
 				{index > 0 && <span aria-hidden="true">/</span>}
 				{crumb.href ? (
-					<a href={crumb.href} class="text-peach">
+					<a href={crumb.href} data-tap class="text-peach">
 						{crumb.label}
 					</a>
 				) : (

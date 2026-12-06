@@ -24,7 +24,7 @@ const { lead, pixel } = splitTitle(post.data.title);
 
 <Base title={post.data.title} description={post.data.summary} section="writing">
 	<section class="pt-20 pb-10 sm:pt-28" aria-labelledby="title">
-		<Headline id="title" label="Writing" tag={isoDate(post.data.date)} lead={lead} pixel={pixel} compact />
+		<Headline id="title" label="Writing" lead={lead} pixel={pixel} compact />
 	</section>
 	<div data-enter style="--enter: 8" class="border-t border-peach pt-8">
 		<p class="max-w-2xl font-serif text-xl leading-relaxed">{post.data.summary}</p>
@@ -32,7 +32,7 @@ const { lead, pixel } = splitTitle(post.data.title);
 			<a href="/writing/" class="text-peach">
 				← Writing
 			</a>{' '}
-			·<time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
+			· <time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
 		</p>
 	</div>
 	<div class="mt-16">

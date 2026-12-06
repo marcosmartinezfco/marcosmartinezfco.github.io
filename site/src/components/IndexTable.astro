@@ -1,5 +1,7 @@
 ---
 /** Content as an index: date · title · kind · [↗], one hairline row each. */
+import { kindColour } from '../lib/kind-colour';
+
 interface Row {
 	date: string;
 	title: string;
@@ -10,7 +12,6 @@ interface Props {
 	rows: Row[];
 }
 const { rows } = Astro.props;
-const tint: Record<string, string> = { Writing: 'text-lavender', Course: 'text-mint', Project: 'text-pink' };
 ---
 
 <ul class="mt-2">
@@ -23,7 +24,7 @@ const tint: Record<string, string> = { Writing: 'text-lavender', Course: 'text-m
 			>
 				<span class="font-mono text-xs text-ghost">{row.date}</span>
 				<span class="text-xl font-medium tracking-tight group-hover:text-peach">{row.title}</span>
-				<span class:list={['font-mono text-xs tracking-widest uppercase', tint[row.kind] ?? 'text-peach']}>
+				<span class:list={['font-mono text-xs tracking-widest uppercase', kindColour(row.kind)]}>
 					{row.kind}
 				</span>
 				<span class="hidden font-mono text-xs text-peach sm:inline" aria-hidden="true">

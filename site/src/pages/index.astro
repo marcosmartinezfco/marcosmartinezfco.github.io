@@ -38,6 +38,7 @@ const latest = rows.slice(0, 6);
 				href={LINKEDIN_URL}
 				target="_blank"
 				rel="noopener noreferrer"
+				data-tap
 				class="border border-peach bg-peach px-4 py-2.5 text-ground no-underline hover:bg-ink"
 			>
 				LinkedIn ↗
@@ -46,9 +47,17 @@ const latest = rows.slice(0, 6);
 				href={GITHUB_URL}
 				target="_blank"
 				rel="noopener noreferrer"
+				data-tap
 				class="border border-peach px-4 py-2.5 text-peach no-underline hover:bg-page"
 			>
 				GitHub ↗
+			</a>
+			<a
+				href="/courses/"
+				data-tap
+				class="border border-peach px-4 py-2.5 text-peach no-underline hover:bg-page"
+			>
+				Courses →
 			</a>
 		</p>
 	</section>
@@ -64,7 +73,7 @@ const latest = rows.slice(0, 6);
 		</h2>
 		<IndexTable rows={latest} />
 		<p class="mt-4 text-end font-mono text-xs tracking-widest uppercase">
-			<a href="/all/" class="text-peach">
+			<a href="/all/" data-tap class="text-peach">
 				All →
 			</a>
 		</p>

@@ -5,7 +5,7 @@
  */
 ---
 
-<article data-prose data-reveal class="grid gap-x-10">
+<article data-prose data-reveal class="relative grid gap-x-10">
 	<slot />
 </article>
 
@@ -32,9 +32,24 @@
 		[data-prose] > :global([data-wide]) {
 			grid-column: 2 / -1;
 		}
+		/* A label shares its row with the first block of its section, so both start at the same height. */
+		[data-prose] > :global(h2 + :is(p, ul, ol, aside)) {
+			@apply mt-14;
+		}
+		[data-prose] > :global(h2#summary + :is(p, ul, ol, aside)) {
+			@apply mt-24;
+		}
 	}
 	[data-prose] > :global(h2) {
 		@apply text-peach border-peach mt-14 border-t pt-3 font-mono text-xs font-normal tracking-widest uppercase first:mt-0;
+	}
+	/* The recap closes the lesson: a quiet full-width hairline and extra space set it apart. */
+	[data-prose] > :global(h2#summary) {
+		@apply mt-24;
+	}
+	[data-prose] > :global(h2#summary)::before {
+		@apply border-plate absolute inset-x-0 -mt-12 border-t;
+		content: '';
 	}
 	[data-prose] > :global(h3) {
 		@apply mt-8 text-xl font-semibold tracking-tight;
@@ -42,7 +57,7 @@
 	[data-prose] > :global(p),
 	[data-prose] > :global(ul),
 	[data-prose] > :global(ol) {
-		@apply text-ink mt-5 font-serif text-lg leading-relaxed lg:first-of-type:mt-14;
+		@apply text-ink mt-5 font-serif text-lg leading-relaxed lg:first:mt-14;
 	}
 	[data-prose] > :global(ul) {
 		@apply grid list-disc gap-2 pl-6;
