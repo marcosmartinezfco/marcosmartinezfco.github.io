@@ -194,10 +194,8 @@ class ExpectedValue(LessonScene):
         stake = DashedLine(axes.c2p(0, STAKE), axes.c2p(PLAYS, STAKE), color=LAVENDER)
         stake_label = Text("stake £4", font_size=24, color=LAVENDER).next_to(stake, UP, 0.1, RIGHT)
         self.say(Create(stake), FadeIn(stake_label))
-        gap = Rectangle(width=0.3, height=axes.c2p(0, STAKE)[1] - axes.c2p(0, mean)[1], stroke_width=0)
-        gap.set_fill(PEACH, 0.9).move_to(axes.c2p(PLAYS * 0.9, mean), aligned_edge=DOWN)
-        self.say(FadeIn(gap))
-        self.shown = VGroup(axes, x_label, title2, guide, guide_label, path, stake, stake_label, gap)
+        self.say(Indicate(stake, color=INK), Indicate(guide, color=INK))
+        self.shown = VGroup(axes, x_label, title2, guide, guide_label, path, stake, stake_label)
 
     def back_to_the_question(self) -> None:
         payout = float(expected_value(fair_die()))
