@@ -55,8 +55,12 @@ def load_model(settings: VoiceSettings) -> Any:
     from huggingface_hub import snapshot_download  # noqa: PLC0415 - Mac-only, heavy
     from mlx_audio.tts.utils import load_model as load  # noqa: PLC0415
 
+    # mlx-audio fetched only the files the model needs; README and .gitattributes may be missing.
     path = snapshot_download(
-        settings.model, revision=settings.revision, local_files_only=True, ignore_patterns=["*.md"]
+        settings.model,
+        revision=settings.revision,
+        local_files_only=True,
+        ignore_patterns=["*.md", ".gitattributes"],
     )
     return load(Path(path))
 

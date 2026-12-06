@@ -13,6 +13,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "google-api-python-client>=2.203.0",
+    "google-auth-oauthlib>=1.5.0",
     "ipykernel",
     "jupyterlab>=4.6.7",
     "manim>=0.22.0",

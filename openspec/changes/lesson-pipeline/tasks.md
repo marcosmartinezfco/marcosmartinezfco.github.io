@@ -14,7 +14,7 @@
 
 ## 3. Upload
 
-- [ ] 3.1 Port `tools/youtube.py` (Keychain credentials and refresh token, upload settings, captions, course playlist, `videos.yaml` record, quota stop, `lesson.yaml` update, media cleanup) with tests for the pure logic. Check: tests pass.
+- [x] 3.1 Port `tools/youtube.py` (Keychain credentials and refresh token, upload settings, captions, course playlist, `videos.yaml` record, quota stop, `lesson.yaml` update, media cleanup) with tests for the pure logic. Check: tests pass.
 - [ ] 3.2 `login` once on the Mac. Check: the refresh token is in the Keychain and no token file exists.
 - [ ] 3.3 Voice step 1 at 4K, upload it private. Check: the video, captions and playlist entry exist; `lesson.yaml` has `youtube` and `duration`; the lesson page shows the player; `/tmp/quant-interviews/probability/` is gone.
 - [ ] 3.4 If the upload came back private-only because the project is unaudited, request the YouTube API audit (terraform `google` workspace, project `marcosmartinezfco-youtube`). Check: the outcome is noted here.
