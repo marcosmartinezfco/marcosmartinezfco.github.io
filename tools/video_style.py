@@ -69,13 +69,14 @@ class LessonScene(Scene):
         lesson_dir = Path(inspect.getfile(type(self))).parent
         self.lines = iter(script_lines(lesson_dir))
 
-    def say(self, *animations: Animation, run_time: float = 1.0) -> None:
+    def say(self, *animations: Animation, run_time: float = 1.0, hold: float = 0.0) -> None:
         """Show the next line as a subtitle and play `animations` while it is said; animations
-        longer than the line are sped up to fit."""
+        longer than the line are sped up to fit. `hold` adds seconds for a line whose voice clip
+        runs longer than the estimate."""
         line = next(self.lines, None)
         if line is None:
             raise ValueError("the scene says more lines than script.md has")
-        seconds = line_seconds(line, config.frame_rate)
+        seconds = line_seconds(line, config.frame_rate) + hold
         self.add_subcaption(line, duration=seconds)
         played = 0.0
         if animations:

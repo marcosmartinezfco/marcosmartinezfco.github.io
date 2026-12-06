@@ -159,7 +159,7 @@ class Probability(LessonScene):
         self.say(Indicate(cells_where(board, lambda p: p == (6, 6)), color=INK, scale_factor=1.4))
         none = cells_where(board, lambda p: 6 not in p)
         miss = MathTex(r"\tfrac56 \times \tfrac56 = \tfrac{25}{36}", color=GHOST).next_to(ask, DOWN, 0.4)
-        self.say(FadeOut(wrong), none.animate.set_fill(PLATE, 0.9), Write(miss))
+        self.say(FadeOut(wrong), none.animate.set_fill(PLATE, 0.9), Write(miss), hold=1.5)
         value = float(at_least_one_six())
         answer = MathTex(rf"1 - \tfrac{{25}}{{36}} = \tfrac{{11}}{{36}} \approx {value:.3f}", color=PEACH)
         answer.next_to(miss, DOWN, 0.4)
