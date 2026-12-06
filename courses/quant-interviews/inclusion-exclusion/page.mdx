@@ -15,7 +15,7 @@ P(\text{no match}) = \frac{1}{0!} - \frac{1}{1!} + \frac{1}{2!} - \cdots + \frac
 $$
 
 So $P(\text{at least one match}) \to 1 - \frac{1}{e} = 0.6321$, already accurate from $n = 5$. For
-$n = 4$ it is $\frac{9}{24} = 0.375$; for $n = 5$ it is $\frac{44}{120} = \frac{11}{30}$. Let $D_n$
+$n = 4$, $P(\text{no match})$ is $\frac{9}{24} = 0.375$; for $n = 5$ it is $\frac{44}{120} = \frac{11}{30}$. Let $D_n$
 count the permutations with no fixed point; for $n = 0$ to 5 these are 1, 0, 1, 2, 9, 44. For
 $n \ge 1$ they equal $\text{round}(n!/e)$, while $D_0 = 1$ by convention.
 
@@ -38,7 +38,10 @@ since the overlap is counted twice (Blitzstein's Pebble World picture).
 triples, and so on:
 
 $$
-P(A_1 \cup \cdots \cup A_n) = \sum_i P(A_i) - \sum_{i<j} P(A_i \cap A_j) + \cdots + (-1)^{n+1} P(A_1 \cap \cdots \cap A_n)
+\begin{aligned}
+P(A_1 \cup \cdots \cup A_n) = {} & \sum_i P(A_i) - \sum_{i<j} P(A_i \cap A_j) \\
+& + \cdots + (-1)^{n+1} P(A_1 \cap \cdots \cap A_n)
+\end{aligned}
 $$
 
 **The matching problem.** Let $A_i$ be "guest $i$ gets their own hat". Any $k$ specified guests all

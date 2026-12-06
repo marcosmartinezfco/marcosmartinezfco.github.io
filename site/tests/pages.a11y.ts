@@ -5,6 +5,9 @@ const pages = [
 	'/',
 	'/courses/quant-interviews/',
 	'/courses/quant-interviews/bayes/',
+	'/courses/quant-interviews/counting/',
+	'/courses/quant-interviews/probability/',
+	'/courses/quant-interviews/inclusion-exclusion/',
 	'/writing/low-carbon-trade-lessons/',
 	'/all/',
 	'/404.html',
@@ -21,11 +24,20 @@ function summarise(violations: Violations): string {
 		.join('\n\n');
 }
 
-for (const path of pages) {
-	test(`no WCAG 2.1 A/AA violations on ${path}`, async ({ page }) => {
+// Narrow viewports are where long formulas overflow their boxes.
+const viewports = [
+	{ width: 1280, height: 720 },
+	{ width: 768, height: 1024 },
+];
+
+for (const path of pages.flatMap((page) => viewports.map((viewport) => ({ page, viewport })))) {
+	test(`no WCAG 2.1 A/AA violations on ${path.page} at ${String(path.viewport.width)} px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize(path.viewport);
 		// Entrance animations fade text in; with motion off, axe checks the final colours, not a frame mid-fade.
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		await page.goto(path);
+		await page.goto(path.page);
 		const { violations } = await new AxeBuilder({ page })
 			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
 			.analyze();
