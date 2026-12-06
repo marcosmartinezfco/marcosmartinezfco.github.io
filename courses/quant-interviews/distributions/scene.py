@@ -32,6 +32,9 @@ from video_style import GHOST, INK, LAVENDER, MINT, PEACH, LessonScene
 SEED = 2026
 SHOWN = 13  # bars for 0..12
 P_SIX = 1 / 6
+AXIS = {"color": GHOST, "include_numbers": True, "font_size": 24}
+SHAPES = ["Geometric", "Binomial", "Poisson", "Normal"]
+LONG_WAIT = 20
 
 
 def binomial_pmf(n: int, p: float) -> list[float]:
@@ -69,6 +72,12 @@ def example_rolls(seed: int = 22) -> list[int]:
     while rolls[-1] != 6:
         rolls.append(int(rng.integers(1, 7)))
     return rolls
+
+
+def long_run() -> list[int]:
+    """The first seeded run of rolls that takes `LONG_WAIT` rolls to reach a six."""
+    seed = next(s for s in range(10_000) if len(example_rolls(s)) == LONG_WAIT)
+    return example_rolls(seed)
 
 
 def at_least_two_sixes(rolls: int = 10) -> float:
@@ -113,8 +122,8 @@ class Distributions(LessonScene):
         self.extras = VGroup()
         self.question()
         self.intuition()
-        self.binomial_steps()
         self.geometric_steps()
+        self.binomial_steps()
         self.poisson_steps()
         self.normal_steps()
         self.demonstration()
@@ -132,7 +141,7 @@ class Distributions(LessonScene):
         return [*gone, Write(mob) if isinstance(mob, MathTex) else FadeIn(mob)]
 
     def retag(self, text: str) -> ReplacementTransform:
-        new = Text(text, font_size=26, color=PEACH).next_to(self.axes, UP, 0.3)
+        new = words(text, PEACH, 26).next_to(self.axes, UP, 0.3)
         self.tag, old = new, self.tag
         return ReplacementTransform(old, new)
 
@@ -145,29 +154,31 @@ class Distributions(LessonScene):
         return [*old, Create(line)]
 
     def question(self) -> None:
-        text = Text(
-            "You roll a die until a six appears.\nHow many rolls do you expect?",
-            font_size=44,
-            color=INK,
-            line_spacing=1.2,
-        )
+        text = words("You roll a die until a six appears.\nHow many rolls do you expect?", INK, 36)
+        text.shift(UP * 2.6)
         self.say(Write(text), run_time=2)
-        self.say(Indicate(text, color=PEACH))
-        self.say()
-        self.say(FadeOut(text))
+        runs = ([6], long_run())
+        rows = VGroup(
+            *(words(" ".join(map(str, r)) + f"   ({len(r)} roll{'s' * (len(r) > 1)})") for r in runs)
+        )
+        rows.arrange(DOWN, buff=0.7).scale_to_fit_width(11.5).shift(UP * 0.3)
+        self.say(FadeIn(rows))
+        self.axes = Axes([0, 12.5, 1], [0, 0.4, 0.1], 9, 4.2, axis_config=AXIS).shift(DOWN * 0.9)
+        self.bars = bars(self.axes, [0.0] * SHOWN)
+        self.tag = words("the shape of the wait?", GHOST, 26).next_to(self.axes, UP, 0.3)
+        self.say(FadeOut(rows), Create(self.axes), FadeIn(self.bars, self.tag), run_time=2)
+        self.names = VGroup(*(words(n, PEACH if n == SHAPES[0] else GHOST) for n in SHAPES))
+        self.names.arrange(RIGHT, buff=0.7).shift(UP * 3.0 + RIGHT * 1.5)
+        self.say(FadeOut(text), FadeIn(self.names))
 
     def intuition(self) -> None:
-        self.axes = Axes(
-            x_range=[0, 12.5, 1],
-            y_range=[0, 0.4, 0.1],
-            x_length=9,
-            y_length=4.2,
-            axis_config={"color": GHOST, "include_numbers": True, "font_size": 24},
-        ).shift(DOWN * 0.4)
-        self.bars = bars(self.axes, binomial_pmf(10, 0.5))
-        self.tag = words("Binomial: heads in 10 flips", PEACH, 26).next_to(self.axes, UP, 0.3)
-        self.say(Create(self.axes), FadeIn(self.bars, self.tag), run_time=2)
-        self.say(self.reshape(geometric_pmf(P_SIX)), self.retag("Geometric: rolls until a six"))
+        self.say(
+            FadeOut(self.names),
+            self.reshape(geometric_pmf(P_SIX)),
+            self.retag("Geometric: rolls until a six"),
+        )
+        self.say(Indicate(self.bars[1], color=INK), Indicate(VGroup(*self.bars[8:]), color=INK))
+        self.say(self.reshape(binomial_pmf(10, 0.5)), self.retag("Binomial: heads in 10 flips"))
         self.say(self.reshape(poisson_pmf(4)), self.retag("Poisson: trades in a minute"))
         self.curve = self.axes.plot(lambda x: normal_pdf(x, 6, sqrt(3)), x_range=[0, 12], color=MINT)
         self.say(
@@ -176,49 +187,40 @@ class Distributions(LessonScene):
         chart = VGroup(self.axes, self.bars, self.tag, self.curve)
         self.say(chart.animate.scale(0.7).to_edge(LEFT, buff=0.5).shift(DOWN * 0.3))
 
+    def geometric_steps(self) -> None:
+        finish = self.put(words("finish: p", MINT), clear=True)
+        self.say(FadeOut(self.curve), self.reshape(geometric_pmf(P_SIX)), self.retag("Geometric"), *finish)
+        restart = tex(r"E = 1 + (1-p)\,E", INK, 36)
+        self.say(*self.put(words("start over: 1 − p", LAVENDER)), *self.put(restart))
+        self.say(*self.put(tex(r"pE = 1 \;\Rightarrow\; E = \frac{1}{p}", PEACH, 36)))
+
     def binomial_steps(self) -> None:
         flips = [bool(f) for f in np.random.default_rng(SEED).integers(0, 2, size=10)]
         self.say(
-            FadeOut(self.curve),
-            self.reshape(binomial_pmf(10, 0.5)),
-            self.retag("Binomial"),
-            *self.put(trials(flips), clear=True),
+            self.reshape(binomial_pmf(10, 0.5)), self.retag("Binomial"), *self.put(trials(flips), clear=True)
         )
-        each = tex(r"E[X_i]=p,\quad \operatorname{Var}(X_i)=p(1-p)", INK, 34)
-        self.say(*self.put(each))
-        total = tex(r"E[X]=np,\quad \operatorname{Var}(X)=np(1-p)", PEACH, 34)
+        self.say(*self.put(tex(r"E[X_i]=p,\quad \operatorname{Var}(X_i)=p(1-p)")))
+        total = tex(r"E[X]=np,\quad \operatorname{Var}(X)=np(1-p)", PEACH)
         self.say(*self.put(total), *self.mark(5))
-
-    def geometric_steps(self) -> None:
-        branches = VGroup(words("finish: p", MINT, 30), words("start over: 1 − p", LAVENDER, 30)).arrange(
-            DOWN, aligned_edge=LEFT
-        )
-        self.say(self.reshape(geometric_pmf(P_SIX)), self.retag("Geometric"), *self.put(branches, clear=True))
-        restart = tex(r"E = 1 + (1-p)\,E", INK, 36)
-        self.say(*self.put(restart))
-        solved = tex(r"pE = 1 \;\Rightarrow\; E = \frac{1}{p}", PEACH, 36)
-        self.say(*self.put(solved), *self.mark(6))
 
     def poisson_steps(self) -> None:
         minute = VGroup(*(Square(0.4, color=GHOST) for _ in range(12))).arrange(RIGHT, buff=0.04)
-        slices = VGroup(minute, tex(r"n \text{ slices, chance } \lambda/n \text{ each}", INK, 32))
-        slices.arrange(DOWN, buff=0.3)
         self.say(
-            *self.mark(4), self.reshape(poisson_pmf(4)), self.retag("Poisson"), *self.put(slices, clear=True)
+            *self.mark(4), self.reshape(poisson_pmf(4)), self.retag("Poisson"), *self.put(minute, clear=True)
         )
+        self.say(*self.put(tex(r"n \text{ slices, chance } \lambda/n \text{ each}", INK, 32)))
         stays = r"n\cdot\tfrac{\lambda}{n}=\lambda \;\Rightarrow\; E=\operatorname{Var}=\lambda"
         self.say(*self.put(tex(stays, PEACH)))
 
     def normal_steps(self) -> None:
         mu, sigma = 6, sqrt(3)
         self.curve = self.axes.plot(lambda x: normal_pdf(x, mu, sigma), x_range=[0, 12], color=MINT)
-        pieces = words("many small pieces, added", INK, 30)
         self.say(
             FadeOut(*self.extras),
             self.reshape(binomial_pmf(12, 0.5)),
             self.retag("Normal"),
             Create(self.curve),
-            *self.put(pieces, clear=True),
+            *self.put(words("many small pieces, added"), clear=True),
         )
         bands = [
             self.axes.get_area(self.curve, x_range=(mu - k * sigma, mu + k * sigma), color=MINT, opacity=0.3)
@@ -231,18 +233,17 @@ class Distributions(LessonScene):
 
     def demonstration(self) -> None:
         rolls = example_rolls()
-        faces = Text(" ".join(str(r) for r in rolls) + f"   ({len(rolls)} rolls)", font_size=34, color=INK)
-        zero = [0.0] * SHOWN
+        faces = words(" ".join(str(r) for r in rolls) + f"   ({len(rolls)} rolls)", INK, 34)
         self.say(
             FadeOut(*self.extras, self.curve),
-            self.reshape(zero),
+            self.reshape([0.0] * SHOWN),
             self.retag("Waits for a six"),
             *self.put(faces, clear=True),
         )
         for count in (200, 5000):
             note = words(f"{count} waits (over 12 not shown)", INK, 30)
             self.say(self.reshape(shares(count)), *self.put(note, clear=True))
-        mean = tex(rf"\text{{mean of 5000 waits}} = {waits(5000).mean():.2f}", PEACH, 34)
+        mean = tex(rf"\text{{mean of 5000 waits}} = {waits(5000).mean():.2f}", PEACH)
         self.say(*self.mark(6), *self.put(mean, clear=True), *self.put(tex(r"1/p = 6", MINT, 36)))
         spread = tex(r"\operatorname{Var}=\frac{1-p}{p^2}=30,\quad \sigma\approx 5.5", INK, 34)
         self.say(*self.put(spread, clear=True))
@@ -251,15 +252,15 @@ class Distributions(LessonScene):
     def checks(self) -> None:
         heads = words("10 flips, exactly 5 heads")
         self.say(
-            FadeOut(*self.extras),
+            *self.mark(5),
             self.reshape(binomial_pmf(10, 0.5)),
             self.retag("Binomial"),
             *self.put(heads, clear=True),
             *self.put(tex(r"\binom{10}{5}/2^{10} = \frac{252}{1024}", INK, 34)),
-            Indicate(self.bars[5], color=INK),
         )
         self.say(*self.put(tex(rf"\approx {comb(10, 5) / 2**10:.3f}", PEACH, 38)))
         self.say(
+            FadeOut(*self.extras),
             self.reshape(poisson_pmf(4)),
             self.retag("Poisson"),
             *self.put(words("a silent minute at 4 a minute"), clear=True),
@@ -289,11 +290,9 @@ class Distributions(LessonScene):
             "Normal: 68%, 95%, 99.7% within 1, 2, 3 σ.",
             "Name the distribution first.",
         ]
-        rows = VGroup(*(Text(p, font_size=32, color=INK) for p in points)).arrange(DOWN, aligned_edge=LEFT)
-        rows.shift(UP * 0.5)
-        more = words("Page: the distributions demo · Notebook: the exercises", PEACH, 28).next_to(
-            rows, DOWN, 0.8
-        )
+        rows = VGroup(*(words(p, INK, 32) for p in points)).arrange(DOWN, aligned_edge=LEFT).shift(UP * 0.5)
+        more = words("Page: the distributions demo · Notebook: the exercises", PEACH, 28)
+        more.next_to(rows, DOWN, 0.8)
         self.say(FadeOut(self.rows), FadeIn(rows[0]), hold=0.5)
         for row in rows[1:]:
             self.say(FadeIn(row))
