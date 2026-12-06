@@ -45,7 +45,8 @@ jobs:
             echo "all=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          # Deleted files are left out: there is nothing to run.
+          changed=$(git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD")
           # A change to the Python environment or the runner can break any notebook.
           if echo "$changed" | grep -qE '^(pyproject.toml|uv.lock|tools/run_notebooks.py)$'; then
             echo "all=true" >> "$GITHUB_OUTPUT"

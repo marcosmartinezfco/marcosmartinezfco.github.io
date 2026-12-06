@@ -1,6 +1,6 @@
-title: Probability
-summary: What "one in six" really means, and the two rules every interview question leans on.
+title: Naive probability, and where it breaks
+summary: The birthday problem, naive probability used well, and the three ways it fails.
 kind: lesson
 status: published
-youtube: XOjqcRYWV0M
-duration: '3:40'
+requires:
+  - counting
