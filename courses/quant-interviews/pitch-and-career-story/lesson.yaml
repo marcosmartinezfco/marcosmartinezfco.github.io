@@ -3,4 +3,4 @@ summary: Telling your research and your path.
 kind: guide
 status: draft
 requires:
-  - research-project
+  - research-backtest-and-write-up

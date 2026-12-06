@@ -3,4 +3,4 @@ summary: Load market data, clean it and look at its returns.
 kind: project
 status: draft
 requires:
-  - ch10-drill
+  - ch06-drill

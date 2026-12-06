@@ -252,7 +252,6 @@ parts:
   lessons:
   - sharpe-and-backtesting
   - options-basics
-  - research-project
 - title: Interview mode
   weeks:
   - 10

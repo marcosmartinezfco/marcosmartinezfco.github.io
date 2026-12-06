@@ -1,7 +1,0 @@
-title: Research project
-summary: One research project on futures or equities, from idea to pitch.
-kind: project
-status: draft
-requires:
-  - sharpe-and-backtesting
-  - regression-and-beta

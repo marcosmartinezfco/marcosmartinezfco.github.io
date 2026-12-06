@@ -3,4 +3,5 @@ summary: Turn an idea into a signal and look at it.
 kind: project
 status: draft
 requires:
+  - ch10-drill
   - research-data-and-returns
