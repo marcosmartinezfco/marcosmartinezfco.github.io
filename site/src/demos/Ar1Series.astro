@@ -22,8 +22,17 @@ const box = { width: 640, height: 220, yMin: -4, yMax: 4 };
 		</p>
 		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
 			<span>Coefficient</span>
-			<input data-slider type="range" min="-0.9" max="0.95" step="0.05" value="0" class="w-56 accent-peach" />
-			<output data-phi class="text-peach tabular-nums">
+			<input
+				id="ar1-slider"
+				data-slider
+				type="range"
+				min="-0.9"
+				max="0.95"
+				step="0.05"
+				value="0"
+				class="w-56 accent-peach"
+			/>
+			<output for="ar1-slider" data-phi class="text-peach tabular-nums">
 				0.00
 			</output>
 		</label>
@@ -32,6 +41,7 @@ const box = { width: 640, height: 220, yMin: -4, yMax: 4 };
 			preserveAspectRatio="none"
 			class="mt-6 h-48 w-full overflow-visible sm:h-56"
 			role="img"
+			data-chart
 			aria-label="An AR(1) series. With coefficient 0 it is noise around zero."
 		>
 			<path
@@ -58,6 +68,7 @@ const box = { width: 640, height: 220, yMin: -4, yMax: 4 };
 		const label = root.querySelector('[data-phi]');
 		const line = root.querySelector('[data-line]');
 		const readout = root.querySelector('[data-ac1]');
+		const chart = root.querySelector('[data-chart]');
 		const shocks = JSON.parse(root.dataset['shocks'] ?? '[]') as number[];
 		slider?.addEventListener('input', () => {
 			const phi = Number(slider.value);
@@ -65,7 +76,12 @@ const box = { width: 640, height: 220, yMin: -4, yMax: 4 };
 			const reach = Math.max(4, ...series.map(Math.abs)) * 1.05;
 			line?.setAttribute('d', linePath(series, { width: 640, height: 220, yMin: -reach, yMax: reach }));
 			if (label) label.textContent = phi.toFixed(2);
-			if (readout) readout.textContent = autocorrelation(series, 1).toFixed(2);
+			const lagOne = autocorrelation(series, 1).toFixed(2);
+			if (readout) readout.textContent = lagOne;
+			chart?.setAttribute(
+				'aria-label',
+				`An AR(1) series with coefficient ${phi.toFixed(2)}. Its lag-1 autocorrelation is ${lagOne}.`,
+			);
 		});
 	}
 </script>

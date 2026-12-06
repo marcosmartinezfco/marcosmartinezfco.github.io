@@ -32,7 +32,7 @@ The one-day momentum trades 1.38 units a day in the training years. With a break
 
 The one-day version has the higher gross number and nothing left after costs. The 21-day version trades about a fifth as much and keeps over half of its gross Sharpe ratio.
 
-**6. How sure is that?** A block bootstrap with blocks of 10 days (2,000 resamples) puts the 21-day Sharpe ratio after 10 bp, 0.58, inside a 95% interval of $[-0.76, 2.44]$, and 18.2% of resamples fall below zero. The one-day signal's gross Sharpe ratio, 1.19, has an interval of $[-0.84, 2.73]$. One year cannot tell either from no edge; the figure above shows that a strategy with no edge at all spreads over about plus or minus 1.6 in Sharpe ratio in a year.
+**6. Uncertainty.** A block bootstrap with blocks of 10 days (2,000 resamples) puts the 21-day Sharpe ratio after 10 bp, 0.58, inside a 95% interval of $[-0.76, 2.44]$, and 18.2% of resamples fall below zero. The one-day signal's gross Sharpe ratio, 1.19, has an interval of $[-0.84, 2.73]$. One year cannot tell either from no edge; the figure above shows that 90% of strategies with no edge at all fall within about ±1.6 in Sharpe ratio in a year.
 
 **7. Neighbours.** A real effect should not hinge on one parameter. The 2025 Sharpe ratio after 10 bp for 14, 18, 21, 24 and 30 days is $-0.20$, $-0.50$, $0.58$, $0.44$ and $-0.33$. Only 21 and 24 are positive.
 
@@ -42,7 +42,7 @@ The one-day version has the higher gross number and nothing left after costs. Th
 
 The pre-registered hypothesis, one-day reversal, was rejected on the training years: the data showed momentum instead. The momentum variant chosen on those years, 21 days, held up in 2025 with a Sharpe ratio of 0.58 after 10 bp, but an interval from $-0.76$ to $2.44$, a positive result for only two of five nearby lookbacks, and a choice made as the best of 16 do not add up to a finding. The one-day momentum, which looks good before costs, loses all of it after 10 bp.
 
-This is a worked example of the process, not a strategy. Limits: eight survivor coins; a flat fee with no spread or impact; shorting that would need perpetual futures, whose funding payments are ignored; one test year that was seen while this lesson was built, so it is not a clean holdout. Nothing here is investment advice.
+This is a worked example of the process. It does not give a strategy. Limits: eight survivor coins; a flat fee with no spread or impact; shorting that would need perpetual futures, whose funding payments are ignored; one test year that was seen while this lesson was built, so treat that year as already seen. Nothing here is investment advice.
 
 ## Summary
 

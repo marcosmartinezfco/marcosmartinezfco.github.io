@@ -25,9 +25,18 @@ const dots = (list: typeof bins) =>
 			to make the prices timid or overconfident.
 		</p>
 		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
-			<span>True odds = slope × priced odds</span>
-			<input data-slider type="range" min="0.5" max="1.6" step="0.1" value="1" class="w-56 accent-peach" />
-			<output data-slope-label class="text-peach tabular-nums">
+			<span>True log-odds = slope × priced log-odds</span>
+			<input
+				id="calibration-slider"
+				data-slider
+				type="range"
+				min="0.5"
+				max="1.6"
+				step="0.1"
+				value="1"
+				class="w-56 accent-peach"
+			/>
+			<output for="calibration-slider" aria-live="polite" data-slope-label class="text-peach tabular-nums">
 				1.0
 			</output>
 		</label>
@@ -36,6 +45,7 @@ const dots = (list: typeof bins) =>
 				viewBox={`-6 -6 ${String(size + 12)} ${String(size + 12)}`}
 				class="aspect-square w-full max-w-sm border border-plate"
 				role="img"
+				data-curve
 				aria-label="Calibration curve. The x axis is the market price, the y axis how often the event happened. With slope 1 the dots follow the diagonal."
 			>
 				<line
@@ -73,6 +83,7 @@ const dots = (list: typeof bins) =>
 		const slider = root.querySelector<HTMLInputElement>('[data-slider]');
 		const label = root.querySelector('[data-slope-label]');
 		const group = root.querySelector('[data-dots]');
+		const curve = root.querySelector('[data-curve]');
 		slider?.addEventListener('input', () => {
 			const slope = Number(slider.value);
 			const bins = calibrationBins(simulateMarkets(2026, 3000, slope));
@@ -87,6 +98,10 @@ const dots = (list: typeof bins) =>
 				}),
 			);
 			if (label) label.textContent = slope.toFixed(1);
+			curve?.setAttribute(
+				'aria-label',
+				`Calibration curve. The x axis is the market price, the y axis how often the event happened. With slope ${slope.toFixed(1)} the dots ${slope === 1 ? 'follow the diagonal' : slope > 1 ? 'lie above the diagonal at high prices' : 'lie below the diagonal at high prices'}.`,
+			);
 		});
 	}
 </script>

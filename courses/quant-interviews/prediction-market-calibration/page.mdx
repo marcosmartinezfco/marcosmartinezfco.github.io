@@ -13,7 +13,7 @@ A prediction market prices an event as a number between 0 and 1. If a market is 
 
 **1. Question and rule, before the data.** Are Polymarket prices calibrated one week before a market closes? In the model $\operatorname{logit} P(\text{Yes}) = a + b \operatorname{logit}(p)$, where $p$ is the price and $\operatorname{logit}(p) = \ln\frac{p}{1-p}$, calibration means $a = 0$ and $b = 1$. A slope $b > 1$ means prices are too timid; $b < 1$, too confident. The 7-day price is the main measurement; the 1-day and 30-day prices are checks. Three horizons are three looks, so a Wald test of $(a, b) = (0, 1)$ rejects at $p < 0.05/3 \approx 0.0167$.
 
-**2. Data.** The Gamma API lists markets and the CLOB API gives daily price histories. The sample is the 1,000 closed markets with the most traded volume whose end date is in 2025. Of those, 684 are Yes/No markets that resolved cleanly to 1 or 0 and closed in 2025. For each, the price is the last one at least 1, 7 or 30 days before the market closed, and at most 2 days older than that moment. That leaves 680, 639 and 545 markets. 21.5% of the 684 resolved Yes.
+**2. Data.** The Gamma API lists markets and the CLOB API gives daily price histories. The sample is the 1,000 closed markets with the most traded volume whose end date is in 2025. Of those, 684 are Yes/No markets that resolved cleanly to 1 or 0 and closed in 2025. The other 316 were dropped: 195 are not Yes/No markets (they name two teams or players), none had an ambiguous resolution, and 121 closed outside 2025 (their end date is in 2025 but they closed earlier or later). The sample is chosen by final traded volume, which is only known after a market ends, so it is a hindsight and survivorship choice: thin or short-lived markets are less likely to be in it. For each, the price is the last one at least 1, 7 or 30 days before the market closed, and at most 2 days older than that moment. That leaves 680, 639 and 545 markets. 21.5% of the 684 resolved Yes.
 
 **3. Calibration table.** Prices pile up near 0, so the bins are uneven. Seven days before closing:
 
@@ -29,22 +29,22 @@ A prediction market prices an event as a number between 0 and 1. If a market is 
 
 <CalibrationCurve />
 
-**4. Fit and test.** Newton's method gives $\hat a = 0.600$ (standard error 0.207) and $\hat b = 1.191$ (0.108) for the 7-day price. The Wald statistic is 8.43, so $p = 0.0148$, just under 0.0167. The other horizons: at 1 day $\hat b = 1.427$ ($p = 0.0026$), at 30 days $\hat b = 1.129$ ($p = 0.50$).
+**4. Fit and test.** Newton's method gives $\hat a = 0.600$ (standard error 0.207) and $\hat b = 1.191$ (0.108) for the 7-day price. The Wald statistic is 8.43, so $p = 0.0148$, just under 0.0167. The plain test assumes independent markets. The check at 1 day rejects more strongly: $\hat b = 1.427$, $p = 0.0026$. At 30 days $\hat b = 1.129$, $p = 0.50$.
 
-**5. Check the assumptions.** Several markets come from one event (a "which team wins?" event has a market for each team), so they are not independent. Resampling the 217 events, not the 639 markets, gives a 95% interval for $b$ of $[1.018, 1.404]$. The logit needs prices away from 0 and 1, so they are clipped, and the clipping level is a choice with no market meaning. At 7 days, clipping at 2%, 1% and 0.1% gives $\hat b = 1.274$, $1.191$ and $1.083$. At 1 day it gives 1.540, 1.427 and 1.298.
+**5. Check the assumptions.** Several markets come from one event (a "which team wins?" event has a market for each team), so they are not independent. A sandwich covariance clustered by event (217 events) gives a standard error of 0.094 for $\hat b$ instead of 0.108, and a Wald statistic of 12.48 with $p = 0.0020$. At 1 day the clustered $p$ is below 0.0001 and at 30 days it is 0.45. Clustering does not remove the rejection at 7 days; it makes it stronger. Resampling the 217 events, not the 639 markets, gives a 95% interval for $b$ of $[1.018, 1.404]$. The logit needs prices away from 0 and 1, so they are clipped, and the clipping level is a choice with no market meaning. At 7 days, clipping at 2%, 1% and 0.1% gives $\hat b = 1.274$, $1.191$ and $1.083$. At 1 day it gives 1.540, 1.427 and 1.298.
 
 **6. Correct for the number of tests.** An exact binomial test of each bin against its average price, at $0.05/7 \approx 0.0071$, rejects no bin at 7 days. The smallest $p$-value is 0.043, for the 80 to 95% bin, where all 28 markets resolved Yes. Splitting the markets by volume gives $\hat b = 1.113$ (0.140) for the busier half and $1.280$ (0.168) for the quieter half, a difference within the errors.
 
 ## Result
 
-By the rule written in step 1, calibration is rejected at 7 days, but only just: $p = 0.0148$ against a threshold of 0.0167, and the test assumed independent markets. The direction is that likely events happened more often than their price said, with a slope of about 1.2, mostly in the 5 to 60% range, where observed frequencies were above prices. That is one reading of the numbers, and several things weaken it:
+By the rule written in step 1, calibration is rejected at 7 days. The plain Wald test gives $p = 0.0148$ against a threshold of 0.0167, which is narrow and assumes independent markets. Grouping markets by event gives $p = 0.0020$, so the rejection holds. The direction is that likely events happened more often than their price said, with a slope of about 1.2, mostly in the 5 to 60% range, where observed frequencies were above prices. The 1-day check rejects more strongly still. Several things weaken the claim:
 
-- The slope depends on the clipping level, from 1.08 to 1.27.
+- The slope depends on the clipping level, from 1.08 to 1.27 at 7 days.
 - No single bin is rejected after correcting for seven tests.
 - At 30 days the data show no deviation.
-- The market's Brier score at 7 days is 0.060 against 0.148 for always forecasting the overall Yes share, so prices carry a lot of information. Most of it is easy: many prices are already near 0 or 1.
+- The Brier score at 7 days is 0.060 against 0.148 for always forecasting the overall Yes share, so prices carry a lot of information. Much of it is easy: many prices are already near 0 or 1.
 
-The honest summary: Polymarket prices were close to calibrated in this sample, with weak evidence that likely events were slightly underpriced. This is not a trading edge. The study has no fees, no spread, no market impact and no way to buy at the price a week before. It covers popular markets in one year. The anchor is the market's actual closing time, which was only known afterwards, so a market that closed early because its event was settled is measured a week before that.
+Polymarket prices were close to calibrated in this sample, with evidence that likely events were slightly underpriced a week before closing. The study has no fees, no spread, no market impact and no way to buy at the price a week before, so it says nothing about profit. It covers popular markets in one year. The anchor is the market's actual closing time, which was only known afterwards, so a market that closed early because its event was settled is measured a week before that.
 
 ## Summary
 

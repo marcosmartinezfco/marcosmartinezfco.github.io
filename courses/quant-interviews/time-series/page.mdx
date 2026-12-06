@@ -38,9 +38,9 @@ Bitcoin, hourly closes from 1 January to 31 December 2024, Binance spot. Build r
 
 The band for 4 hours is $1.96/\sqrt{2195} = 1.96/46.85 \approx 0.0418$, and $\hat\rho_1 = -0.0572$ lies outside it: $z = \hat\rho_1\sqrt{n} \approx -2.68$. At 1 hour the value is inside, and at one day the band is wide because there are only 365 returns.
 
-Ethereum over the same year has $-0.0145$, $-0.0039$ and $0.0127$ at the three bar sizes, all inside their bands. Three bar sizes and two coins are six looks, and about one in twenty looks falls outside a 95% band for pure noise. The Bitcoin 4-hour value is a weak hint, not a finding.
+Ethereum over the same year has $-0.0145$, $-0.0039$ and $0.0127$ at the three bar sizes, all inside their bands. Three bar sizes and two coins are six looks, and about one in twenty looks falls outside a 95% band for pure noise. The Bitcoin 4-hour value is a weak hint and falls short of a finding.
 
-Volatility is different. For Bitcoin's hourly returns the autocorrelation of $|r_t|$ is 0.269 at lag 1, 0.096 at lag 12 and 0.129 at lag 24, against about $0.021$ of noise. The size of moves is predictable even though their direction is not. The bump at lag 24 is the daily rhythm of trading activity.
+Volatility is different. For Bitcoin's hourly returns the autocorrelation of $|r_t|$ is 0.269 at lag 1, 0.096 at lag 12 and 0.129 at lag 24, against about $0.021$ of noise. The size of moves is predictable even though their direction is not. A possible cause of the bump at lag 24 is the daily rhythm of trading activity.
 
 <Ar1Series />
 
@@ -51,7 +51,7 @@ Volatility is different. For Bitcoin's hourly returns the autocorrelation of $|r
 1. **Is it real?** Compare it with $\pm 1.96/\sqrt{n}$. With 2,000 returns the band is $\pm 0.044$, so $-0.1$ is clearly outside; with 100 returns the band is $\pm 0.196$ and it is nothing.
 2. **What model?** An AR(1) with $\varphi \approx -0.1$. The lag-2 autocorrelation should then be about $\varphi^2 = +0.01$.
 3. **What does it say about size?** A 1% move predicts a move of about $-0.1\%$ the other way. That is small.
-4. **Why might it exist?** Bid-ask bounce, inventory-driven market makers and short-lived price impact.
+4. **Why might it exist?** Possible causes are bid-ask bounce, inventory-driven market makers and short-lived price impact.
 5. **Can you trade it?** Only if the gross profit per trade beats costs. The next lesson shows how quickly it does not.
 
 ## Summary

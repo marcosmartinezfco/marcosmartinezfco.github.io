@@ -41,11 +41,11 @@ $$
 z = r\sqrt{n} = -0.1015 \times \sqrt{2015} \approx -4.56, \qquad p \approx 5 \times 10^{-6}
 $$
 
-Reject $\rho = 0$: after an up move, a down move tends to follow.
+Reject $\rho = 0$: after an up move, a down move tends to follow. The $p$-value assumes independent returns with equal variance. Volatility clustering and the ETF day break that assumption, so the $p$-value overstates the evidence.
 
 **Write-up.** The week contains 10 January 2024, when the first US spot Bitcoin funds were approved and prices swung both ways. One week and one news event cannot show the pattern is general, and the correlation is small. Checking the same question at four bar sizes (1, 5, 15 and 60 minutes) is four tests, so each is judged at $0.05 / 4 = 0.0125$. The first three bar sizes pass that threshold; the 60-minute one has $p = 0.41$. Adding a 30-minute bar makes five tests and a threshold of 0.01; the 30-minute value ($p = 0.84$) does not pass.
 
-Now the look-ahead trap. Following the last 5-minute move, with the position set from the same bar's return, earns 14.8 basis points a bar on average, a sure thing by construction: its profit is the size of the move. Set from the previous bar only, it earns $-0.58$ basis points a bar. The honest number is slightly negative, which matches the negative autocorrelation above.
+Now the look-ahead trap. Following the last 5-minute move, with the position set from the same bar's return, earns 14.8 basis points a bar on average, a sure thing by construction: its profit is the size of the move. Set from the previous bar only, it earns $-0.58$ basis points a bar. The honest number is slightly negative, which matches the negative autocorrelation above, but at $t \approx -1.1$ it cannot be told from zero.
 
 <LookAhead />
 

@@ -30,8 +30,17 @@ const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(1
 		</p>
 		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
 			<span>Cost per unit traded</span>
-			<input data-slider type="range" min="0" max="3" step="0.1" value="0" class="w-56 accent-peach" />
-			<output data-bps class="text-peach tabular-nums">
+			<input
+				id="cost-slider"
+				data-slider
+				type="range"
+				min="0"
+				max="3"
+				step="0.1"
+				value="0"
+				class="w-56 accent-peach"
+			/>
+			<output for="cost-slider" aria-live="polite" data-bps class="text-peach tabular-nums">
 				0.0 bp
 			</output>
 		</label>

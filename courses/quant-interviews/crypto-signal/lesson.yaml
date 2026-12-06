@@ -5,3 +5,4 @@ status: published
 requires:
   - honest-backtesting
   - bootstrap-sharpe
+  - time-series

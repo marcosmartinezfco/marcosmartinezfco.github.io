@@ -29,7 +29,7 @@ At cost $c$ the net profit per bar is about $1.63 - 1.07\,c$ bp, with $c$ in bp.
 | 2 bp | $-0.84$ | $-0.442$ |
 | 5 bp | $-6.14$ | $-3.249$ |
 
-A Sharpe ratio of 2.7 before costs is gone at 2 bp. Binance's standard spot fee is 10 bp, more than six times the break-even cost. Dropping the lag, so that a position earns the return of the bar that produced it, gives a Sharpe ratio of $-81.8$ for this rule, and a loss on every bar. A profit that has the same sign on every bar is the sign of a leak.
+A Sharpe ratio of 2.7 before costs is gone at 2 bp. Binance's standard spot fee is 10 bp, about six and a half times the break-even cost. Dropping the lag, so that a position earns the return of the bar that produced it, gives a Sharpe ratio of $-81.8$ for this rule, and a loss on every bar. A profit that has the same sign on every bar is the sign of a leak.
 
 <CostDrag />
 
@@ -39,9 +39,16 @@ Now the out-of-sample part, on daily Bitcoin with a 10 bp cost. The rule: be lon
 - Averaged over all 21 pairs, the 2025 Sharpe ratio is 0.04. Buy and hold went from 2.02 in 2023 to 2024 to 0.05 in 2025.
 - Walk-forward, choosing on the previous 12 months and trading the next 6, gives 0.78 over 2024 and 2025. With a 6-month training window it gives 0.55. The setting has no market meaning, yet it moves the answer.
 
-How much of the 1.91 is selection? Shuffle the 2023 to 2024 returns 200 times, repeat the search on each shuffle and take the best of the 21 pairs. On shuffled data the best-of-21 has a Sharpe ratio of 2.17 on average and 2.91 at the 95th percentile. In 69.5% of shuffles the best is at least as high as the real 1.91. The shuffles keep 2023 and 2024's strong upward drift, so a rule that is long most of the time earns it in any order. The search found nothing beyond "Bitcoin went up".
+To see how much of the 1.91 is selection, shuffle the 2023 to 2024 returns 200 times, repeat the search on each shuffle and take the best of the 21 pairs, scored on the same window as the real best. Two nulls answer two questions.
+
+- **Shuffled as is** keeps the strong upward drift, so a rule that is long most of the time earns it in any order. The best-of-21 has a Sharpe ratio of 2.06 on average and 2.49 at the 95th percentile. In 72.5% of shuffles the best is at least as high as the real 1.91. Against a rule that simply earns the drift, the search found nothing.
+- **Shuffled with the mean removed** leaves only luck. The best-of-21 averages 0.48, with a 95th percentile of 1.07, and none of the 200 shuffles reaches 1.91. The rule does beat luck without drift.
+
+Taken together: the pairs make money because Bitcoin rose and the rules were long. They show no timing skill beyond that. The notebook also repeats the test with 10 pairs instead of 21; the best of 10 on noise is lower, at 2.01 against 2.07 for 21.
 
 <BestOfMany />
+
+The 2025 results were seen while this lesson was built, so treat the out-of-sample numbers above as an illustration of the method.
 
 ## The interview angle
 

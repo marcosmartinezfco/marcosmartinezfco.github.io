@@ -5,3 +5,5 @@ status: published
 requires:
   - research-loop
   - maximum-likelihood
+  - bayes
+  - hypothesis-tests

@@ -3,4 +3,4 @@ summary: Stationarity, autocorrelation and volatility clustering in crypto retur
 kind: lesson
 status: published
 requires:
-  - regression
+  - hypothesis-tests
