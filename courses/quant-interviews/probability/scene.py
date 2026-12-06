@@ -233,8 +233,8 @@ class Probability(LessonScene):
             .align_to(match, LEFT)
         )
         self.say(FadeOut(self.shown), self.tag.animate.set_color(PEACH), Write(match))
-        self.say(Succession(Write(product), Indicate(product[3], color=PEACH)), run_time=3)
-        self.say(Indicate(product[5], color=PEACH))
+        self.say(Succession(Write(product[:4]), Indicate(product[3], color=PEACH)), run_time=3)
+        self.say(Succession(Write(product[4:]), Indicate(product[5], color=PEACH)), run_time=3)
         self.say(Indicate(product, color=PEACH), Indicate(match, color=PEACH))
         axes = Axes(
             x_range=[0, 60, 10],
@@ -259,7 +259,7 @@ class Probability(LessonScene):
             LEFT * 2.5 + UP * 2.3
         )
         self.say(FadeOut(product, match), FadeIn(tip))
-        self.gone = [axes, titles, curve, half, tip, answer, self.tag, *self.marks]
+        self.gone = [axes, titles, curve, half, tip, *self.marks]
 
     def mark(self, axes: Axes, people: int, colour: object) -> tuple[FadeIn, FadeIn]:
         dot = Dot(axes.c2p(people, birthday_match(people)), color=colour)
@@ -272,11 +272,11 @@ class Probability(LessonScene):
         points = [
             "A probability is a long-run share.",
             "Or: add, if exclusive.  And: multiply, if independent.",
-            "At least one: 1 − P(none).",
+            "At least one: 1 − P(none). Birthdays: 23.",
             "Check by listing the cases, or by simulating.",
         ]
         rows = VGroup(*(Text(p, font_size=32, color=INK) for p in points)).arrange(DOWN, aligned_edge=LEFT)
-        rows.shift(UP * 0.5)
+        rows.shift(DOWN * 0.3)
         more = Text("Page: the dice demo · Notebook: the exercises", font_size=28, color=PEACH)
         more.next_to(rows, DOWN, 0.8)
         self.say(FadeOut(*self.gone), FadeIn(rows[0]))
