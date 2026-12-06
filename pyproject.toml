@@ -15,22 +15,29 @@ dependencies = [
 dev = [
     "ipykernel",
     "jupyterlab>=4.6.7",
+    "manim>=0.22.0",
     "nbclient",
     "nbformat",
     "nbstripout",
     "pre-commit",
     "pytest",
+    "pyyaml>=6.0",
     "ruff",
     "ty>=1.2.0",
+]
+# The voice model runs only on Apple Silicon Macs (MLX); everywhere else this group installs nothing.
+voice = [
+    "mlx-audio>=0.6.8 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
 ]
 
 [tool.uv]
 package = false
+default-groups = ["dev", "voice"]
 
 [tool.pytest.ini_options]
-testpaths = ["tools"]
+testpaths = ["tools", "courses"]
 pythonpath = ["tools"]
-addopts = "--strict-markers"
+addopts = "--strict-markers --import-mode=importlib"  # every lesson has a scene.py
 
 [tool.ruff]
 line-length = 110
@@ -47,6 +54,9 @@ max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "tools/test_*.py" = ["S101", "PLR2004"]
+"courses/**/test_scene.py" = ["S101", "PLR2004"]
+# Scenes are full of layout numbers and dice faces, and show maths symbols such as −.
+"courses/**/scene.py" = ["PLR2004", "RUF001"]
 # Command-line tools report to the terminal on purpose.
 "tools/*.py" = ["T201"]
 # Notebooks show results with print.
