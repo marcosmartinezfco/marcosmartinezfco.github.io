@@ -148,7 +148,7 @@ class Counting(LessonScene):
         self.say(Write(text), run_time=2)
         self.say(FadeIn(cards))
         self.say(Write(total))
-        self.say(Indicate(total, color=INK), FadeOut(text, cards), FadeIn(runners))
+        self.say(FadeOut(text, cards, total), FadeIn(runners))
 
     def intuition(self) -> None:
         runners = self.runners
@@ -190,7 +190,6 @@ class Counting(LessonScene):
         example.move_to(RIGHT * 1.0 + DOWN * 1.4)
         self.keep(perm, choose, example)
         self.say(Write(choose), FadeIn(example))
-        self.stars_and_bars()
         order = (
             VGroup(
                 Text("order matters: permutations", font_size=32, color=PEACH),
@@ -201,6 +200,8 @@ class Counting(LessonScene):
         )
         self.keep(order)
         self.say(FadeIn(order))
+        self.stars_and_bars()
+        self.small_case()
 
     def stars_and_bars(self) -> None:
         third = Text("third tool: stars and bars", font_size=36, color=MINT).move_to(RIGHT * 1.0 + UP * 3.0)
@@ -264,16 +265,14 @@ class Counting(LessonScene):
         )
         self.say(Write(chance))
         bar = Rectangle(width=8, height=0.5, color=GHOST, stroke_width=3).move_to(DOWN * 1.5)
-        sliver = Rectangle(
-            width=8 / round(1 / full_house_chance()), height=0.5, color=PEACH, stroke_width=3
-        ).set_fill(PEACH, 1)
+        sliver = Rectangle(width=0.06, height=0.5, color=PEACH, stroke_width=3).set_fill(PEACH, 1)
         sliver.move_to(bar.get_left(), aligned_edge=LEFT)
         tag = Text(f"1 in {round(1 / full_house_chance())}", font_size=30, color=PEACH).next_to(
             bar, DOWN, 0.3
         )
         self.say(FadeIn(bar, sliver, tag))
         self.keep(answer, total, chance, bar, sliver, tag)
-        self.small_case()
+        self.say(Indicate(answer, color=INK))
 
     def small_case(self) -> None:
         title = Text("3 coins, 2 people", font_size=36, color=INK).move_to(UP * 2.4)
