@@ -127,7 +127,7 @@ Old Part 1 lessons stay published in their chapter's part until the chapter repl
 - the new videos replace the old ones. Old Parts 2–4 lessons go offline at the restructure. Builders read their content from git history. Their redirects come when the absorbing lesson is published.
 
 ### Archive order
-`lesson-pipeline` archives first. Both changes modify the Lesson folder requirement; this change restates it with `lesson-pipeline`'s video-file rows and scenario, plus the `drill` and `guide` kinds, so archiving it second keeps both.
+`lesson-pipeline` archives first. Both changes modify the Lesson folder requirement; this change restates it with `lesson-pipeline`'s video-file rows and scenario, plus the `drill` and `guide` kinds, so archiving it second keeps both. The `video-review` branch (the review flow, `tools/review_sheet.py` and replace-on-upload in `tools/youtube.py`) merges into main before any task of this change starts; task 1.4 and the "Reviewed before voice" text depend on it.
 
 ### Both seat types until the recruiter says otherwise
 Nothing found describes a trader loop at a systematic fund for an experienced lateral hire. The plan covers prop-style games and systematic-fund skills. The question for the recruiter: do those seats use speed tests and market-making games, or strategy-and-risk discussions? The answer rebalances the later blocks; Block 1 is needed either way.
