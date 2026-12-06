@@ -69,7 +69,7 @@ The routine (`course.yaml`, shown on the course page) covers the speed work no l
 Chapter 0 teaches how to drill and gives the mental-maths score log and the misses log, a table to copy (date, problem, source, what went wrong, re-solve date). The first mock happens in chapter 12, week 10, with a short guide and a self-scoring sheet. The full kit comes in Interview mode.
 
 ### Steps that are not puzzles
-The mock kit, the pitch and career story, and the firm playbooks cannot open on a puzzle or end on a timed set. They are `guide` steps, exempt from both rules. Projects keep their own page structure but end on a timed set.
+The mock kit, the pitch and career story, and the firm playbooks cannot open on a puzzle or end on a timed set. They are `guide` steps, exempt from both rules. Projects of an interview part keep their own page structure but end on a timed set.
 
 ### Statistics and backtesting merged
 Following the fit review, estimators, tests and multiple testing make one step, and the Sharpe ratio and honest backtesting make one step. Each pair answers one interview question: "is this result real?" for statistics, "should I trust this Sharpe?" for backtesting. Splitting them would cost steps the evidence does not justify. The law of large numbers and the CLT move to chapter 10.
