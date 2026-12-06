@@ -54,9 +54,9 @@ Check for each:
 
 Each block starts with a design brief that sets its lessons, drills and readings. It then goes through the same flow and the same checks as group 2, one pull request per part. That includes the `moved` entries, the repointed `requires` and the `interview` mark (guides are exempt from Interview level and timed sets).
 
+- [ ] 3.0 Research track, stage by stage as in `design.md` (from crypto-signal, edge-or-luck, research-loop and a section of time-series). Each stage is published, reviewed clean, before its weeks start (stage 1 by week 7). The track is never marked `interview`: Interview level and the video check do not apply, and its stages have no videos.
 - [ ] 3.1 Trading games: betting and Kelly (from sizing), market making I (fair value and width), market making II (adverse selection, inventory, a notebook bot to quote against), estimation and Fermi questions.
 - [ ] 3.2 Statistics for traders: estimators, tests and multiple testing (from maximum-likelihood and hypothesis-tests); regression and beta (from regression, factors-and-beta and the matrix OLS of linear-algebra); cross-validation and regularisation (ISLP ch. 5–6).
-- [ ] 3.0 Research track, stage by stage as in `design.md` (from crypto-signal, edge-or-luck, research-loop and a section of time-series). Each stage is published, reviewed clean, before its weeks start (stage 1 by week 7).
 - [ ] 3.3 Systematic-fund toolkit: Sharpe and honest backtesting (from bootstrap-sharpe and honest-backtesting); options basics.
 - [ ] 3.4 Interview mode, as guides: the mock-interview kit (from mock-interviews), the pitch and career story (from research-presentation), firm playbooks with test formats and sources.
 

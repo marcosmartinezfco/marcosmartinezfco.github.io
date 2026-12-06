@@ -27,10 +27,10 @@ The owner already has a reading list that covers the theory well. What he needs 
 | 11 | 11 Markov chains | 5.1–5.2 | chains and random walks (from the book); martingales and gambler's ruin (from Green Book 5.2) | ruin, hitting times | 9 |
 | 12 | project | mixed | a timed mixed set, the first mock | price a dice game with rule changes | 10 |
 
-- **Later blocks** keep the same format and are planned in less detail; each gets its design brief when the block before it is done:
+- **Later blocks** keep the same format and are planned in less detail; each gets its design brief when the block before it is done, except the Research track, whose stage briefs come before each stage's weeks:
   - **Trading games** (weeks 11–15): betting and Kelly, market making in two steps with a notebook bot to quote against, estimation and Fermi questions.
   - **Statistics for traders** (weeks 14–17): estimators, tests and multiple testing in one step; regression and beta; cross-validation and regularisation.
-  - **Research track** (weeks 7–23, about two hours a week alongside everything else): one research project on futures or equities, started once chapters 0–6 give the minimum maths, and built in stages as the rest arrives: data, returns and pandas first, then signals, tests, a backtest and the write-up.
+  - **Research track** (weeks 7–22, about two hours a week inside the weekly budget): one research project on futures or equities, started once chapters 0–6 give the minimum maths, and built in stages as the rest arrives: data, returns and pandas first, then signals, tests, a backtest and the write-up.
   - **Systematic-fund toolkit** (weeks 16–21): Sharpe and honest backtesting, options basics.
   - **Interview mode** (weeks 10–26): a mock-interview kit, the project pitch and career story, firm playbooks. Weekly mocks start in week 10.
   - **Later** (after a first offer, hidden drafts): machine learning without overfitting, linear algebra and PCA, time-series depth.

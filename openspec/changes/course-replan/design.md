@@ -75,14 +75,14 @@ The mock kit, the pitch and career story, and the firm playbooks cannot open on 
 Following the fit review, estimators, tests and multiple testing make one step, and the Sharpe ratio and honest backtesting make one step. Each pair answers one interview question: "is this result real?" for statistics, "should I trust this Sharpe?" for backtesting. Splitting them would cost steps the evidence does not justify. The law of large numbers and the CLT move to chapter 10.
 
 ### Weeks
-The plan runs 26 weeks at 10–15 hours a week, about 310 hours, split roughly as theory 25%, timed drilling with mental maths 40%, games and mocks 20%, the project 15%.
+The plan runs 26 weeks at 10–15 hours a week, about 310 hours, split roughly as theory 27%, timed drilling with mental maths 42%, games and mocks 20%, the research track 11% (about 34 hours: two hours a week inside the 10–15, weeks 7–22).
 
 | Part | Weeks |
 |---|---|
 | Block 1 | 1–10 |
 | Trading games | 11–15 |
 | Statistics for traders | 14–17 |
-| Research track | 7–23 (about two hours a week) |
+| Research track | 7–22 (about two hours a week) |
 | Systematic-fund toolkit | 16–21 |
 | Interview mode | 10–26 (weekly mocks from week 10, two a week from week 20, pitch weeks 21–22, playbooks and firm sample tests weeks 22–24) |
 
@@ -92,8 +92,8 @@ Block 1 takes four weeks more than the fit review's six. Trading games therefore
 The owner's current seat runs the trading platform: no research, no PnL. Experienced hires at systematic funds are judged on research they can defend, so the job, not only the interview, needs a project. It runs in parallel at about two hours a week, but each stage starts only once the chapters it needs are done, so the owner has the minimum maths first:
 1. Weeks 7–9, data and returns (needs ch. 4–6: expectation, variance, moments): daily futures or equity data, cleaned and aligned with pandas; returns, volatility, skew, resampling. pandas is learnt here by using it, not in a separate course.
 2. Weeks 9–13, first signals (needs ch. 7 and 10: correlation, LLN and CLT): a simple trend or carry signal, lag-1 autocorrelation, stationarity (from time-series).
-3. Weeks 14–19, testing, alongside Statistics for traders: t-statistics, multiple testing, regression on the market (beta), cross-validation.
-4. Weeks 18–23, backtest and write-up: costs, out-of-sample, Sharpe, the research template (from research-loop), and the pitch.
+3. Weeks 15–19, testing, one week behind each Statistics for traders step (tests, then beta, then cross-validation): t-statistics, multiple testing, regression on the market (beta), cross-validation.
+4. Weeks 18–22, backtest and write-up: costs, out-of-sample, Sharpe, the research template (from research-loop); results ready for the pitch (Interview mode, weeks 21–22).
 
 The track is a normal part, not an interview part: its steps are projects with notebooks, exempt from Interview level. Each stage is published, reviewed clean, before its weeks start.
 
