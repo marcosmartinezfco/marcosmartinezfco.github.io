@@ -1,6 +1,6 @@
 title: Factors and beta
 summary: CAPM, factor exposure, and making sure a signal is not just market beta.
 kind: lesson
-status: draft
+status: published
 requires:
   - regression
