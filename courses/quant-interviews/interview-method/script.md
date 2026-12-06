@@ -51,7 +51,7 @@ Its area is one eighth. The mirror half adds another one eighth, so the probabil
 
 ## 4. Demonstration
 
-Move six, small cases, waits for the second puzzle. Seven, check: break eight hundred sticks at random, and plot each as a dot.
+Move six, small cases or working backwards from the end of a game, waits for the second puzzle. Seven, check: break eight hundred sticks at random, and plot each as a dot.
 Light up the dots that make a triangle. They fall inside the two triangles.
 The lit share lands close to one quarter.
 One quarter is below our guess of one half, and it agrees with the extreme case. The check passes.

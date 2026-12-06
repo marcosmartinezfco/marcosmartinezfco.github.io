@@ -1,7 +1,5 @@
 # Conditional expectation and Markov chains
 
-**Design**
-
 **Learning targets.** After this video you can:
 - write one equation per state for a waiting problem and solve it, to get the expected flips until two heads in a row;
 - say what a Markov chain is: the next step depends only on the current state;
@@ -75,7 +73,7 @@ Worth remembering: bets equal the start times the distance to the goal, three ti
 The question asked for the expected flips until two heads in a row. Name the states: the start, and one head.
 Write one equation for each state, and solve them. The answer is six.
 The usual follow-up asks for heads then tails, which takes only four.
-Once you hold a head, more heads keep you holding it, and a tail finishes the game. So E one is two, and E zero is four.
+Once you hold a head, more heads keep you holding it, and a tail finishes the game. So for this chain, E one is two, and E zero is four.
 Beware the race: flip until H H or H T shows up. Each wins half the time, because the flip after the first head decides it.
 
 ## 6. Recap

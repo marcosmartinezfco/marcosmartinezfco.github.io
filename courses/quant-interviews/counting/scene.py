@@ -179,7 +179,7 @@ class Counting(LessonScene):
 
     def derivation(self) -> None:
         perm = MathTex(
-            r"P(n, k) = n(n-1)\cdots(n-k+1)", r"= \frac{n!}{(n-k)!}", color=INK, font_size=42
+            r"{}_nP_k = n(n-1)\cdots(n-k+1)", r"= \frac{n!}{(n-k)!}", color=INK, font_size=42
         ).move_to(RIGHT * 1.0 + UP * 1.6)
         self.say(self.clear(), Write(perm[0]))
         self.say(Write(perm[1]))

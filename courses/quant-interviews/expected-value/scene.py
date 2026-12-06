@@ -201,11 +201,11 @@ class ExpectedValue(LessonScene):
         payout = float(expected_value(fair_die()))
         fee = float(STAKE)
         pay_bar = self.hbar(payout, MINT, 1.0)
-        stake_bar = self.hbar(fee, PEACH, -0.2)
+        stake_bar = self.hbar(fee, LAVENDER, -0.2)
         pay_label = Text(f"average payout  £{money(payout)}", font_size=28, color=MINT).next_to(
             pay_bar, UP, 0.2, LEFT
         )
-        fee_label = Text(f"stake  £{money(fee)}", font_size=28, color=PEACH).next_to(
+        fee_label = Text(f"stake  £{money(fee)}", font_size=28, color=LAVENDER).next_to(
             stake_bar, DOWN, 0.2, LEFT
         )
         self.say(FadeOut(self.shown), FadeIn(pay_bar), FadeIn(pay_label))

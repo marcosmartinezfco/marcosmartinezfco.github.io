@@ -1,7 +1,5 @@
 # Price a dice game
 
-**Design**
-
 **Learning targets.** After this video you can:
 - price a game with one optional reroll: keep a first roll above 3.5, reroll otherwise, for a fair price of 4.25 pounds;
 - measure how much one game swings, with the variance (about 2.35) and the standard deviation (about 1.53 pounds);

@@ -1,7 +1,5 @@
 # Common distributions
 
-**Design**
-
 **Learning targets.** After this video you can:
 - say which of the four distributions a story describes: wait, count of successes, events in time, or a sum of many pieces;
 - derive the mean wait for a first success, one over p, with the restart equation, and the mean and variance of a binomial and a Poisson;
@@ -13,7 +11,8 @@
 - A try as a one or a zero whose mean is its chance: TAUGHT IN STEP 7 (indicators).
 - Independence, and the chance of a complement: TAUGHT IN STEP 1 (probability).
 - Binomial coefficient, the number of ways to pick k of n: TAUGHT IN STEP 3 (counting).
-- Geometric, binomial, Poisson and normal shapes, restart equation: TAUGHT HERE.
+- Geometric, binomial, Poisson and normal shapes: TAUGHT HERE.
+- Restart equation: TAUGHT IN STEP 2, applied here.
 - Variance of a geometric wait, one minus p over p squared: TAUGHT HERE as a stated result; the notebook checks it by simulation.
 - The bell curve as the shape of a sum: TAUGHT HERE as a picture; the proof is a later lesson and is not used.
 - The number e, powers and fractions: ASSUMED (school maths).
@@ -47,7 +46,7 @@ Name the story, and the shape follows. Next, we work out what each shape gives u
 ## 3. Derivation
 
 Geometric first, because it is our question. With chance p, you finish on the first try.
-Otherwise you spent one try and start over. So E equals one plus one minus p, times E.
+Otherwise you spent one try and start over, as with Alice and Bob in step 2. So E equals one plus one minus p, times E.
 Solve it. p times E equals one, so the mean wait is one over p.
 A follow-up counts successes in n tries, so the binomial is next.
 Each try is a one if it succeeds, and a zero if it fails. Its mean is p, and its variance is p times one minus p.

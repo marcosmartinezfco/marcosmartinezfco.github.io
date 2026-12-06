@@ -63,7 +63,7 @@ A test that sounds strong, on a rare condition, still gives mostly false alarms:
 Back to the first test. Before the result, the chance of being sick is the prior: one in a hundred.
 After one positive, the posterior is one half, not ninety-nine percent.
 The accuracy alone is not enough. The answer also depends on how rare the condition is.
-Say what a second independent positive would do. Odds compare sick to healthy: here, one to ninety-nine.
+Now, what would a second independent positive do? Odds compare sick to healthy: here, one to ninety-nine.
 A positive favours sick by ninety-nine to one, ninety-nine percent against one percent, and an independent test can use that same multiplier again.
 One positive gives one to one, and two give ninety-nine to one: ninety-nine over a hundred, zero point nine nine.
 
