@@ -23,6 +23,8 @@ function summarise(violations: Violations): string {
 
 for (const path of pages) {
 	test(`no WCAG 2.1 A/AA violations on ${path}`, async ({ page }) => {
+		// Entrance animations fade text in; with motion off, axe checks the final colours, not a frame mid-fade.
+		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.goto(path);
 		const { violations } = await new AxeBuilder({ page })
 			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

@@ -25,7 +25,6 @@ export function likelihoodInterval(heads: number, flips: number): [number, numbe
 
 export interface LikelihoodView {
 	path: string;
-	peakX: number;
 	band: [number, number];
 	heads: number;
 	interval: [number, number];
@@ -44,7 +43,6 @@ export function likelihoodView(flips: number): LikelihoodView {
 	const interval = likelihoodInterval(heads, flips);
 	return {
 		path: linePath(points),
-		peakX: X(heads / flips),
 		band: [X(interval[0]), X(interval[1])],
 		heads,
 		interval,

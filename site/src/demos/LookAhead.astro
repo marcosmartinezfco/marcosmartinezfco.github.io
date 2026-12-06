@@ -1,7 +1,7 @@
 ---
-import DemoFrame from './DemoFrame.astro';
 import { equityCurve, honestPositions, noiseReturns, peekingPositions } from './look-ahead';
 import { linePath } from './plot-path';
+import PlotFrame from './PlotFrame.astro';
 
 // Drawn at build time from a fixed seed. The returns are pure noise: no rule can predict them.
 const returns = noiseReturns(2026, 1000);
@@ -11,8 +11,8 @@ const box = { width: 640, height: 240, yMin: -2, yMax: Math.ceil(Math.max(...pee
 const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(0)}%`;
 ---
 
-<DemoFrame
-	label="Plot"
+<PlotFrame
+	kind="Plot"
 	title="Same noise, with and without a peek"
 	caption={`1000 bars of random returns. The peeking rule ends at ${percent(peeking.at(-1))}, the honest one at ${percent(honest.at(-1))}.`}
 >
@@ -38,9 +38,9 @@ const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(0
 			vector-effect="non-scaling-stroke"
 		></path>
 	</svg>
-	<p class="mt-4 font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+	<p data-key class="mt-4">
 		<span class="text-peach">■</span> position set from the same bar's return (look-ahead)
 		<br />
 		<span class="text-mint">■</span> position set from the previous bar's return
 	</p>
-</DemoFrame>
+</PlotFrame>

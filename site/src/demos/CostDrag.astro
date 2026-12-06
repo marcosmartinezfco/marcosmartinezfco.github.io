@@ -1,7 +1,7 @@
 ---
 import { breakEvenCost, netEquity, simulateStrategy } from './cost-drag';
-import DemoFrame from './DemoFrame.astro';
 import { linePath } from './plot-path';
+import PlotFrame from './PlotFrame.astro';
 
 // Static first state (no costs), so the demo reads correctly before its script loads.
 const strategy = simulateStrategy(2026, 2000, 0.04);
@@ -18,61 +18,53 @@ const breakEvenBps = (breakEvenCost(strategy) * 10000).toFixed(1);
 const percent = (value: number | undefined) => `${((value ?? 0) * 100).toFixed(1)}%`;
 ---
 
-<div data-cost-drag data-strategy={JSON.stringify(strategy)} data-box={JSON.stringify(box)}>
-	<DemoFrame
-		label="Demo"
-		title="The same trades, before and after costs"
-		caption={`2000 hourly bars of a weak signal that flips position about every other bar. Break-even cost: ${breakEvenBps} bp per unit traded.`}
+<PlotFrame
+	data-cost-drag
+	data-strategy={JSON.stringify(strategy)}
+	data-box={JSON.stringify(box)}
+	kind="Demo"
+	title="The same trades, before and after costs"
+	caption={`2000 hourly bars of a weak signal that flips position about every other bar. Break-even cost: ${breakEvenBps} bp per unit traded.`}
+>
+	<p data-lede>
+		The signal has a small real edge on every bar. Raise the cost of each trade and watch the profit shrink,
+		then turn negative.
+	</p>
+	<label data-control hidden>
+		<span>Cost per unit traded</span>
+		<input id="cost-slider" data-slider type="range" min="0" max="3" step="0.1" value="0" />
+		<output for="cost-slider" data-bps>
+			0.0 bp
+		</output>
+	</label>
+	<svg
+		viewBox={`0 0 ${String(box.width)} ${String(box.height)}`}
+		preserveAspectRatio="none"
+		class="mt-6 h-48 w-full overflow-visible sm:h-56"
+		role="img"
+		aria-label={`Profit curve of a high-turnover strategy. With no costs it ends at ${percent(top.at(-1))}; at 3 bp per unit traded it ends at ${percent(bottom.at(-1))}.`}
 	>
-		<p class="max-w-prose font-serif text-lg leading-relaxed">
-			The signal has a small real edge on every bar. Raise the cost of each trade and watch the profit shrink,
-			then turn negative.
-		</p>
-		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
-			<span>Cost per unit traded</span>
-			<input
-				id="cost-slider"
-				data-slider
-				type="range"
-				min="0"
-				max="3"
-				step="0.1"
-				value="0"
-				class="w-56 accent-peach"
-			/>
-			<output for="cost-slider" aria-live="polite" data-bps class="text-peach tabular-nums">
-				0.0 bp
-			</output>
-		</label>
-		<svg
-			viewBox={`0 0 ${String(box.width)} ${String(box.height)}`}
-			preserveAspectRatio="none"
-			class="mt-6 h-48 w-full overflow-visible sm:h-56"
-			role="img"
-			aria-label={`Profit curve of a high-turnover strategy. With no costs it ends at ${percent(top.at(-1))}; at 3 bp per unit traded it ends at ${percent(bottom.at(-1))}.`}
-		>
-			<line
-				x1="0"
-				x2={box.width}
-				y1={(box.yMax / (box.yMax - box.yMin)) * box.height}
-				y2={(box.yMax / (box.yMax - box.yMin)) * box.height}
-				class="stroke-plate"
-				vector-effect="non-scaling-stroke"
-			></line>
-			<path
-				data-line
-				d={linePath(top, box)}
-				fill="none"
-				class="stroke-peach"
-				stroke-width="2"
-				vector-effect="non-scaling-stroke"
-			></path>
-		</svg>
-		<p class="mt-4 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-			Final profit <mark data-final>{percent(top.at(-1))}</mark>
-		</p>
-	</DemoFrame>
-</div>
+		<line
+			x1="0"
+			x2={box.width}
+			y1={(box.yMax / (box.yMax - box.yMin)) * box.height}
+			y2={(box.yMax / (box.yMax - box.yMin)) * box.height}
+			class="stroke-plate"
+			vector-effect="non-scaling-stroke"
+		></line>
+		<path
+			data-line
+			d={linePath(top, box)}
+			fill="none"
+			class="stroke-peach"
+			stroke-width="2"
+			vector-effect="non-scaling-stroke"
+		></path>
+	</svg>
+	<p data-readout aria-live="polite">
+		Final profit <mark data-final>{percent(top.at(-1))}</mark>
+	</p>
+</PlotFrame>
 
 <script>
 	import { netEquity, type Strategy } from './cost-drag';

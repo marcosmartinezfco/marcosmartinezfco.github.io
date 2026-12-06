@@ -1,6 +1,6 @@
 ---
 import { bestInSample, randomTrials } from './best-of-many';
-import DemoFrame from './DemoFrame.astro';
+import PlotFrame from './PlotFrame.astro';
 
 // Drawn at build time from a fixed seed. Each dot is a strategy made of noise: its Sharpe ratio on the
 // first half-year (x) and on the second half-year (y).
@@ -12,8 +12,8 @@ const px = (value: number) => ((value + reach) / (2 * reach)) * size;
 const py = (value: number) => size - px(value);
 ---
 
-<DemoFrame
-	label="Plot"
+<PlotFrame
+	kind="Plot"
 	title="Pick the best of 200 noise strategies"
 	caption={`The best in-sample Sharpe ratio is ${best.inSample.toFixed(1)}. On the next half-year the same strategy scores ${best.outOfSample.toFixed(1)}. Generic noise, 252 trading days a year.`}
 >
@@ -31,7 +31,7 @@ const py = (value: number) => size - px(value);
 			))}
 			<circle cx={px(best.inSample)} cy={py(best.outOfSample)} r="1.8" class="fill-peach" />
 		</svg>
-		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+		<div data-key class="self-center">
 			<p>x = Sharpe ratio on the half-year used to choose</p>
 			<p>y = Sharpe ratio on the half-year after</p>
 			<p class="mt-4">
@@ -42,4 +42,4 @@ const py = (value: number) => size - px(value);
 			</p>
 		</div>
 	</div>
-</DemoFrame>
+</PlotFrame>

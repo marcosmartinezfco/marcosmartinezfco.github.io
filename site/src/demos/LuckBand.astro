@@ -1,7 +1,7 @@
 ---
-import DemoFrame from './DemoFrame.astro';
 import { equityPaths, quantile, sharpeRatios, zeroEdgeYears } from './luck-band';
 import { linePath } from './plot-path';
+import PlotFrame from './PlotFrame.astro';
 
 // Drawn at build time from a fixed seed: 300 strategies with no edge, one year of daily returns each.
 const years = zeroEdgeYears(2026, 300, 0.01);
@@ -12,8 +12,8 @@ const high = quantile(ratios, 0.95).toFixed(1);
 const box = { width: 640, height: 240, yMin: -0.6, yMax: 0.6 };
 ---
 
-<DemoFrame
-	label="Plot"
+<PlotFrame
+	kind="Plot"
 	title="What luck looks like in a year"
 	caption={`300 strategies with no edge, 1% daily volatility. 90% of them land between a Sharpe ratio of ${low} and ${high}.`}
 >
@@ -41,4 +41,4 @@ const box = { width: 640, height: 240, yMin: -0.6, yMax: 0.6 };
 			></path>
 		))}
 	</svg>
-</DemoFrame>
+</PlotFrame>

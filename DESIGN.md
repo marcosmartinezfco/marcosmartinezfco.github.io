@@ -74,9 +74,26 @@ The bracket-labelled figure frame, paired with the Geist + Geist Pixel heading.
 
 ## Demos and plots
 
-Demos are small Astro components in `site/src/demos/`, framed with a `[ DEMO ]` or `[ PLOT ]`
-caption bar, controlled with native inputs, with a text description and a sensible state before
-their script runs. Plots are drawn as SVG and scale to their box.
+Demos are small Astro components in `site/src/demos/`. Every one sits in `PlotFrame` (the only frame):
+a `[ DEMO ]` caption bar when the reader can change something, `[ PLOT ]` when not, a body and a text
+caption. Plots are drawn as SVG and scale to their box.
+
+Body conventions, styled once in `PlotFrame` and marked with data attributes:
+
+- `data-lede`: the serif intro line, above the controls.
+- `data-control` on a `<label>`: the label text, then a slider (or select) and its readout, stacked and
+  at most 28rem wide; `data-control-group` lays several side by side. Controls carry `hidden` and the
+  frame's script shows them, so nothing that does nothing without JavaScript shows before it runs.
+- `data-readout`: the live line below the plot, mono and uppercase, values in a peach `<mark>`. Live
+  regions (`aria-live`) belong on readouts only, and a slider that fires on every step announces on
+  `change`, through a visually hidden `data-announce` line, not on `input`.
+- `data-actions` with `data-button` (and `data-button="primary"` for the one main action): button rows.
+- `data-key`: legends and side notes in `ink-soft`. Swatches use the colour roles above; red and green
+  only mean wrong/right or loss/gain.
+- Every demo works at 375px without sideways scrolling: when one drawing cannot fit a phone, draw a
+  second layout for small screens (Walk draws a row and a column) instead of letting it scroll.
+- A demo that quotes a number from its lesson (the luck ceiling 1.49) uses the same run as the lesson,
+  and its test pins that number.
 
 ## Audit
 

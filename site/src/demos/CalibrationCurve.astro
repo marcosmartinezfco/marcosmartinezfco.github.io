@@ -1,6 +1,6 @@
 ---
 import { calibrationBins, simulateMarkets } from './calibration';
-import DemoFrame from './DemoFrame.astro';
+import PlotFrame from './PlotFrame.astro';
 
 // Static first state (a calibrated market), so the demo reads correctly before its script loads.
 const markets = simulateMarkets(2026, 3000, 1);
@@ -14,64 +14,55 @@ const dots = (list: typeof bins) =>
 	}));
 ---
 
-<div data-calibration data-slope="1">
-	<DemoFrame
-		label="Demo"
-		title="Bend the calibration curve"
-		caption="3000 simulated markets with the same prices every time. Each dot is a price bin; its size is the number of markets in it."
-	>
-		<p class="max-w-prose font-serif text-lg leading-relaxed">
-			A calibrated market sits on the diagonal: events priced at 70% happen 70% of the time. Move the slider
-			to make the prices timid or overconfident.
-		</p>
-		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
-			<span>True log-odds = slope × priced log-odds</span>
-			<input
-				id="calibration-slider"
-				data-slider
-				type="range"
-				min="0.5"
-				max="1.6"
-				step="0.1"
-				value="1"
-				class="w-56 accent-peach"
-			/>
-			<output for="calibration-slider" aria-live="polite" data-slope-label class="text-peach tabular-nums">
-				1.0
-			</output>
-		</label>
-		<div class="mt-6 grid gap-6 sm:grid-cols-2">
-			<svg
-				viewBox={`-6 -6 ${String(size + 12)} ${String(size + 12)}`}
-				class="aspect-square w-full max-w-sm border border-plate"
-				role="img"
-				data-curve
-				aria-label="Calibration curve. The x axis is the market price, the y axis how often the event happened. With slope 1 the dots follow the diagonal."
-			>
-				<line
-					x1="0"
-					y1={size}
-					x2={size}
-					y2="0"
-					class="stroke-line"
-					stroke-dasharray="3 3"
-					vector-effect="non-scaling-stroke"
-				></line>
-				<g data-dots>
-					{dots(bins).map((dot) => (
-						<circle cx={dot.x} cy={dot.y} r={dot.r} class="fill-peach" />
-					))}
-				</g>
-			</svg>
-			<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
-				<p>x = price, 0 to 100%</p>
-				<p>y = share of events that happened</p>
-				<p class="mt-4">Slope above 1: likely events happen more often than priced.</p>
-				<p>Slope below 1: likely events happen less often than priced.</p>
-			</div>
+<PlotFrame
+	data-calibration
+	data-slope="1"
+	kind="Demo"
+	title="Bend the calibration curve"
+	caption="3000 simulated markets with the same prices every time. Each dot is a price bin; its size is the number of markets in it."
+>
+	<p data-lede>
+		A calibrated market sits on the diagonal: events priced at 70% happen 70% of the time. Move the slider to
+		make the prices timid or overconfident.
+	</p>
+	<label data-control hidden>
+		<span>True log-odds = slope × priced log-odds</span>
+		<input id="calibration-slider" data-slider type="range" min="0.5" max="1.6" step="0.1" value="1" />
+		<output for="calibration-slider" data-slope-label>
+			1.0
+		</output>
+	</label>
+	<div class="mt-6 grid gap-6 sm:grid-cols-2">
+		<svg
+			viewBox={`-6 -6 ${String(size + 12)} ${String(size + 12)}`}
+			class="aspect-square w-full max-w-sm border border-plate"
+			role="img"
+			data-curve
+			aria-label="Calibration curve. The x axis is the market price, the y axis how often the event happened. With slope 1 the dots follow the diagonal."
+		>
+			<line
+				x1="0"
+				y1={size}
+				x2={size}
+				y2="0"
+				class="stroke-line"
+				stroke-dasharray="3 3"
+				vector-effect="non-scaling-stroke"
+			></line>
+			<g data-dots>
+				{dots(bins).map((dot) => (
+					<circle cx={dot.x} cy={dot.y} r={dot.r} class="fill-peach" />
+				))}
+			</g>
+		</svg>
+		<div data-key class="self-center">
+			<p>x = price, 0 to 100%</p>
+			<p>y = share of events that happened</p>
+			<p class="mt-4">Slope above 1: likely events happen more often than priced.</p>
+			<p>Slope below 1: likely events happen less often than priced.</p>
 		</div>
-	</DemoFrame>
-</div>
+	</div>
+</PlotFrame>
 
 <script>
 	import { calibrationBins, simulateMarkets } from './calibration';

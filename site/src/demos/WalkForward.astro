@@ -1,4 +1,5 @@
 ---
+import PlotFrame from './PlotFrame.astro';
 import { leakedTrainDays, shuffledAssignment, walkForwardFolds } from './walk-forward';
 
 // 60 days, 5 folds, and labels that look 5 days ahead. Drawn at build time; no script needed.
@@ -30,52 +31,48 @@ const walkRole = (fold: (typeof walk)[number], day: number): Role => {
 const shuffledRole = (day: number): Role => (assignment[day] === 0 ? 'test' : 'train');
 ---
 
-<figure data-wide class="my-10 border border-peach bg-ground">
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Plot ] Which days train, which days test
-	</figcaption>
-	<div class="px-5 pt-6 pb-4 sm:px-8">
-		<svg
-			viewBox={`0 0 ${String(days * cell)} ${String(height)}`}
-			class="w-full max-w-3xl"
-			role="img"
-			aria-label={`Top: five walk-forward folds over ${String(days)} days. Training days come before the test block, with a gap of ${String(horizon)} days between them. Bottom: one shuffled fold, where test days are scattered among training days.`}
-		>
-			{walk.map((fold, row) =>
-				Array.from({ length: days }, (_, day) => (
-					<rect
-						x={day * cell}
-						y={row * rowHeight}
-						width={cell - 0.6}
-						height={rowHeight - 1}
-						class={classes[walkRole(fold, day)]}
-					/>
-				)),
-			)}
-			{Array.from({ length: days }, (_, day) => (
+<PlotFrame
+	kind="Plot"
+	title="Which days train, which days test"
+	caption={`Each label is the return over the next ${String(horizon)} days, so neighbouring days share most of their label.`}
+>
+	<svg
+		viewBox={`0 0 ${String(days * cell)} ${String(height)}`}
+		class="w-full max-w-3xl"
+		role="img"
+		aria-label={`Top: five walk-forward folds over ${String(days)} days. Training days come before the test block, with a gap of ${String(horizon)} days between them. Bottom: one shuffled fold, where test days are scattered among training days.`}
+	>
+		{walk.map((fold, row) =>
+			Array.from({ length: days }, (_, day) => (
 				<rect
 					x={day * cell}
-					y={shuffledTop}
+					y={row * rowHeight}
 					width={cell - 0.6}
 					height={rowHeight - 1}
-					class={classes[shuffledRole(day)]}
+					class={classes[walkRole(fold, day)]}
 				/>
-			))}
-		</svg>
-		<div class="mt-4 font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
-			<p>
-				<span class="text-peach">■</span> train <span class="text-mint">■</span> test
-				<span class="text-line">■</span> purged gap
-			</p>
-			<p class="mt-2">Top: walk-forward, train on the past, skip {horizon} days, test on the next block.</p>
-			<p>Bottom: first fold of shuffled k-fold, with test days scattered among training days.</p>
-			<p class="mt-2 text-peach">
-				{leaked} of {trainDays} training days in the shuffled fold sit within {horizon} days of a test day.
-				The walk-forward folds have none.
-			</p>
-		</div>
+			)),
+		)}
+		{Array.from({ length: days }, (_, day) => (
+			<rect
+				x={day * cell}
+				y={shuffledTop}
+				width={cell - 0.6}
+				height={rowHeight - 1}
+				class={classes[shuffledRole(day)]}
+			/>
+		))}
+	</svg>
+	<div data-key class="mt-4">
+		<p>
+			<span class="text-peach">■</span> train <span class="text-mint">■</span> test
+			<span class="text-line">■</span> purged gap
+		</p>
+		<p class="mt-2">Top: walk-forward, train on the past, skip {horizon} days, test on the next block.</p>
+		<p>Bottom: first fold of shuffled k-fold, with test days scattered among training days.</p>
+		<p class="mt-2 text-peach">
+			{leaked} of {trainDays} training days in the shuffled fold sit within {horizon} days of a test day. The
+			walk-forward folds have none.
+		</p>
 	</div>
-	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		Each label is the return over the next {horizon} days, so neighbouring days share most of their label.
-	</p>
-</figure>
+</PlotFrame>

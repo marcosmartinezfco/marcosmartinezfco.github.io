@@ -1,8 +1,8 @@
 ---
 import { ar1Series, autocorrelation } from './ar1';
-import DemoFrame from './DemoFrame.astro';
 import { normalSamples } from './gaussian';
 import { linePath } from './plot-path';
+import PlotFrame from './PlotFrame.astro';
 
 // Static first state (phi = 0, pure noise), so the demo reads correctly before its script loads.
 const shocks = normalSamples(2026, 300);
@@ -10,54 +10,45 @@ const series = ar1Series(0, shocks);
 const box = { width: 640, height: 220, yMin: -4, yMax: 4 };
 ---
 
-<div data-ar1 data-shocks={JSON.stringify(shocks)}>
-	<DemoFrame
-		label="Demo"
-		title="Drag the memory of a series"
-		caption="300 steps from one fixed set of random shocks. Only the coefficient changes."
+<PlotFrame
+	data-ar1
+	data-shocks={JSON.stringify(shocks)}
+	kind="Demo"
+	title="Drag the memory of a series"
+	caption="300 steps from one fixed set of random shocks. Only the coefficient changes."
+>
+	<p data-lede>
+		Each value is the coefficient times the previous value, plus a fresh shock. A positive coefficient makes
+		runs; a negative one makes zig-zags.
+	</p>
+	<label data-control hidden>
+		<span>Coefficient</span>
+		<input id="ar1-slider" data-slider type="range" min="-0.9" max="0.95" step="0.05" value="0" />
+		<output for="ar1-slider" data-phi>
+			0.00
+		</output>
+	</label>
+	<svg
+		viewBox={`0 0 ${String(box.width)} ${String(box.height)}`}
+		preserveAspectRatio="none"
+		class="mt-6 h-48 w-full overflow-visible sm:h-56"
+		role="img"
+		data-chart
+		aria-label="An AR(1) series. With coefficient 0 it is noise around zero."
 	>
-		<p class="max-w-prose font-serif text-lg leading-relaxed">
-			Each value is the coefficient times the previous value, plus a fresh shock. A positive coefficient makes
-			runs; a negative one makes zig-zags.
-		</p>
-		<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
-			<span>Coefficient</span>
-			<input
-				id="ar1-slider"
-				data-slider
-				type="range"
-				min="-0.9"
-				max="0.95"
-				step="0.05"
-				value="0"
-				class="w-56 accent-peach"
-			/>
-			<output for="ar1-slider" data-phi class="text-peach tabular-nums">
-				0.00
-			</output>
-		</label>
-		<svg
-			viewBox={`0 0 ${String(box.width)} ${String(box.height)}`}
-			preserveAspectRatio="none"
-			class="mt-6 h-48 w-full overflow-visible sm:h-56"
-			role="img"
-			data-chart
-			aria-label="An AR(1) series. With coefficient 0 it is noise around zero."
-		>
-			<path
-				data-line
-				d={linePath(series, box)}
-				fill="none"
-				class="stroke-peach"
-				stroke-width="2"
-				vector-effect="non-scaling-stroke"
-			></path>
-		</svg>
-		<p class="mt-4 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-			Lag-1 autocorrelation <mark data-ac1>{autocorrelation(series, 1).toFixed(2)}</mark>
-		</p>
-	</DemoFrame>
-</div>
+		<path
+			data-line
+			d={linePath(series, box)}
+			fill="none"
+			class="stroke-peach"
+			stroke-width="2"
+			vector-effect="non-scaling-stroke"
+		></path>
+	</svg>
+	<p data-readout aria-live="polite">
+		Lag-1 autocorrelation <mark data-ac1>{autocorrelation(series, 1).toFixed(2)}</mark>
+	</p>
+</PlotFrame>
 
 <script>
 	import { ar1Series, autocorrelation } from './ar1';

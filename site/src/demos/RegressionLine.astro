@@ -15,15 +15,13 @@ const fitText = (fit: { slope: number; intercept: number; r2: number }) =>
 	title="One point against the line"
 	caption="Twenty points around y = 1 + 0.5x, plus one point far to the right (the pink dot). Its height decides how much the fitted line tilts."
 >
-	<p class="max-w-prose font-serif text-lg leading-relaxed">
+	<p data-lede>
 		Drag the height of the pink point. A point far from the others has leverage: the line follows it.
 	</p>
-	<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
+	<label data-control hidden>
 		<span>Height of the pink point</span>
-		<input data-slider type="range" min="-4" max="10" step="0.5" value="5.5" class="w-56 accent-peach" />
-		<output data-height class="text-peach tabular-nums">
-			5.5
-		</output>
+		<input data-slider type="range" min="-4" max="10" step="0.5" value="5.5" />
+		<output data-height>5.5</output>
 	</label>
 	<svg
 		viewBox="0 0 100 58"
@@ -50,8 +48,8 @@ const fitText = (fit: { slope: number; intercept: number; r2: number }) =>
 			/>
 		))}
 	</svg>
-	<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-		<mark data-fit>{fitText(view.fit)}</mark>
+	<p data-readout aria-live="polite">
+		<span data-fit>{fitText(view.fit)}</span>
 	</p>
 </PlotFrame>
 
