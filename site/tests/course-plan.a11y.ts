@@ -1,0 +1,19 @@
+import { expect, test } from '@playwright/test';
+
+test('the routine comes before the steps, and part headings show weeks and resources', async ({ page }) => {
+	await page.goto('/courses/quant-interviews/');
+	const routine = page.locator('[data-routine]');
+	const firstStep = page.locator('[data-course-step]').first();
+	await expect(routine).toContainText('every day');
+	await expect(routine).toContainText('from week 10');
+	const [routineBox, stepBox] = await Promise.all([routine.boundingBox(), firstStep.boundingBox()]);
+	expect(routineBox?.y).toBeLessThan(stepBox?.y ?? 0);
+	await expect(page.locator('[data-part]').first()).toContainText('Week 1');
+	await expect(page.locator('[data-resources]').first()).toContainText('Green Book');
+});
+
+test('step numbers run across parts, and parts with only drafts stay hidden', async ({ page }) => {
+	await page.goto('/courses/quant-interviews/');
+	await expect(page.locator('[data-part]', { hasText: 'Ch. 3' })).toHaveCount(0);
+	await expect(page.locator('[data-course-step="quant-interviews/probability"]')).toContainText('02');
+});

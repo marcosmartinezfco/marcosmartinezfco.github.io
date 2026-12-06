@@ -6,7 +6,8 @@
 Credentials live only in the login Keychain. `courses/<course>/videos.yaml` records what is done,
 so a rerun after the daily quota only does what is left. A finished lesson gets `youtube` and
 `duration` in its `lesson.yaml`, and its media folder in `/tmp` is deleted. A new voiced take of a
-finished lesson replaces its video: the old one is deleted once the new one is complete.
+finished lesson replaces its video: the old one is deleted once the new one is complete. So is the
+video of a lesson listed under `moved` in `course.yaml`, once its target's video is complete.
 """
 
 import getpass
@@ -97,6 +98,7 @@ class Course:
         self.api, self.folder, self.media = api, folder, media
         meta = yaml.safe_load((folder / "course.yaml").read_text())
         self.title: str = meta["title"]
+        self.moved: dict[str, str] = meta.get("moved") or {}
         self.order: list[str] = [lesson for part in meta["parts"] for lesson in part["lessons"]]
         path = folder / "videos.yaml"
         record = yaml.safe_load(path.read_text()) if path.exists() else {}
@@ -217,6 +219,17 @@ class Course:
         self.record["lessons"][lesson] = {"replaces": old["video"]}
         self.save()
 
+    def retire_moved(self) -> None:
+        """Delete the video of each moved lesson whose target's video is fully up; then drop its record."""
+        for old, target in self.moved.items():
+            new = self.record["lessons"].get(target, {})
+            if old in self.record["lessons"] and new.get("captions") and "replaces" not in new:
+                entry = self.record["lessons"][old]
+                for video in filter(None, (entry.get("video"), entry.get("replaces"))):
+                    self.remove(video)
+                del self.record["lessons"][old]
+                self.save()
+
 
 def upload(api: Any, lesson_dirs: Sequence[Path], media: Media) -> str:
     """Finish each lesson in study order; stop cleanly at the daily quota. Returns what happened."""
@@ -237,6 +250,11 @@ def upload(api: Any, lesson_dirs: Sequence[Path], media: Media) -> str:
             spent = f"YouTube's daily limit ({e}) is spent at {lesson}: run again tomorrow"
             return f"{spent}. Done: {', '.join(done) or 'none'}"
         done.append(lesson)
+    try:
+        course.retire_moved()
+    except QuotaExceededError as e:
+        course.save()
+        return f"YouTube's daily limit ({e}) is spent while deleting moved videos: run again tomorrow"
     note = f"; not voiced yet: {', '.join(missing)}" if missing else ""
     return f"uploaded: {', '.join(done) or 'none'}{note}"
 

@@ -1,0 +1,27 @@
+---
+/** The recurring practice of a course: each item with its task, minutes, how often and start week. */
+import { every, type RoutineItem } from '../lib/course';
+
+interface Props {
+	items: RoutineItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul data-routine class="max-w-2xl border-t border-plate">
+	{items.map((item) => (
+		<li data-routine-item class="grid gap-x-5 border-b border-plate py-4">
+			<span class="text-xl font-semibold tracking-tight">{item.task}</span>
+			<span class="font-mono text-xs tracking-widest text-ghost uppercase">{every(item)}</span>
+		</li>
+	))}
+</ul>
+
+<style>
+	@media (width >= 40rem) {
+		[data-routine-item] {
+			grid-template-columns: 1fr 16rem;
+		}
+	}
+</style>

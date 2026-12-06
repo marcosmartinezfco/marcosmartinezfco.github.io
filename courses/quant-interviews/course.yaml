@@ -1,40 +1,278 @@
 title: Quant interviews
-summary: My path to a quant trader or researcher role, from probability and statistics to real research projects, one step at a time.
+summary: My path to a quant trader or researcher role, from probability and statistics to real research
+  projects, one step at a time.
 status: published
+routine:
+- task: 'Mental arithmetic: Zetamac, then 80-in-8 practice tests'
+  minutes: 10
+  every: day
+- task: Two timed problems
+  minutes: 10
+  every: day
+- task: Re-solve yesterday's misses
+  minutes: 5
+  every: day
+- task: A talk-aloud mock interview
+  minutes: 60
+  every: week
+  from_week: 10
 parts:
-  - title: Part 1 · Probability
-    lessons:
-      - probability
-      - interview-method
-      - counting
-      - bayes
-      - expected-value
-      - variance
-      - indicators
-      - distributions
-      - markov-chains
-      - price-a-dice-game
-  - title: Part 2 · Maths refresher and statistics
-    lessons:
-      - optimisation
-      - linear-algebra
-      - central-limit-theorem
-      - maximum-likelihood
-      - hypothesis-tests
-      - regression
-      - bootstrap-sharpe
-      - edge-or-luck
-  - title: Part 3 · Research in practice
-    lessons:
-      - research-loop
-      - time-series
-      - honest-backtesting
-      - prediction-market-calibration
-      - crypto-signal
-  - title: Part 4 · Hedge-fund research skills
-    lessons:
-      - factors-and-beta
-      - ml-without-overfitting
-      - sizing
-      - mock-interviews
-      - research-presentation
+- title: Ch. 0 · Method
+  weeks:
+  - 1
+  - 1
+  resources:
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: ch. 2
+    use: 'brain teasers: the method to drill on'
+  lessons:
+  - interview-method
+  - ch00-drill
+- title: Ch. 1 · Probability and counting
+  weeks:
+  - 1
+  - 2
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 1
+    use: naive probability, counting, story proofs
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: 4.1–4.2
+    use: basic probability and combinatorial analysis problems
+  lessons:
+  - probability
+  - counting
+  - ch01-drill
+- title: Ch. 2 · Conditional probability
+  weeks:
+  - 2
+  - 3
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 2
+    use: conditioning and Bayes
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '4.3'
+    use: conditional probability problems
+  lessons:
+  - bayes
+  - ch02-drill
+- title: Ch. 3 · Random variables
+  weeks:
+  - 3
+  - 3
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 3
+    use: discrete random variables
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '4.4'
+    use: discrete distribution problems
+  lessons:
+  - ch03-drill
+- title: Ch. 4 · Expectation
+  weeks:
+  - 4
+  - 4
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 4
+    use: expectation and indicators
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '4.5'
+    use: expected value problems
+  lessons:
+  - expected-value
+  - indicators
+  - ch04-drill
+- title: Ch. 5 · Continuous random variables
+  weeks:
+  - 5
+  - 5
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 5
+    use: continuous distributions
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '4.4'
+    use: continuous distribution problems
+  lessons:
+  - distributions
+  - ch05-drill
+- title: Ch. 6 · Moments
+  weeks:
+  - 5
+  - 6
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 6
+    use: moments and variance
+  - title: Blitzstein's exercises, Heard on the Street or a prep site
+    chapters: by topic
+    use: problems for this chapter, as the Green Book has none
+  lessons:
+  - variance
+  - ch06-drill
+- title: Ch. 7 · Joint distributions
+  weeks:
+  - 6
+  - 6
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 7
+    use: joint, marginal and conditional distributions, covariance
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '4.5'
+    use: covariance problems
+  lessons:
+  - ch07-drill
+- title: Ch. 8 · Transformations
+  weeks:
+  - 7
+  - 7
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 8
+    use: transformations and sums
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '4.6'
+    use: order statistics problems
+  lessons:
+  - ch08-drill
+- title: Ch. 9 · Conditional expectation
+  weeks:
+  - 7
+  - 8
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 9
+    use: conditional expectation
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: '5.3'
+    use: dynamic programming problems
+  lessons:
+  - ch09-drill
+- title: Ch. 10 · Inequalities and limit theorems
+  weeks:
+  - 8
+  - 8
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 10
+    use: inequalities, the law of large numbers and the CLT
+  - title: Blitzstein's exercises, Heard on the Street or a prep site
+    chapters: by topic
+    use: problems for this chapter, as the Green Book has none
+  lessons:
+  - ch10-drill
+- title: Ch. 11 · Markov chains
+  weeks:
+  - 9
+  - 9
+  resources:
+  - title: Blitzstein & Hwang, Introduction to Probability
+    chapters: ch. 11
+    use: Markov chains and random walks
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: 5.1–5.2
+    use: Markov chains, martingales and gambler's ruin
+  lessons:
+  - markov-chains
+  - ch11-drill
+- title: Ch. 12 · Price a dice game
+  weeks:
+  - 10
+  - 10
+  resources:
+  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
+    chapters: mixed
+    use: problems from several sections, with rule changes
+  lessons:
+  - price-a-dice-game
+  - ch12-drill
+- title: Research track
+  weeks:
+  - 7
+  - 22
+  lessons:
+  - research-data-and-returns
+  - research-first-signals
+  - research-testing
+  - research-backtest-and-write-up
+- title: Trading games
+  weeks:
+  - 11
+  - 15
+  resources:
+  - title: Harris, Trading and Exchanges
+    chapters: dealers and bid–ask spreads
+    use: how market makers set prices
+  - title: TraderMath and TradingInterview.com
+    chapters: market-making games
+    use: practice quoting
+  lessons:
+  - betting-and-kelly
+  - market-making-1
+  - market-making-2
+  - estimation-fermi
+- title: Statistics for traders
+  weeks:
+  - 14
+  - 17
+  resources:
+  - title: James et al., ISLP
+    chapters: ch. 3 and 5
+    use: regression and resampling
+  - title: Ruppert & Matteson, Statistics and Data Analysis for Financial Engineering
+    chapters: regression and resampling chapters
+    use: the same ideas on financial data
+  lessons:
+  - estimators-and-tests
+  - regression-and-beta
+- title: Systematic-fund toolkit
+  weeks:
+  - 16
+  - 23
+  resources:
+  - title: Chan, Quantitative Trading
+    chapters: backtesting
+    use: how to test a strategy
+  - title: López de Prado, Advances in Financial Machine Learning
+    chapters: ch. 7, 11, 12 and 14
+    use: cross-validation and backtest overfitting
+  - title: Grinold & Kahn, Active Portfolio Management
+    chapters: information ratio, fundamental law
+    use: what a Sharpe ratio can be
+  - title: Narang, Inside the Black Box
+    chapters: the whole book, once before week 16
+    use: how a systematic fund works
+  - title: Hull or Natenberg, and Green Book
+    chapters: ch. 6, options and Greeks
+    use: options basics
+  lessons:
+  - sharpe-and-backtesting
+  - options-basics
+- title: Interview mode
+  weeks:
+  - 10
+  - 26
+  resources:
+  - title: Crack, Heard on the Street
+    chapters: by topic
+    use: breadth of problems
+  - title: Mosteller, Fifty Challenging Problems in Probability
+    chapters: by problem
+    use: breadth of problems
+  lessons:
+  - mock-interview-kit
+  - pitch-and-career-story
+  - firm-playbooks
+- title: Later
+  resources:
+  - title: James et al., ISLP
+    chapters: ch. 6 and 10
+    use: machine learning
+  lessons:
+  - ml-without-overfitting
+  - linear-algebra
+  - time-series

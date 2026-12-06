@@ -1,0 +1,31 @@
+---
+/** A part's label with its weeks, and the reading list under it. */
+import { type Part, weeksLabel } from '../lib/course';
+
+interface Props {
+	part: Part;
+}
+
+const { part } = Astro.props;
+---
+
+<h2 data-part class="mb-3 font-mono text-xs tracking-widest text-peach uppercase">
+	{part.title}
+	{part.weeks && (
+		<span data-weeks class="text-ghost">
+			{' '}
+			· {weeksLabel(part.weeks)}
+		</span>
+	)}
+</h2>
+{part.resources && part.resources.length > 0 && (
+	<ul data-resources class="mb-4 grid max-w-2xl gap-1 text-ink-soft">
+		{part.resources.map((resource) => (
+			<li>
+				<span class="text-ink">{resource.title}</span>
+				<span class="font-mono text-xs tracking-widest text-ghost uppercase"> · {resource.chapters}</span>
+				<span>: {resource.use}</span>
+			</li>
+		))}
+	</ul>
+)}

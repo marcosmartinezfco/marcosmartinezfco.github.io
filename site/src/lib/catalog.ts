@@ -31,7 +31,11 @@ async function checkOnce(): Promise<void> {
 	]);
 	const pageIds = new Set(pages.map((page) => page.id));
 	const errors = checkContent(
-		courses.map((course) => ({ id: course.id, lessons: studyOrder(course.data.parts) })),
+		courses.map((course) => ({
+			id: course.id,
+			parts: course.data.parts.map((part) => ({ ...part, interview: part.interview ?? false })),
+			moved: course.data.moved ?? {},
+		})),
 		lessons.map((lesson) => ({
 			id: lesson.id,
 			kind: lesson.data.kind,
@@ -40,6 +44,7 @@ async function checkOnce(): Promise<void> {
 			notebooks: notebooksOf(lesson),
 			draft: lesson.data.status === 'draft',
 		})),
+		!showDrafts,
 	);
 	if (errors.length > 0) {
 		throw new Error(`Content rules broken:\n- ${errors.join('\n- ')}`);
@@ -61,8 +66,16 @@ export async function getCatalog() {
 		const parts = visibleParts(course.id, course.data.parts, lessonIds);
 		return { ...course, parts, lessons: studyOrder(parts) };
 	});
+	// Where each old lesson URL of a visible course sends the visitor.
+	const redirects = courses.flatMap((course) =>
+		Object.entries(course.data.moved ?? {}).map(([old, target]) => ({
+			course: course.id,
+			from: old,
+			to: target,
+		})),
+	);
 	const writing = (await getCollection('writing', visible)).sort(
 		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 	);
-	return { courses, lessons, writing };
+	return { courses, lessons, writing, redirects };
 }

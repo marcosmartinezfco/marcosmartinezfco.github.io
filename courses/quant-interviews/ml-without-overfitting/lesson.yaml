@@ -1,7 +1,6 @@
 title: Machine learning without overfitting
 summary: Ridge, lasso and cross-validation for time series, without leaking the future.
 kind: lesson
-status: published
+status: draft
 requires:
-  - regression
-  - honest-backtesting
+  - variance

@@ -1,10 +1,10 @@
 ## 1. Format and restructure
 
-- [ ] 1.1 Schemas and build checks: `routine`, part `weeks`, `resources` and `interview`, and `moved` in `course.yaml`; the `drill` and `guide` kinds; interview parts close on a published drill or project; drills need a notebook in production; published lessons of an interview part need no notebook of their own. Tests first, one per scenario. Check: `pnpm -C site test` covers every new scenario.
-- [ ] 1.2 Course page: the routine above the steps, weeks and resources in each part heading; redirect pages for `moved` entries. Check: tests for both; screenshots at 375, 768 and 1440 px; impeccable detect is clean.
-- [ ] 1.3 `tools/run_notebooks.py` fails, naming the notebook and the cell, when a "Show the answer" block's last Python statement is not an `assert`. Check: a test with a missing assert and one with a wrong value both fail.
-- [ ] 1.4 `tools/youtube.py`: when a lesson listed in `moved` still has a video in `videos.yaml`, the tool deletes that video and its record once the target lesson's video is fully up. Needs `video-review` merged first: it builds on the replace-and-delete of a re-voiced lesson there. Check: a test with a fake API.
-- [ ] 1.5 Restructure `courses/quant-interviews/course.yaml`:
+- [x] 1.1 Schemas and build checks: `routine`, part `weeks`, `resources` and `interview`, and `moved` in `course.yaml`; the `drill` and `guide` kinds; interview parts close on a published drill or project; drills need a notebook in production; published lessons of an interview part need no notebook of their own. Tests first, one per scenario. Check: `pnpm -C site test` covers every new scenario.
+- [x] 1.2 Course page: the routine above the steps, weeks and resources in each part heading; redirect pages for `moved` entries. Check: tests for both; screenshots at 375, 768 and 1440 px; impeccable detect is clean.
+- [x] 1.3 `tools/run_notebooks.py` fails, naming the notebook and the cell, when a "Show the answer" block's last Python statement is not an `assert`. Check: a test with a missing assert and one with a wrong value both fail.
+- [x] 1.4 `tools/youtube.py`: when a lesson listed in `moved` still has a video in `videos.yaml`, the tool deletes that video and its record once the target lesson's video is fully up. Needs `video-review` merged first: it builds on the replace-and-delete of a re-voiced lesson there. Check: a test with a fake API.
+- [x] 1.5 Restructure `courses/quant-interviews/course.yaml`:
   - the routine (daily drill, from week 10 a weekly mock); no part is marked `interview` yet;
   - one part per Block 1 chapter (0–12) with weeks and resources as in `design.md`. Each part holds its old Part 1 lessons, still published, and a draft drill stub (`chNN-drill`). Distributions sits in ch. 5 and markov-chains in ch. 11, the later of the two chapters that absorb each;
   - draft parts for Research track, Trading games, Statistics for traders, Systematic-fund toolkit and Interview mode, with draft stubs for their steps (`kind: guide` for the Interview mode steps);
@@ -19,21 +19,20 @@
 Each chapter is one branch and one pull request, and goes through the review flow in `design.md`:
 1. **Design brief.** The lessons (2–4, one video each) and their ids, keeping an old id where the content matches. For each lesson: what its video covers, the opening question with its source, the result and the book's derivation, the variants, and the Green Book problems with spoken answers. Then the drill's sections and timed set.
 2. **Review the brief.** Opus reviewers (story, maths, sync) review the brief until a fresh reviewer finds nothing.
-3. **Build.** Sonnet builders write the pages, `script.md`, `scene.py`, tests and the drill notebook. Opus reviewers review the silent renders until clean, then the Opus gate checks the chapter.
-4. **Voice and publish.** Voice the videos and upload them unlisted, then publish the lessons and the drill.
-5. **Replace the old.** Do these in the same pull request:
+3. **Build the pages.** Sonnet builders write the pages and the drill notebook; Opus reviewers review them until clean.
+4. **Publish (website first).** Publish the lessons and the drill; lessons show "video coming soon", except that a new lesson an old lesson's reviewed video still covers MAY show that video (its `youtube` id) until its own is up. In the same pull request, replace the old:
    - remove the old lessons the chapter absorbs and add their `moved` entries;
    - repoint every remaining `requires` from removed ids to the new ones;
    - mark the part `interview: true`.
 
-   The upload tool deletes the replaced videos.
+5. **Videos, later.** Builders write `script.md`, `scene.py` and tests; Opus reviewers review the silent renders until clean, then the Opus gate checks the chapter; voice and upload. Each video appears on its page once up, and the upload tool then deletes the replaced old video.
 
 Check for each:
 - the pages meet Interview level;
 - the drill meets the Notebook standard and Timed problem set;
 - `tools/run_notebooks.py` passes;
 - the build passes;
-- the videos play on the pages;
+- once step 5 is done, the videos play on the pages;
 - the old URLs redirect.
 
 - [ ] 2.1 Ch. 0 · Method (Green Book ch. 2): the method, backward induction, how to drill with the mental-maths log and the misses log. Absorbs interview-method.

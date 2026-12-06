@@ -2,7 +2,8 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defineCollection } from 'astro:content';
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'ids are lowercase kebab-case');
+import { courseSchema } from './lib/course-schema';
+
 const status = z.enum(['draft', 'published']);
 
 /** Drop the file name so `quant/expected-value/lesson.yaml` becomes `quant/expected-value`. */
@@ -10,12 +11,7 @@ const folderId = ({ entry }: { entry: string }) => entry.split('/').slice(0, -1)
 
 const courses = defineCollection({
 	loader: glob({ pattern: '*/course.yaml', base: '../courses', generateId: folderId }),
-	schema: z.object({
-		title: z.string(),
-		summary: z.string(),
-		status,
-		parts: z.array(z.object({ title: z.string(), lessons: z.array(id).min(1) })).min(1),
-	}),
+	schema: courseSchema,
 });
 
 const lessons = defineCollection({
@@ -23,7 +19,7 @@ const lessons = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		summary: z.string(),
-		kind: z.enum(['lesson', 'project']),
+		kind: z.enum(['lesson', 'project', 'drill', 'guide']),
 		status,
 		requires: z.array(z.string()).default([]),
 		youtube: z

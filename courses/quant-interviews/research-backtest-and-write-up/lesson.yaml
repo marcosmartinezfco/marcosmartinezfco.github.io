@@ -1,0 +1,6 @@
+title: Backtest and write-up
+summary: Backtest the signal honestly and write it up.
+kind: project
+status: draft
+requires:
+  - research-testing

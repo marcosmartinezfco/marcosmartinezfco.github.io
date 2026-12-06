@@ -1,0 +1,7 @@
+title: Drill · Expectation
+summary: Timed problems for chapter 4, expectation.
+kind: drill
+status: draft
+requires:
+  - expected-value
+  - indicators

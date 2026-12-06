@@ -1,6 +1,6 @@
 title: Linear algebra refresher
 summary: Least squares as a projection, the covariance matrix and principal components, aimed at data.
 kind: lesson
-status: published
+status: draft
 requires:
   - variance
