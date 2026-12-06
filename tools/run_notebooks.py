@@ -11,6 +11,7 @@ Each notebook runs from its own folder, so relative paths behave as they do for 
 Exit code 0 when all pass, 1 when any cell fails (the notebook and cell are named).
 """
 
+import ast
 import re
 import sys
 from pathlib import Path
@@ -35,6 +36,23 @@ def solution_code(markdown: str) -> list[str]:
     return [block.rstrip("\n") for block in PYTHON_BLOCK.findall(markdown)]
 
 
+def is_answer(cell: dict[str, Any]) -> bool:
+    """A folded answer of a timed problem set: a solution box titled "Show the answer"."""
+    return is_solution(cell) and "Show the answer" in cell["source"]
+
+
+def unchecked_answers(notebook: Any) -> list[int]:
+    """1-based numbers of the answer blocks whose last Python statement is not an `assert`."""
+    unchecked = []
+    for number, cell in enumerate(notebook.cells, 1):
+        if not is_answer(cell):
+            continue
+        last = [ast.parse(code).body[-1:] for code in solution_code(cell.source)][-1:]
+        if not last or not last[0] or not isinstance(last[0][0], ast.Assert):
+            unchecked.append(number)
+    return unchecked
+
+
 def unfolded(notebook: Any) -> Any:
     """A copy of the notebook with each solution's code as a code cell after its box."""
     out = nbformat.v4.new_notebook(metadata=notebook.metadata)
@@ -46,7 +64,11 @@ def unfolded(notebook: Any) -> Any:
 
 
 def run(path: Path) -> str | None:
-    notebook = unfolded(nbformat.read(path, as_version=4))
+    original = nbformat.read(path, as_version=4)
+    if unchecked := unchecked_answers(original):
+        cells = ", ".join(f"cell {number}" for number in unchecked)
+        return f"{path}: {cells}: the answer's last Python statement is not an assert"
+    notebook = unfolded(original)
     resources = {"metadata": {"path": str(path.parent)}}
     try:
         NotebookClient(notebook, timeout=TIMEOUT_SECONDS, resources=resources).execute()

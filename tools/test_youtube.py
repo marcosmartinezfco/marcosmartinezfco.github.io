@@ -271,3 +271,30 @@ def test_replaced_out_of_study_order(course: Path) -> None:
     voiced(course, "probability")
     upload(api, course, "probability")
     assert api.item.videos() == ["vid00000005", "vid00000002", "vid00000004"]
+
+
+def move_counting_to_bayes(course: Path) -> None:
+    (course / "course.yaml").write_text(yaml.safe_dump({**COURSE, "moved": {"counting": "bayes"}}))
+
+
+def test_moved_lessons_video_is_deleted_once_the_target_is_up(course: Path) -> None:
+    voiced(course, "counting")
+    api = FakeYouTube()
+    upload(api, course, "counting")
+    move_counting_to_bayes(course)
+    voiced(course, "bayes")
+    upload(api, course, "bayes")
+    assert api.video.deleted == ["vid00000001"]
+    assert api.item.videos() == ["vid00000002"]
+    assert "counting" not in yaml.safe_load((course / "videos.yaml").read_text())["lessons"]
+
+
+def test_moved_lessons_video_stays_while_the_target_has_none(course: Path) -> None:
+    voiced(course, "counting")
+    voiced(course, "probability")
+    api = FakeYouTube()
+    upload(api, course, "counting")
+    move_counting_to_bayes(course)
+    upload(api, course, "probability")
+    assert api.video.deleted == []
+    assert "counting" in yaml.safe_load((course / "videos.yaml").read_text())["lessons"]
