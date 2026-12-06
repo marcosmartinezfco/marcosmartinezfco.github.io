@@ -1,0 +1,19 @@
+# The course voice: `s2-precise`, which Marcos designed with Qwen3-TTS VoiceDesign (spec voice-track).
+# Every lesson clones reference.wav with the Base model; never re-create the voice from the
+# description. Replacing the clip is Marcos's call and means voicing every uploaded video again.
+language: English
+clone:
+  model: mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit
+  revision: e7dd0585652209fa0d7783659aad4e8a324de11c
+  reference_audio: voice/reference.wav
+  reference_text: voice/reference.txt
+  seed: 1  # each line uses seed + its line number
+# How reference.wav was made, kept so the choice can be explained; not used to voice lessons.
+designed_with:
+  model: mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit
+  revision: f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee
+  seed: 1
+  description: >-
+    A natural, conversational male narrator in his thirties, close to the microphone,
+    studio quality, slightly higher pitch than average, precise, thoughtful and articulate
+    like a mathematician, with real enthusiasm underneath.

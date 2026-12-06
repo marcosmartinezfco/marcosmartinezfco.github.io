@@ -1,0 +1,52 @@
+playlist: PLKcxxmwrHudY
+lessons:
+  probability:
+    video: XOjqcRYWV0M
+    duration: '3:40'
+    playlist: true
+    captions: true
+  expected-value:
+    video: pxPdVO0z7kI
+    duration: '2:39'
+    playlist: true
+    captions: true
+  indicators:
+    video: he9j9aB5Pp4
+    duration: '3:15'
+    playlist: true
+    captions: true
+  variance:
+    video: MTmcaaR-M5w
+    duration: '3:16'
+    playlist: true
+    captions: true
+  interview-method:
+    video: gcSScA8uAKs
+    duration: '3:38'
+    playlist: true
+    captions: true
+  markov-chains:
+    video: SuMHLfz1g8I
+    duration: '4:05'
+    playlist: true
+    captions: true
+  bayes:
+    video: 7LhQeCBQON0
+    duration: '3:21'
+    playlist: true
+    captions: true
+  price-a-dice-game:
+    video: NeaHcRV2Lhs
+    duration: '2:29'
+    playlist: true
+    captions: true
+  counting:
+    video: lyxYzhL1BYs
+    duration: '3:46'
+    playlist: true
+    captions: true
+  distributions:
+    video: 4Asj5adBnG4
+    duration: '4:10'
+    playlist: true
+    captions: true
