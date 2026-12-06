@@ -5,3 +5,6 @@ status: published
 requires:
   - crypto-signal
   - mock-interviews
+  - factors-and-beta
+  - ml-without-overfitting
+  - sizing

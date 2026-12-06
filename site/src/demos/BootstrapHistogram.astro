@@ -9,7 +9,7 @@ const returns = twoYearBacktest(2026);
 const observed = sharpe(returns);
 const sharpes = bootstrapSharpes(returns, 7, 2000);
 const [low, high] = percentileInterval(sharpes);
-const range: [number, number] = [-0.5, 3.5];
+const range: [number, number] = [-0.5, 4.5];
 const counts = histogram(sharpes, range, 30);
 ---
 

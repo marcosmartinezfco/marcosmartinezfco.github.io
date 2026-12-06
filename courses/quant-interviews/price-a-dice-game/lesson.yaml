@@ -5,3 +5,4 @@ status: published
 requires:
   - expected-value
   - variance
+  - interview-method

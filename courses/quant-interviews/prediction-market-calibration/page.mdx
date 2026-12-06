@@ -37,14 +37,14 @@ A prediction market prices an event as a number between 0 and 1. If a market is 
 
 ## Result
 
-By the rule written in step 1, calibration is rejected at 7 days. The plain Wald test gives $p = 0.0148$ against a threshold of 0.0167, which is narrow and assumes independent markets. Grouping markets by event gives $p = 0.0020$, so the rejection holds. The direction is that likely events happened more often than their price said, with a slope of about 1.2, mostly in the 5 to 60% range, where observed frequencies were above prices. The 1-day check rejects more strongly still. Several things weaken the claim:
+By the rule written in step 1, calibration is rejected at 7 days. The plain Wald test gives $p = 0.0148$ against a threshold of 0.0167, which is narrow and assumes independent markets. Grouping markets by event gives $p = 0.0020$, so the rejection holds. The fit has $\hat a = 0.60$ and a slope of 1.19, so prices look low across the range: events priced 5 to 60%, and those priced 80 to 95%, happened more often than their price said, while the 60 to 80% bin went the other way (0.687 priced, 0.600 observed, 15 markets). The slope above 1 is secondary. The 1-day check rejects more strongly still. Several things weaken the claim:
 
 - The slope depends on the clipping level, from 1.08 to 1.27 at 7 days.
 - No single bin is rejected after correcting for seven tests.
 - At 30 days the data show no deviation.
-- The Brier score at 7 days is 0.060 against 0.148 for always forecasting the overall Yes share, so prices carry a lot of information. Much of it is easy: many prices are already near 0 or 1.
+- The Brier score at 7 days is 0.060 against 0.148 for always forecasting the Yes share of these 639 markets (18%), so prices carry a lot of information. Much of it is easy: many prices are already near 0 or 1.
 
-Polymarket prices were close to calibrated in this sample, with evidence that likely events were slightly underpriced a week before closing. The study has no fees, no spread, no market impact and no way to buy at the price a week before, so it says nothing about profit. It covers popular markets in one year. The anchor is the market's actual closing time, which was only known afterwards, so a market that closed early because its event was settled is measured a week before that.
+Polymarket prices were close to calibrated in this sample, with evidence that events were slightly underpriced a week before closing. The study has no fees, no spread, no market impact and no way to buy at the price a week before, so it says nothing about profit. It covers popular markets in one year. The anchor is the market's actual closing time, which was only known afterwards, so a market that closed early because its event was settled is measured a week before that.
 
 ## Summary
 

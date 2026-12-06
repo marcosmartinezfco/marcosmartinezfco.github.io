@@ -52,6 +52,7 @@ const slider = (key: 'first' | 'second') => {
 	</div>
 	<div
 		class="mt-6 flex h-48 items-end gap-px"
+		data-chart
 		role="img"
 		aria-label="Bar chart of the chance of each value from 0 to 24"
 	>
@@ -109,6 +110,12 @@ const slider = (key: 'first' | 'second') => {
 			text('[data-value="second"]', String(second));
 			text('[data-mean]', shape.mean.toFixed(2));
 			text('[data-variance]', shape.variance.toFixed(2));
+			root
+				.querySelector('[data-chart]')
+				?.setAttribute(
+					'aria-label',
+					`Bar chart of the chance of each value from 0 to 24 for the ${kind?.selectedOptions[0]?.text ?? 'chosen'} shape, mean ${shape.mean.toFixed(2)}, variance ${shape.variance.toFixed(2)}`,
+				);
 		};
 		kind?.addEventListener('change', () => {
 			const spec = specs[kind.value as Kind];
