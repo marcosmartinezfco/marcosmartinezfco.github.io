@@ -1,7 +1,7 @@
 /** The shape of `course.yaml` (the `lesson-format` spec's Course folder requirement). */
 import { z } from 'astro/zod';
 
-export const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'ids are lowercase kebab-case');
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'ids are lowercase kebab-case');
 
 const weeks = z
 	.tuple([z.number().int(), z.number().int()])

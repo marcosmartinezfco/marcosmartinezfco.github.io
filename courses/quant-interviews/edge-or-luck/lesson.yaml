@@ -1,7 +1,0 @@
-title: Is the edge real?
-summary: Given a backtest, decide whether its edge survives honest testing.
-kind: project
-status: published
-requires:
-  - regression
-  - bootstrap-sharpe

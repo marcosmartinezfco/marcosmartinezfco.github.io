@@ -3,7 +3,7 @@
  * Pure: takes plain data, returns every broken rule as a readable message.
  */
 
-export interface PartInfo {
+interface PartInfo {
 	title: string;
 	interview: boolean;
 	lessons: string[];

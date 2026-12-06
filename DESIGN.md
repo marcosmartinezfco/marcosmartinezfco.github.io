@@ -61,7 +61,8 @@ list: writing is lavender, course is mint, lesson is peach, project is pink.
   stacked bars (home only), the intro with three quiet buttons (`LinkedIn ↗` solid, `GitHub ↗` and `Courses →` outlined; the internal link has no ↗), the drift band figure (at least 9rem tall on phones), and the index of the latest six items
   with `All →` to `/all/`.
 - Course: pixel-word title, synopsis and progress, `[ FIG. 1 ]` dice bell curve in the header, the
-  steps grouped under peach mono part labels (`PART 1 · PROBABILITY`) with step numbers running
+  routine above the steps (task, then minutes, how often and start week in mono), the
+  steps grouped under peach mono part labels (with the weeks in ghost mono and the part's reading list under the label) (`PART 1 · PROBABILITY`) with step numbers running
   across parts; each row shows the kind and notebook count on one line (`LESSON · 1 NOTEBOOK`) and a
   mint `✓ done` marker once the step is marked done (no marker without JavaScript), then `[ FIG. 2 ]` rolling dice.
 - Lesson: breadcrumb ending in `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video (when there is none, a one-line strip under the `[ VIDEO ]` bar reading `▶ video coming

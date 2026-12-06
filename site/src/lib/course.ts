@@ -16,7 +16,7 @@ export function neighbours(order: string[], lessonId: string): Neighbours {
 	return { step: index + 1, previous: order[index - 1], next: order[index + 1] };
 }
 
-export interface Resource {
+interface Resource {
 	title: string;
 	chapters: string;
 	use: string;

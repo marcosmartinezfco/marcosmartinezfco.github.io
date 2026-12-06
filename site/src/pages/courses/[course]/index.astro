@@ -5,6 +5,8 @@ import DiceFigure from '../../../components/DiceFigure.astro';
 import Fig from '../../../components/Fig.astro';
 import Headline from '../../../components/Headline.astro';
 import Margin from '../../../components/Margin.astro';
+import PartHead from '../../../components/PartHead.astro';
+import Routine from '../../../components/Routine.astro';
 import Base from '../../../layouts/Base.astro';
 import { getCatalog } from '../../../lib/catalog';
 import { kindColour } from '../../../lib/kind-colour';
@@ -22,6 +24,8 @@ if (!course) throw new Error(`Unknown course ${courseId}`);
 const byId = new Map(lessons.map((entry) => [entry.id, entry]));
 const steps = course.lessons.flatMap((id) => byId.get(id) ?? []);
 const { lead, pixel } = splitTitle(course.data.title);
+const routine = course.data.routine ?? [];
+const offset = routine.length > 0 ? 1 : 0; // the routine takes the first number when there is one
 const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'notebook' : 'notebooks'}`;
 ---
 
@@ -55,13 +59,17 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 	</div>
 
 	<div data-enter style="--enter: 12" class="grid gap-14">
-		<Margin label="Steps" number="01">
+		{routine.length > 0 && (
+			<Margin label="Routine" number="01">
+				<Routine items={routine} />
+			</Margin>
+		)}
+
+		<Margin label="Steps" number={two(1 + offset)}>
 			<div class="grid gap-10">
 				{course.parts.map((part) => (
 					<section aria-label={part.title}>
-						<h2 data-part class="mb-3 font-mono text-xs tracking-widest text-peach uppercase">
-							{part.title}
-						</h2>
+						<PartHead part={part} />
 						<ol class="border-t border-plate">
 							{part.lessons
 								.flatMap((id) => byId.get(id) ?? [])
@@ -104,7 +112,7 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 			</div>
 		</Margin>
 
-		<Margin label="Try it" number="02">
+		<Margin label="Try it" number={two(2 + offset)}>
 			<div class="max-w-2xl">
 				<Fig
 					label="Fig. 2"

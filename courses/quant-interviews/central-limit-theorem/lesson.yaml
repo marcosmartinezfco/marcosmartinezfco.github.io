@@ -1,6 +1,0 @@
-title: Law of large numbers and central limit theorem
-summary: Why averages settle down, and why they end up looking normal.
-kind: lesson
-status: published
-requires:
-  - distributions
