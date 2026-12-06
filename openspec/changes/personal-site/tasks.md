@@ -18,7 +18,7 @@
 - [x] 2.3 One-page prototype (a lesson page with video placeholder, maths and one demo) with screenshots at 375, 768 and 1440 px
 - [x] 2.4 Owner review; iterate until approved
 - [x] 2.5 Write `DESIGN.md` and the `@theme` tokens in `site/src/styles/global.css` with Tailwind's default palette switched off; class lint forbidding unknown classes, arbitrary values and literal colours
-- [ ] 2.6 Trial Impeccable `detect` on the prototype; record the decision in `design.md` and add it to CI if accepted
+- [x] 2.6 Trial Impeccable `detect` on the prototype; record the decision in `design.md` and add it to CI if accepted
 - [ ] 2.7 Accessibility and screenshot job in CI (`@axe-core/playwright` on the sample pages)
 
 ## 3. Shared parts (after 2.5)
