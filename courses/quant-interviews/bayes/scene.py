@@ -19,6 +19,7 @@ from manim import (
     Indicate,
     MathTex,
     Rectangle,
+    Succession,
     Text,
     VGroup,
     Write,
@@ -153,7 +154,7 @@ class Bayes(LessonScene):
         )
         self.say(Write(test), run_time=2)
         self.say(Write(ask))
-        self.say(FadeIn(guess), Indicate(guess, color=PEACH))
+        self.say(Succession(FadeIn(guess), Indicate(guess, color=PEACH)), run_time=2)
         self.say(FadeOut(guess), FadeIn(rule))
         self.keep(test, ask, rule)
 
@@ -220,6 +221,7 @@ class Bayes(LessonScene):
         tex_part(rule, "P(A)", LAVENDER)
         self.keep(cond, top, rule)
         self.say(Write(rule))
+        self.say(Indicate(rule, color=PEACH))
 
     def demonstration(self) -> None:
         sens = spec = Fraction(9, 10)
@@ -259,7 +261,11 @@ class Bayes(LessonScene):
         )
         self.say(self.clear(), FadeIn(bars[0], tags[0]))
         self.say(FadeIn(bars[1], tags[1]))
-        self.say(Indicate(tags[0], color=PEACH))
+        rare = Text("the rarer the condition, the lower the bar", font_size=30, color=GHOST).move_to(
+            DOWN * 3.0
+        )
+        self.say(Indicate(tags[0], color=PEACH), FadeIn(rare))
+        self.keep(rare)
         times = VGroup(*(MathTex(r"\text{odds} \times 99", color=GHOST, font_size=36) for _ in range(2)))
         for label, upper, lower in zip(times, bars[:2], bars[1:], strict=True):
             label.move_to((upper.get_bottom() + lower.get_top()) / 2)
