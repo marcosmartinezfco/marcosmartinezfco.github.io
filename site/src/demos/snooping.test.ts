@@ -31,5 +31,5 @@ describe('data snooping on random strategies', () => {
 		// A different random draw from the notebook's, so the ceiling lands within simulation noise of 1.49.
 		expect(Math.abs(quantile(best, 0.95) - 1.49)).toBeLessThan(0.05);
 		expect(quantile(best, 0.5)).toBeCloseTo(1.0, 1);
-	});
+	}, 30_000); // 2000 repeats of 30 strategies take several seconds on CI runners
 });
