@@ -43,15 +43,16 @@ Measure how far each outcome sits from the average. The coin is two point five a
 Distances above and below would cancel out, so we square each one. Each outcome gets a square.
 The coin's two squares both have area six point two five.
 The die's squares run from six point two five down to point two five. Their average area is thirty-five over twelve, about two point nine two.
-Variance is this average squared distance. A shortcut: the average of the squares, minus the square of the average.
-For the die, ninety-one over six minus three point five squared. The square root, about one point seven one, is the standard deviation.
+Variance is this average squared distance. A shortcut gives the same number with less work: the average of the squares, minus the square of the average.
+For the die, the squares one, four, up to thirty-six average ninety-one over six. Take away three point five squared, and you get thirty-five over twelve again.
+Variance is in squared pounds, so take the square root to get back to pounds: about one point seven one. That is the standard deviation.
 
 ## 4. Demonstration
 
 A hundred dice are a hundred games added together. So first: how does variance behave when we add, or scale?
-Take two separate dice. Their total has variance thirty-five over six, about five point eight three.
-One die doubled has variance four times thirty-five over twelve, about eleven point six seven.
-Both average seven, but a doubled die copies its own error, while two dice partly cancel.
+Take two independent dice. Variances add, so the total has two times thirty-five over twelve: thirty-five over six, about five point eight three.
+Double one die: every distance doubles, so every square is four times bigger. Variance is four times thirty-five over twelve, about eleven point six seven.
+Both average seven, but a doubled die doubles its own distance from the average, while two separate dice partly cancel each other's.
 Now a hundred dice. Roll them all, add them up, and repeat. Here are fifty repeats.
 After three thousand repeats, the totals pile into a hump centred at three hundred fifty.
 
@@ -60,8 +61,8 @@ After three thousand repeats, the totals pile into a hump centred at three hundr
 Back to the games. The coin's variance is six point two five, more than twice the die's two point nine two.
 Same average, but the coin is the riskier game.
 Now the hundred dice. The mean is one hundred times three point five: three hundred fifty.
-Independent variances add: one hundred times thirty-five over twelve, about two hundred ninety-one point seven.
-The standard deviation is the square root: about seventeen point oh eight. That is the width of the hump.
+Independent variances add, as the two dice showed: one hundred times thirty-five over twelve, about two hundred ninety-one point seven.
+The standard deviation is the square root: about seventeen point oh eight. The dashed lines mark one standard deviation either side of three hundred fifty.
 The mean grows with the number of dice, but the spread only with its square root.
 
 ## 6. Recap

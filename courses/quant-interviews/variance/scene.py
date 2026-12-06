@@ -153,28 +153,24 @@ class Variance(LessonScene):
         self.asked = VGroup(a, b, same, wide)
 
     def chart(
-        self, pmf: Pmf, colour: object, title: str, side: float, geometry: tuple = (UNIT, 5, 0.5)
+        self, pmf: Pmf, colour: object, title: str, side: float, geometry: tuple = (UNIT, 3.5, 0.5)
     ) -> VGroup:
         """Bars, number labels, a pointer at the mean and a title, centred at x = `side * 3.5`."""
         keys = sorted(pmf)
         body = bars(pmf, geometry, colour, mean(pmf)).shift([side * 3.5, BASE, 0])
         nums = labelled(body, keys)
         tip = pointer(side * 3.5, BASE - 0.55)
-        name = Text(title, font_size=28, color=colour).move_to([side * 3.5, 3.4, 0])
+        name = Text(title, font_size=28, color=colour).move_to([side * 3.5, 2.8, 0])
         return VGroup(body, nums, tip, name)
 
     def intuition(self) -> None:
         self.die_chart = self.chart(die(), MINT, "Game A: die", -1)
         self.coin_chart = self.chart(coin(), LAVENDER, "Game B: coin", 1)
-        self.say(
-            FadeOut(self.asked),
-            FadeIn(self.die_chart[3]),
-            FadeIn(self.coin_chart[3]),
-            FadeIn(self.die_chart[2]),
-            FadeIn(self.coin_chart[2]),
-        )
-        self.say(FadeIn(self.die_chart[0]), FadeIn(self.die_chart[1]))
-        self.say(FadeIn(self.coin_chart[0]), FadeIn(self.coin_chart[1]))
+        for side, group in ((-1, self.die_chart), (1, self.coin_chart)):
+            group.add(Text("3.5", font_size=26, color=PEACH).move_to([side * 3.5, BASE - 1.15, 0]))
+        self.say(FadeOut(self.asked), FadeIn(self.die_chart), FadeIn(self.coin_chart))
+        self.say(Indicate(self.die_chart[0], color=INK))
+        self.say(Indicate(self.coin_chart[0], color=INK))
         self.say(Indicate(self.die_chart[2], color=INK), Indicate(self.coin_chart[2], color=INK))
 
     def derivation(self) -> None:
@@ -186,7 +182,7 @@ class Variance(LessonScene):
             )
         )
         gap_note = Text("2.5", font_size=26, color=PEACH).move_to([3.5, BASE - 1.45, 0])
-        self.say(Create(reach), FadeIn(gap_note))
+        self.say(Create(reach), FadeIn(gap_note), FadeOut(self.die_chart[4], self.coin_chart[4]))
         sq_die = squares(die(), 3.5, MINT).shift([-3.5, -1.9, 0])
         sq_coin = squares(coin(), 3.5, LAVENDER).shift([3.5, -1.9, 0])
         self.say(FadeOut(reach, gap_note), FadeIn(sq_die), FadeIn(sq_coin))
@@ -199,7 +195,8 @@ class Variance(LessonScene):
         self.say(Indicate(sq_die, color=INK), FadeIn(die_area))
         rows = self.formula()
         self.say(FadeOut(sq_die, sq_coin, coin_area, die_area), FadeIn(rows[0]))
-        self.say(FadeIn(rows[1]), FadeIn(rows[2]))
+        self.say(FadeIn(rows[1]))
+        self.say(FadeIn(rows[2]))
 
     def formula(self) -> VGroup:
         """The three lines of the shortcut, kept in `formula_rows` so each can appear on its own line."""
