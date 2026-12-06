@@ -1,4 +1,4 @@
-"""Upload voiced lesson videos to YouTube, private, one playlist per course (`youtube-upload` spec).
+"""Upload voiced lesson videos to YouTube, unlisted, one playlist per course (`youtube-upload` spec).
 
     uv run python tools/youtube.py login                                       # once per Mac
     uv run python tools/youtube.py upload courses/quant-interviews/probability ...
@@ -27,7 +27,7 @@ CLIENT_ID, CLIENT_SECRET = "youtube-oauth-client-id", "youtube-oauth-client-secr
 REFRESH_TOKEN = "youtube-oauth-refresh-token"  # noqa: S105 - a Keychain item name, not a secret
 TOKEN_URI = "https://oauth2.googleapis.com/token"  # noqa: S105 - Google's public endpoint
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]  # upload, playlists and captions
-PRIVACY = "private"  # only Marcos makes a video public, in YouTube Studio
+PRIVACY = "unlisted"  # plays on the site, off the channel and search; Marcos makes it public
 EDUCATION = "27"  # YouTube's category id for Education
 NOTE = "The narration is AI-generated from my own script, in a voice I designed."
 QUOTA = ("quotaExceeded", "uploadLimitExceeded", "dailyLimitExceeded")

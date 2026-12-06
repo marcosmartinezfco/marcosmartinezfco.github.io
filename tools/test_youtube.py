@@ -86,7 +86,7 @@ def upload(api: FakeYouTube, course: Path, *lessons: str) -> str:
     return youtube.upload(api, [course / lesson for lesson in lessons], media=lambda path: path)
 
 
-def test_video_is_private_and_links_the_page(course: Path) -> None:
+def test_video_is_unlisted_and_links_the_page(course: Path) -> None:
     voiced(course, "counting")
     api = FakeYouTube()
     upload(api, course, "counting")
@@ -97,7 +97,7 @@ def test_video_is_private_and_links_the_page(course: Path) -> None:
         "https://marcosmartinezfco.xyz/courses/quant-interviews/counting/" in body["snippet"]["description"]
     )
     assert youtube.NOTE in body["snippet"]["description"]
-    assert body["status"]["privacyStatus"] == "private"
+    assert body["status"]["privacyStatus"] == "unlisted"
     assert body["status"]["containsSyntheticMedia"] is True
     assert api.caption.bodies[0]["snippet"]["language"] == "en"
 
