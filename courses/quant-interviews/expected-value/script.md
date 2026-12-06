@@ -35,11 +35,11 @@ To answer, we first need the average of a die.
 Roll a fair die, and the faces one to six each turn up a sixth of the time.
 Give each face a weight equal to its chance: one sixth each.
 Now find the point where this row of weights balances.
-It balances at three point five, a value the die never shows.
+The row is symmetric, so it balances in the middle, at three point five, a value the die never shows.
 
 ## 3. Derivation
 
-Each face counts as its value times its chance.
+To find a balance point by arithmetic, count each face as its value times its chance.
 One times one sixth, plus two times one sixth, and so on up to six times one sixth.
 Add them: twenty-one over six, which is three point five.
 That is the rule: multiply each outcome by its probability, and add up.
@@ -53,13 +53,13 @@ That was arithmetic. Does real play agree? Here is the fair die rolled forty tim
 A single play jumps anywhere from one to six.
 Now keep the average of all the plays so far, over two thousand rolls. It settles close to three point five.
 The casino charges four pounds a play, so mark that stake on the same picture.
-The gap between the stake and the average payout is what you lose each play: about fifty pence.
+The average payout settles below the stake, so in the long run this game loses money. How much?
 
 ## 5. Back to the question
 
 Back to the casino. The die pays three point five on average.
 The stake is four pounds, so the expected profit is three point five minus four.
-That is minus zero point five: you lose fifty pence a game on average.
+That is minus zero point five. So no, it is not worth playing: you lose fifty pence a game on average.
 A game is fair when the expected profit is zero, so the fair price is three pounds fifty.
 
 ## 6. Recap
@@ -67,5 +67,5 @@ A game is fair when the expected profit is zero, so the fair price is three poun
 The expected value is the long-run average: each outcome times its probability, added up.
 It need not be a value the game can actually produce.
 Expected profit is the expected payout minus the stake, and a game is fair when it is zero.
-Say the expected value first, then the spread, which is the next step.
+Say the expected value first, then the spread, how far single plays swing around it, which is the next step.
 The page has the loaded die and the running average, and the notebook has the exercises.
