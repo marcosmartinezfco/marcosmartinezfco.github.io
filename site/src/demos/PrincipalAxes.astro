@@ -1,0 +1,62 @@
+---
+import { correlatedCloud, covariance, principalAxes } from './pca';
+import PlotFrame from './PlotFrame.astro';
+import { mean } from './stats';
+import { scaler } from './svg';
+
+// Drawn at build time from a fixed seed. The axes come from the eigenvalues of the sample covariance.
+const points = correlatedCloud(2026, 300);
+const axes = principalAxes(covariance(points));
+const centre = [mean(points.map(([x]) => x)), mean(points.map(([, y]) => y))] as const;
+const toX = scaler([-8, 8], [0, 100]);
+const toY = scaler([-8, 8], [100, 0]);
+const radians = (axes.angle * Math.PI) / 180;
+const lengths = axes.values.map((value) => 2 * Math.sqrt(value));
+const directions = [
+	[Math.cos(radians), Math.sin(radians)],
+	[-Math.sin(radians), Math.cos(radians)],
+] as const;
+const lines = directions.map(([dx, dy], index) => {
+	const length = lengths[index] ?? 0;
+	return {
+		x1: toX(centre[0] - dx * length),
+		y1: toY(centre[1] - dy * length),
+		x2: toX(centre[0] + dx * length),
+		y2: toY(centre[1] + dy * length),
+	};
+});
+const share = ((axes.values[0] / (axes.values[0] + axes.values[1])) * 100).toFixed(0);
+---
+
+<PlotFrame
+	title="A cloud and its principal axes"
+	caption={`${String(points.length)} points. Each axis is drawn two standard deviations long each way; the long one carries ${share}% of the variance.`}
+>
+	<div class="grid gap-6 sm:grid-cols-2">
+		<svg
+			viewBox="0 0 100 100"
+			class="aspect-square w-full max-w-sm border border-plate"
+			role="img"
+			aria-label={`A cloud of ${String(points.length)} points tilted upwards to the right, with its two principal axes. The first axis leans ${axes.angle.toFixed(0)} degrees from the horizontal and carries ${share}% of the variance.`}
+		>
+			{points.map(([x, y]) => (
+				<circle cx={toX(x)} cy={toY(y)} r="0.8" class="fill-line" />
+			))}
+			{lines.map((line, index) => (
+				<line
+					x1={line.x1}
+					y1={line.y1}
+					x2={line.x2}
+					y2={line.y2}
+					class:list={[index === 0 ? 'stroke-peach' : 'stroke-mint']}
+					stroke-width="1.2"
+				/>
+			))}
+		</svg>
+		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+			<p class="text-peach">■ first axis: variance {axes.values[0].toFixed(2)}</p>
+			<p class="text-mint">■ second axis: variance {axes.values[1].toFixed(2)}</p>
+			<p class="mt-4">Tilt of the first axis: {axes.angle.toFixed(1)}°</p>
+		</div>
+	</div>
+</PlotFrame>

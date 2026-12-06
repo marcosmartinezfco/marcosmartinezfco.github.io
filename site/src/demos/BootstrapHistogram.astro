@@ -1,0 +1,31 @@
+---
+import { bootstrapSharpes, percentileInterval, twoYearBacktest } from './bootstrap';
+import Histogram from './Histogram.astro';
+import PlotFrame from './PlotFrame.astro';
+import { histogram, sharpe } from './stats';
+
+// Drawn at build time from a fixed seed: two years of daily returns, resampled 2000 times.
+const returns = twoYearBacktest(2026);
+const observed = sharpe(returns);
+const sharpes = bootstrapSharpes(returns, 7, 2000);
+const [low, high] = percentileInterval(sharpes);
+const range: [number, number] = [-0.5, 3.5];
+const counts = histogram(sharpes, range, 30);
+---
+
+<PlotFrame
+	title="Resampling a backtest"
+	caption={`Two years of daily returns, resampled with replacement 2000 times. Sharpe of the sample ${observed.toFixed(2)}; the middle 95% of resamples runs from ${low.toFixed(2)} to ${high.toFixed(2)}.`}
+>
+	<Histogram
+		counts={counts}
+		range={range}
+		markers={[
+			{ value: low, tone: 'mint' },
+			{ value: high, tone: 'mint' },
+			{ value: observed, tone: 'pink' },
+		]}
+		axis="Sharpe"
+		label={`Histogram of 2000 bootstrap Sharpe ratios. They centre on ${observed.toFixed(2)} and the middle 95 percent runs from ${low.toFixed(2)} to ${high.toFixed(2)}.`}
+	/>
+</PlotFrame>
