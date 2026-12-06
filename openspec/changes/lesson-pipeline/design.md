@@ -45,7 +45,9 @@ Marcos designed `s2-precise` with Qwen3-TTS VoiceDesign for Derivada and chose t
 Quota (Derivada's reading, 2026-11-26): `videos.insert` has its own bucket of 100 a day; captions cost 400 units and playlist items 50 of 10,000 a day, so about 24 videos a day. Uploads from an unaudited project were not forced private in Derivada's test (they went up unlisted); if they are, the YouTube API audit is requested (task 3.4).
 
 ### Order of work
-Videos are made in study order, part by part, one branch and pull request per part. The first video (step 1) settles the look and the shared style module; Marcos reviews it silent before any other is built. Within a part: scripts and scenes first, silent renders reviewed by Marcos, then voice and upload for the whole part.
+Videos are made in study order, part by part, one branch and pull request per part. The first video (step 1) settles the look and the shared style module. Within a part: designs, scripts and scenes by builder agents; review rounds by Opus reviewers (story, maths, sync) until clean; one Opus gate for the part; then voice and upload.
+
+Why reviewers and a design (2026-12-06): Part 1 first went up after only the builders' own checks and a glance at contact sheets, and step 1 opened on the birthday question then turned to dice without saying why. Derivada had learned the same lesson: gaps are caught when the script is designed, by reviewers reading as the learner, not after the video is made. Frames taken every few seconds hid empty screens and lost labels; the review sheet takes one frame per line, with the line, so the picture can be checked against the words.
 
 ## Video plan
 
