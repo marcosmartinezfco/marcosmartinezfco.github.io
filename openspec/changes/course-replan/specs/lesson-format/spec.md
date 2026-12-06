@@ -10,3 +10,14 @@ Every published lesson and project SHALL end its notebook with a timed problem s
 #### Scenario: Wrong answer in a set
 - **WHEN** a folded answer's code raises an error or disagrees with the stated answer
 - **THEN** `tools/run_notebooks.py` fails and names the notebook and the cell
+
+### Requirement: Interview level
+In a course that prepares for interviews, every lesson SHALL open on a real interview question at the level firms ask, teach the one tool that answers it, work two or three variants of it (a changed rule, the interviewer's follow-up), and end with the answer as it would be said aloud. Ideas the learner met at university SHALL take a sentence, not a section. The page, the notebook and the video SHALL follow the same question.
+
+#### Scenario: Lesson opens
+- **WHEN** a learner starts a lesson of an interview course
+- **THEN** the first thing they meet is an interview question, not a definition
+
+#### Scenario: Basics
+- **WHEN** a lesson needs a basic rule, such as adding the chances of outcomes that cannot happen together
+- **THEN** it states the rule in a sentence and moves on to the interview question

@@ -20,8 +20,8 @@ Most of the evidence comes from prep sites and Glassdoor snippets, not first-han
 ### Speed and games over breadth
 Time over 26 weeks, about 310 hours: theory about 25%, timed drilling with mental maths about 40%, games and mocks about 20%, the project about 15%. Weekly hours per phase are in the study plan.
 
-### Part 1 stays as ten lessons
-The review suggested merging variance into expected value and trimming the method lesson. They stay separate: their videos and notebooks exist and are being reviewed, and short focused lessons drill as well as long ones. Distributions gains order statistics; Markov chains gains random walks; the method lesson gains "how to drill".
+### Interview level, not basics
+The fit review judged topics; the owner, watching step 1, judged level: a video that rebuilds what a probability is on dice is worth seconds in an interview, however well made. So every lesson opens on a real interview question at the level firms ask, teaches the one tool that cracks it, solves two or three variants (rule changes, the follow-up an interviewer would ask), and ends with the answer as it would be said aloud. Basics the learner learnt at university take a line. Part 1 keeps its ten topics and order, since each maps to a family of interview questions, but its pages, notebooks and videos are redone at this level. The method lesson becomes the method applied to interview puzzles plus how to drill. Keeping the existing Part 1 because it was already made was considered and rejected: that is a cost already paid, not a reason.
 
 ### Take from books, do not rebuild
 The study plan names chapters:
