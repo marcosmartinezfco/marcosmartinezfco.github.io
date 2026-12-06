@@ -1,14 +1,14 @@
 ## 1. Tools and voice
 
-- [ ] 1.1 Copy `reference.wav`, `reference.txt` and `settings.yaml` from Derivada's `lessons/voice/` into `voice/` (paths in `settings.yaml` updated; `.gitignore` allows `voice/*.wav`). Check: the three files are committed and the clip plays.
-- [ ] 1.2 Add the macOS-arm64-only `voice` dependency group (`manim`, `mlx-audio`) to `pyproject.toml`. Check: `uv sync` on CI installs neither; on the Mac `uv run manim --version` works.
-- [ ] 1.3 Port `tools/voice.py` from Derivada (clone per line, place on the `.srt`, fail on overflow, join with PyAV) with tests for the pure logic first. Check: `uv run pytest tools` passes in CI.
-- [ ] 1.4 `tools/video_style.py`: palette, fonts, line timing (`WORDS_PER_SECOND`, `PAUSE`), `script_lines()` reading `script.md`, the `.srt` writer, and test helpers for timing and colours. Check: its tests pass.
-- [ ] 1.5 CI runs every `courses/**/test_scene.py` on pull requests that touch a lesson's video files. Check: a deliberately wrong number fails CI.
+- [x] 1.1 Copy `reference.wav`, `reference.txt` and `settings.yaml` from Derivada's `lessons/voice/` into `voice/` (paths in `settings.yaml` updated; `.gitignore` allows `voice/*.wav`). Check: the three files are committed and the clip plays.
+- [x] 1.2 `manim` and `pyyaml` in `dev`, `mlx-audio` in a `voice` group limited to Apple Silicon Macs, cairo and pango in the CI setup. Check: CI installs Manim and not `mlx-audio`; on the Mac `uv run manim --version` works.
+- [x] 1.3 Port `tools/voice.py` from Derivada (clone per line, place on the `.srt`, fail on overflow, join with PyAV) with tests for the pure logic first. Check: `uv run pytest tools` passes in CI.
+- [x] 1.4 `tools/video_style.py`: palette, fonts, line timing (`WORDS_PER_SECOND`, `PAUSE`), `script_lines()` reading `script.md`, the `.srt` writer, and test helpers for timing and colours. Check: its tests pass.
+- [x] 1.5 CI runs every `courses/**/test_scene.py` on pull requests that touch a lesson's video files. Check: a deliberately wrong number fails CI.
 
 ## 2. First video and the look
 
-- [ ] 2.1 Step 1 (Probability): `script.md`, `scene.py`, `test_scene.py` per the plan in design.md. Check: tests pass.
+- [x] 2.1 Step 1 (Probability): `script.md`, `scene.py`, `test_scene.py` per the plan in design.md. Check: tests pass.
 - [ ] 2.2 Silent low-quality render with subtitles; Marcos reviews the look and the teaching; iterate. Check: Marcos approves in the PR.
 - [ ] 2.3 Record in DESIGN.md (Videos section) anything the first video settled about the look. Check: DESIGN.md updated.
 
