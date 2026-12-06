@@ -59,6 +59,18 @@ jobs:
         if: steps.pick.outputs.all != 'true' && steps.pick.outputs.files != ''
         run: uv run python tools/run_notebooks.py ${{ steps.pick.outputs.files }}
 
+  a11y:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          node: "true"
+      - run: pnpm -C site build
+      - run: pnpm -C site exec playwright install --with-deps chromium
+      - run: pnpm -C site a11y
+
   build:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
