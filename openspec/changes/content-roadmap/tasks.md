@@ -19,4 +19,4 @@
 
 ## 4. Close
 
-- [ ] 4.1 Archive this change with its specs merged into `openspec/specs/` (after `personal-site`)
+- [x] 4.1 Archive this change with its specs merged into `openspec/specs/` (after `personal-site`)

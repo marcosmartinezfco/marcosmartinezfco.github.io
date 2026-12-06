@@ -42,4 +42,4 @@
 
 - [x] 5.1 Every page screenshotted and reviewed by a separate review agent against `DESIGN.md` and the quality floor
 - [x] 5.2 Switch the Pages source to "GitHub Actions", merge, and check the live site
-- [ ] 5.3 Archive this change with specs merged into `openspec/specs/`
+- [x] 5.3 Archive this change with specs merged into `openspec/specs/`

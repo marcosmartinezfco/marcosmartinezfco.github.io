@@ -13,4 +13,4 @@
 
 ## 3. Close
 
-- [ ] 3.1 Archive this change with its spec merged into `openspec/specs/`
+- [x] 3.1 Archive this change with its spec merged into `openspec/specs/`
