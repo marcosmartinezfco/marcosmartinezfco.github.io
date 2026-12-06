@@ -1,7 +1,7 @@
 title: Are prediction markets calibrated?
 summary: Do events priced at 70% happen 70% of the time? A calibration study on resolved markets.
 kind: project
-status: draft
+status: published
 requires:
   - research-loop
   - maximum-likelihood

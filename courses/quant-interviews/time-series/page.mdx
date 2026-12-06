@@ -1,3 +1,63 @@
-## Coming soon
+## Why returns, and what to measure
 
-This step is being written. The roadmap is in the repository.
+A price series wanders and has no fixed level to come back to. Statistics such as an average or a correlation need a series whose behaviour does not depend on *when* you look. That property is **stationarity**: the mean, the variance and the autocorrelations stay the same over time. Prices do not have it. Returns come close.
+
+The **log return** over one bar is
+
+$$
+r_t = \ln P_t - \ln P_{t-1}
+$$
+
+where $P_t$ is the price at the end of bar $t$. For small moves it is almost the simple return $P_t/P_{t-1} - 1$, and unlike the simple return it adds up over time: the return over $k$ bars is the sum of the $k$ log returns.
+
+A **Dickey-Fuller test** checks for a random walk. It fits $\Delta x_t = a + \gamma x_{t-1} + \varepsilon_t$, where $\Delta x_t = x_t - x_{t-1}$, and looks at the $t$-ratio of $\gamma$. A random walk has $\gamma = 0$. The usual normal tables do not apply; the 5% critical value is about $-2.86$, and only a statistic below it rejects the random walk. On Bitcoin's hourly log price in 2024 (8,784 bars) the statistic is $-1.36$: the random walk stands. On the hourly log returns it is $-95.0$: returns are stationary.
+
+Three more measurements describe what is left in the returns.
+
+**Autocorrelation** at lag $k$ is the correlation of a series with itself $k$ bars earlier:
+
+$$
+\hat\rho_k = \frac{\sum_{t=k+1}^{n} (r_t - \bar r)(r_{t-k} - \bar r)}{\sum_{t=1}^{n} (r_t - \bar r)^2}
+$$
+
+If returns were independent noise, $\hat\rho_k$ would be close to a normal with mean 0 and standard deviation $1/\sqrt{n}$. About 95% of values then fall inside $\pm 1.96/\sqrt{n}$, so a value outside that band deserves a look. Among many lags, one outside value is expected by chance.
+
+The **AR(1) model** is $r_t = \varphi\, r_{t-1} + \varepsilon_t$ with a fresh shock $\varepsilon_t$ each bar. Its autocorrelation at lag $k$ is $\varphi^k$: a positive $\varphi$ makes runs, a negative one makes zig-zags.
+
+**Volatility clustering** means large moves follow large moves, even when direction is unpredictable. It shows up as autocorrelation in $|r_t|$ or $r_t^2$.
+
+## A worked example
+
+Bitcoin, hourly closes from 1 January to 31 December 2024, Binance spot. Build returns from every 1st, 4th and 24th close, so 1-hour, 4-hour and daily returns that do not overlap, and compare each lag-1 autocorrelation with its band.
+
+| Bar | Returns $n$ | $\hat\rho_1$ | Band $\pm 1.96/\sqrt{n}$ |
+|---|---|---|---|
+| 1 hour | 8,783 | $-0.0137$ | $\pm 0.0209$ |
+| 4 hours | 2,195 | $-0.0572$ | $\pm 0.0418$ |
+| 1 day | 365 | $-0.0257$ | $\pm 0.1026$ |
+
+The band for 4 hours is $1.96/\sqrt{2195} = 1.96/46.85 \approx 0.0418$, and $\hat\rho_1 = -0.0572$ lies outside it: $z = \hat\rho_1\sqrt{n} \approx -2.68$. At 1 hour the value is inside, and at one day the band is wide because there are only 365 returns.
+
+Ethereum over the same year has $-0.0145$, $-0.0039$ and $0.0127$ at the three bar sizes, all inside their bands. Three bar sizes and two coins are six looks, and about one in twenty looks falls outside a 95% band for pure noise. The Bitcoin 4-hour value is a weak hint, not a finding.
+
+Volatility is different. For Bitcoin's hourly returns the autocorrelation of $|r_t|$ is 0.269 at lag 1, 0.096 at lag 12 and 0.129 at lag 24, against about $0.021$ of noise. The size of moves is predictable even though their direction is not. The bump at lag 24 is the daily rhythm of trading activity.
+
+<Ar1Series />
+
+## The interview angle
+
+"Returns have lag-1 autocorrelation $-0.1$. What does that suggest?"
+
+1. **Is it real?** Compare it with $\pm 1.96/\sqrt{n}$. With 2,000 returns the band is $\pm 0.044$, so $-0.1$ is clearly outside; with 100 returns the band is $\pm 0.196$ and it is nothing.
+2. **What model?** An AR(1) with $\varphi \approx -0.1$. The lag-2 autocorrelation should then be about $\varphi^2 = +0.01$.
+3. **What does it say about size?** A 1% move predicts a move of about $-0.1\%$ the other way. That is small.
+4. **Why might it exist?** Bid-ask bounce, inventory-driven market makers and short-lived price impact.
+5. **Can you trade it?** Only if the gross profit per trade beats costs. The next lesson shows how quickly it does not.
+
+## Summary
+
+- Model returns, not prices: $r_t = \ln P_t - \ln P_{t-1}$ is close to stationary and adds up over time.
+- A random walk is rejected by Dickey-Fuller only below about $-2.86$.
+- Judge an autocorrelation against $\pm 1.96/\sqrt{n}$, and count how many you looked at.
+- AR(1): autocorrelation $\varphi^k$ at lag $k$.
+- Direction is hard to predict; volatility clusters and is not.

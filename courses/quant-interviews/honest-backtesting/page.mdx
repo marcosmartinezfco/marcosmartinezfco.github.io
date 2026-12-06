@@ -1,3 +1,64 @@
-## Coming soon
+## Why backtests flatter you
 
-This step is being written. The roadmap is in the repository.
+A backtest replays a rule on past prices. It is easy to get a good-looking one and hard to get an honest one. Four things push the number up.
+
+**Look-ahead.** The position used for a bar must be the one decided before the bar. With $p_t$ the position chosen at the close of bar $t$ and $R_t$ the return of bar $t$, the profit of bar $t$ uses $p_{t-1}$. Build that lag into the backtester, so no rule written for it can skip it.
+
+**Costs.** Trading $|p_{t-1} - p_{t-2}|$ units costs $c$ per unit, where $c$ is a fraction of the amount traded (0.0001 is one basis point, 1 bp):
+
+$$
+\text{pnl}_t = p_{t-1} R_t - c\,|p_{t-1} - p_{t-2}|
+$$
+
+A strategy that trades a lot pays a lot. Its **break-even cost** is $c^* = \overline{\text{gross}}/\overline{\text{turnover}}$, the cost per unit at which net profit is zero. Compare it with the fee you would really pay.
+
+**Choosing and judging on the same data.** Every choice made while looking at the data (a window, a threshold) uses up some honesty. Split the history. Choose on the **in-sample** part and judge once on the **out-of-sample** part. A **walk-forward** test repeats that through time: at each date choose on a trailing window, trade the next window, roll forward, and join the out-of-sample pieces.
+
+**Trying many things.** The best of $N$ candidates is picked partly for its luck. The more you try, the higher the best one looks and the less it means.
+
+## A worked example
+
+Take the reversal rule on Bitcoin's hourly returns for 2024 (Binance spot): after an up hour go short, after a down hour go long. A flip from long to short trades two units. The rule trades about 1.07 units an hour and earns 1.63 bp per bar before costs.
+
+At cost $c$ the net profit per bar is about $1.63 - 1.07\,c$ bp, with $c$ in bp. The break-even cost is $1.63/1.07 \approx 1.5$ bp. The backtest gives:
+
+| Cost per unit | Sharpe ratio | Total return |
+|---|---|---|
+| 0 bp | 2.71 | 1.429 |
+| 1 bp | 0.94 | 0.493 |
+| 2 bp | $-0.84$ | $-0.442$ |
+| 5 bp | $-6.14$ | $-3.249$ |
+
+A Sharpe ratio of 2.7 before costs is gone at 2 bp. Binance's standard spot fee is 10 bp, more than six times the break-even cost. Dropping the lag, so that a position earns the return of the bar that produced it, gives a Sharpe ratio of $-81.8$ for this rule, and a loss on every bar. A profit that has the same sign on every bar is the sign of a leak.
+
+<CostDrag />
+
+Now the out-of-sample part, on daily Bitcoin with a 10 bp cost. The rule: be long when the average of the last $f$ closes is above the average of the last $s$ closes, otherwise flat. Try 21 pairs $(f, s)$ and choose on 2023 and 2024.
+
+- The best pair on 2023 to 2024 is $(5, 50)$, with a Sharpe ratio of 1.91. In 2025 the same pair has 0.26.
+- Averaged over all 21 pairs, the 2025 Sharpe ratio is 0.04. Buy and hold went from 2.02 in 2023 to 2024 to 0.05 in 2025.
+- Walk-forward, choosing on the previous 12 months and trading the next 6, gives 0.78 over 2024 and 2025. With a 6-month training window it gives 0.55. The setting has no market meaning, yet it moves the answer.
+
+How much of the 1.91 is selection? Shuffle the 2023 to 2024 returns 200 times, repeat the search on each shuffle and take the best of the 21 pairs. On shuffled data the best-of-21 has a Sharpe ratio of 2.17 on average and 2.91 at the 95th percentile. In 69.5% of shuffles the best is at least as high as the real 1.91. The shuffles keep 2023 and 2024's strong upward drift, so a rule that is long most of the time earns it in any order. The search found nothing beyond "Bitcoin went up".
+
+<BestOfMany />
+
+## The interview angle
+
+"Your backtest has a Sharpe ratio of 2. Would you trade it?" Go through the list:
+
+1. Is the position lagged by a bar? Could any input have been unknown at the time?
+2. What are the costs, and what is the break-even cost? How does turnover compare with the edge?
+3. Was it chosen and judged on different data? How many variants were tried?
+4. Does a walk-forward or a holdout test keep the edge? Does the result survive a different window length?
+5. How big is the uncertainty on the Sharpe ratio? (See the bootstrap lesson.)
+
+An answer that names costs and the number of trials before anyone asks sounds like a researcher.
+
+## Summary
+
+- Lag the position inside the backtester: $\text{pnl}_t = p_{t-1} R_t - c\,|p_{t-1} - p_{t-2}|$.
+- Break-even cost $c^* = \overline{\text{gross}}/\overline{\text{turnover}}$; compare it with a realistic fee.
+- Choose in-sample, judge once out-of-sample, or use walk-forward.
+- The best of $N$ trials is biased upward; a permutation test shows by how much.
+- A profit that is the same sign on every bar, or a Sharpe ratio that looks too good, calls for a search for leaks first.

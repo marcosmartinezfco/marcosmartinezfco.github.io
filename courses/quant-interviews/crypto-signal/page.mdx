@@ -1,3 +1,53 @@
-## Coming soon
+## Goal
 
-This step is being written. The roadmap is in the repository.
+Take one simple cross-sectional signal on large crypto coins from idea to a sized, costed, honestly tested result, with the research loop from step 19. The answer is allowed to be "no edge", and here it nearly is.
+
+## Lessons used
+
+- **The bootstrap and the Sharpe ratio (step 17).** A confidence interval on one year's Sharpe ratio.
+- **Returns and time series (step 20).** Daily returns, and why autocorrelation and volatility matter for a signal and its sizing.
+- **Backtesting honestly (step 21).** A lagged backtester with costs, a train and test split, and a count of the variants tried.
+- **The research loop (step 19).** Hypothesis and rule first, a log, a write-up with the limits.
+
+## Steps
+
+**1. Question, hypothesis and rule.** Do coins that did well yesterday beat or trail the others tomorrow? The hypothesis, written first, is one-day reversal: yesterday's losers beat yesterday's winners. Each day at the close, give each coin the score $s_i = -R_i$ (minus its one-day return), subtract the average score so the portfolio is dollar-neutral, and divide by the sum of absolute scores so gross exposure is 1. Train on 2023 and 2024, test once on 2025. Costs are 10 bp per unit traded. Continue only if the training Sharpe ratio is positive after costs.
+
+**2. Data.** Binance spot daily bars for BTC, ETH, BNB, XRP, SOL, ADA, DOGE and LINK against USDT, 1 January 2023 to 31 December 2025: 1,096 days, no missing prices. These are large coins as of today. That is a survivorship choice: coins that dropped out of the top ranks are not here, which helps any rule that buys what rose.
+
+**3. Test the hypothesis on the training years.** The one-day reversal has a Sharpe ratio of $-1.22$ before costs, $-2.02$ after 5 bp and $-2.83$ after 10 bp. The rule says stop, so the reversal hypothesis is rejected.
+
+**4. A second hypothesis, counted.** The negative sign suggests momentum, the opposite trade. It comes from the training data, so it is a new hypothesis and the choice must stay on the training years. Try lookbacks of 1, 2, 3, 5, 7, 14, 21 and 30 days with both signs: 16 variants. The best after 10 bp on 2023 to 2024 is 21-day momentum, with a Sharpe ratio of 1.32 before costs and 0.94 after. Every one of the top six is momentum. Being the best of 16, that 0.94 is biased upward.
+
+The one-day momentum trades 1.38 units a day in the training years. With a break-even cost of 7.5 bp against a 10 bp fee, it cannot pay for itself.
+
+<LuckBand />
+
+**5. One test on 2025.** The chosen signal is 21-day momentum.
+
+| Signal | Gross Sharpe | After 5 bp | After 10 bp | Units traded a day |
+|---|---|---|---|---|
+| 21-day momentum | 1.05 | 0.82 | 0.58 | 0.28 |
+| 1-day momentum | 1.19 | $-0.00$ | $-1.19$ | 1.39 |
+
+The one-day version has the higher gross number and nothing left after costs. The 21-day version trades about a fifth as much and keeps over half of its gross Sharpe ratio.
+
+**6. How sure is that?** A block bootstrap with blocks of 10 days (2,000 resamples) puts the 21-day Sharpe ratio after 10 bp, 0.58, inside a 95% interval of $[-0.76, 2.44]$, and 18.2% of resamples fall below zero. The one-day signal's gross Sharpe ratio, 1.19, has an interval of $[-0.84, 2.73]$. One year cannot tell either from no edge; the figure above shows that a strategy with no edge at all spreads over about plus or minus 1.6 in Sharpe ratio in a year.
+
+**7. Neighbours.** A real effect should not hinge on one parameter. The 2025 Sharpe ratio after 10 bp for 14, 18, 21, 24 and 30 days is $-0.20$, $-0.50$, $0.58$, $0.44$ and $-0.33$. Only 21 and 24 are positive.
+
+**8. Sizing.** Scale the weights by $L_t = \min(3,\ (\sigma^*/\sqrt{365})/\hat\sigma_t)$, where $\hat\sigma_t$ is the standard deviation of the previous 30 daily profits of the unit-leverage strategy and $\sigma^*$ is 10% a year. It uses past data only. In 2025 the unit-leverage strategy returns 12.9% with 22.1% volatility, a Sharpe ratio of 0.58 and a worst drawdown of 12.1%. At a 10% target the return is 12.1%, volatility 11.3%, Sharpe ratio 1.07 and worst drawdown 5.5%. At a 20% target, volatility is 22.6%, Sharpe 1.07 and drawdown 10.8%. Sizing changes the risk. The rise in the Sharpe ratio is one year of one strategy.
+
+## Result
+
+The pre-registered hypothesis, one-day reversal, was rejected on the training years: the data showed momentum instead. The momentum variant chosen on those years, 21 days, held up in 2025 with a Sharpe ratio of 0.58 after 10 bp, but an interval from $-0.76$ to $2.44$, a positive result for only two of five nearby lookbacks, and a choice made as the best of 16 do not add up to a finding. The one-day momentum, which looks good before costs, loses all of it after 10 bp.
+
+This is a worked example of the process, not a strategy. Limits: eight survivor coins; a flat fee with no spread or impact; shorting that would need perpetual futures, whose funding payments are ignored; one test year that was seen while this lesson was built, so it is not a clean holdout. Nothing here is investment advice.
+
+## Summary
+
+- Write the hypothesis and the stopping rule before the test; a rejected hypothesis is a result.
+- Count the variants, choose on the training years and test once.
+- Costs decide high-turnover signals: compare break-even cost with the fee.
+- A bootstrap interval and a neighbour check show how much one good year means.
+- Volatility targeting sizes from past volatility, changes risk, and does not create an edge.
