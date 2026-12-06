@@ -69,7 +69,7 @@ def weight_bars(weights: dict[int, Fraction]) -> VGroup:
     """One bar per face, as tall as its chance, standing on the number line."""
     bars = VGroup()
     for face, p in weights.items():
-        bar = Rectangle(width=0.8, height=float(p) * 6, stroke_width=0)
+        bar = Rectangle(width=0.8, height=float(p) * 5, stroke_width=0)
         bar.set_fill(MINT, 0.85).move_to([screen_x(face), BASE, 0], aligned_edge=DOWN)
         bars.add(bar)
     return bars
@@ -108,12 +108,13 @@ class ExpectedValue(LessonScene):
         self.say(Write(offer), run_time=2)
         self.say(FadeIn(worth))
         self.say(Indicate(offer, color=PEACH))
-        self.say(FadeOut(offer, worth))
+        self.say()
+        self.asked = VGroup(offer, worth)
 
     def intuition(self) -> None:
         self.line = number_line()
         self.bars = weight_bars(fair_die())
-        self.say(Create(self.line))
+        self.say(FadeOut(self.asked), Create(self.line))
         self.say(FadeIn(self.bars))
         self.tip = fulcrum(1)
         self.say(FadeIn(self.tip))
@@ -133,16 +134,17 @@ class ExpectedValue(LessonScene):
         self.say(Write(rule))
         loaded = loaded_die()
         shifted = float(expected_value(loaded))
-        new_terms = MathTex(r"6\cdot\tfrac12+(1+2+3+4+5)\cdot\tfrac1{10}=4.5", color=INK).move_to(terms)
-        new_bars = weight_bars(loaded)
+        new_terms = MathTex(r"6\cdot\tfrac12+(1+2+3+4+5)\cdot\tfrac1{10}=4.5", color=INK).move_to([0, 2.7, 0])
+        self.say(self.bars.animate.become(weight_bars(loaded)), FadeOut(terms, rule), run_time=2)
         self.say(
-            self.bars.animate.become(new_bars),
-            self.tip.animate.move_to([screen_x(shifted), BASE - 0.15, 0], aligned_edge=UP),
-            FadeOut(terms, rule),
-            FadeIn(new_terms),
+            self.tip.animate.move_to([screen_x(shifted), BASE - 0.15, 0], aligned_edge=UP), FadeIn(new_terms)
+        )
+        self.say(
+            self.bars.animate.become(weight_bars(fair_die())),
+            self.tip.animate.move_to([0, BASE - 0.15, 0], aligned_edge=UP),
+            FadeOut(new_terms),
             run_time=2,
         )
-        self.new_terms = new_terms
 
     def demonstration(self) -> None:
         early = Axes(
@@ -153,10 +155,17 @@ class ExpectedValue(LessonScene):
             axis_config={"color": GHOST, "include_numbers": True, "font_size": 24},
         ).shift(DOWN * 0.2)
         title = Text("payout of each play", font_size=24, color=GHOST).next_to(early, UP, 0.2)
-        self.say(FadeOut(self.line, self.bars, self.tip, self.new_terms), Create(early), FadeIn(title))
+        early_x = early.get_x_axis_label(Text("play", font_size=24, color=GHOST), edge=DOWN, direction=DOWN)
         plays = payouts()[:SHOWN_PLAYS]
         dots = VGroup(*(Dot(early.c2p(i + 1, p), radius=0.07, color=LAVENDER) for i, p in enumerate(plays)))
-        self.say(LaggedStart(*(FadeIn(d) for d in dots), lag_ratio=0.05), run_time=3)
+        self.say(
+            FadeOut(self.line, self.bars, self.tip),
+            Create(early),
+            FadeIn(title, early_x),
+            LaggedStart(*(FadeIn(d) for d in dots), lag_ratio=0.05),
+            run_time=4,
+        )
+        self.say(Indicate(dots, color=INK))
         axes = Axes(
             x_range=[0, PLAYS, 500],
             y_range=[0, 6.5, 1],
@@ -164,22 +173,29 @@ class ExpectedValue(LessonScene):
             y_length=4,
             axis_config={"color": GHOST, "include_numbers": True, "font_size": 24},
         ).shift(DOWN * 0.2)
-        title2 = Text("average payout so far, plays", font_size=24, color=GHOST).next_to(axes, UP, 0.2)
+        title2 = Text("average payout so far", font_size=24, color=GHOST).next_to(axes, UP, 0.2)
+        x_label = axes.get_x_axis_label(Text("plays", font_size=24, color=GHOST), edge=DOWN, direction=DOWN)
         mean = float(expected_value(fair_die()))
         guide = DashedLine(axes.c2p(0, mean), axes.c2p(PLAYS, mean), color=MINT)
-        self.say(FadeOut(early, dots, title), Create(axes), FadeIn(title2), Create(guide))
+        guide_label = Text(f"average payout {money(mean)}", font_size=24, color=MINT)
+        guide_label.move_to(axes.c2p(PLAYS * 0.5, mean - 0.9))
         shown = np.arange(FIRST_SHOWN, PLAYS + 1)
         path = axes.plot_line_graph(
             shown, running_average()[FIRST_SHOWN - 1 :], add_vertex_dots=False, line_color=PEACH
         )
+        self.say(
+            FadeOut(early, dots, title, early_x),
+            Create(axes),
+            FadeIn(title2, x_label, guide_label),
+            Create(guide),
+            Create(path),
+            run_time=4,
+        )
         stake = DashedLine(axes.c2p(0, STAKE), axes.c2p(PLAYS, STAKE), color=LAVENDER)
         stake_label = Text("stake £4", font_size=24, color=LAVENDER).next_to(stake, UP, 0.1, RIGHT)
-        self.say(Create(stake), FadeIn(stake_label), Create(path), run_time=4)
-        gap = Rectangle(width=0.25, height=axes.c2p(0, STAKE)[1] - axes.c2p(0, mean)[1], stroke_width=0)
-        gap.set_fill(PEACH, 0.9).move_to(axes.c2p(PLAYS, mean), aligned_edge=DOWN + LEFT)
-        loss = Text("loss £0.50", font_size=24, color=PEACH).next_to(gap, RIGHT, 0.15)
-        self.say(FadeIn(gap), FadeIn(loss), Indicate(gap, color=INK))
-        self.shown = VGroup(axes, title2, guide, path, stake, stake_label, gap, loss)
+        self.say(Create(stake), FadeIn(stake_label))
+        self.say(Indicate(stake, color=INK), Indicate(guide, color=INK))
+        self.shown = VGroup(axes, x_label, title2, guide, guide_label, path, stake, stake_label)
 
     def back_to_the_question(self) -> None:
         payout = float(expected_value(fair_die()))
