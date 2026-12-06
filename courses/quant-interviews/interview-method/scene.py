@@ -241,7 +241,7 @@ class InterviewMethod(LessonScene):
 
     def duel(self) -> None:
         turns = MathTex(r"A \to B \to A \to B \cdots", color=INK, font_size=48).move_to(CENTRE + UP * 1.5)
-        self.say(self.clear(), FadeIn(turns))
+        self.say(self.clear(), FadeIn(turns), *self.focus(-1))
         ask = MathTex(r"P(\text{Alice wins}) = a", color=INK, font_size=44).move_to(CENTRE + DOWN * 0.3)
         self.say(Write(ask))
         guess = Text("guess: a little over a half", font_size=30, color=PEACH).next_to(ask, DOWN, 0.5)

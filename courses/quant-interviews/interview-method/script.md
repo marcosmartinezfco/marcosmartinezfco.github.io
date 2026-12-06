@@ -21,7 +21,7 @@ Every line under a `##` heading is one subtitle and one voice clip, in order; `s
 1. The question: what do you do with a puzzle you have never seen? A stick puzzle is the example, a dice game the second test; the routine is the answer.
 2. Intuition: moves one to three (restate, guess, extreme case) set the target on the stick before any algebra.
 3. Derivation: moves four and five (draw, symmetry) turn the stick into an area.
-4. Demonstration: move seven (check) tests the answer with a simulation.
+4. Demonstration: move six is deferred out loud to the second puzzle, and move seven (check) tests the answer with a simulation.
 5. Back to the question: the same routine, on a puzzle that looks nothing like the stick, solves it with moves two, three and six; so the routine, not the trick, is what carries over.
 6. Recap: the seven moves, and what each puzzle taught.
 
@@ -42,8 +42,8 @@ That makes no triangle. So triangles need the breaks spread out.
 
 ## 3. Derivation
 
-Fourth, draw it. Every stick is a point in the unit square: the first break across, the second break up.
-Every point is equally likely, so the probability is an area.
+Fourth, draw it. Like the grid of pairs in step 1, every stick is a point in a square: first break across, second break up.
+Every point is equally likely, so instead of counting pairs, the probability is an area.
 Fifth, look for symmetry. Take the first break to be the smaller one. The other half of the square is its mirror image.
 The pieces are x, y minus x, and one minus y. Each one must be under one half.
 That cuts out a triangle with corners at zero and a half, a half and a half, and a half and one.
@@ -51,21 +51,21 @@ Its area is one eighth. The mirror half adds another one eighth, so the probabil
 
 ## 4. Demonstration
 
-Seventh, check. Break eight hundred sticks at random, and plot each one as a dot.
+Move six, small cases, waits for the second puzzle. Seven, check: break eight hundred sticks at random, and plot each as a dot.
 Light up the dots that make a triangle. They fall inside the two triangles.
 The lit share lands close to one quarter.
 One quarter is below our guess of one half, and it agrees with the extreme case. The check passes.
 
 ## 5. Back to the question
 
-Now the second puzzle, to see whether the routine carries over. Alice and Bob take turns rolling a die, Alice first.
+Now the second puzzle: no drawing needed, but the routine still carries over. Alice and Bob take turns rolling a die, Alice first.
 The first to roll a six wins. What is Alice's chance?
 Guess first. Going first helps, so a little over a half.
 Try an extreme case. If sixes were certain, Alice would win every time.
 Sixth, a small case. Look at one round. Alice wins at once with chance one sixth.
 Bob can win in the same round, with chance five over thirty-six.
 Otherwise both miss, five sixths times five sixths, twenty-five over thirty-six, and the game starts over.
-Call her chance a. Then a equals one sixth plus twenty-five over thirty-six times a.
+Starting over is the key. Call Alice's chance a. Then a equals one sixth plus twenty-five over thirty-six times a.
 Solving gives a equals six over eleven, about zero point five four five.
 That is a little over a half, as guessed. The restart turned the whole game into one line.
 
