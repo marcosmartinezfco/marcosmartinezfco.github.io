@@ -1,0 +1,6 @@
+title: Work backwards from the end of the game
+summary: "Solve the last decision first, then the one before it: die re-rolls, a counting game and the pirates."
+kind: lesson
+status: published
+requires:
+  - interview-method

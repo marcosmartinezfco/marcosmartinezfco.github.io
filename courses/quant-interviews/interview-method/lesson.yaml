@@ -1,8 +1,4 @@
 title: How to tackle an interview question
-summary: "A method for any puzzle: restate it, guess, try an extreme case, draw it, use symmetry, and check."
+summary: "A routine for any puzzle: restate, guess, try a small case, draw, use symmetry, work backwards and check. Practised on a coin race."
 kind: lesson
 status: published
-requires:
-  - probability
-youtube: gcSScA8uAKs
-duration: '3:38'

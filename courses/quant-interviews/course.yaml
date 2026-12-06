@@ -25,8 +25,11 @@ parts:
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
     chapters: ch. 2
     use: 'brain teasers: the method to drill on'
+  interview: true
   lessons:
   - interview-method
+  - backward-induction
+  - fast-arithmetic
   - ch00-drill
 - title: Ch. 1 · Probability and counting
   interview: true

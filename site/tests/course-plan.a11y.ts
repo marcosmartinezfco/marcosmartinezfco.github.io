@@ -15,5 +15,8 @@ test('the routine comes before the steps, and part headings show weeks and resou
 test('step numbers run across parts, and parts with only drafts stay hidden', async ({ page }) => {
 	await page.goto('/courses/quant-interviews/');
 	await expect(page.locator('[data-part]', { hasText: 'Ch. 3' })).toHaveCount(0);
-	await expect(page.locator('[data-course-step="quant-interviews/counting"]')).toContainText('02');
+	const steps = page.locator('[data-course-step]');
+	const ids = await steps.evaluateAll((items) => items.map((item) => item.getAttribute('data-course-step')));
+	const index = ids.indexOf('quant-interviews/counting');
+	await expect(steps.nth(index)).toContainText(String(index + 1).padStart(2, '0'));
 });

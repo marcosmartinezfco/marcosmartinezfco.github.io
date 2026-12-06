@@ -1,95 +1,89 @@
-## The method
+## The question
 
-Interview puzzles are short on purpose. The interviewer wants to watch how you think, so the route
-to the answer matters as much as the number at the end. The same few moves work on almost all of
-them:
+"Flip a fair coin until the pattern HH or the pattern TH appears. What is the chance that HH comes
+first?"
 
-1. **Restate** the question and pin down the assumptions.
-2. **Guess** roughly before you calculate.
-3. **Try an extreme case** to see what can happen.
-4. **Draw it.** Many probability questions turn into an area.
-5. **Look for symmetry** that cuts the work in half.
-6. **Try small cases** and spot the pattern, or **work backwards** from the end of a game.
-7. **Check** the answer against the guess and the extreme case, or simulate it.
+*Source: Akuna Capital trader rounds, reported on Glassdoor (thin evidence, so read it as the kind
+of question asked, not as a transcript).*
 
-Say each move out loud as you make it.
+## The result and why it holds
 
-<aside>
-A wrong guess said out loud and then corrected still shows how you reason. Silence shows nothing.
-</aside>
+The answer is $\tfrac{1}{4}$. Here is the routine, said aloud, on this question.
 
-## A worked example
+- **Restate.** A fair coin, flipped until one of the two patterns shows up; the first to appear wins.
+- **Guess.** The two patterns look alike, so maybe a half.
+- **Small case.** HH can only come first if the first two flips are HH. If a T ever appears, the
+  first H after it completes TH, and HH can no longer win. So HH wins only on HH at the start, with
+  probability $\tfrac{1}{4}$, and TH wins with $\tfrac{3}{4}$.
+- **Check.** The guess of a half was wrong, and saying so out loud costs nothing. The drill
+  checks the race exactly and gets the same number.
 
-**The question.** A stick of length 1 is broken at two points chosen at random. What is the
-probability that the three pieces make a triangle?
+The full routine has seven moves: restate, guess, try an extreme or small case, draw it, look for
+symmetry, work backwards from the end (the next lesson) and check. Say each one aloud. Jane Street's
+own advice for its trading interviews is to be methodical, to communicate, to correct your mistakes
+and to ask why (janestreet.com/trading-interviews). Prep sites repeat that a clearly explained wrong
+turn beats a silent right answer; that line is theirs, not the firm's.
 
-**Restate.** The two break points $X$ and $Y$ are independent and uniform on $[0, 1]$. Three pieces
-make a triangle when each one is shorter than the other two together. The pieces add up to 1, so
-that means every piece is shorter than $\tfrac{1}{2}$.
+Independence and the complement ("count what you do not want") are enough probability for this
+chapter. Chapter 1 covers them properly.
 
-**Guess.** One long piece seems common, so less than a half.
+The patterns differ in how long you wait for them. The drill checks each number below.
 
-**Extreme case.** If both breaks land near the same end, two pieces are tiny and the third is almost
-the whole stick: no triangle.
-
-**Draw it.** Every stick is a point $(X, Y)$ in the unit square, and every point is equally likely.
-The probability is the area of the region where the pieces work.
-
-**Symmetry.** Take $X < Y$; the other half of the square is its mirror image. The pieces are $X$,
-$Y - X$ and $1 - Y$, and each must be under $\tfrac{1}{2}$:
+- **TH:** wait for the first T (2 flips on average), then for the first H after it (2 more): 4 flips.
+- **HH:** let $e$ be the expected number of flips. A first T wastes one flip and restarts, with
+  probability $\tfrac{1}{2}$. HT wastes two and restarts, with probability $\tfrac{1}{4}$. HH ends
+  it in two flips, with probability $\tfrac{1}{4}$:
 
 $$
-X < \tfrac{1}{2}, \qquad Y > \tfrac{1}{2}, \qquad Y - X < \tfrac{1}{2}
+e = \tfrac{1}{2}(e + 1) + \tfrac{1}{4}(e + 2) + \tfrac{1}{4}\cdot 2
+\quad\Rightarrow\quad \tfrac{1}{4}e = \tfrac{3}{2}
+\quad\Rightarrow\quad e = 6
 $$
 
-That region is a triangle with corners $(0, \tfrac{1}{2})$, $(\tfrac{1}{2}, \tfrac{1}{2})$ and
-$(\tfrac{1}{2}, 1)$, so its area is $\tfrac{1}{8}$. The mirror half adds another $\tfrac{1}{8}$:
+So HH takes 6 flips on average and TH takes 4, yet the race is a clear win for TH. HHH takes 14.
 
-$$
-P(\text{triangle}) = 2 \times \tfrac{1}{8} = \tfrac{1}{4}
-$$
+## Worked variants
 
-**Check.** A quarter is below the guess of a half, and it agrees with the extreme case. Breaking 800
-sticks at random lands close to it:
+These are this course's own variations, so they carry no outside source.
+
+1. **HHH against THH.** HHH wins only if the first three flips are HHH, with probability
+   $\tfrac{1}{8}$. For patterns of three or more flips, the second player can always choose a pattern
+   that beats the first (Penney's game). Two-flip patterns do not allow it: nothing beats HT with
+   more than a half, and HT against HH is exactly a half.
+
+2. **The broken stick: draw it.** A stick is broken at two random points. The pieces make a triangle
+   exactly when each is shorter than a half. In the unit square of the two break points, the working
+   sticks fill two triangles of area $\tfrac{1}{8}$, so the chance is $\tfrac{1}{4}$. The picture
+   shows 800 sticks.
 
 <BrokenStick />
 
-## The moves behind most puzzles
+3. **Alice and Bob race to a six, Alice first.** She wins at once with probability $\tfrac{1}{6}$;
+   if both miss, the game restarts with her to roll: $a = \tfrac{1}{6} + \tfrac{25}{36}a$, so
+   $a = \tfrac{6}{11} \approx 0.545$. Change the rule so that Bob rolls two dice per turn: he now
+   misses with probability $\tfrac{25}{36}$, so $a = \tfrac{1}{6} + \tfrac{5}{6}\cdot\tfrac{25}{36}a$,
+   which gives $a = \tfrac{36}{91} \approx 0.396$.
 
-- **Complement.** Count what you don't want. The chance of at least one six in four rolls is
-  $1 - (\tfrac{5}{6})^4 \approx 0.52$.
-- **Small cases first.** Solve it for 2 or 3, spot the pattern, then generalise.
-- **Work backwards.** Start from the end of a game and decide each earlier move from there. The dice
-  game project prices a reroll this way.
-- **Simulate.** A few lines of numpy check an answer before you trust it. The notebook below does it
-  for this puzzle and gives you two more.
+## Interview problems
 
-## The interview angle
+1. **Expected flips until HH.** *Source: G-Research quiz, as listed on techinterview.org.*
+   *Said aloud:* "A first T, or HT, wastes flips and restarts: $e = \tfrac{1}{2}(e+1) +
+   \tfrac{1}{4}(e+2) + \tfrac{1}{4}\cdot 2$, so 6."
 
-**A typical question.** "Alice and Bob take turns rolling a die, Alice first. The first to roll a
-six wins. What is Alice's chance?"
+2. **Expected rolls of a die until the first six.** *Source: D. E. Shaw warm-up, as listed on
+   techinterview.org.* *Said aloud:* "Each roll succeeds with one chance in six, so the wait is 6."
 
-Run the method. *Restate:* a fair die, strict turns, play until a six. *Guess:* going first helps,
-so a little over a half. *Extreme case:* if sixes were certain, Alice would win every time.
-
-Then find the restart. Alice wins on her first roll with probability $\frac{1}{6}$. Otherwise both
-miss, with probability $\frac{5}{6} \times \frac{5}{6} = \frac{25}{36}$, and the game is back at the
-start with Alice to roll. Call her chance $a$:
-
-$$
-a = \frac{1}{6} + \frac{25}{36}\,a \quad\Rightarrow\quad a = \frac{1/6}{11/36} = \frac{6}{11} \approx 0.545
-$$
-
-*Check:* 0.545 is a little over a half, as guessed, and the notebook simulates the game and gets the
-same number.
-
-The notebook also checks two more puzzles: three random points on a circle contain its centre with
-probability $\frac{1}{4}$, and the larger of two dice is at least 5 with probability
-$\frac{5}{9} \approx 0.556$.
+3. **Expected rolls until two sixes in a row.** *Source: Millennium, as reported on quantt.co.uk.*
+   *Said aloud:* "$e = 1 + \tfrac{5}{6}e + \tfrac{1}{6}\left(1 + \tfrac{5}{6}e\right)$, so
+   $e\left(1 - \tfrac{30}{36} - \tfrac{5}{36}\right) = \tfrac{7}{6}$, so $\tfrac{e}{36} = \tfrac{7}{6}$
+   and $e = 42$."
 
 ## Summary
 
-- Restate, guess, try an extreme case, draw, use symmetry, try small cases, check. Out loud.
-- Many probability puzzles are an area in a square once you draw them.
-- A simulation is the quickest way to know your answer is right.
-- A game that restarts in the same state gives a one-line equation.
+- Say the routine aloud: restate, guess, small or extreme case, draw, symmetry, work backwards,
+  check. A corrected guess still shows how you think.
+- A race between patterns is settled by what can happen after the first flips, not by how alike the
+  patterns look: HH beats TH only with probability $\tfrac{1}{4}$.
+- A game that restarts in the same state gives a one-line equation, such as $e = 6$ for HH.
+- Changing one rule of a solved problem is the usual follow-up. Change it in the equation, not from
+  scratch.

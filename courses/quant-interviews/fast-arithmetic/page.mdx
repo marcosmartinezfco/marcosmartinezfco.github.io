@@ -1,0 +1,87 @@
+## The question
+
+"What is 17 times 19?"
+
+*Source: Flow Traders mental-maths samples and Optiver's "80 in 8" test, both reported on Glassdoor
+(quantvault.org/optiver-interview-process.html). Eighty questions in eight minutes is six seconds
+each.*
+
+## The result and why it holds
+
+The answer is 323, and the way to get it in six seconds is $17 \times 19 = 18^2 - 1 = 323$: two
+numbers on either side of 18 multiply to $18^2$ minus 1.
+
+**The gate.** Optiver's test is 80 questions in 8 minutes, with a pass mark reported at about 54.
+Flow Traders gives +1 for a right answer and −3 for a wrong one, over 75 questions in 8 to 10
+minutes. Reports say candidates fail such tests on speed, not on knowledge.
+
+**Five tricks, each with its one-line reason.**
+
+- $17 \times 19 = 18^2 - 1 = 323$: a pair around a middle number is the middle squared minus the
+  gap squared.
+- $47 \times 8 = 400 - 24 = 376$: round 47 up to 50 and take off $3 \times 8$.
+- $256^2 = 2^{16} = 65{,}536$: know the powers of two.
+- $365 \times 3.65 = 36.5^2 = 1332.25$: 365 is 36.5 times 10 and 3.65 is 36.5 divided by 10, so the product is 36.5 squared.
+- $\tfrac{1}{13} \approx 0.0769$, so 0.08 to two places: $13 \times 8 = 104$, which is just over 100,
+  so $\tfrac{1}{13}$ is just under $0.08$.
+
+**The scoring rule.** With +1 for a right answer and −$k$ for a wrong one, a guess is worth
+$p - k(1 - p)$ where $p$ is your chance of being right. That is positive when
+$p > \tfrac{k}{k+1}$. For +1 and −3 you guess only if you are more than $\tfrac{3}{4}$ sure.
+
+**How to drill.**
+
+- Targets on Zetamac, from techinterview.org's mental-maths plan: 30, 50, 65 and 75 per 2 minutes
+  in turn. A rusty candidate needs 8 to 10 weeks of daily practice, by the same plan.
+- Attempt a problem cold for 15 to 30 minutes, then re-derive it the next day (QuantVault's Green
+  Book plan).
+- Re-solve what you missed; never re-read the answer (QuantVault's 6 to 8 week plan).
+- About 25 minutes a day is this course's own routine (see the course page).
+
+**The two logs.** Copy these tables and add a row every session.
+
+**Mental-maths log**
+
+| date | test | score | wrong | target | note |
+|---|---|---|---|---|---|
+| 2026-12-07 | Zetamac, 2 minutes | 32 | 1 | 50 | slow on two-digit times tables |
+
+**Misses log**
+
+| date | problem | source | what went wrong | re-solve date | solved cold? |
+|---|---|---|---|---|---|
+| 2026-12-07 | 17 × 19 | Flow sample | tool | 2026-12-08 | no |
+
+The first row of each is an example. *What went wrong* is one of tool, arithmetic, misread or no idea.
+
+The drill has both as code cells.
+
+## Worked variants
+
+These are this course's own variations, so they carry no outside source.
+
+1. **No negative marking** (Zetamac). A wrong answer costs nothing, so always guess.
+2. **+1 for right, −1 for wrong, 0 for a skip** (the Optiver "Beat the Odds" style). The line is
+   $p = \tfrac{1}{2}$: above it, guess.
+3. **+1 for right, −$k$ for wrong.** The line is $\tfrac{k}{k+1}$: $\tfrac{1}{2}$ for $k = 1$,
+   $\tfrac{3}{4}$ for $k = 3$, and it climbs toward 1 as the penalty grows.
+
+## Interview problems
+
+1. **The sprint, one minute.** 47 × 8, 17 × 19, 256², 15 × 14, 365 × 3.65, √225, and 1/13 to two
+   decimal places. *Sources: Flow Traders samples for 17 × 19, 15 × 14, 365 × 3.65, √225 and 1/13; a
+   Jane Street report for 256²; a prep-site list for 47 × 8.* The answers are 376, 323, 65,536, 210,
+   1332.25, 15 and 0.08. *Said aloud:* "18 squared minus 1; 36.5 squared."
+
+2. **At +1 and −3, how sure must you be to guess?** *Source: Flow Traders scoring (+1 / −3),
+   reported on Glassdoor.* 3/4. *Said aloud:* "A guess is worth $p - 3(1 - p) = 4p - 3$, which is
+   positive above three quarters."
+
+## Summary
+
+- Speed gates come first: 80 questions in 8 minutes at Optiver, +1 / −3 at Flow. They are the first
+  step, so speed is what to train.
+- Five tricks to know: around a middle square, round and adjust, powers of two, shift the decimal
+  and square, one over 13.
+- With +1 / −$k$, guess only above $\tfrac{k}{k+1}$.
+- Drill cold, re-solve the misses, and keep both logs.

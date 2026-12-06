@@ -1,6 +1,8 @@
 title: Drill · Method
 summary: Timed problems for chapter 0, method.
 kind: drill
-status: draft
+status: published
 requires:
   - interview-method
+  - backward-induction
+  - fast-arithmetic
