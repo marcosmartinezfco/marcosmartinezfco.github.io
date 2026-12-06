@@ -23,9 +23,9 @@ estimate; then one numbered section per idea of the page, each with a short expl
 formula in LaTeX (every symbol defined), a worked example in LaTeX and then in code, a "What to
 notice" line, a "Why this way?" note wherever a choice is made, and an exercise with a hint and an
 empty code cell; and end with a summary of the key formulas. There SHALL be three to five exercises
-per notebook, increasing in difficulty. Each solution SHALL follow a visible "### Solution" heading
-in one markdown cell that opens with `<details>` and `<summary><b>Show the solution</b></summary>`,
-explains why the answer comes out that way, and holds the code in a fenced Python block. Exercises
+per notebook, increasing in difficulty. Each solution SHALL sit under a visible "### Solution"
+heading cell, in the next markdown cell, which opens with `<details>` and
+`<summary><b>Show the solution</b></summary>`, explains why the answer comes out that way, and holds the code in a fenced Python block. Exercises
 SHALL suggest new variable names so a learner never overwrites a name a later cell needs.
 
 #### Scenario: Learner opens a notebook

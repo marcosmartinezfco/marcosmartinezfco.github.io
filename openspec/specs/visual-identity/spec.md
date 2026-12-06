@@ -1,5 +1,8 @@
-## ADDED Requirements
+# visual-identity Specification
 
+## Purpose
+The look of the site: colour roles, type, layout, figures, motion and the design checks.
+## Requirements
 ### Requirement: Dark terminal look built like a figure plate
 The site SHALL have a dark, quiet look: near-black pages (#1B1A1A) under a faint peach dot grid,
 warm light text, hairline keylines and square corners. Headings SHALL pair heavy Geist with Geist
@@ -81,18 +84,24 @@ about 80 characters, and keep long equations from breaking the layout.
 ### Requirement: Agents check their own UI work
 An agent changing anything visible SHALL screenshot the affected pages with Playwright at 375, 768
 and 1440 px, review them against `DESIGN.md` and the quality floor, run the design checker, and
-attach the screenshots to the pull request. The `frontend-design` skill SHALL live in
-`.claude/skills/`, and the Playwright MCP server SHALL be configured for the project in `.mcp.json`.
+attach the screenshots to the pull request. The `frontend-design` and `impeccable` skills SHALL
+live in `.claude/skills/`; screenshots are taken with Playwright scripts.
 
 #### Scenario: UI pull request without screenshots
 - **WHEN** a pull request changes files under `site/src/` and has no screenshots
 - **THEN** the reviewer sends it back
 
-### Requirement: Automated design checker after a trial
-Impeccable's `detect` checker SHALL be trialled on the prototype page first. If its findings are
-useful, it SHALL run as a CI check on pull requests; if not, the decision and the reason SHALL be
-recorded in `design.md` and the screenshot review stays the only gate.
+### Requirement: Automated design checker
+Before a pull request that changes anything visible, the agent SHALL run Impeccable's `detect`
+checker on the built site (`.claude/skills/impeccable/scripts/impeccable detect site/dist`). Each
+finding SHALL be fixed, or recorded as a deliberate exception with its reason under "Audit" in
+`DESIGN.md`. The checker SHALL NOT gate CI, because many of its findings on this site are false
+alarms; the screenshot review stays the gate.
 
-#### Scenario: Trial accepted
-- **WHEN** the trial finds real problems without many false alarms
-- **THEN** `impeccable detect` runs in CI and a finding blocks the merge
+#### Scenario: New finding
+- **WHEN** `detect` reports a finding that is not one of the exceptions listed in `DESIGN.md`
+- **THEN** the pull request fixes it or adds it to the list with a reason
+
+#### Scenario: Known exception
+- **WHEN** `detect` reports only findings listed as exceptions in `DESIGN.md`
+- **THEN** nothing needs to change
