@@ -1,14 +1,16 @@
 ---
+import PlotFrame from './PlotFrame.astro';
 import { games, mean, variance } from './spread';
 
 const faces = [1, 2, 3, 4, 5, 6];
 ---
 
-<figure data-wide class="my-10 border border-peach bg-ground">
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Plot ] Same average, different spread
-	</figcaption>
-	<div class="grid gap-8 px-5 py-6 sm:grid-cols-2 sm:px-8">
+<PlotFrame
+	kind="Plot"
+	title="Same average, different spread"
+	caption="Both games pay 3.5 on average. The coin pays only 1 or 6, so its payouts sit further from 3.5 and its variance is more than twice as big."
+>
+	<div class="grid gap-6 sm:grid-cols-2">
 		{games.map((game) => (
 			<div>
 				<p class="font-mono text-xs tracking-widest text-peach uppercase">{game.name}</p>
@@ -30,8 +32,4 @@ const faces = [1, 2, 3, 4, 5, 6];
 			</div>
 		))}
 	</div>
-	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		Both games pay 3.5 on average. The coin pays only 1 or 6, so its payouts sit further from 3.5 and its
-		variance is more than twice as big.
-	</p>
-</figure>
+</PlotFrame>

@@ -1,5 +1,6 @@
 ---
 import { dotKinds, groupSizes, posterior } from './bayes';
+import PlotFrame from './PlotFrame.astro';
 
 // Static first state: the classic 99% test on a 1% disease, so the demo reads before its script loads.
 const classic = { prevalence: 0.01, sensitivity: 0.99, specificity: 0.99 };
@@ -35,67 +36,60 @@ const sliders = [
 ];
 ---
 
-<figure data-wide data-bayes class="my-10 border border-peach bg-ground">
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Demo ] A thousand people, one test
-	</figcaption>
-	<div class="px-5 py-6 sm:px-8">
-		<p class="max-w-prose font-serif text-lg leading-relaxed">
-			Each dot is a person. The peach and grey dots tested positive. Move the sliders and see how many of them
-			are actually sick, the peach ones.
-		</p>
-		<div class="mt-6 grid gap-4 font-mono text-xs tracking-widest uppercase sm:grid-cols-3">
-			{sliders.map((slider) => (
-				<label class="grid gap-2">
-					<span>{slider.label}</span>
-					<input
-						data-slider={slider.key}
-						type="range"
-						min={slider.min}
-						max={slider.max}
-						step={slider.step}
-						value={slider.value}
-						class="w-full accent-peach"
-					/>
-					<output data-output={slider.key} class="text-peach tabular-nums">
-						{percent(slider.value)}
-					</output>
-				</label>
-			))}
-		</div>
-		<div
-			data-dots
-			class="mt-6"
-			role="img"
-			aria-label="A thousand dots, one per person, coloured by sickness and test result"
-		>
-			{kinds.map((kind) => (
-				<span data-kind={kind} />
-			))}
-		</div>
-		<dl class="mt-6 grid gap-2 font-mono text-xs tracking-widest uppercase sm:grid-cols-2">
-			<div>
-				<dt class="text-ghost">Positive and sick</dt>
-				<dd data-count="true-positive" class="text-peach tabular-nums">
-					{sizes['true-positive']}
-				</dd>
-			</div>
-			<div>
-				<dt class="text-ghost">Positive and healthy</dt>
-				<dd data-count="false-positive" class="text-ink-soft tabular-nums">
-					{sizes['false-positive']}
-				</dd>
-			</div>
-		</dl>
-		<p class="mt-4 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-			Chance of being sick after a positive test <mark data-posterior>{percent(posterior(classic))}</mark>
-		</p>
-	</div>
-	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		Scaled to 1,000 people. Legend: filled peach = positive and sick, filled grey = positive and healthy,
-		outlined peach = sick but negative, faint = healthy and negative.
+<PlotFrame
+	data-bayes
+	kind="Demo"
+	title="A thousand people, one test"
+	caption="Scaled to 1,000 people. Legend: filled peach = positive and sick, filled grey = positive and healthy, outlined peach = sick but negative, faint = healthy and negative."
+>
+	<p data-lede>
+		Each dot is a person. The peach and grey dots tested positive. Move the sliders and see how many of them
+		are actually sick, the peach ones.
 	</p>
-</figure>
+	<div data-control-group>
+		{sliders.map((slider) => (
+			<label data-control hidden>
+				<span>{slider.label}</span>
+				<input
+					data-slider={slider.key}
+					type="range"
+					min={slider.min}
+					max={slider.max}
+					step={slider.step}
+					value={slider.value}
+				/>
+				<output data-output={slider.key}>{percent(slider.value)}</output>
+			</label>
+		))}
+	</div>
+	<div
+		data-dots
+		class="mt-6"
+		role="img"
+		aria-label="A thousand dots, one per person, coloured by sickness and test result"
+	>
+		{kinds.map((kind) => (
+			<span data-kind={kind} />
+		))}
+	</div>
+	<dl class="mt-6 grid gap-2 font-mono text-xs tracking-widest uppercase sm:grid-cols-2">
+		<div>
+			<dt class="text-ghost">Positive and sick</dt>
+			<dd data-count="true-positive" class="text-peach tabular-nums">
+				{sizes['true-positive']}
+			</dd>
+		</div>
+		<div>
+			<dt class="text-ghost">Positive and healthy</dt>
+			<dd data-count="false-positive" class="text-ink-soft tabular-nums">
+				{sizes['false-positive']}
+			</dd>
+		</div>
+	</dl>
+	<p data-readout aria-live="polite">
+		Chance of being sick after a positive test <mark data-posterior>{percent(posterior(classic))}</mark>
+	</p>
+</PlotFrame>
 
 <style>
 	[data-dots] {

@@ -17,7 +17,7 @@ const binWidth = 90 / counts.length;
 const clamp = (value: number) => Math.min(range[1], Math.max(range[0], value));
 ---
 
-<svg viewBox="0 0 100 58" class="w-full max-w-2xl border border-plate" role="img" aria-label={label}>
+<svg viewBox="0 0 100 58" class="w-full max-w-xl border border-plate" role="img" aria-label={label}>
 	{counts.map((count, index) => (
 		<rect
 			x={8 + index * binWidth + 0.2}

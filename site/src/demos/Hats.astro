@@ -1,5 +1,6 @@
 ---
 import { histogram, matchCounts } from './hats';
+import PlotFrame from './PlotFrame.astro';
 
 // Drawn at build time from a fixed seed: 100 hats handed back at random, shuffled 5000 times.
 const trials = 5000;
@@ -10,42 +11,38 @@ const tallest = Math.max(...boxes);
 const label = (index: number) => (index === boxes.length - 1 ? `${String(index)}+` : String(index));
 ---
 
-<figure data-wide data-hats class="my-10 border border-peach bg-ground">
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Plot ] Hats back with the right owner
-	</figcaption>
-	<div class="px-5 pt-6 pb-4 sm:px-8">
-		<div
-			class="flex h-48 items-end gap-2"
-			role="img"
-			aria-label={`Bar chart of matches in ${String(trials)} shuffles of 100 hats. The most common counts are 0 and 1 and the average is ${average}.`}
-		>
-			{boxes.map((boxCount, index) => (
-				<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
-					<span class="font-mono text-xs text-ghost">{((boxCount / trials) * 100).toFixed(0)}%</span>
-					<div
-						class="w-full border border-peach bg-peach"
-						style={`height: ${String((boxCount / tallest) * 85)}%`}
-					/>
-					<span class="font-pixel text-peach">{label(index)}</span>
-				</div>
-			))}
-		</div>
-		<p class="mt-4 font-mono text-xs tracking-widest text-ink-soft uppercase">
-			Matches in one shuffle. Average over {trials} shuffles: <mark>{average}</mark>
-		</p>
+<PlotFrame
+	data-hats
+	kind="Plot"
+	title="Hats back with the right owner"
+	caption={`${String(trials)} shuffles of 100 hats. Most shuffles have none or one match, a few have more, and the average sits at 1.`}
+>
+	<div
+		class="flex h-48 items-end gap-2"
+		role="img"
+		aria-label={`Bar chart of matches in ${String(trials)} shuffles of 100 hats. The most common counts are 0 and 1 and the average is ${average}.`}
+	>
+		{boxes.map((boxCount, index) => (
+			<div class="flex h-full flex-1 flex-col items-center justify-end gap-1">
+				<span class="font-mono text-xs text-ghost">{((boxCount / trials) * 100).toFixed(0)}%</span>
+				<div
+					class="w-full border border-peach bg-peach"
+					style={`height: ${String((boxCount / tallest) * 85)}%`}
+				/>
+				<span class="font-pixel text-peach">{label(index)}</span>
+			</div>
+		))}
 	</div>
-	<div class="flex flex-wrap items-center gap-4 border-t border-plate px-5 py-3 font-mono text-xs tracking-widest uppercase sm:px-8">
-		<button data-shuffle hidden type="button" class="border border-peach bg-peach px-3 py-1.5 text-ground">
+	<p data-readout>
+		Matches in one shuffle. Average over {trials} shuffles: <mark>{average}</mark>
+	</p>
+	<div data-actions>
+		<button data-shuffle hidden type="button" data-button="primary">
 			Shuffle
 		</button>
-		<span data-shuffle-output aria-live="polite" class="text-ink-soft"></span>
+		<span data-shuffle-output aria-live="polite" data-key></span>
 	</div>
-	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		{trials} shuffles of 100 hats. Most shuffles have none or one match, a few have more, and the average sits
-		at 1.
-	</p>
-</figure>
+</PlotFrame>
 
 <script>
 	import { addShuffle, emptyTally } from './hats';

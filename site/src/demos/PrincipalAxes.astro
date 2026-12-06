@@ -1,13 +1,14 @@
 ---
-import { correlatedCloud, covariance, principalAxes } from './pca';
+import { correlatedCloud, covariance, EXAMPLE, principalAxes } from './pca';
 import PlotFrame from './PlotFrame.astro';
-import { mean } from './stats';
 import { scaler } from './svg';
 
-// Drawn at build time from a fixed seed. The axes come from the eigenvalues of the sample covariance.
+// Drawn at build time from a fixed seed. The axes are those of the exact covariance of the worked example;
+// the sample's own estimates are listed beside them, so the two are never confused.
 const points = correlatedCloud(2026, 300);
-const axes = principalAxes(covariance(points));
-const centre = [mean(points.map(([x]) => x)), mean(points.map(([, y]) => y))] as const;
+const axes = principalAxes(EXAMPLE);
+const sample = principalAxes(covariance(points));
+const centre = [0, 0] as const;
 const toX = scaler([-8, 8], [0, 100]);
 const toY = scaler([-8, 8], [100, 0]);
 const radians = (axes.angle * Math.PI) / 180;
@@ -30,7 +31,7 @@ const share = ((axes.values[0] / (axes.values[0] + axes.values[1])) * 100).toFix
 
 <PlotFrame
 	title="A cloud and its principal axes"
-	caption={`${String(points.length)} points. Each axis is drawn two standard deviations long each way; the long one carries ${share}% of the variance.`}
+	caption={`${String(points.length)} points drawn from the covariance of the example. The axes are those of the exact covariance, drawn two standard deviations long each way; the long one carries ${share}% of the variance.`}
 >
 	<div class="grid gap-6 sm:grid-cols-2">
 		<svg
@@ -53,10 +54,14 @@ const share = ((axes.values[0] / (axes.values[0] + axes.values[1])) * 100).toFix
 				/>
 			))}
 		</svg>
-		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+		<div data-key class="self-center">
 			<p class="text-peach">■ first axis: variance {axes.values[0].toFixed(2)}</p>
 			<p class="text-mint">■ second axis: variance {axes.values[1].toFixed(2)}</p>
-			<p class="mt-4">Tilt of the first axis: {axes.angle.toFixed(1)}°</p>
+			<p>Tilt of the first axis: {axes.angle.toFixed(2)}°</p>
+			<p class="mt-4 text-ghost">
+				This sample of {points.length}: variances {sample.values[0].toFixed(2)} and{' '}
+				{sample.values[1].toFixed(2)}, tilt {sample.angle.toFixed(1)}°
+			</p>
 		</div>
 	</div>
 </PlotFrame>

@@ -1,4 +1,5 @@
 ---
+import PlotFrame from './PlotFrame.astro';
 import { shiftedPValue, simulateBacktest, summarise } from './signal-pitch';
 
 // The one chart of a pitch: the strategy's running total against what the same positions earn on random other
@@ -19,11 +20,12 @@ const pairs = (values: number[]) => values.map((value, day) => `${String(toX(day
 const band = [...pairs(upper), ...pairs(lower).reverse()].join(' ');
 ---
 
-<figure data-wide class="my-10 border border-peach bg-ground">
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Plot ] One chart for the pitch
-	</figcaption>
-	<div class="grid gap-6 px-5 pt-6 pb-4 sm:grid-cols-2 sm:px-8">
+<PlotFrame
+	kind="Plot"
+	title="One chart for the pitch"
+	caption={`Simulated returns, ${String(days)} days. A strategy with no edge would stay inside the band.`}
+>
+	<div class="grid gap-6 sm:grid-cols-2">
 		<svg
 			viewBox={`0 0 ${String(width)} ${String(height)}`}
 			class="w-full border border-plate"
@@ -47,7 +49,7 @@ const band = [...pairs(upper), ...pairs(lower).reverse()].join(' ');
 				vector-effect="non-scaling-stroke"
 			/>
 		</svg>
-		<div class="self-center font-mono text-xs leading-relaxed tracking-wide text-ink-soft">
+		<div data-key class="self-center">
 			<p>
 				<span class="text-peach">■</span> the strategy, running total
 			</p>
@@ -57,7 +59,4 @@ const band = [...pairs(upper), ...pairs(lower).reverse()].join(' ');
 			<p class="mt-4 text-peach">Share of moved runs that do at least as well: {pValue.toFixed(3)}</p>
 		</div>
 	</div>
-	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		Simulated returns, {days} days. A strategy with no edge would stay inside the band.
-	</p>
-</figure>
+</PlotFrame>

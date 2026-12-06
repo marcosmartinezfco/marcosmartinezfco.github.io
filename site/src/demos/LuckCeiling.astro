@@ -1,7 +1,7 @@
 ---
 import Histogram from './Histogram.astro';
 import PlotFrame from './PlotFrame.astro';
-import { bestSharpes } from './snooping';
+import { bestSharpes, LUCK_CEILING_RUN } from './snooping';
 import { histogram, quantile } from './stats';
 
 /** `backtest` is the Sharpe ratio of the best of the `strategies` tried, as the project notebook finds it. */
@@ -11,8 +11,10 @@ interface Props {
 }
 const { backtest, strategies } = Astro.props;
 
-// Drawn at build time from a fixed seed: the best Sharpe of the same number of no-edge strategies, 400 times over.
-const best = bestSharpes(2026, { strategies, days: 1461 }, 400);
+// Drawn at build time: the best Sharpe of the same number of no-edge strategies, 2000 times over, the run the
+// lesson quotes (a ceiling of 1.49 for 30 strategies).
+const { seed, shape, reps } = LUCK_CEILING_RUN;
+const best = bestSharpes(seed, { ...shape, strategies }, reps);
 const ceiling = quantile(best, 0.95);
 const median = quantile(best, 0.5);
 const range: [number, number] = [0, 2.4];
@@ -21,7 +23,7 @@ const counts = histogram(best, range, 24);
 
 <PlotFrame
 	title="How high luck reaches"
-	caption={`The best Sharpe among ${String(strategies)} strategies with no edge over four years, repeated 400 times. Median ${median.toFixed(2)}; 95% of the time it stays below ${ceiling.toFixed(2)}. The pink line is the backtest, ${backtest.toFixed(2)}.`}
+	caption={`The best Sharpe among ${String(strategies)} strategies with no edge over four years, repeated ${String(reps)} times. Median ${median.toFixed(2)}; 95% of the time it stays below ${ceiling.toFixed(2)}. The pink line is the backtest, ${backtest.toFixed(2)}.`}
 >
 	<Histogram
 		counts={counts}

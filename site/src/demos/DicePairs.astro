@@ -1,5 +1,6 @@
 ---
 import { countPairs, events, pairs } from './dice-pairs';
+import PlotFrame from './PlotFrame.astro';
 
 // Static first state: the first event, so the demo reads before its script loads.
 const names = Object.keys(events);
@@ -9,41 +10,31 @@ const start = lit(first);
 const table = Object.fromEntries(names.map((name) => [name, lit(name)]));
 ---
 
-<figure
-	data-wide
-	data-dice-pairs
-	data-table={JSON.stringify(table)}
-	class="my-10 border border-peach bg-ground"
->
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Demo ] Count the pairs
-	</figcaption>
-	<div class="px-5 py-6 sm:px-8">
-		<p class="max-w-prose font-serif text-lg leading-relaxed">
-			Two dice make 36 equally likely pairs. Pick an event and the pairs that make it true light up; the
-			probability is how many, out of 36.
-		</p>
-		<label class="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs tracking-widest uppercase">
-			<span>Event</span>
-			<select data-event class="border border-line bg-ground px-2 py-1 text-ink">
-				{names.map((name) => (
-					<option value={name}>{name}</option>
-				))}
-			</select>
-		</label>
-		<div data-grid class="mt-6">
-			{pairs.map((pair, index) => (
-				<span data-cell data-lit={start[index]}>
-					{pair[0]}·{pair[1]}
-				</span>
+<PlotFrame data-dice-pairs data-table={JSON.stringify(table)} kind="Demo" title="Count the pairs">
+	<p data-lede>
+		Two dice make 36 equally likely pairs. Pick an event and the pairs that make it true light up; the
+		probability is how many, out of 36.
+	</p>
+	<label data-control hidden>
+		<span>Event</span>
+		<select data-event>
+			{names.map((name) => (
+				<option value={name}>{name}</option>
 			))}
-		</div>
-		<p class="mt-4 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-			<mark data-count>{countPairs(first)}</mark> pairs out of 36 =
-			<mark data-share>{(countPairs(first) / 36).toFixed(3)}</mark>
-		</p>
+		</select>
+	</label>
+	<div data-grid class="mt-6">
+		{pairs.map((pair, index) => (
+			<span data-cell data-lit={start[index]}>
+				{pair[0]}·{pair[1]}
+			</span>
+		))}
 	</div>
-</figure>
+	<p data-readout aria-live="polite">
+		<mark data-count>{countPairs(first)}</mark> pairs out of 36 =
+		<mark data-share>{(countPairs(first) / 36).toFixed(3)}</mark>
+	</p>
+</PlotFrame>
 
 <style>
 	[data-grid] {

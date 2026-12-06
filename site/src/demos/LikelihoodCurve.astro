@@ -13,19 +13,17 @@ const range = (interval: [number, number]) => `${interval[0].toFixed(2)} to ${in
 	title="Likelihood sharpens with data"
 	caption="Always 70% heads. The curve is the likelihood of each chance of heads, scaled so its peak is 1; the shaded band is the 95% likelihood interval."
 >
-	<p class="max-w-prose font-serif text-lg leading-relaxed">
+	<p data-lede>
 		Add flips and watch the curve narrow around 0.7. Ten times the data makes it about three times narrower.
 	</p>
-	<label class="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs tracking-widest uppercase">
+	<label data-control hidden>
 		<span>Flips</span>
-		<input data-slider type="range" min="10" max="500" step="10" value="10" class="w-56 accent-peach" />
-		<output data-flips class="text-peach tabular-nums">
-			10
-		</output>
+		<input data-slider type="range" min="10" max="500" step="10" value="10" />
+		<output data-flips>10</output>
 	</label>
 	<svg
 		viewBox="0 0 100 58"
-		class="mt-6 w-full max-w-2xl border border-plate"
+		class="mt-6 w-full max-w-xl border border-plate"
 		role="img"
 		aria-label="Likelihood of each chance of heads between 0 and 1, peaking at 0.7 and narrowing as flips are added."
 	>
@@ -47,10 +45,11 @@ const range = (interval: [number, number]) => `${interval[0].toFixed(2)} to ${in
 			1
 		</text>
 	</svg>
-	<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+	<p data-readout>
 		<mark data-heads>{view.heads}</mark> heads · 95% likelihood interval{' '}
 		<mark data-interval>{range(view.interval)}</mark>
 	</p>
+	<p data-announce class="sr-only" aria-live="polite"></p>
 </PlotFrame>
 
 <script>
@@ -73,6 +72,13 @@ const range = (interval: [number, number]) => `${interval[0].toFixed(2)} to ${in
 			set('[data-flips]', slider.value);
 			set('[data-heads]', String(view.heads));
 			set('[data-interval]', range(view.interval));
+		});
+		// Screen readers hear the result once the slider is released, not at every step of the drag.
+		slider?.addEventListener('change', () => {
+			const view = likelihoodView(Number(slider.value));
+			const announce = root.querySelector('[data-announce]');
+			if (announce)
+				announce.textContent = `${slider.value} flips, ${String(view.heads)} heads, 95% likelihood interval ${range(view.interval)}`;
 		});
 	}
 </script>

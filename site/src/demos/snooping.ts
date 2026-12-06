@@ -55,3 +55,6 @@ export function bestSharpes(seed: number, { strategies, days }: Shape, reps: num
 	);
 	return best.sort((a, b) => a - b);
 }
+
+/** The run behind the edge-or-luck lesson's luck ceiling of 1.49: 30 strategies over four years, 2000 repeats. */
+export const LUCK_CEILING_RUN = { seed: 2042, shape: { strategies: 30, days: 1461 }, reps: 2000 } as const;

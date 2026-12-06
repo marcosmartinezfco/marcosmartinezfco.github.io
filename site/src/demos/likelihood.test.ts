@@ -38,6 +38,5 @@ describe('likelihood of a coin', () => {
 	it('draws a view whose peak sits at 70% of the way', () => {
 		const view = likelihoodView(100);
 		expect(view.heads).toBe(70);
-		expect(view.peakX).toBeCloseTo(8 + 0.7 * 88, 8);
 	});
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { bestP, bestSharpes, chanceOfAFluke, searchNoise } from './snooping';
+import { bestP, bestSharpes, chanceOfAFluke, LUCK_CEILING_RUN, searchNoise } from './snooping';
 import { mean, quantile } from './stats';
 
 describe('data snooping on random strategies', () => {
@@ -25,11 +25,10 @@ describe('data snooping on random strategies', () => {
 		expect(0.99 ** 200).toBeCloseTo(0.134, 3);
 	});
 
-	it('puts the best Sharpe of 30 no-edge strategies over 4 years near 1.0, rarely above 1.5', () => {
-		const best = bestSharpes(2026, { strategies: 30, days: 1461 }, 400);
-		expect(quantile(best, 0.5)).toBeGreaterThan(0.9);
-		expect(quantile(best, 0.5)).toBeLessThan(1.1);
-		expect(quantile(best, 0.95)).toBeGreaterThan(1.4);
-		expect(quantile(best, 0.95)).toBeLessThan(1.6);
+	it('puts the luck ceiling of 30 no-edge strategies over 4 years at 1.49, the median at 1.0', () => {
+		const { seed, shape, reps } = LUCK_CEILING_RUN;
+		const best = bestSharpes(seed, shape, reps);
+		expect(quantile(best, 0.95)).toBeCloseTo(1.49, 2);
+		expect(quantile(best, 0.5)).toBeCloseTo(1.0, 2);
 	});
 });

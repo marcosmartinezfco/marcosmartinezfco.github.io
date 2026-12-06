@@ -1,65 +1,57 @@
 ---
 import { formatClock, PRACTICE_DAY, schedule } from './mock-round';
+import PlotFrame from './PlotFrame.astro';
 
 // The static table works without a script; the buttons add a clock that follows the rounds.
 const slots = schedule(PRACTICE_DAY);
 const total = slots.at(-1)?.end ?? 0;
 ---
 
-<figure
-	data-wide
+<PlotFrame
 	data-mock-round
 	data-slots={JSON.stringify(slots)}
-	class="my-10 border border-peach bg-ground"
+	kind="Demo"
+	title="A 60-minute practice day"
+	caption="Rounds follow each other with no breaks, as on a real interview day. Stop at the bell, even mid-answer."
 >
-	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
-		[ Demo ] A 60-minute practice day
-	</figcaption>
-	<div class="px-5 py-6 sm:px-8">
-		<table class="w-full max-w-xl font-mono text-xs tracking-wide">
-			<thead>
-				<tr class="text-left text-ghost uppercase">
-					<th class="pb-2 font-normal">Round</th>
-					<th class="pb-2 font-normal">Minutes</th>
-					<th class="pb-2 font-normal">Clock</th>
+	<table class="w-full max-w-xl font-mono text-xs tracking-wide">
+		<thead>
+			<tr class="text-left text-ghost uppercase">
+				<th class="pb-2 font-normal">Round</th>
+				<th class="pb-2 font-normal">Minutes</th>
+				<th class="pb-2 font-normal">Clock</th>
+			</tr>
+		</thead>
+		<tbody>
+			{slots.map((slot) => (
+				<tr data-slot class="border-t border-plate">
+					<td class="py-1.5">{slot.name}</td>
+					<td class="py-1.5">{(slot.end - slot.start) / 60}</td>
+					<td class="py-1.5 tabular-nums">
+						{formatClock(slot.start)} to {formatClock(slot.end)}
+					</td>
 				</tr>
-			</thead>
-			<tbody>
-				{slots.map((slot) => (
-					<tr data-slot class="border-t border-plate">
-						<td class="py-1.5">{slot.name}</td>
-						<td class="py-1.5">{(slot.end - slot.start) / 60}</td>
-						<td class="py-1.5 tabular-nums">
-							{formatClock(slot.start)} to {formatClock(slot.end)}
-						</td>
-					</tr>
-				))}
-			</tbody>
-		</table>
-		<div data-controls hidden>
-			<p class="mt-6 font-mono text-xs tracking-widest uppercase" aria-live="polite">
-				<span data-round>Press start</span>
-				<mark data-left class="ml-3 tabular-nums">
-					{formatClock(total)}
-				</mark>
-			</p>
-			<div class="mt-4 flex gap-3 font-mono text-xs tracking-widest uppercase">
-				<button data-start type="button" class="border border-peach px-3 py-1.5 text-peach hover:bg-plate">
-					Start
-				</button>
-				<button data-pause type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
-					Pause
-				</button>
-				<button data-reset type="button" class="border border-line px-3 py-1.5 text-ink-soft hover:bg-plate">
-					Reset
-				</button>
-			</div>
+			))}
+		</tbody>
+	</table>
+	<div data-controls hidden>
+		<p data-readout aria-live="polite">
+			<span data-round>Press start</span>
+			<mark data-left>{formatClock(total)}</mark>
+		</p>
+		<div data-actions>
+			<button data-start type="button" data-button="primary">
+				Start
+			</button>
+			<button data-pause type="button" data-button>
+				Pause
+			</button>
+			<button data-reset type="button" data-button>
+				Reset
+			</button>
 		</div>
 	</div>
-	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
-		Rounds follow each other with no breaks, as on a real interview day. Stop at the bell, even mid-answer.
-	</p>
-</figure>
+</PlotFrame>
 
 <style>
 	[data-slot] {
