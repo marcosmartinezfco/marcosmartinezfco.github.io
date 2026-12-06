@@ -1,0 +1,109 @@
+## Everyone gets a random hat back
+
+$n$ guests check their hats and get them back at random. What is the probability that nobody gets
+their own hat? What happens as $n$ grows?
+
+*Source:* de Montmort's matching problem, Blitzstein & Hwang, *Introduction to Probability*, section
+1.6.
+
+## The result and why it holds
+
+**The result.**
+
+$$
+P(\text{no match}) = \frac{1}{0!} - \frac{1}{1!} + \frac{1}{2!} - \cdots + \frac{(-1)^n}{n!} \to \frac{1}{e} = 0.3679
+$$
+
+So $P(\text{at least one match}) \to 1 - \frac{1}{e} = 0.6321$, already accurate from $n = 5$. For
+$n = 4$ it is $\frac{9}{24} = 0.375$; for $n = 5$ it is $\frac{44}{120} = \frac{11}{30}$. Let $D_n$
+count the permutations with no fixed point; for $n = 0$ to 5 these are 1, 0, 1, 2, 9, 44. For
+$n \ge 1$ they equal $\text{round}(n!/e)$, while $D_0 = 1$ by convention.
+
+**What licenses the sum.** A probability function $P$ satisfies
+
+$$
+P(\emptyset) = 0 \qquad P(S) = 1 \qquad P\Big(\bigcup_i A_i\Big) = \sum_i P(A_i) \ \text{ for disjoint } A_i
+$$
+
+From these: the complement has $1 - P(A)$, a bigger event has a bigger probability, and Boole's
+inequality $P(\bigcup A_i) \le \sum P(A_i)$. For two events,
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+$$
+
+since the overlap is counted twice (Blitzstein's Pebble World picture).
+
+**Inclusion-exclusion.** For $n$ events, alternate: add the singles, subtract the pairs, add the
+triples, and so on:
+
+$$
+P(A_1 \cup \cdots \cup A_n) = \sum_i P(A_i) - \sum_{i<j} P(A_i \cap A_j) + \cdots + (-1)^{n+1} P(A_1 \cap \cdots \cap A_n)
+$$
+
+**The matching problem.** Let $A_i$ be "guest $i$ gets their own hat". Any $k$ specified guests all
+matched has probability $\frac{(n-k)!}{n!}$, and there are $\binom{n}{k}$ such sets, so the $k$-th term
+of the sum is
+
+$$
+\binom{n}{k}\frac{(n-k)!}{n!} = \frac{1}{k!}
+$$
+
+independent of $n$. Symmetry makes every term simple, and that is where the lesson earns its place:
+$P(\text{at least one}) = 1 - \frac{1}{2!} + \frac{1}{3!} - \cdots$
+
+One sentence for later: the expected number of matches is exactly 1 for every $n$ (linearity, chapter 4).
+
+<Hats />
+
+## Worked variants
+
+**1. Exactly one match (the trap).** $P = \frac{n D_{n-1}}{n!}$. For $n = 5$ that is
+$\frac{5 \times 9}{120} = \frac{3}{8}$; it also tends to $\frac{1}{e}$, the same as "none".
+
+**2. Divisible by 2, 3 or 5.** Of the numbers 1 to 100:
+
+$$
+50 + 33 + 20 - 16 - 10 - 6 + 3 = 74
+$$
+
+so 26 are coprime to 30. The intersections are unequal, but the formula does not care.
+
+**3. A hand with all four suits.** By inclusion-exclusion on "suit $s$ is missing":
+
+$$
+P(\text{some suit missing}) = \frac{4\binom{39}{5} - 6\binom{26}{5} + 4\binom{13}{5}}{\binom{52}{5}}
+$$
+
+so $P(\text{all four suits}) = \frac{685{,}464}{2{,}598{,}960} = \frac{2197}{8330} = 0.2637$. The direct
+count agrees: $4 \times \binom{13}{2} \times 13^3 = 685{,}464$.
+
+## Interview problems
+
+**Hat check, 5 guests.** Blitzstein 1.6 (de Montmort); the opening question. Nobody gets their own
+hat: $\frac{11}{30}$.
+
+> "Forty-four of the 120 permutations have no fixed point. For any n it is about 1 over e, so 37
+> percent; at least one match is about 63 percent."
+
+**Exactly one match, 5 guests.** Blitzstein 1.6 (matching problem). Answer: $\frac{3}{8}$.
+
+> "Choose who matches, 5, and the other four must be a derangement, 9. Forty-five out of 120."
+
+**Divisible by 2, 3 or 5.** Blitzstein 1.6 (inclusion-exclusion). How many of 1 to 100? Answer: 74.
+
+> "Add the singles, subtract the pairs, add the triple: 103 minus 32 plus 3 is 74."
+
+**Four suits in a five-card hand.** Blitzstein 1.6 (inclusion-exclusion). Answer: $\frac{2197}{8330}$,
+about 26 percent.
+
+> "Count the hands directly: the doubled suit, 4; two cards from it, 78; one from each other suit, 13
+> cubed. 4 times 78 times 2197 over C(52,5), about 26 percent."
+
+## Summary
+
+- A probability function gives $P(\emptyset)=0$, $P(S)=1$ and additivity for disjoint events; everything else follows.
+- Inclusion-exclusion: add the singles, subtract the pairs, add the triples, and so on.
+- Matching: the $k$-th term is $\frac{1}{k!}$ whatever $n$ is, so $P(\text{no match}) \to \frac{1}{e}$.
+- Exactly one match is $\frac{n D_{n-1}}{n!}$: choose who matches, derange the rest.
+- Count "all four suits" or "divisible by 2, 3 or 5" by excluding what is missing.

@@ -1,0 +1,6 @@
+title: Inclusion-exclusion and the matching problem
+summary: Probability of at least one of several overlapping events, and the hat-check surprise that the answer stops depending on n.
+kind: lesson
+status: published
+requires:
+  - probability

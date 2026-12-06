@@ -1,7 +1,8 @@
 title: Drill · Probability and counting
-summary: Timed problems for chapter 1, probability and counting.
+summary: Worked problems and a 22-minute timed set for chapter 1, probability and counting.
 kind: drill
-status: draft
+status: published
 requires:
-  - probability
   - counting
+  - probability
+  - inclusion-exclusion

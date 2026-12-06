@@ -15,5 +15,5 @@ test('the routine comes before the steps, and part headings show weeks and resou
 test('step numbers run across parts, and parts with only drafts stay hidden', async ({ page }) => {
 	await page.goto('/courses/quant-interviews/');
 	await expect(page.locator('[data-part]', { hasText: 'Ch. 3' })).toHaveCount(0);
-	await expect(page.locator('[data-course-step="quant-interviews/probability"]')).toContainText('02');
+	await expect(page.locator('[data-course-step="quant-interviews/counting"]')).toContainText('02');
 });

@@ -29,6 +29,7 @@ parts:
   - interview-method
   - ch00-drill
 - title: Ch. 1 · Probability and counting
+  interview: true
   weeks:
   - 1
   - 2
@@ -40,8 +41,9 @@ parts:
     chapters: 4.1–4.2
     use: basic probability and combinatorial analysis problems
   lessons:
-  - probability
   - counting
+  - probability
+  - inclusion-exclusion
   - ch01-drill
 - title: Ch. 2 · Conditional probability
   weeks:

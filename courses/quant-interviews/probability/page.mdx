@@ -1,71 +1,120 @@
-## Why it works
+## How many people make a shared birthday likely?
 
-A probability is a long-run share. Saying a die shows a six with probability $\frac{1}{6}$ means
-that over many rolls, about one roll in six is a six. You never get exactly that share in a short
-run, but the share settles on it as the rolls pile up.
+How many people must be in a room before two sharing a birthday is more likely than not? Ignore leap
+years.
 
-Two rules carry most interview questions:
+*Source:* Blitzstein & Hwang, *Introduction to Probability*, section 1.4 (the birthday problem); also
+Green Book ch. 4, "Birthday problem".
 
-- **Or (one of two outcomes that cannot happen together):** add. A roll is a five or a six with
-  probability $\frac{1}{6} + \frac{1}{6} = \frac{1}{3}$.
-- **And (two independent events, where one tells you nothing about the other):** multiply. Two
-  dice both show a six with probability $\frac{1}{6} \times \frac{1}{6} = \frac{1}{36}$.
+## The result and why it holds
 
-$$
-P(A \text{ or } B) = P(A) + P(B) \qquad P(A \text{ and } B) = P(A)\,P(B)
-$$
+**The answer is 23.** With 23 people $P(\text{match}) = 0.5073$; with 22 it is $0.4757$. With 30 it is
+$0.7063$ and with 100 it is $0.9999997$.
 
-<aside>
-The "or" rule needs outcomes that cannot both happen; the "and" rule needs independence. Interview
-traps often break one of those two conditions.
-</aside>
-
-A third rule saves work. The chance that something happens is 1 minus the chance that it does not:
+**The naive definition.** When every outcome is equally likely, a probability is favourable over total
+(Blitzstein 1.3), so the work is to count the sample space and the event the same way. Here the
+sample space is ordered with replacement: $365^n$ equally likely birthday lists. No match is ordered
+without replacement: $365 \times 364 \times \cdots \times (365-n+1)$ lists. So
 
 $$
-P(\text{at least one}) = 1 - P(\text{none})
+P(\text{no match}) = \frac{365!}{(365-n)!\;365^n} \qquad P(\text{match}) = 1 - P(\text{no match})
 $$
 
-## A worked example
+"At least one" is one minus "none". Disjoint events add and independent events multiply; that is all
+the rules this lesson needs.
 
-**The question.** You roll two dice. What is the probability of at least one six?
-
-The tempting answer adds the two chances, $\frac{1}{6} + \frac{1}{6} = \frac{1}{3}$. That is wrong:
-the two events can both happen, on the pair (6, 6), and the addition counts that pair twice.
-
-Use the complement instead. "No six" needs both dice to miss, and the dice are independent:
+**The speed route.** There are $\binom{n}{2}$ pairs of people and each pair matches with chance
+$\frac{1}{365}$, so
 
 $$
-P(\text{no six}) = \frac{5}{6} \times \frac{5}{6} = \frac{25}{36}
-\qquad
-P(\text{at least one six}) = 1 - \frac{25}{36} = \frac{11}{36} \approx 0.306
+P(\text{no match}) \approx e^{-\binom{n}{2}/365}
 $$
 
-Counting the pairs gives the same answer: 11 of the 36 pairs have a six. Pick the event in the demo
-below and count its pairs.
+Set this to one half: $\binom{n}{2} = 365 \ln 2 = 252.999$, and $\binom{23}{2} = 253$. Intuition fails
+because pairs grow like $n^2/2$, not like $n$.
+
+**Where the naive definition breaks.**
+
+1. The outcomes must be equally likely. The sum of two dice has 11 values, but a 7 has probability
+   $\frac{6}{36}$, not $\frac{1}{11}$. The multisets of the last lesson are not equally likely either.
+   The fix: build the sample space from equally likely pieces, the ordered pairs of dice.
+2. The space must be finite (a clause, not a trap you will meet in an interview).
+3. The weights may be unequal, as with a biased coin. That needs the non-naive definition, which the
+   next lesson states.
+
+The spoken trap: "fifty-fifty, because it either happens or it doesn't." Outcomes that can happen are
+not thereby equally likely.
 
 <DicePairs />
 
-## The interview angle
+## Worked variants
 
-**Birthdays.** How many people must be in a room before two of them sharing a birthday is more
-likely than not? Ignore leap years.
+**1. Someone shares *my* birthday.** Each other person misses my day with probability
+$\frac{364}{365}$, so we need $1 - \left(\frac{364}{365}\right)^n > \frac{1}{2}$. That gives $n = 253$
+(0.5005; at 252 it is 0.4991). The contrast with 23 is the point: 253 people is the number of
+*pairs* at $n = 23$.
 
-Count the complement: nobody shares. The second person avoids the first person's day with
-probability $\frac{364}{365}$, the third avoids both with $\frac{363}{365}$, and so on:
+**2. A three-way match.** The smallest $n$ with $P(\text{three share a birthday}) > \frac{1}{2}$ is
+88 ($n = 87$: 0.4995; $n = 88$: 0.5111, exact by counting). Interviewers use it as the harder
+variant; say "about 88". The count is of assignments where no day is used three times, and the drill
+notebook does it.
+
+**3. Chess tournament.** Green Book ch. 4, "Chess tournament". $2^n$ players are placed in a knockout
+bracket at random and the better player always wins. The two best meet in the final with probability
 
 $$
-P(\text{no match among } n) = \frac{365}{365} \times \frac{364}{365} \times \cdots \times \frac{365 - n + 1}{365}
+\frac{2^{n-1}}{2^n - 1}
 $$
 
-With 22 people $P(\text{match}) \approx 0.476$ and with 23 it is $\approx 0.507$, so the answer is
-23. The notebook checks both numbers and simulates the room.
+so $\frac{4}{7}$ for 8 players (a simulation of 100,000 brackets agrees to within a hundredth of $0.5714$) and $\frac{8}{15}$ for 16.
+The proof is a symmetry sentence: put the best player in a slot; the second best is equally likely
+in any of the other $2^n - 1$ slots, and they meet exactly when it lands in the other half, $2^{n-1}$
+slots.
 
-Say the complement out loud as soon as you see "at least". It turns a long sum into one product.
+## Interview problems
+
+**Birthday.** Blitzstein 1.4 and Green Book ch. 4. Answer: 23.
+
+> "Twenty-three, because that is 253 pairs and 365 log 2 is 253."
+
+**Chess tournament.** Green Book ch. 4. Eight players; the two best meet in the final. Answer:
+$\frac{4}{7}$.
+
+> "Fix the best player. The second best is equally likely in any of the other seven slots, and four
+> of them are in the other half. Four sevenths."
+
+**Three printers.** The SIG assessment sample as reported on JobTestPrep. Printers jam with
+probability 25%, 20% and 15%, independently. Probability that exactly two jam: $\frac{19}{200}$.
+
+> "Three ways to choose the pair: 0.25 times 0.2 times 0.85, plus 0.25 times 0.8 times 0.15, plus
+> 0.75 times 0.2 times 0.15. That is 0.0425 plus 0.03 plus 0.0225, which is 0.095, nineteen over two
+> hundred."
+
+**Two cards from a deck.** Blitzstein 1.4 (sampling without replacement). Both aces:
+$\frac{1}{221}$; same rank: $\frac{3}{51} = \frac{1}{17}$; same suit: $\frac{12}{51} = \frac{4}{17}$.
+
+> "The second card must match the first: three aces left of 51 for the same rank, 12 of 51 for the
+> same suit; both aces is 4 over 52 times 3 over 51, one in 221."
+
+**Sum of two dice.** Market-making games reported on prep sites. $P(\text{sum} = 7) = \frac{1}{6}$;
+$P(\text{sum is prime}) = \frac{15}{36} = \frac{5}{12}$.
+
+> "Count ordered pairs: 6 for seven; the primes 2, 3, 5, 7, 11 have 1 plus 2 plus 4 plus 6 plus 2
+> equals 15 ways of 36."
+
+**Fair from biased.** Green Book ch. 4, the fair-coin trick. A coin lands heads with probability $p$.
+Flip twice: HT means heads, TH means tails, otherwise repeat. By independence HT and TH both have
+probability $p(1-p)$, so the decision is fair. With $p = 0.7$, what is the chance it is decided
+within four flips (two rounds)? A round decides with probability $2p(1-p) = 0.42$, so the answer is
+$1 - 0.58^2 = \frac{1659}{2500} = 0.6636$.
+
+> "HH and TT are not equally likely, which is why you throw them away. Each round decides with
+> 0.42, so two rounds fail with 0.58 squared, and the answer is one minus that, 0.6636."
 
 ## Summary
 
-- A probability is the share of times something happens in the long run.
-- Add for "or" when outcomes exclude each other; multiply for "and" when events are independent.
-- $P(\text{at least one}) = 1 - P(\text{none})$: count the complement.
-- Check an answer by listing the equally likely cases or by simulating.
+- Naive probability is favourable over total, counted the same way for the event and the space.
+- "At least one" is one minus "none": the birthday answer is 23, from 253 pairs and $e^{-253/365} \approx \frac{1}{2}$.
+- It fails when outcomes are not equally likely: sum of two dice, multisets, biased coins.
+- Symmetry beats a sum: the chess final is $\frac{2^{n-1}}{2^n - 1}$ by placing one player.
+- A biased coin gives a fair decision by flipping twice and keeping only HT or TH.
