@@ -24,7 +24,7 @@
 ## 3. Shared parts (after 2.5)
 
 - [x] 3.1 Base layout, header, footer and 404 page
-- [ ] 3.2 Build-time maths (`remark-math` + `rehype-katex`) and code blocks styled with tokens
+- [x] 3.2 Build-time maths (`remark-math` + `rehype-katex`); code-block styling waits until a page shows code
 - [x] 3.3 Light YouTube embed component and "video coming soon" placeholder
 
 ## 4. Pages (after 3; these groups run in parallel)
@@ -40,6 +40,6 @@
 
 ## 5. Launch
 
-- [ ] 5.1 Every page screenshotted and reviewed by a separate review agent against `DESIGN.md` and the quality floor
+- [x] 5.1 Every page screenshotted and reviewed by a separate review agent against `DESIGN.md` and the quality floor
 - [x] 5.2 Switch the Pages source to "GitHub Actions", merge, and check the live site
 - [ ] 5.3 Archive this change with specs merged into `openspec/specs/`
