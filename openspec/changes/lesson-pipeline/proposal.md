@@ -30,7 +30,7 @@ All 28 steps of "Quant interviews" are written and published, but every page sho
 ## Impact
 
 - New per lesson: `script.md`, `scene.py`, `test_scene.py` in each of the 28 lesson folders.
-- New: `voice/` (clip, its text, settings), `tools/voice.py`, `tools/youtube.py`, `tools/video_style.py`, their tests; a macOS-only `voice` dependency group (`manim`, `mlx-audio`) in `pyproject.toml`.
+- New: `voice/` (clip, its text, settings), `tools/voice.py`, `tools/youtube.py`, `tools/video_style.py`, their tests; `manim` and `pyyaml` in the `dev` dependency group and a macOS-only `voice` group (`mlx-audio`) in `pyproject.toml`; CI installs cairo and pango for Manim.
 - Changed: `lesson.yaml` of each lesson (`youtube`, `duration`), AGENTS.md (video steps), README.
 - Outside the repo: renders in `/tmp/quant-interviews/`, deleted after upload; Keychain items `youtube-oauth-client-id`, `youtube-oauth-client-secret` and the refresh token; videos on the personal channel.
 - Not in scope: rendering or voicing in CI, other languages, Shorts.

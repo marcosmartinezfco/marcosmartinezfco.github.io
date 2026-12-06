@@ -1,29 +1,29 @@
 ## 1. Tools and voice
 
-- [ ] 1.1 Copy `reference.wav`, `reference.txt` and `settings.yaml` from Derivada's `lessons/voice/` into `voice/` (paths in `settings.yaml` updated; `.gitignore` allows `voice/*.wav`). Check: the three files are committed and the clip plays.
-- [ ] 1.2 Add the macOS-arm64-only `voice` dependency group (`manim`, `mlx-audio`) to `pyproject.toml`. Check: `uv sync` on CI installs neither; on the Mac `uv run manim --version` works.
-- [ ] 1.3 Port `tools/voice.py` from Derivada (clone per line, place on the `.srt`, fail on overflow, join with PyAV) with tests for the pure logic first. Check: `uv run pytest tools` passes in CI.
-- [ ] 1.4 `tools/video_style.py`: palette, fonts, line timing (`WORDS_PER_SECOND`, `PAUSE`), `script_lines()` reading `script.md`, the `.srt` writer, and test helpers for timing and colours. Check: its tests pass.
-- [ ] 1.5 CI runs every `courses/**/test_scene.py` on pull requests that touch a lesson's video files. Check: a deliberately wrong number fails CI.
+- [x] 1.1 Copy `reference.wav`, `reference.txt` and `settings.yaml` from Derivada's `lessons/voice/` into `voice/` (paths in `settings.yaml` updated; `.gitignore` allows `voice/*.wav`). Check: the three files are committed and the clip plays.
+- [x] 1.2 `manim` and `pyyaml` in `dev`, `mlx-audio` in a `voice` group limited to Apple Silicon Macs, cairo and pango in the CI setup. Check: CI installs Manim and not `mlx-audio`; on the Mac `uv run manim --version` works.
+- [x] 1.3 Port `tools/voice.py` from Derivada (clone per line, place on the `.srt`, fail on overflow, join with PyAV) with tests for the pure logic first. Check: `uv run pytest tools` passes in CI.
+- [x] 1.4 `tools/video_style.py`: palette, fonts, line timing (`WORDS_PER_SECOND`, `PAUSE`), `script_lines()` reading `script.md`, the `.srt` writer, and test helpers for timing and colours. Check: its tests pass.
+- [x] 1.5 CI runs every `courses/**/test_scene.py` on pull requests that touch a lesson's video files. Check: a deliberately wrong number fails CI.
 
 ## 2. First video and the look
 
-- [ ] 2.1 Step 1 (Probability): `script.md`, `scene.py`, `test_scene.py` per the plan in design.md. Check: tests pass.
+- [x] 2.1 Step 1 (Probability): `script.md`, `scene.py`, `test_scene.py` per the plan in design.md. Check: tests pass.
 - [ ] 2.2 Silent low-quality render with subtitles; Marcos reviews the look and the teaching; iterate. Check: Marcos approves in the PR.
 - [ ] 2.3 Record in DESIGN.md (Videos section) anything the first video settled about the look. Check: DESIGN.md updated.
 
 ## 3. Upload
 
-- [ ] 3.1 Port `tools/youtube.py` (Keychain credentials and refresh token, upload settings, captions, course playlist, `videos.yaml` record, quota stop, `lesson.yaml` update, media cleanup) with tests for the pure logic. Check: tests pass.
-- [ ] 3.2 `login` once on the Mac. Check: the refresh token is in the Keychain and no token file exists.
-- [ ] 3.3 Voice step 1 at 4K, upload it private. Check: the video, captions and playlist entry exist; `lesson.yaml` has `youtube` and `duration`; the lesson page shows the player; `/tmp/quant-interviews/probability/` is gone.
-- [ ] 3.4 If the upload came back private-only because the project is unaudited, request the YouTube API audit (terraform `google` workspace, project `marcosmartinezfco-youtube`). Check: the outcome is noted here.
+- [x] 3.1 Port `tools/youtube.py` (Keychain credentials and refresh token, upload settings, captions, course playlist, `videos.yaml` record, quota stop, `lesson.yaml` update, media cleanup) with tests for the pure logic. Check: tests pass.
+- [x] 3.2 `login` once on the Mac. Check: the refresh token is in the Keychain and no token file exists.
+- [x] 3.3 Voice step 1 at 4K, upload it unlisted. Check: the video, captions and playlist entry exist; `lesson.yaml` has `youtube` and `duration`; the lesson page shows the player; `/tmp/quant-interviews/probability/` is gone.
+- [x] 3.4 If the upload came back private-only because the project is unaudited, request the YouTube API audit (terraform `google` workspace, project `marcosmartinezfco-youtube`). Check: the outcome is noted here. Outcome (2026-12-06): videos switched to unlisted and stayed unlisted; no audit needed.
 
 ## 4. Videos, part by part (one branch and pull request per part)
 
 For each step: script, scene and test; silent render reviewed by Marcos; then voice and upload for the whole part.
 
-- [ ] 4.1 Part 1, steps 2–10 (interview method to price a dice game). Check: nine videos uploaded, pages show them.
+- [x] 4.1 Part 1, steps 2–10 (interview method to price a dice game). Check: nine videos uploaded, pages show them.
 - [ ] 4.2 Part 2, steps 11–18 (optimisation to is the edge real). Check: eight videos uploaded, pages show them.
 - [ ] 4.3 Part 3, steps 19–23 (research loop to crypto signal). Check: five videos uploaded, pages show them.
 - [ ] 4.4 Part 4, steps 24–28 (factors to research presentation). Check: five videos uploaded, pages show them.

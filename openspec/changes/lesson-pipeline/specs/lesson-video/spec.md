@@ -52,7 +52,7 @@ Every number a video states or shows SHALL be computed in `scene.py` from the sa
 - **THEN** CI runs its `test_scene.py` without rendering
 
 ### Requirement: Course look
-Scenes SHALL use the shared style in `tools/video_style.py`: Manim's black background, the site's colours (`ink` text, `ghost` secondary text, `peach` for what is new and the marked result, `mint` for what the learner already has, `lavender` and `pink` for further series, `correct` and `incorrect` only for right and wrong), Geist for text, Geist Mono for numbers and LaTeX for maths. Videos SHALL be 16:9 at 3840×2160 and 60 fps, with on-screen text in English and no burned-in subtitles.
+Scenes SHALL use the shared style in `tools/video_style.py`: Manim's black background, the site's colours (`ink` text, `ghost` secondary text, `peach` for what is new and the marked result, `mint` for what the learner already has, `lavender` and `pink` for further series, `correct` and `incorrect` only for right and wrong), the system sans-serif for text, a monospace font for code and LaTeX for maths. Videos SHALL be 16:9 at 3840×2160 and 60 fps, with on-screen text in English and no burned-in subtitles.
 
 #### Scenario: Off-palette colour
 - **WHEN** a scene sets a colour that is not in `tools/video_style.py`
