@@ -41,8 +41,18 @@ def best_k() -> int:
     return int(np.argmax([price(k) for k in range(7)]))
 
 
+def kept_squares() -> int:
+    """Sum of the squares of the faces the rule keeps: 4, 5 and 6."""
+    return sum(f * f for f in FACES if f > 3)
+
+
+def fresh_square() -> float:
+    """Average square of a fresh roll."""
+    return sum(f * f for f in FACES) / 6
+
+
 def second_moment() -> float:
-    return (4**2 + 5**2 + 6**2) / 6 + 0.5 * 91 / 6
+    return kept_squares() / 6 + 0.5 * fresh_square()
 
 
 def variance() -> float:
@@ -134,11 +144,6 @@ class PriceADiceGame(LessonScene):
             tex(rf"\tfrac{{5 + {REROLL}}}{{2}} = {price(3):.2f}", PEACH, 44),
             words("simulate it", INK),
             words("try every rule: reroll at most k", INK, 28),
-            tex(rf"E[X^2] = \tfrac{{245}}{{12}} \approx {second_moment():.2f}", INK),
-            tex(
-                rf"\operatorname{{Var}} = \tfrac{{245}}{{12}} - {price(3):.2f}^2 \approx {variance():.2f}",
-                PEACH,
-            ),
         ]
         for i, row in enumerate(rows):
             row.move_to(RIGHT * 3.6 + UP * (1.8 - 0.8 * i))
@@ -146,9 +151,22 @@ class PriceADiceGame(LessonScene):
         self.say(Indicate(VGroup(*self.bars[3:]), color=INK), Write(rows[0]), Write(rows[1]))
         self.say(Write(rows[2]), Create(mean))
         self.say(FadeIn(rows[3]), FadeIn(rows[4]))
-        self.say(Write(rows[5]))
-        self.say(Write(rows[6]))
-        self.method_group = VGroup(self.axes.x_axis, self.bars, line, tag, names, mean, *rows)
+        swing = words("the other half: the swing", INK, 30).move_to(RIGHT * 3.6 + UP * 1.8)
+        self.say(FadeOut(*rows), FadeIn(swing))
+        parts = [
+            tex(rf"\text{{keep: }} \tfrac{{16+25+36}}{{6}} = \tfrac{{{kept_squares()}}}{{6}}", PEACH, 32),
+            tex(rf"\text{{reroll: }} \tfrac12 \cdot \tfrac{{{round(fresh_square() * 6)}}}{{6}}", MINT, 32),
+            tex(rf"E[X^2] = \tfrac{{245}}{{12}} \approx {second_moment():.2f}", INK),
+            tex(
+                rf"\operatorname{{Var}} = \tfrac{{245}}{{12}} - {price(3):.2f}^2 \approx {variance():.2f}",
+                PEACH,
+            ),
+        ]
+        for i, row in enumerate(parts):
+            row.move_to(RIGHT * 3.6 + UP * (0.7 - 0.9 * i))
+        for row in parts:
+            self.say(Write(row))
+        self.method_group = VGroup(self.axes.x_axis, self.bars, line, tag, names, mean, swing, *parts)
 
     def result(self) -> None:
         big = tex(rf"\pounds{price(3):.2f}", PEACH, 110)
@@ -207,8 +225,22 @@ class PriceADiceGame(LessonScene):
             PEACH,
             44,
         )
-        self.say(FadeOut(rows), Write(final))
+        self.say(FadeOut(rows), *self.second_reroll())
+        self.say(FadeOut(self.second), Write(final))
         self.final = final
+
+    def second_reroll(self) -> list:
+        """With two rerolls a reroll is worth the one-reroll price, so only a 5 or a 6 is kept."""
+        axes = Axes(
+            x_range=[0, 7, 1], y_range=[0, 6.5, 1], x_length=6.6, y_length=4.2, axis_config={"color": GHOST}
+        )
+        axes.shift(DOWN * 0.5)
+        heights = [(f, f) if f > 4 else (f, price(3)) for f in FACES]
+        bars = VGroup(*(bar(axes, f, h, PEACH if f > 4 else MINT) for f, h in heights))
+        tag = words(f"a reroll is now worth {price(3):.2f}", MINT, 28).next_to(axes, UP, 0.3)
+        names = VGroup(*(words(str(f), GHOST, 24).move_to(axes.c2p(f, 0) + DOWN * 0.3) for f in FACES))
+        self.second = VGroup(axes, bars, tag, names)
+        return [Create(axes), FadeIn(bars, tag, names)]
 
     def meaning(self) -> None:
         sd = variance() ** 0.5

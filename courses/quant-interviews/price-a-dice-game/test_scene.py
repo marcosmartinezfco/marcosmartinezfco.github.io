@@ -21,6 +21,11 @@ def test_variance_matches_the_page() -> None:
     assert round(scene.plain_variance(), 2) == 2.92
 
 
+def test_squares_behind_the_second_moment() -> None:
+    assert scene.kept_squares() == 16 + 25 + 36
+    assert round(scene.fresh_square() * 6) == 91
+
+
 def test_two_rerolls_match_the_page() -> None:
     assert scene.two_rerolls() == pytest.approx(14 / 3)
     assert round(scene.two_rerolls(), 2) == 4.67
@@ -36,7 +41,7 @@ def test_simulated_games_settle_on_the_price() -> None:
 def test_script_has_the_four_project_sections() -> None:
     headings = [line for line in (HERE / "script.md").read_text().splitlines() if line.startswith("## ")]
     assert [h.split(". ", 1)[1] for h in headings] == ["Goal", "Method", "Result", "What it means"]
-    assert len(script_lines(HERE)) == 22
+    assert len(script_lines(HERE)) == 26
 
 
 def test_scene_uses_only_the_palette() -> None:
