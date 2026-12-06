@@ -1,0 +1,102 @@
+## The question
+
+"You roll a die and may roll once more, keeping the second roll. What is the game worth? And with
+three rolls?"
+
+*Source: a simpler version of the Jane Street 20-sided die game (roll, or take the face value,
+over repeated rounds) reported by TraderMath
+(tradermath.org/knowledge-base/jane-street-interview-guide), and the Man Group 2026 intern report,
+"dice expectation with reroll". The reports do not give the rules, so this page states its own: you
+roll, you may stop and keep the roll or roll again, and the last roll is paid in full.*
+
+## The result and why it holds
+
+The tool is backward induction: solve the last decision first, then the one before it using that
+value. With $k$ rolls left, let $V_k$ be the value of the game before you roll. With one roll left
+you must take it, so $V_1$ is the average face. With more rolls, you keep a roll that beats what a
+fresh try is worth:
+
+$$
+V_1 = \tfrac{n + 1}{2}
+$$
+
+$$
+V_k = E\big[\max(X, V_{k-1})\big]
+$$
+
+Here $X$ is the roll of an $n$-faced die. Keep it if it is above $V_{k-1}$, otherwise roll again.
+
+For a six-sided die:
+
+- $V_1 = 3.5$.
+- $V_2 = \tfrac{3 \cdot 3.5 + 4 + 5 + 6}{6} = \tfrac{25.5}{6} = \tfrac{17}{4} = 4.25$. Keep a 4 or more.
+- $V_3 = \tfrac{4 \cdot 4.25 + 5 + 6}{6} = \tfrac{28}{6} = \tfrac{14}{3} \approx 4.667$. On the first roll
+  keep a 5 or 6; on the second, a 4 or more.
+
+For a 20-sided die: $V_1 = \tfrac{21}{2}$, $V_2 = \tfrac{10 \cdot 10.5 + 155}{20} = 13$,
+$V_3 = \tfrac{13 \cdot 13 + 119}{20} = \tfrac{72}{5} = 14.4$ and $V_4 = \tfrac{1533}{100} = 15.33$.
+
+The drill computes every one of these numbers.
+
+## Worked variants
+
+These are this course's own variations, so they carry no outside source.
+
+1. **A price per re-roll.** Each re-roll costs 1, rolls are unlimited, and the die has six faces.
+   Guess the rule "keep a 3 or more". Then
+   $V = \tfrac{3 + 4 + 5 + 6}{6} + \tfrac{2}{6}(V - 1)$, so $\tfrac{2}{3}V = \tfrac{8}{3}$ and $V = 4$.
+   A fresh try is then worth $V - 1 = 3$, which confirms the guess: a 3 is exactly as good as
+   rolling again.
+
+2. **The counting game.** Two players take turns adding a whole number from 1 to 10 to a running
+   total, and whoever says 100 wins. Work from the end: whoever says 89 wins, because the other
+   player cannot reach 100 from 89 and you then can. The same holds for 78, 67, and so on down to 1. So you
+   say 1 first, then bring the total to 12, 23, 34, ..., 89, 100. The only winning first move is 1.
+   If the steps are 1 to 6 instead, say 2 first, then bring the total to 9, 16, ... .
+
+## Interview problems
+
+1. **A 20-sided die, three rolls.** *Source: TraderMath's report of the Jane Street 20-sided die
+   game.* 72/5 = 14.4. *Said aloud:* "One roll is worth 10.5. With two, $V_2 = \tfrac{10 \cdot 10.5 +
+   155}{20} = 13$. With three, $V_3 = \tfrac{13 \cdot 13 + 119}{20} = 14.4$."
+
+2. **A six-sided die with one re-roll.** *Source: Man Group 2026 intern report, "dice expectation
+   with reroll"; the rules are not given, so the page states its own.* 17/4. *Said aloud:* "Keep a
+   4 or more. Below that the re-roll is worth 3.5: $\tfrac{3 \cdot 3.5 + 15}{6} = \tfrac{17}{4}$."
+
+3. **Uniform stopping.** You may draw a number uniform on $(0, 1)$ up to $k$ times in all, stopping
+   whenever you like and keeping the last draw. *Source: Jump Trading report, "uniform(0,1)
+   stopping-value problem", on Glassdoor; the rules are not given, so the page states its own.*
+   $V_1 = \tfrac{1}{2}$, and with $v$ in hand you keep a draw $u$ above $v$:
+   $V_k = \tfrac{1 + V_{k-1}^2}{2}$, so $V_2 = \tfrac{5}{8}$ and $V_3 = \tfrac{89}{128} \approx 0.695$.
+   *Said aloud:* "With $v$ in hand I keep $u$ above $v$: $v \cdot v + \tfrac{1 - v^2}{2} =
+   \tfrac{1 + v^2}{2}$. With $v = \tfrac{1}{2}$ that is $\tfrac{5}{8}$; with $v = \tfrac{5}{8}$ it is
+   $\tfrac{1 + 25/64}{2} = \tfrac{89}{128}$."
+
+4. **Five pirates and 100 coins.** *Source: Green Book ch. 2.* The senior pirate proposes a split
+   and everyone votes, the proposer included. A tie passes. Otherwise the proposer goes overboard
+   and the next pirate proposes. Pirates maximise their coins, and a pirate who would get the same
+   either way votes no. Solve from the end, listing the proposer first:
+
+   | Pirates | Split |
+   |---|---|
+   | 1 | [100] |
+   | 2 | [100, 0] |
+   | 3 | [99, 0, 1] |
+   | 4 | [99, 0, 1, 0] |
+   | 5 | [98, 0, 1, 0, 1] |
+
+   With five, the proposer needs two more votes besides his own. Pirates 3 and 5 would get 0 in the
+   four-pirate game, so one coin each buys them. The rule: each pirate costs his payoff in the
+   smaller game plus 1, so buy the cheapest votes needed. *Said aloud:* "Solve from one pirate up.
+   The proposer buys the two cheapest votes, from those who would get nothing otherwise: 98, 0, 1,
+   0, 1."
+
+## Summary
+
+- Solve the last decision first, then work back: $V_k = E[\max(X, V_{k-1})]$.
+- Keep a roll if it beats the value of the game that is left; the threshold is the previous value.
+- A fresh try that costs something shifts the threshold, and the guess-and-confirm check tells you
+  when it is right.
+- In a voting game, solve with one player, then two, then three; each proposer buys the cheapest
+  votes he needs.
