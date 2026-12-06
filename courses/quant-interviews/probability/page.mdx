@@ -20,7 +20,52 @@ The "or" rule needs outcomes that cannot both happen; the "and" rule needs indep
 interview traps break one of those two conditions.
 </aside>
 
+A third rule saves work. The chance that something happens is 1 minus the chance that it does not:
+
+$$
+P(\text{at least one}) = 1 - P(\text{none})
+$$
+
+## A worked example
+
+**The question.** You roll two dice. What is the probability of at least one six?
+
+The tempting answer adds the two chances, $\frac{1}{6} + \frac{1}{6} = \frac{1}{3}$. That is wrong:
+the two events can both happen, on the pair (6, 6), and the addition counts that pair twice.
+
+Use the complement instead. "No six" needs both dice to miss, and the dice are independent:
+
+$$
+P(\text{no six}) = \frac{5}{6} \times \frac{5}{6} = \frac{25}{36}
+\qquad
+P(\text{at least one six}) = 1 - \frac{25}{36} = \frac{11}{36} \approx 0.306
+$$
+
+Counting the pairs gives the same answer: 11 of the 36 pairs have a six. Pick the event in the demo
+below and count its pairs.
+
+<DicePairs />
+
+## The interview angle
+
+**Birthdays.** How many people must be in a room before two of them sharing a birthday is more
+likely than not? Ignore leap years.
+
+Count the complement: nobody shares. The second person avoids the first person's day with
+probability $\frac{364}{365}$, the third avoids both with $\frac{363}{365}$, and so on:
+
+$$
+P(\text{no match among } n) = \frac{365}{365} \times \frac{364}{365} \times \cdots \times \frac{365 - n + 1}{365}
+$$
+
+With 22 people $P(\text{match}) \approx 0.476$ and with 23 it is $\approx 0.507$, so the answer is
+23. Most people guess a number far higher. The notebook checks both numbers and simulates the room.
+
+Say the complement out loud as soon as you see "at least". It turns a long sum into one product.
+
 ## Summary
 
 - A probability is the share of times something happens in the long run.
 - Add for "or" when outcomes exclude each other; multiply for "and" when events are independent.
+- $P(\text{at least one}) = 1 - P(\text{none})$: count the complement.
+- Check an answer by listing the equally likely cases or by simulating.

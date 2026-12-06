@@ -1,0 +1,117 @@
+---
+import { countsFor } from './counting';
+
+// Static first state (n = 5, k = 3), so the demo reads correctly before its script loads.
+const start = { n: 5, k: 3 };
+const counts = countsFor(start.n, start.k);
+const chips = Array.from({ length: 12 }, (_, index) => index);
+---
+
+<figure data-wide data-counting class="my-10 border border-peach bg-ground">
+	<figcaption class="border-b border-peach px-3 py-1.5 font-mono text-xs tracking-widest text-peach uppercase">
+		[ Demo ] Pick k from n
+	</figcaption>
+	<div class="px-5 py-6 sm:px-8">
+		<p class="max-w-prose font-serif text-lg leading-relaxed">
+			Choose how many things there are and how many you pick. The three counts below differ only in what
+			counts as a different outcome.
+		</p>
+		<div class="mt-6 flex flex-wrap gap-x-8 gap-y-4 font-mono text-xs tracking-widest uppercase">
+			<label class="flex items-center gap-3">
+				<span>n (things)</span>
+				<input data-n type="range" min="1" max="12" step="1" value={start.n} class="w-40 accent-peach" />
+				<output data-n-out class="text-peach tabular-nums">
+					{start.n}
+				</output>
+			</label>
+			<label class="flex items-center gap-3">
+				<span>k (picked)</span>
+				<input data-k type="range" min="0" max={start.n} step="1" value={start.k} class="w-40 accent-peach" />
+				<output data-k-out class="text-peach tabular-nums">
+					{start.k}
+				</output>
+			</label>
+		</div>
+		<ol class="mt-6 flex flex-wrap gap-2" aria-label="The things, with the picked ones filled">
+			{chips.map((index) => (
+				<li data-chip data-picked={index < start.k} hidden={index >= start.n}>
+					{index + 1}
+				</li>
+			))}
+		</ol>
+		<dl class="mt-6 grid gap-4 font-mono text-xs tracking-widest uppercase sm:grid-cols-3">
+			<div>
+				<dt class="text-ghost">Order matters</dt>
+				<dd data-ordered class="mt-1 text-lg text-peach tabular-nums">
+					{counts.ordered.toString()}
+				</dd>
+			</div>
+			<div>
+				<dt class="text-ghost">Order does not matter</dt>
+				<dd data-unordered class="mt-1 text-lg text-peach tabular-nums">
+					{counts.unordered.toString()}
+				</dd>
+			</div>
+			<div>
+				<dt class="text-ghost">k identical items shared among n people</dt>
+				<dd data-shared class="mt-1 text-lg text-peach tabular-nums">
+					{counts.shared.toString()}
+				</dd>
+			</div>
+		</dl>
+	</div>
+	<p class="border-t border-plate px-3 py-2 font-mono text-xs text-ghost">
+		With n = 5 and k = 3: 60 ordered picks, 10 unordered picks and 35 ways to share three items among five
+		people.
+	</p>
+</figure>
+
+<style>
+	[data-chip] {
+		display: grid;
+		width: 2rem;
+		height: 2rem;
+		place-items: center;
+		border: 1px solid var(--color-peach);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--color-peach);
+	}
+	[data-chip][data-picked='true'] {
+		background: var(--color-peach);
+		color: var(--color-ground);
+	}
+</style>
+
+<script>
+	import { countsFor } from './counting';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-counting]')) {
+		const nInput = root.querySelector<HTMLInputElement>('[data-n]');
+		const kInput = root.querySelector<HTMLInputElement>('[data-k]');
+		const chips = [...root.querySelectorAll<HTMLElement>('[data-chip]')];
+		const show = (selector: string, text: string) => {
+			const element = root.querySelector(selector);
+			if (element) element.textContent = text;
+		};
+		const update = () => {
+			if (!nInput || !kInput) return;
+			const n = Number(nInput.value);
+			kInput.max = String(n);
+			const k = Math.min(Number(kInput.value), n);
+			kInput.value = String(k);
+			const counts = countsFor(n, k);
+			chips.forEach((chip, index) => {
+				chip.hidden = index >= n;
+				chip.dataset['picked'] = String(index < k);
+			});
+			show('[data-n-out]', String(n));
+			show('[data-k-out]', String(k));
+			show('[data-ordered]', counts.ordered.toString());
+			show('[data-unordered]', counts.unordered.toString());
+			show('[data-shared]', counts.shared.toString());
+		};
+		nInput?.addEventListener('input', update);
+		kInput?.addEventListener('input', update);
+	}
+</script>
