@@ -55,7 +55,14 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 36
+    assert len(script_lines(HERE)) == 37
+
+
+def test_long_run_takes_sixteen_flips_to_two_heads() -> None:
+    flips = scene.long_run()
+    assert len(flips) == 16
+    assert flips.endswith("HH")
+    assert "HH" not in flips[:-1]
 
 
 def test_scene_uses_only_the_palette() -> None:

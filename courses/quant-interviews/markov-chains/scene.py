@@ -39,6 +39,7 @@ PATTERNS = {  # chances of moving between the unfinished states of each pattern
     "HHH": np.array([[HALF, HALF, 0], [HALF, 0, HALF], [HALF, 0, 0]]),
 }
 START, GOAL, WALK_SEED = 3, 10, 6
+LONG_RUN = 16  # flips in the long example run
 
 
 def expected_steps(q: np.ndarray) -> np.ndarray:
@@ -57,6 +58,11 @@ def run_flips(seed: int) -> str:
     while not flips.endswith("HH"):
         flips += "HT"[rng.integers(0, 2)]
     return flips
+
+
+def long_run() -> str:
+    """The first seeded run that takes `LONG_RUN` flips to reach two heads."""
+    return next(f for f in map(run_flips, range(10_000)) if len(f) == LONG_RUN)
 
 
 def states_visited(flips: str) -> list[int]:
@@ -165,16 +171,20 @@ class MarkovChains(LessonScene):
 
     def question(self) -> None:
         text = words(
-            "You flip a fair coin until\nyou get two heads in a row.\nHow many flips do you expect?", INK, 44
-        )
+            "You flip a fair coin until\nyou get two heads in a row.\nHow many flips do you expect?", INK, 36
+        ).shift(UP * 2.3)
         self.say(Write(text), run_time=2)
         self.say(Indicate(text, color=PEACH))
-        self.say()
-        self.say(FadeOut(text))
+        runs = (run_flips(22), long_run())
+        rows = VGroup(*(words(" ".join(f) + f"   ({len(f)} flips)", INK, 34) for f in runs))
+        rows.arrange(DOWN, buff=0.6).shift(DOWN * 0.6)
+        self.say(FadeIn(rows))
+        self.trick = words("name the states, one equation for each", PEACH, 40)
+        self.say(FadeOut(text, rows), FadeIn(self.trick))
 
     def intuition(self) -> None:
         self.chain = chain = Chain("HH").shift(UP * 0.8)
-        self.say(Create(chain.nodes), FadeIn(chain.names), run_time=2)
+        self.say(FadeOut(self.trick), Create(chain.nodes), FadeIn(chain.names), run_time=2)
         self.say(Create(chain.sh), Create(chain.ss))
         self.say(Create(chain.hd), Create(chain.hs))
         flips = run_flips(22)
@@ -185,7 +195,7 @@ class MarkovChains(LessonScene):
             for letter, state in zip(letters, states_visited(flips), strict=True)
         ]
         self.say(FadeIn(token), Succession(*steps), run_time=6)
-        self.say(Indicate(chain.names, color=PEACH))
+        self.say(Indicate(chain.edges(), color=PEACH))
         self.token_row = VGroup(token, letters)
 
     def derivation(self) -> None:
@@ -205,13 +215,8 @@ class MarkovChains(LessonScene):
         self.say(Write(eq[2]))
         e0, e1 = expected_steps(PATTERNS["HH"])
         answer = tex(rf"E_0 = {e0:.0f}, \quad E_1 = {e1:.0f}", PEACH, 40).move_to(RIGHT * 3.4 + DOWN * 1.4)
-        new_names = [
-            tex(f"{e0:.0f}", PEACH, 36).move_to(chain.names[0]),
-            tex(f"{e1:.0f}", PEACH, 36).move_to(chain.names[1]),
-        ]
-        self.say(
-            Write(answer), Transform(chain.names[0], new_names[0]), Transform(chain.names[1], new_names[1])
-        )
+        new = [tex(f"{e:.0f}", PEACH, 36).move_to(n) for e, n in zip((e0, e1), chain.names, strict=False)]
+        self.say(Write(answer), Transform(chain.names[0], new[0]), Transform(chain.names[1], new[1]))
         self.say(Indicate(VGroup(*eq), color=PEACH))
         self.derived = VGroup(*eq, answer)
 
@@ -225,9 +230,7 @@ class MarkovChains(LessonScene):
         )
         self.say(FadeOut(self.chain, self.derived), Create(axes), FadeIn(plot[1:]), Create(six), run_time=2)
         self.say(Create(path), run_time=4)
-        final = (
-            words(f"after {RUNS:,} runs: {mean[-1]:.2f}", PEACH, 28).next_to(axes, UP, 0.2).shift(RIGHT * 2)
-        )
+        final = words(f"after {RUNS:,} runs: {mean[-1]:.2f}", PEACH, 28).next_to(axes, UP, 0.2)
         self.say(FadeIn(final))
         self.matrix_and_patterns(VGroup(plot, six, path, final))
         self.gamblers_ruin()
@@ -235,13 +238,12 @@ class MarkovChains(LessonScene):
     def matrix_and_patterns(self, plot: VGroup) -> None:
         form = tex(r"(I - Q)\,\mathbf{e} = \mathbf{1}", PEACH, 48).shift(UP * 1.2)
         q = PATTERNS["HH"]
-        qmat = tex(
-            rf"Q = \begin{{pmatrix}} {q[0, 0]:g} & {q[0, 1]:g} \\ {q[1, 0]:g} & {q[1, 1]:g} \end{{pmatrix}}",
-            INK,
-            40,
-        )
-        qmat.next_to(form, DOWN, 0.8)
-        self.say(FadeOut(plot), Write(form), FadeIn(qmat))
+        rows = rf"{q[0, 0]:g} & {q[0, 1]:g} \\ {q[1, 0]:g} & {q[1, 1]:g}"
+        qmat = tex(rf"Q = \begin{{pmatrix}} {rows} \end{{pmatrix}}", INK, 40)
+        names = tex(r"\mathbf{e} = \text{expected flips from each state}", GHOST, 32)
+        qmat = VGroup(qmat, names).arrange(DOWN, buff=0.5).next_to(form, DOWN, 0.8)
+        self.say(FadeOut(plot), Write(form))
+        self.say(FadeIn(qmat))
         values = {name: expected_steps(m)[0] for name, m in PATTERNS.items()}
         bars = VGroup()
         for i, (name, value) in enumerate(values.items()):
@@ -275,9 +277,8 @@ class MarkovChains(LessonScene):
         self.say(FadeOut(self.gambler), Create(chain), run_time=2)
         answer = tex(r"E_0 = 6", PEACH, 44).next_to(chain, DOWN, 0.8)
         self.say(Write(answer))
-        ht = Chain("HT").shift(UP * 0.4)
         four = tex(r"\text{HT: } E_0 = 4", PEACH, 44).move_to(answer)
-        self.say(Transform(chain, ht), Transform(answer, four))
+        self.say(Transform(chain, Chain("HT").shift(UP * 0.4)), Transform(answer, four))
         self.say(Indicate(chain.hs, color=INK), Indicate(chain.hd, color=INK))
         race = words("Race HH against HT: each wins half the time", INK, 30).next_to(answer, DOWN, 0.6)
         self.say(FadeIn(race))
