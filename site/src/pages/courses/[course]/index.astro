@@ -9,6 +9,7 @@ import PartHead from '../../../components/PartHead.astro';
 import Routine from '../../../components/Routine.astro';
 import Base from '../../../layouts/Base.astro';
 import { getCatalog } from '../../../lib/catalog';
+import { sectionNumbers } from '../../../lib/course';
 import { kindColour } from '../../../lib/kind-colour';
 import { splitTitle, two } from '../../../lib/site';
 
@@ -25,7 +26,7 @@ const byId = new Map(lessons.map((entry) => [entry.id, entry]));
 const steps = course.lessons.flatMap((id) => byId.get(id) ?? []);
 const { lead, pixel } = splitTitle(course.data.title);
 const routine = course.data.routine ?? [];
-const offset = routine.length > 0 ? 1 : 0; // the routine takes the first number when there is one
+const numbers = sectionNumbers(routine.length > 0);
 const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'notebook' : 'notebooks'}`;
 ---
 
@@ -60,12 +61,12 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 
 	<div data-enter style="--enter: 12" class="grid gap-14">
 		{routine.length > 0 && (
-			<Margin label="Routine" number="01">
+			<Margin label="Routine" number={numbers.routine}>
 				<Routine items={routine} />
 			</Margin>
 		)}
 
-		<Margin label="Steps" number={two(1 + offset)}>
+		<Margin label="Steps" number={numbers.steps}>
 			<div class="grid gap-10">
 				{course.parts.map((part) => (
 					<section aria-label={part.title}>
@@ -112,7 +113,7 @@ const notebookCount = (count: number) => `${String(count)} ${count === 1 ? 'note
 			</div>
 		</Margin>
 
-		<Margin label="Try it" number={two(2 + offset)}>
+		<Margin label="Try it" number={numbers.tryIt}>
 			<div class="max-w-2xl">
 				<Fig
 					label="Fig. 2"

@@ -1,5 +1,7 @@
 /** Turns a lesson's `requires` into lesson ids and finds its neighbours in study order. */
 
+import { two } from './site';
+
 /** `requires` entries name a lesson in the same course, or `<course>/<lesson>` for another one. */
 export const resolveRequire = (courseId: string, required: string): string =>
 	required.includes('/') ? required : `${courseId}/${required}`;
@@ -57,4 +59,10 @@ export const weeksLabel = ([first, last]: [number, number]): string =>
 export function every(item: RoutineItem): string {
 	const start = item.from_week ? `, from week ${String(item.from_week)}` : '';
 	return `${String(item.minutes)} min every ${item.every}${start}`;
+}
+
+/** Margin numbers of the course page sections; the routine, when there is one, takes the first. */
+export function sectionNumbers(hasRoutine: boolean): { routine: string; steps: string; tryIt: string } {
+	const first = hasRoutine ? 2 : 1;
+	return { routine: '01', steps: two(first), tryIt: two(first + 1) };
 }

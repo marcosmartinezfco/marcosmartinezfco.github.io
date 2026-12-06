@@ -47,8 +47,12 @@ def unchecked_answers(notebook: Any) -> list[int]:
     for number, cell in enumerate(notebook.cells, 1):
         if not is_answer(cell):
             continue
-        last = [ast.parse(code).body[-1:] for code in solution_code(cell.source)][-1:]
-        if not last or not last[0] or not isinstance(last[0][0], ast.Assert):
+        blocks = solution_code(cell.source)
+        try:
+            body = ast.parse(blocks[-1]).body if blocks else []
+        except SyntaxError:
+            continue  # running the answer fails and names the cell
+        if not body or not isinstance(body[-1], ast.Assert):
             unchecked.append(number)
     return unchecked
 

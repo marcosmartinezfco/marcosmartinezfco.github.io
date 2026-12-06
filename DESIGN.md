@@ -62,8 +62,9 @@ list: writing is lavender, course is mint, lesson is peach, project is pink.
   with `All →` to `/all/`.
 - Course: pixel-word title, synopsis and progress, `[ FIG. 1 ]` dice bell curve in the header, the
   routine above the steps (task, then minutes, how often and start week in mono), the
-  steps grouped under peach mono part labels (with the weeks in ghost mono and the part's reading list under the label) (`PART 1 · PROBABILITY`) with step numbers running
-  across parts; each row shows the kind and notebook count on one line (`LESSON · 1 NOTEBOOK`) and a
+  steps grouped under peach mono part labels (`CH. 1 · PROBABILITY AND COUNTING`), with the weeks in
+  ghost mono after the label and the part's reading list under it, and step numbers running across
+  parts; each row shows the kind and notebook count on one line (`LESSON · 1 NOTEBOOK`) and a
   mint `✓ done` marker once the step is marked done (no marker without JavaScript), then `[ FIG. 2 ]` rolling dice.
 - Lesson: breadcrumb ending in `Step NN of NN`, title, summary, a "Before this" list (mint have, peach new), the video (when there is none, a one-line strip under the `[ VIDEO ]` bar reading `▶ video coming
   soon`; the full 16:9 box only for a real video), the text with demos, the `Summary` section set off by a

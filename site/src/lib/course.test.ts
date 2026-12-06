@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { every, neighbours, resolveRequire, studyOrder, visibleParts, weeksLabel } from './course';
+import {
+	every,
+	neighbours,
+	resolveRequire,
+	sectionNumbers,
+	studyOrder,
+	visibleParts,
+	weeksLabel,
+} from './course';
 
 describe('resolveRequire', () => {
 	it('prefixes a same-course lesson with its course', () => {
@@ -72,5 +80,15 @@ describe('study plan', () => {
 		expect(every({ task: 'Mock', minutes: 60, every: 'week', from_week: 10 })).toBe(
 			'60 min every week, from week 10',
 		);
+	});
+});
+
+describe('sectionNumbers', () => {
+	it('numbers routine, steps and try it when the course has a plan', () => {
+		expect(sectionNumbers(true)).toEqual({ routine: '01', steps: '02', tryIt: '03' });
+	});
+
+	it('starts at steps when the course has no plan', () => {
+		expect(sectionNumbers(false)).toMatchObject({ steps: '01', tryIt: '02' });
 	});
 });

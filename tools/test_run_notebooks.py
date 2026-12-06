@@ -56,3 +56,10 @@ def test_answer_with_wrong_value_fails_naming_cell(tmp_path: Path) -> None:
 
 def test_answer_ending_in_assert_passes(tmp_path: Path) -> None:
     assert run(write(tmp_path, "x = 1\nassert x == 1")) is None
+
+
+def test_answer_with_a_syntax_error_fails_naming_cell(tmp_path: Path) -> None:
+    failure = run(write(tmp_path, "x = ("))
+    assert failure is not None
+    assert "drill.ipynb" in failure
+    assert "cell 3" in failure

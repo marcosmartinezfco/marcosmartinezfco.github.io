@@ -224,7 +224,9 @@ class Course:
         for old, target in self.moved.items():
             new = self.record["lessons"].get(target, {})
             if old in self.record["lessons"] and new.get("captions") and "replaces" not in new:
-                self.remove(self.record["lessons"][old]["video"])
+                entry = self.record["lessons"][old]
+                for video in filter(None, (entry.get("video"), entry.get("replaces"))):
+                    self.remove(video)
                 del self.record["lessons"][old]
                 self.save()
 
