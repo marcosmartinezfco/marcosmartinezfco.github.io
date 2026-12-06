@@ -294,7 +294,7 @@ class Distributions(LessonScene):
         more = words("Page: the distributions demo · Notebook: the exercises", PEACH, 28).next_to(
             rows, DOWN, 0.8
         )
-        self.say(FadeOut(self.rows), FadeIn(rows[0]))
+        self.say(FadeOut(self.rows), FadeIn(rows[0]), hold=0.5)
         for row in rows[1:]:
             self.say(FadeIn(row))
         self.say(FadeIn(more))

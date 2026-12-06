@@ -236,7 +236,7 @@ class Counting(LessonScene):
         self.say(FadeIn(suits_a, notes[1], formula[1]))
         self.say(ranks[9].animate.set_fill(MINT, 0.8), FadeOut(notes[0]), FadeIn(notes[2], formula[2]))
         self.say(FadeIn(suits_b, notes[3], formula[3]))
-        self.say(FadeIn(formula[4]), Write(formula[5]))
+        self.say(FadeIn(formula[4]), Write(formula[5]), hold=1.0)
         self.keep(*notes[1:])
 
     def caption(self, text: str, y: float) -> Text | MathTex:
