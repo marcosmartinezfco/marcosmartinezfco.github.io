@@ -5,7 +5,8 @@
 
 Credentials live only in the login Keychain. `courses/<course>/videos.yaml` records what is done,
 so a rerun after the daily quota only does what is left. A finished lesson gets `youtube` and
-`duration` in its `lesson.yaml`, and its media folder in `/tmp` is deleted.
+`duration` in its `lesson.yaml`, and its media folder in `/tmp` is deleted. A new voiced take of a
+finished lesson replaces its video: the old one is deleted once the new one is complete.
 """
 
 import getpass
@@ -172,7 +173,16 @@ class Course:
             entry["captions"] = True
             self.save()
         set_video(self.folder / lesson, entry["video"], entry["duration"])
+        if "replaces" in entry:  # the new version is fully up: the old one goes
+            run(self.api.videos().delete(id=entry.pop("replaces")))
+            self.save()
         shutil.rmtree(media, ignore_errors=True)
+
+    def start_replacing(self, lesson: str) -> None:
+        """A new voiced take of a finished lesson: upload it afresh, remembering the old video to delete."""
+        old = self.record["lessons"][lesson]
+        self.record["lessons"][lesson] = {"replaces": old["video"]}
+        self.save()
 
 
 def upload(api: Any, lesson_dirs: Sequence[Path], media: Media) -> str:
@@ -180,10 +190,13 @@ def upload(api: Any, lesson_dirs: Sequence[Path], media: Media) -> str:
     course = Course(api, lesson_dirs[0].resolve().parent, media)
     done, missing = [], []
     for lesson in sorted((d.name for d in lesson_dirs), key=course.order.index):
-        recorded = "video" in course.record["lessons"].get(lesson, {})
-        if not recorded and not (media_dir(course.folder / lesson) / "voiced.mp4").is_file():
+        entry = course.record["lessons"].get(lesson, {})
+        voiced = (media_dir(course.folder / lesson) / "voiced.mp4").is_file()
+        if "video" not in entry and not voiced:
             missing.append(lesson)
             continue
+        if voiced and entry.get("captions"):  # finished lessons lose their media, so this is a new take
+            course.start_replacing(lesson)
         try:
             course.finish(lesson)
         except QuotaExceededError:

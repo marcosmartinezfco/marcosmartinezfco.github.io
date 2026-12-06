@@ -33,10 +33,15 @@ class Resource:
         self.prefix = prefix
         self.bodies: list[dict[str, Any]] = []
         self.error: Exception | None = None
+        self.deleted: list[str] = []
 
     def insert(self, part: str, body: dict[str, Any], media_body: Any = None) -> Call:  # noqa: ARG002
         self.bodies.append(body)
         return Call({"id": f"{self.prefix}{len(self.bodies):08d}"}, self.error)
+
+    def delete(self, id: str) -> Call:  # noqa: A002 - the API's name
+        self.deleted.append(id)
+        return Call({})
 
 
 class FakeYouTube:
@@ -165,3 +170,31 @@ def test_passing_error_is_retried(monkeypatch: pytest.MonkeyPatch) -> None:
             return {"id": "ok"}
 
     assert youtube.run(Flaky()) == {"id": "ok"}
+
+
+def test_new_take_replaces_the_old_video(course: Path) -> None:
+    voiced(course, "probability")
+    voiced(course, "counting")
+    api = FakeYouTube()
+    upload(api, course, "probability", "counting")
+    media = voiced(course, "probability")
+    upload(api, course, "probability")
+    record = yaml.safe_load((course / "videos.yaml").read_text())
+    assert record["lessons"]["probability"]["video"] == "vid00000003"
+    assert "replaces" not in record["lessons"]["probability"]
+    assert api.video.deleted == ["vid00000001"]
+    assert api.item.bodies[-1]["snippet"]["position"] == 0  # back in front of step 2
+    assert yaml.safe_load((course / "probability/lesson.yaml").read_text())["youtube"] == "vid00000003"
+    assert not media.exists()
+
+
+def test_old_video_kept_until_the_new_one_is_complete(course: Path) -> None:
+    voiced(course, "probability")
+    api = FakeYouTube()
+    upload(api, course, "probability")
+    voiced(course, "probability")
+    api.caption.error = quota()
+    upload(api, course, "probability")
+    assert api.video.deleted == []
+    record = yaml.safe_load((course / "videos.yaml").read_text())
+    assert record["lessons"]["probability"]["replaces"] == "vid00000001"
