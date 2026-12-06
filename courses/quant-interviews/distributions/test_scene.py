@@ -52,7 +52,7 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 41
+    assert len(script_lines(HERE)) == 42
 
 
 def test_long_run_takes_twenty_rolls_ending_in_a_six() -> None:
