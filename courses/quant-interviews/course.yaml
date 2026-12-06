@@ -190,6 +190,15 @@ parts:
   lessons:
   - price-a-dice-game
   - ch12-drill
+- title: Research track
+  weeks:
+  - 7
+  - 23
+  lessons:
+  - research-data-and-returns
+  - research-first-signals
+  - research-testing
+  - research-backtest-and-write-up
 - title: Trading games
   weeks:
   - 11

@@ -1,0 +1,6 @@
+title: First signals
+summary: Turn an idea into a signal and look at it.
+kind: project
+status: draft
+requires:
+  - research-data-and-returns
