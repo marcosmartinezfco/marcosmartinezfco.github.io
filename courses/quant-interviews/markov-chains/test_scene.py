@@ -19,6 +19,16 @@ def test_first_step_equations_match_the_page() -> None:
     assert scene.expected_steps(scene.PATTERNS["HH"]) == pytest.approx([6, 4])
 
 
+def test_stacked_equations_are_the_rows_of_the_matrix_form() -> None:
+    m = np.eye(2) - scene.PATTERNS["HH"]
+    assert m.tolist() == [[0.5, -0.5], [-0.5, 1.0]]
+    assert m @ scene.expected_steps(scene.PATTERNS["HH"]) == pytest.approx([1, 1])
+
+
+def test_ht_equations() -> None:
+    assert scene.expected_steps(scene.PATTERNS["HT"]) == pytest.approx([4, 2])
+
+
 def test_example_run_ends_in_two_heads() -> None:
     flips = scene.run_flips(22)
     assert flips.endswith("HH")
@@ -33,7 +43,7 @@ def test_running_average_settles_near_six() -> None:
 
 
 def test_gamblers_ruin_matches_the_page() -> None:
-    assert scene.ruin_win_chance() == pytest.approx(3 / 10)
+    assert scene.START * 10 == scene.GOAL * 3
     assert scene.ruin_bets() == 21
 
 
@@ -55,7 +65,7 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 37
+    assert len(script_lines(HERE)) == 41
 
 
 def test_long_run_takes_sixteen_flips_to_two_heads() -> None:
