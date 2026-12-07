@@ -16,7 +16,7 @@ from voice_track import script_lines
 
 LINES = script_lines(Path(__file__).parent)
 FACES, SEED, RUNS, RUN_SEED = 6, 21, 20000, 2024
-FACE_Y, TAPE_Y, STAGE_Y, LABEL_Y, LEFT_X, PITCH = 2.35, 1.1, -0.4, -1.45, -6.0, 1.1
+FACE_Y, TAPE_Y, STAGE_Y, LABEL_Y, LEFT_X, PITCH = 2.25, 1.1, -0.4, -1.45, -6.0, 1.1
 
 
 def stage_waits(n: int) -> list[Fraction]:
@@ -207,7 +207,7 @@ class WaitingTimes(LessonScene):
         cells = [tile(str(f), 0.4, PK if i in ends else GH) for i, f in enumerate(self.rolls)]
         self.cells = [c.move_to([LEFT_X - 0.1 + i * 0.45, TAPE_Y, 0]) for i, c in enumerate(cells)]
         self.boxes = [tile(str(j + 1), 0.8, IN).move_to([x, STAGE_Y, 0]) for j, x in enumerate(at)]
-        heads = [("faces lit", FACE_Y + 0.5), ("rolls", TAPE_Y + 0.4), ("stages", STAGE_Y + 0.6)]
+        heads = [("faces lit", FACE_Y + 0.6), ("rolls", TAPE_Y + 0.4), ("stages", STAGE_Y + 0.6)]
         self.heads = mn.VGroup(
             *[make(t(s, GH, 20)).move_to([LEFT_X - 0.4, y, 0], aligned_edge=mn.LEFT) for s, y in heads]
         )
