@@ -57,7 +57,7 @@ The smaller die, Y, works the same way. It is at least k exactly when both dice 
 Subtract neighbours: the smaller die has eleven, nine, seven, five, three, one thirty-sixths. That is the larger's list reversed, with k turned into seven minus k.
 The larger was a function of the two dice, and any other function works the same way. Take a die that pays plus three if the roll is even and minus two if it is odd.
 Add the PMF over every roll that gives the same payoff: three faces pay plus three, three pay minus two, so each has chance one half.
-The two rolls are independent, so the chances multiply: plus six and minus four have one quarter each, and plus one, which comes in either order, has one half.
+Now roll it twice and add the payoffs. The rolls are independent, so the chances multiply: plus six and minus four have one quarter each, and plus one, which comes in either order, has one half.
 You finish ahead unless both rolls are odd, so three quarters.
 Last, independence. Two random variables are independent when the chance of both is the product of the chances, for every pair of values. One failing cell is enough.
 Take the larger X and the smaller Y. X is six and Y is one in two cells, six-one and one-six: two thirty-sixths, one eighteenth.
