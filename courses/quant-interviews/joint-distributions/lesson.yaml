@@ -1,0 +1,6 @@
+title: Joint, marginal and conditional distributions
+summary: Reading a region at a glance, the marginal, the conditional and the independence verdict, and two-dimensional LOTUS for E[XY] and E|X - Y|.
+kind: lesson
+status: published
+requires:
+  - ch06-drill

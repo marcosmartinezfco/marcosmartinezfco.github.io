@@ -1,6 +1,9 @@
 title: Drill · Joint distributions
-summary: Timed problems for chapter 7, joint distributions.
+summary: Worked problems and a 24-minute timed set for chapter 7, joint distributions.
 kind: drill
-status: draft
+status: published
 requires:
-  - ch06-drill
+  - joint-distributions
+  - covariance-and-portfolios
+  - multinomial-counts
+  - bivariate-normal

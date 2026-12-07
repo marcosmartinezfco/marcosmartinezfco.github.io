@@ -1,0 +1,6 @@
+title: The multinomial, counts that must add up
+summary: The multinomial pmf, why two counts of the same rolls have negative covariance, lumping categories and conditioning on one count.
+kind: lesson
+status: published
+requires:
+  - covariance-and-portfolios

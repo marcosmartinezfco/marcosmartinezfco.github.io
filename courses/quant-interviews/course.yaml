@@ -135,17 +135,22 @@ parts:
   - sample-moments
   - ch06-drill
 - title: Ch. 7 · Joint distributions
+  interview: true
   weeks:
   - 6
   - 6
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: ch. 7
-    use: joint, marginal and conditional distributions, covariance
+    use: joint, marginal and conditional distributions, covariance, the multinomial and the bivariate normal
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
     chapters: '4.5'
     use: covariance problems
   lessons:
+  - joint-distributions
+  - covariance-and-portfolios
+  - multinomial-counts
+  - bivariate-normal
   - ch07-drill
 - title: Ch. 8 · Transformations
   weeks:
@@ -298,4 +303,5 @@ parts:
   - linear-algebra
   - time-series
 moved:
+  optimisation: covariance-and-portfolios
   distributions: waiting-times
