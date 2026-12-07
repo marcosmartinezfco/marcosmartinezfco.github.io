@@ -1,0 +1,91 @@
+## Three doors, the host opens door 3. Should you switch?
+
+Three doors, a car behind one, goats behind the others. You pick door 1. The host, who knows where
+the car is, always opens a door you did not pick that hides a goat, choosing at random if he has
+two, and always offers the switch. He opens door 3. Should you switch?
+
+*Source:* Monty Hall, Blitzstein & Hwang, *Introduction to Probability*, section 2.7; also Green
+Book ch. 4. No firm is reported for it in the evidence.
+
+## The result and why it holds
+
+**Yes. Switching wins with probability $\frac{2}{3}$** and staying wins with $\frac{1}{3}$. Condition
+on what the host did, not only on "a goat is behind door 3":
+
+- car behind door 1 (probability $\frac{1}{3}$): the host opens door 2 or door 3, half each;
+- car behind door 2 ($\frac{1}{3}$): he must open door 3;
+- car behind door 3 ($\frac{1}{3}$): he cannot open door 3.
+
+So $P(\text{host opens 3}) = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}$, and
+
+$$
+\begin{aligned}
+P(\text{car behind 1} \mid \text{host opens 3}) &= \frac{1/6}{1/2} \\
+&= \frac{1}{3}
+\end{aligned}
+$$
+
+The host's forced choice is the information. The one-line version: your first pick is right with
+probability $\frac{1}{3}$ and the reveal does not change that, so the other door gets $\frac{2}{3}$.
+
+**The rule is part of the evidence.** If the host always opened door 3 whenever he could, a car
+behind door 1 and a car behind door 2 would each make him open door 3 with probability 1, and the
+answer would be $\frac{1}{2}$. If he does not know where the car is, the answer changes too (Monty
+Fall, below). The general lesson: ask how the evidence was generated.
+
+**Independence in one sentence, and the trap.** Events are independent when
+$P(A \text{ and } B) = P(A)\,P(B)$. Independent is not disjoint, and pairwise independent is not
+mutually independent (Blitzstein 2.5). Flip two fair coins: $A$ is "the first is heads", $B$ is "the
+second is heads" and $C$ is "both show the same side". Each pair is independent, since each pair
+intersection has probability $\frac{1}{4}$. But $P(A \text{ and } B \text{ and } C) = \frac{1}{4}$,
+not $\frac{1}{8}$.
+
+## Worked variants
+
+**1. A hundred doors.** You pick one and the host, who knows, opens 98 goat doors. You switch to the
+last other door and win with probability $\frac{99}{100}$. This is the picture that makes
+$\frac{2}{3}$ obvious.
+
+**2. A rule change.** Four doors. You pick one, the host opens one goat door among the other three,
+and you switch to one of the two other closed doors at random. You win with probability
+$\frac{3}{8}$, against $\frac{1}{4}$ for staying: your pick is wrong with probability $\frac{3}{4}$,
+times $\frac{1}{2}$ for choosing the right one of two.
+
+**3. Simpson's paradox** (Blitzstein 2.8 has the idea; the numbers are the course's own, no source
+claimed). Two strategies, A and B, scored by the share of winning trades in each regime:
+
+- calm regime: A wins 9 of 10 (90%), B wins 80 of 100 (80%);
+- volatile regime: A wins 30 of 100 (30%), B wins 2 of 10 (20%).
+
+A is better in each regime, yet overall A wins 39 of 110 (35.5%) and B wins 82 of 110 (74.5%). A
+traded mostly in the bad regime. The moral for backtests: compare within a regime, or know why the
+mix differs.
+
+## Interview problems
+
+**Monty Hall.** Blitzstein 2.7 and Green Book ch. 4. Answer: switch, $\frac{2}{3}$.
+
+> "Your first pick is right a third of the time and the host's reveal does not change that, so the
+> other door has two thirds. The host knew, so he never shows the car."
+
+**Monty Fall.** Blitzstein ch. 2 exercises. The host does not know where the car is, opens a random
+other door, and it shows a goat. The chance you win by switching is $\frac{1}{2}$.
+
+> "My door has the car a third of the time, the other two doors two thirds. If I hold the car, the
+> host shows a goat for sure; if not, only half the time. A third times one against two thirds times
+> a half: equal, so one half."
+
+**A random child.** Blitzstein 2.2, two children. A family has two children. You meet one of them at
+random and it is a boy. The chance both are boys is $\frac{1}{2}$.
+
+> "A boy and a girl is twice as likely as two boys to begin with. But two boys always shows me a boy,
+> a mixed family only half the time. The two cancel: one half. It is like 'the older is a boy', not
+> 'at least one is a boy'."
+
+## Summary
+
+- The host's rule is part of the evidence. A knowing host who must show a goat gives switching $\frac{2}{3}$; a host who opens at random gives $\frac{1}{2}$.
+- Read a conditional probability as a statement about a process, and ask how the evidence was generated.
+- Switching with a hundred doors wins $\frac{99}{100}$; the same trick on four doors, picking among two, wins $\frac{3}{8}$.
+- Simpson's paradox: a strategy can win in every regime and lose overall if it trades in a different mix.
+- Pairwise independent is not mutually independent: two coins give pairs at $\frac{1}{4}$ but a triple at $\frac{1}{4}$ and not $\frac{1}{8}$.
