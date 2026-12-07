@@ -1,8 +1,6 @@
-title: Expected value
-summary: The number a game pays on average, and why interviewers ask for it before anything else.
+title: "Pricing a game: linearity, LOTUS and the tail sum"
+summary: Fair value of a dice game by linearity, LOTUS and the tail sum, the first number an interviewer asks for.
 kind: lesson
 status: published
 requires:
   - probability
-youtube: pxPdVO0z7kI
-duration: '2:39'
