@@ -1,0 +1,6 @@
+title: "Where does it spend its time? Stationary distributions and return times"
+summary: How often a chain is in a state and how long until it is back, from one balance equation or from degrees on a graph.
+kind: lesson
+status: published
+requires:
+  - markov-chains

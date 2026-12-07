@@ -7,7 +7,6 @@ import DicePairs from './DicePairs.astro';
 import Hats from './Hats.astro';
 import PrincipalAxes from './PrincipalAxes.astro';
 import Spread from './Spread.astro';
-import Walk from './Walk.astro';
 import WalkForward from './WalkForward.astro';
 
 // Typed loosely: plain TypeScript cannot read `.astro` component types (only Astro's editor plugin can).
@@ -20,6 +19,5 @@ export const demos: Record<string, unknown> = {
 	Hats,
 	PrincipalAxes,
 	Spread,
-	Walk,
 	WalkForward,
 };

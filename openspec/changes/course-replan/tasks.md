@@ -46,7 +46,7 @@ Check for each:
 - [ ] 2.9 Ch. 8 · Transformations (4.6): order statistics and sums.
 - [ ] 2.10 Ch. 9 · Conditional expectation (5.3).
 - [ ] 2.11 Ch. 10 · Inequalities and limit theorems. Absorbs central-limit-theorem.
-- [ ] 2.12 Ch. 11 · Markov chains: chains and random walks from Blitzstein ch. 11 (Green Book 5.1); martingales and gambler's ruin from Green Book 5.2, named as their source. Absorbs markov-chains, with ch. 9, and removes it.
+- [ ] 2.12 Ch. 11 · Markov chains: chains and random walks from Blitzstein ch. 11 (Green Book 5.1); martingales and gambler's ruin from Green Book 5.2, named as their source. Absorbs markov-chains, with ch. 9, and rewrites it in place (same id, no `moved` entry).
 - [ ] 2.13 Ch. 12 · Price a dice game: rebuilt as a project with a timed mixed set with rule changes, and a "First mock" section (how to run a talk-aloud mock, a self-scoring sheet). Replaces the price-a-dice-game video.
 
 ## 3. Later blocks

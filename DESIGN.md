@@ -94,7 +94,7 @@ Body conventions, styled once in `PlotFrame` and marked with data attributes:
 - `data-key`: legends and side notes in `ink-soft`. Swatches use the colour roles above; red and green
   only mean wrong/right or loss/gain.
 - Every demo works at 375px without sideways scrolling: when one drawing cannot fit a phone, draw a
-  second layout for small screens (Walk draws a row and a column) instead of letting it scroll.
+  second layout for small screens instead of letting it scroll.
 - A demo that quotes a number from its lesson (the luck ceiling 1.49) uses the same run as the lesson,
   and its test pins that number.
 

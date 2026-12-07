@@ -1,6 +1,6 @@
 title: Drill · Markov chains
-summary: Timed problems for chapter 11, markov chains.
+summary: Worked problems and a 20-minute timed set for chapter 11, Markov chains.
 kind: drill
-status: draft
+status: published
 requires:
-  - markov-chains
+  - random-walks-and-ruin

@@ -1,0 +1,129 @@
+## \$8 against \$12: your chance and the length of the game
+
+You hold \$8 and play a fair coin for \$1 a flip against someone who holds \$12, until one of you is
+broke. What is your chance of ending with all \$20, and how many flips does the game last on average?
+
+*Source:* the same kind as the "gambler's ruin" reported at Qube (Glassdoor, 2025) and at HRT (Glassdoor
+and QuantVault). The topic is in Green Book (Zhou) ch. 5; the rules, the methods and every problem
+on this page are the course's own.
+
+## The result and why it holds
+
+**The answers are $\frac{2}{5}$ and 96 flips.** A linear solve over the 19 inner states agrees.
+
+**A martingale** is a sequence $M_n$ with $E[M_{n+1} \mid \text{the past}] = M_n$: whatever has happened,
+the next value has the current value as its mean. Chapter 9's fair game is exactly that. The fortune
+$S_n$ is one, since each flip adds $+1$ or $-1$ with equal chance.
+
+**The chance.** Chapter 9's stopped fair game says the mean at the end equals the start, $E[S_T] = 8$, when
+the stop uses only the past, has a finite mean duration and each step is bounded. All three hold here: the
+game stops when a wall is hit; from any state a wall is reached within 20 flips with chance at least
+$2^{-20}$, so $T$ has a geometric tail and a finite mean; and each flip moves $1$. The game ends at 20 with
+chance $w$ and at 0 otherwise:
+
+$$
+\begin{aligned}
+20\,w &= 8 \\
+w &= \tfrac{2}{5}
+\end{aligned}
+$$
+
+A first-step check: the win chance $h_i$ from $i$ dollars satisfies $h_i = \frac{1}{2}(h_{i-1} + h_{i+1})$,
+which forces $h_i$ onto a straight line, $h_i = \frac{i}{20}$.
+
+**Why the stopped mean holds beyond bounded stops** (the proof chapter 9 left for here). For each $n$, the
+stop $T \wedge n$ (stop at $T$ or at time $n$, whichever comes first) is bounded, so
+$E[M_{T \wedge n}] = M_0$ by chapter 9. As $n$ grows, $M_{T\wedge n} \to M_T$, and
+$|M_{T \wedge n} - M_0| \le c\,T$ with $E[T]$ finite, so the limit can be taken inside the mean. For $S_n$,
+$c = 1$. For $S_n^2 - n$, while the walk is inside walls at distance at most $N$, each increment
+$2 S_n X_{n+1}$ is at most $2N$ (because $X^2 - 1 = 0$), so $c = 2N$.
+
+**The duration.** $S_n^2 - n$ is also a martingale: $E[(S + X)^2 \mid S] = S^2 + 1$ for a $\pm 1$ step $X$.
+So $E[S_T^2] - E[T] = 8^2$:
+
+$$
+\begin{aligned}
+E[T] &= 400 \cdot \tfrac{2}{5} - 64 \\
+&= 96
+\end{aligned}
+$$
+
+In general it is $i\,(N - i)$, here $8 \times 12$.
+
+**A biased coin.** Let heads (up) have chance $p$, tails $q = 1 - p$, and $r = \frac{q}{p}$. Then
+$r^{S_n}$ is a martingale, because $p\,r^{S+1} + q\,r^{S-1} = r^S(q + p) = r^S$. Starting from $i$ with walls
+at 0 and $N$, the chance to reach $N$ is
+
+$$
+w = \frac{1 - r^i}{1 - r^N}
+$$
+
+and $S_n - (p - q)\,n$ is a martingale too, so $E[T] = \dfrac{N w - i}{p - q}$.
+
+**Paying chapter 9's debt: ahead by 1.** Put walls at $-N$ and $+1$, start at 0: the chance to reach $+1$
+first is $\frac{N}{N+1}$, which tends to 1 as $N$ grows. So a fair walk is ahead at some time with
+probability 1; chapter 9's argument then shows the expected time to get there is infinite. With $N = 10$ the
+chance is $\frac{10}{11}$ and the expected duration is 10.
+
+**Paying lesson 1.** The reflecting line $0, \dots, n$ from 0 to $n$ behaves like $|S_n|$ for the walk on
+$-n, \dots, n$, so its hitting time is $n^2$: the 16 and 36 of lesson 1.
+
+## Worked variants
+
+**1. The edge.** Heads (up) comes with chance $\frac{2}{3}$, you hold \$2 and stop at \$0 or \$4. Here $r = \frac{1}{2}$:
+
+$$
+\begin{aligned}
+w &= \frac{1 - \frac{1}{4}}{1 - \frac{1}{16}} = \frac{4}{5} \\
+E[T] &= \frac{4\cdot\frac{4}{5} - 2}{\frac{1}{3}} = \frac{18}{5}
+\end{aligned}
+$$
+
+*Rule change:* a fair coin gives $\frac{1}{2}$ and 4.
+
+**2. Exit from a symmetric window.** The fair walk starts at 0 with walls at $-5$ and $+5$: the expected
+exit time is $5 \times 5 = 25$. *Rule change:* walls 3 below and 7 above: $3 \times 7 = 21$ flips, and the
+chance of the upper wall is $\frac{3}{10}$.
+
+**3. Ahead by 1 at a finite cost.** Walls $-10$ and $+1$: $\frac{10}{11}$, with expected duration 10. Let
+the lower wall go to $-\infty$ and the chance goes to 1.
+
+## Interview problems
+
+**\$8 against \$12.** The opening question; the same kind as the reported "gambler's ruin" at Qube and HRT.
+Answer: $\frac{2}{5}$ and 96.
+
+> "The game ends for sure with a finite average length and each flip moves at most a dollar, so the
+> fortune, a fair game, keeps its mean 8 at the end. It ends at 20 or at 0, so 20 times the winning
+> chance is 8: 2 fifths. For the time, each flip adds 1 to the square on average, so the square of the
+> fortune minus the number of flips is fair too, and inside the walls its moves are bounded, so 400
+> times 2 fifths minus 64 equals the expected flips: 96, which is 8 times 12."
+
+**The infinite house.** You hold \$3 and the other side has unlimited money; heads (you win \$1) comes with
+chance $\frac{3}{5}$. What is the chance you are ever broke? The same kind as the reported "gambler's
+ruin"; the rules are this page's own. Answer: $\frac{8}{27}$, which is $\left(\frac{2/5}{3/5}\right)^3$.
+*Rule change:* heads with chance $\frac{2}{5}$, and ruin is certain, probability 1.
+
+> "With a wall at N, I reach N before 0 with chance 1 minus r cubed over 1 minus r to the N, where r is
+> 2 thirds. As N grows r to the N goes to 0, so I escape with 1 minus r cubed and am ruined with r cubed,
+> 8 over 27. With heads at 2 fifths, r is 3 halves, above 1, so r to the N explodes, the escape chance
+> goes to 0, and ruin is certain."
+
+**The stock that is sold at zero.** A stock is at 1 and moves up or down by 1 with equal chance each day; you
+sell the first time it reaches 0. What is the chance it reaches 5 first, and what is the expected highest
+level it reaches before you sell? This page's own problem. Answer: $\frac{1}{5}$, and the expected peak is
+infinite.
+
+> "From 1, the chance of reaching m before 0 is 1 over m, because the walk is a fair game. The expected
+> peak is the sum of the chances that the peak is at least m, which is 1 plus a half plus a third and so
+> on, the harmonic series, which diverges. Ruin is certain, but the average peak is not finite."
+
+Capped at 10, the expected peak is $H_{10} = \frac{7381}{2520}$.
+
+## Summary
+
+- A martingale has $E[M_{n+1} \mid \text{the past}] = M_n$; a stop that uses only the past, with finite mean duration and bounded steps, keeps the start as its mean.
+- Fair ruin from $i$ with walls 0 and $N$: win chance $\frac{i}{N}$ and duration $i(N - i)$, from the martingales $S_n$ and $S_n^2 - n$.
+- A biased coin has the martingale $r^{S_n}$ with $r = \frac{q}{p}$: win chance $\frac{1 - r^i}{1 - r^N}$, and duration $\frac{Nw - i}{p - q}$.
+- Against an infinite house the ruin chance is $r^i$ when $r < 1$, and 1 when $r \ge 1$.
+- A fair walk is ahead by 1 sooner or later with probability 1, yet the expected wait is infinite.

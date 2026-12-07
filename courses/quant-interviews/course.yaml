@@ -206,6 +206,7 @@ parts:
   - central-limit-theorem
   - ch10-drill
 - title: Ch. 11 · Markov chains
+  interview: true
   weeks:
   - 9
   - 9
@@ -218,6 +219,8 @@ parts:
     use: Markov chains, martingales and gambler's ruin
   lessons:
   - markov-chains
+  - stationary-distributions
+  - random-walks-and-ruin
   - ch11-drill
 - title: Ch. 12 · Price a dice game
   weeks:
