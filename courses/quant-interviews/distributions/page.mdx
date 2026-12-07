@@ -7,20 +7,32 @@ reduce to picking the right one.
 number of successes $X$ has
 
 $$
-P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad E[X] = np, \qquad \operatorname{Var}(X) = np(1-p)
+\begin{aligned}
+&P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} \\
+&E[X] = np \\
+&\operatorname{Var}(X) = np(1-p)
+\end{aligned}
 $$
 
 **Geometric: tries until the first success.** The wait $T$ has
 
 $$
-P(T = k) = (1-p)^{k-1}p, \qquad E[T] = \frac{1}{p}, \qquad \operatorname{Var}(T) = \frac{1-p}{p^2}
+\begin{aligned}
+&P(T = k) = (1-p)^{k-1}p \\
+&E[T] = \frac{1}{p} \\
+&\operatorname{Var}(T) = \frac{1-p}{p^2}
+\end{aligned}
 $$
 
 **Poisson: events at a steady rate.** Events arrive independently at an average of $\lambda$
 ("lambda") per unit of time. The count $N$ in one unit has
 
 $$
-P(N = k) = \frac{e^{-\lambda}\lambda^k}{k!}, \qquad E[N] = \lambda, \qquad \operatorname{Var}(N) = \lambda
+\begin{aligned}
+&P(N = k) = \frac{e^{-\lambda}\lambda^k}{k!} \\
+&E[N] = \lambda \\
+&\operatorname{Var}(N) = \lambda
+\end{aligned}
 $$
 
 **Normal: the bell curve.** Set by a mean $\mu$ and a standard deviation $\sigma$. About 68% of
@@ -44,7 +56,11 @@ a short derivation. With probability $p$ you finish on the first try. Otherwise 
 try and are back where you started, so the expected wait $E$ satisfies
 
 $$
-E = 1 + (1 - p)E \quad\Rightarrow\quad pE = 1 \quad\Rightarrow\quad E = \frac{1}{p}
+\begin{aligned}
+&E = 1 + (1 - p)E \\
+&\Rightarrow pE = 1 \\
+&\Rightarrow E = \frac{1}{p}
+\end{aligned}
 $$
 
 The variance is $\frac{5/6}{(1/6)^2} = 30$, so the standard deviation is about 5.5: waits far

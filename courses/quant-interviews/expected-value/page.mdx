@@ -5,7 +5,11 @@ value: each outcome weighted by how often it happens. For a fair die every face 
 the time, so the average roll is <mark>3.5</mark>, a value the die never shows.
 
 $$
-E[X] = \sum_x x \, P(X = x) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5
+\begin{aligned}
+&E[X] = \sum_x x \, P(X = x) \\
+&= \frac{1 + 2 + 3 + 4 + 5 + 6}{6} \\
+&= 3.5
+\end{aligned}
 $$
 
 Here $X$ is the payout and $\sum_x$ means "add one term for every value $x$ the payout can take".
@@ -51,7 +55,11 @@ The higher of two dice is not the higher of two averages (that would give 3.5). 
 36 equally likely pairs. The higher number is $m$ in $2m - 1$ of them:
 
 $$
-E = \frac{1\cdot1 + 2\cdot3 + 3\cdot5 + 4\cdot7 + 5\cdot9 + 6\cdot11}{36} = \frac{161}{36} \approx 4.47
+\begin{aligned}
+&E = \frac{1\cdot1 + 2\cdot3 + 3\cdot5}{36} \\
+&\quad + \frac{4\cdot7 + 5\cdot9 + 6\cdot11}{36} \\
+&= \frac{161}{36} \approx 4.47
+\end{aligned}
 $$
 
 So pay up to £4.47. The notebook checks it by listing the pairs and by simulation.

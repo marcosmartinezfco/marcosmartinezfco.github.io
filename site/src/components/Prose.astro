@@ -65,6 +65,10 @@
 	[data-prose] > :global(ol) {
 		@apply grid list-decimal gap-2 pl-6;
 	}
+	/* A grid item is as wide as its content unless told otherwise: a long display in a list item would widen the page. */
+	[data-prose] > :global(ul > li, ol > li) {
+		@apply min-w-0;
+	}
 	[data-prose] > :global(* > li)::marker {
 		@apply text-peach;
 	}
