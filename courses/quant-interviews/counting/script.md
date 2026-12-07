@@ -1,79 +1,92 @@
-# Counting
+# Counting without listing
 
 Every line under a `##` heading is one subtitle and one voice clip, in order; `scene.py` reads them from this file.
 
 **Learning targets.** After this video you can:
-- count full houses (and similar hands) by building the hand in steps and multiplying the choices;
-- choose between permutations and combinations by asking whether order matters;
-- share identical items with stars and bars, and check a count on a small case.
+- count the routes of a grid walk as a choice of positions, and the routes that avoid a point by subtracting those through it;
+- fill a grid of route counts from the point to the left plus the point below, and read the answer off it;
+- fill the four-way sampling table (order or not, put back or not) and say why the counts of multisets drawn with replacement are not probabilities.
 
 **Concepts used.**
-- Probability as a count divided by a count, for equally likely outcomes: TAUGHT IN STEP 1.
-- Multiplying choices step by step: TAUGHT HERE (section 2, five runners and three medals).
-- Order matters or not, permutations and combinations: TAUGHT HERE (sections 2 and 3).
-- Factorial, and "n choose k": TAUGHT HERE (section 3).
-- Stars and bars: TAUGHT HERE (section 3); it is not needed for the full house and the video says so, then checks it on a small case in the same section.
-- Card ranks and suits (thirteen ranks, four suits, fifty-two cards): ASSUMED (everyday knowledge).
-- Multiplying and dividing whole numbers: ASSUMED (school maths).
+- Independent choices multiply: TAUGHT HERE (one line).
+- n choose k as ordered picks divided by the orders of the picked set, and n factorial: TAUGHT HERE; school maths only for multiplying whole numbers.
+- Story proofs (count one thing two ways): C(n,k) = C(n, n-k), Pascal's rule, Vandermonde: TAUGHT HERE.
+- Routes to a point = left + below (Pascal's rule on the grid): TAUGHT HERE.
+- Building a table from entries already solved: TAUGHT IN STEP 2 (backward-induction's V_k).
+- Stars and bars, multiset, Bose-Einstein: TAUGHT HERE.
+- Probability of an outcome as favourable over total: ASSUMED (school maths); equally likely outcomes are the subject of STEP 5 (probability).
 
 **Thread.**
-1. The question: how many five-card hands are a full house? Far too many hands to list, so we need to count without listing, and we learn the tools on something small first.
-2. Intuition: five runners and three medals show multiplying choices; a team, where order does not matter, is the same count divided by the orderings. A hand of cards is like a team.
-3. Derivation: the same two moves as formulas, permutations and combinations, with the one-question rule for choosing between them. Then stars and bars, flagged as a detour (the hand does not need it), checked on a small case.
-4. Demonstration: build the full house in four steps with the tools, order never mattering inside a hand.
-5. Back to the question: the answer, its chance, and a sanity check on size, closing on the build-in-steps, check-small habit.
-6. Recap: the page's summary.
+1. The question: the robot grid, 70 routes and how many avoid the centre; the tool is counting, and a trap hides in it.
+2. Intuition: a route is a word of four R and four U, so counting routes is choosing four positions out of eight.
+3. Derivation: ordered picks divided by their orders give seventy; two story proofs and a third detour for committees say what counting two ways proves.
+4. Demonstration: the grid fills itself to seventy; the same tool counts draws of three from five, and the trap shows multisets are not equally likely.
+5. Back to the question: six ways in, six ways out, thirty-six through the centre, thirty-four avoid it.
+6. Recap: the multiplication rule, story proofs, the four sampling counts, and the trap that leads into the next step.
 
 ## 1. The question
 
-Here is a classic question. How many five-card hands are a full house?
-A full house is three cards of one rank and two of another, like three kings and two sevens.
-There are over two and a half million hands, far too many to list one by one. We will see where that number comes from.
-So we must count without listing. Let us learn the tools on something small first: five runners and three medals.
+A robot walks on a grid from the bottom-left corner to the point four across and four up.
+Each step goes right or up. How many different routes are there from corner to corner?
+And how many of those routes avoid the centre point, two across and two up?
+Path counting is reported at SIG on prep sites; this is the plain grid version, not their exact question.
+We will answer it by counting, and then meet a trap in the same tool.
 
 ## 2. Intuition
 
-Five runners, three medals. The first place has five choices, the second four, the third three.
-Five times four times three is sixty podiums. Here, order matters.
-Now pick a team of three runners instead, where order does not matter. A hand of cards works like a team.
-Look at the podiums. A, B, C in any order is the same team.
-Regroup the sixty podiums by who is on them. Every team shows up six times: three times two times one.
-So there are ten teams. Sixty divided by six gives ten.
+One rule first: if one choice has a options and an independent choice has b, together they have a times b.
+Now write a route as a word: R for a step right, U for a step up. Every route has four R and four U.
+Here is one route, R R U U R U R U, drawn on the grid.
+A route is fixed once you decide which four of the eight positions are R. The other four are U.
+So counting routes means counting the ways to choose four positions out of eight, without listing them.
 
 ## 3. Derivation
 
-Picking k of n different things in order is a permutation: n options, then n minus one, down to n minus k plus one.
-That product is n factorial over n minus k factorial, where factorial means multiplying a whole number down to one.
-When order does not matter, divide by k factorial. That is n choose k. Three of five gives sixty over six, ten.
-Ask one question first: does order matter? If yes, permutations. If no, combinations.
-A third tool shares identical items. The hand does not need it, but interviews love it, so here is a quick detour.
-Share three identical coins among five people. Line the coins up as stars, and put four bars between them to mark where each share ends.
-Every arrangement of three stars and four bars is a different way to share.
-So the question is which three of the seven slots hold stars. That is seven choose three, thirty-five ways.
-Check it on a small case: three coins between two people.
-List every case: three and zero, two and one, one and two, zero and three. Four cases, and four choose three is four.
+Pick the positions one at a time: eight options, then seven, then six, then five. Multiplying gives sixteen hundred and eighty.
+But that counts each set of four positions in every order.
+Four positions can be ordered in four times three times two times one: twenty-four ways.
+So divide: sixteen hundred and eighty over twenty-four is seventy. That is eight choose four, the ways to choose four from eight.
+Seventy routes. Now two stories, because counting one thing two ways is how counting is proved.
+Choosing which positions are R fixes the U. With five R and three U, that gives eight choose five equals eight choose three, and n choose k equals n choose n minus k.
+Another story: the last step into any point came from the left or from below.
+So routes to a point are routes to the point on its left plus routes to the point below.
+In choose numbers, that grid rule is Pascal's rule.
+The committee story: fix one person. Leave them out and pick k from the other n minus one, or take them and pick k minus one more.
+One more committee story, which the robot does not need: four people from five men and seven women.
+With k men, pick them from five and the other four minus k from seven, multiply, and add over k.
+Or choose the four from all twelve directly: four hundred and ninety-five either way. That is Vandermonde.
 
 ## 4. Demonstration
 
-Now the full house. Build the hand in steps, and multiply the choices. Order never matters inside a hand.
-Step one: the rank of the three cards. There are thirteen ways.
-Step two: which three of that rank's four suits. That is four choose three, like the team count: four ways.
-Step three: the rank of the pair, different from the first. There are twelve ways.
-Step four: which two of that rank's four suits. Four choose two is six ways.
-Multiply: thirteen times four times twelve times six is three thousand seven hundred forty-four full houses.
+Now watch the grid count itself. Every point on the left edge and the bottom edge has one route: you can only go straight.
+Every other point is the point to its left plus the point below, both already filled, like step two's values built from earlier ones.
+The far corner fills with seventy, matching eight choose four. And the centre fills with six.
+Now the same tool on a different question: draw three items from five.
+Two things decide the count: does order matter, and is an item put back?
+Order matters, item put back: five options each draw, so five times five times five is one hundred and twenty-five.
+Order matters, nothing put back: five options, then four, then three, so sixty.
+Order does not matter, nothing put back: divide sixty by the six orders of three items. Ten, five choose three.
+Order does not matter, item put back: a draw ignoring order is a multiset.
+Write it as three stars, with four bars splitting them among the five items: k stars and n minus one bars.
+Seven slots; choose which three are stars: seven choose three is thirty-five. That is Bose-Einstein, also called stars and bars.
+Here is the trap. Those thirty-five multisets are not equally likely when you draw with replacement.
+Take a, b and c drawn three times with replacement: twenty-seven equally likely ordered outcomes, but only ten multisets.
+The three multisets like a, a, a each come from one outcome: one in twenty-seven.
+The six like a, a, b each come from three orders, three in twenty-seven, and a, b, c from six: six in twenty-seven.
+Check: three times one, plus six times three, plus six, makes twenty-seven over twenty-seven. Counting multisets is counting, not probability.
 
 ## 5. Back to the question
 
-So the answer is three thousand seven hundred forty-four full houses, out of fifty-two choose five hands in all.
-That total is two million, five hundred ninety-eight thousand, nine hundred sixty hands.
-So the chance of a full house is three thousand seven hundred forty-four over that, about zero point zero zero one four four.
-That is about one hand in six hundred ninety-four. A rare hand should be a tiny share of the total.
-That is the habit for any count too big to list: build it in steps, check the method on a small case, then scale up.
+Back to the robot: seventy routes in all.
+Through the centre: the grid says six ways to reach it, which is choosing two of four steps to go right.
+From the centre to the far corner is again two across and two up: six more. Independent, so six times six is thirty-six.
+Seventy minus thirty-six leaves thirty-four routes that avoid the centre. That is the answer to say aloud.
 
 ## 6. Recap
 
-With equally likely outcomes, a probability is a count divided by a count.
-When order matters, use permutations. When it does not, divide by k factorial to get combinations.
-To share identical items, use stars and bars.
-Build a hand in steps and multiply. Check a formula on a small case.
-The page has the counting demo, and the notebook has the exercises.
+Independent choices multiply, and a route is a choice of which four of eight steps go right.
+Story proofs count one thing two ways: n choose k equals n choose n minus k, Pascal's rule and Vandermonde.
+Sampling has four counts, for order or not and put back or not.
+With no order and put back, it is n plus k minus one choose k.
+But multisets drawn with replacement are not equally likely, so counting them is not probability. The next step builds on that.
+The page has the counting demo, sweets, pairings and the interview problems, and the chapter drill after step six checks the counts by listing them.

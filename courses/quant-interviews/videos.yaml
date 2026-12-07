@@ -1,7 +1,10 @@
 playlist: PLKcxxmwrHudY
 lessons:
   probability:
-    replaces: XOjqcRYWV0M
+    video: aDGuENF2Fzk
+    duration: '5:42'
+    playlist: true
+    captions: true
   expected-value:
     replaces: pxPdVO0z7kI
   indicators:
@@ -20,7 +23,10 @@ lessons:
   price-a-dice-game:
     replaces: NeaHcRV2Lhs
   counting:
-    replaces: lyxYzhL1BYs
+    video: LsWcPJDYdIE
+    duration: '6:32'
+    playlist: true
+    captions: true
   distributions:
     replaces: 4Asj5adBnG4
   backward-induction:
@@ -31,5 +37,10 @@ lessons:
   fast-arithmetic:
     video: oQyVVKZrqks
     duration: '5:19'
+    playlist: true
+    captions: true
+  inclusion-exclusion:
+    video: S6XIyGDdxpM
+    duration: '5:32'
     playlist: true
     captions: true
