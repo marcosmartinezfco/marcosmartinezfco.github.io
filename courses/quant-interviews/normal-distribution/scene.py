@@ -263,7 +263,8 @@ class NormalDistribution(LessonScene):
         if len(gone) > 4:  # a clear-out: fade the old picture first, then bring in the new
             plan = [mn.Succession(mn.AnimationGroup(*gone, run_time=0.3), mn.AnimationGroup(*came))]
         words_in_line = len(LINES[i].split())
-        self.say(*plan, hold=0.9 if words_in_line >= 28 else 0.4 if words_in_line >= 22 else 0.0)
+        hold = 0.9 if words_in_line >= 28 else 0.4 if words_in_line >= 22 else 0.0
+        self.say(*plan, hold=hold + (0.5 if LINES[i].startswith("Within two") else 0.0))
 
     def recap(self) -> None:
         cards = mn.VGroup(*(make(x) for x in CARDS)).arrange(mn.DOWN, buff=0.35).move_to([0, 0.2, 0])
