@@ -1,0 +1,133 @@
+## Is the sample standard deviation unbiased?
+
+The sample variance, dividing by $n - 1$, is unbiased for $\sigma^2$. Is the sample standard
+deviation unbiased for $\sigma$? If not, which way is it off?
+
+*Source:* the course's own, the follow-up to the reported "why is the 1/n variance biased" on
+quantt.co.uk (prep site); chapter 6 takes the first question. It pays chapter 6's remark that unbiased
+does not mean the sd estimate is unbiased. The answer on this page is the course's own.
+
+## The result and why it holds
+
+**The result.** No. On average the sample standard deviation $s$ runs low: $E[s] < \sigma$, strictly
+unless $s$ is constant. Take two fair dice, so $n = 2$ and $\sigma = 1.708$. Then
+$s^2 = \frac{(x - y)^2}{2}$ has mean $E[s^2] = \frac{35}{12} = \sigma^2$, unbiased, but
+$s = \frac{|x - y|}{\sqrt{2}}$ has mean
+
+$$
+\begin{aligned}
+E[s] &= \frac{35}{18\sqrt{2}} \\
+&= 1.375
+\end{aligned}
+$$
+
+against $\sigma = 1.708$. For normal data the ratio $\frac{E[s]}{\sigma}$ is 0.94 at $n = 5$ and 0.991 at
+$n = 30$: a shortfall of 6 percent, then under 1 percent. Once $n$ is a few dozen the error is small,
+so nobody corrects the sd in practice.
+
+**Jensen** (Blitzstein 10.1). A function $g$ is convex if its graph lies above each tangent line.
+Let $\mu = E[X]$. The tangent at $\mu$ gives
+
+$$
+g(X) \ge g(\mu) + g'(\mu)(X - \mu)
+$$
+
+Take expectations: the last term averages to 0, so $E[g(X)] \ge g(\mu)$, that is
+$E[g(X)] \ge g(E[X])$. Equality holds only when $g$ is straight on the values $X$ takes, or $X$ is
+constant. For a concave $g$ the sign flips.
+
+**The opening question.** The square root is concave, so
+
+$$
+\begin{aligned}
+E[s] &= E\big[\sqrt{s^2}\big] \\
+&\le \sqrt{E[s^2]} \\
+&= \sigma
+\end{aligned}
+$$
+
+**A short list to read off.**
+- $E[X^2] \ge E[X]^2$: this is $\operatorname{Var}(X) \ge 0$ (chapter 6).
+- $E[1/X] \ge 1/E[X]$ for $X > 0$: chapter 8's Siegel's paradox, now general.
+- $E[e^R] \ge e^{E[R]}$: chapter 8's lognormal mean, $e^{0.02} = 1.0202$ against $e^0 = 1$.
+- $E[\log W] \le \log E[W]$ (log is concave).
+- $E[\max(S - K, 0)] \ge \max(E[S] - K, 0)$: an option is worth at least its intrinsic value.
+
+**Cauchy–Schwarz** (Blitzstein 10.1). For every number $t$,
+
+$$
+\begin{aligned}
+0 &\le E\big[(X - tY)^2\big] \\
+&= E[X^2] - 2t\,E[XY] + t^2 E[Y^2]
+\end{aligned}
+$$
+
+A quadratic in $t$ that is never negative has discriminant at most 0:
+$4E[XY]^2 - 4E[X^2]\,E[Y^2] \le 0$, so $E[XY]^2 \le E[X^2]\,E[Y^2]$. Apply it to the centred
+variables $X - \mu_X$ and $Y - \mu_Y$ and you get $\operatorname{Cov}(X, Y)^2 \le \operatorname{Var}(X)\operatorname{Var}(Y)$, that is
+$|\operatorname{Cov}| \le \sigma_X \sigma_Y$, so the correlation lies between $-1$ and 1. Chapter 7 stated
+that; this proves it. Putting $|X - \mu|$ for $X$ and $1$ for $Y$ in $E[XY]^2 \le E[X^2]\,E[Y^2]$ gives $\big(E|X - \mu|\big)^2 \le \operatorname{Var}(X)$: the mean absolute
+deviation never exceeds the standard deviation. For a die it is 1.5 against 1.708.
+
+No firm report in the evidence names these two ideas. They are the quick checks behind the reported
+"why is the 1/n variance biased" and the covariance problems of chapter 7.
+
+## Worked variants
+
+**1. Reciprocals.** For a fair die $E[1/X] = \frac{49}{120} = 0.408$, while
+$1/E[X] = \frac{2}{7} = 0.286$. The average of the reciprocal is larger, as $1/x$ is convex.
+
+**2. Volatility drag.** Wealth is multiplied by 1.5 or 0.5 each year with equal chance. The mean
+multiple is 1 every year, so $E[W_{10}] = 1$. But
+
+$$
+\begin{aligned}
+E[\log W] &= \tfrac{1}{2}\ln 0.75 \\
+&= -0.144 \text{ per year}
+\end{aligned}
+$$
+
+so wealth typically shrinks: after 10 years with 5 ups and 5 downs it is $0.75^5 = 0.237$. Only
+$\frac{11}{64} = 0.172$ of the paths end above the start (7 or more ups out of 10). The mean stays at
+1 because a few paths are very large. This is Jensen: $E[\log W] \le \log E[W]$.
+
+**3. An option is worth at least its intrinsic value.** A stock ends at 80 or 120 with equal chance,
+no drift. The call struck at 100 pays $E[\max(S - 100, 0)] = 10$, more than
+$\max(E[S] - 100, 0) = 0$, because the payoff is convex. (The put is also worth 10, by put–call
+parity.) Change exactly one rule, so that the stock ends at 90 or 110: the call is worth 5 against 0.
+
+## Interview problems
+
+Each source below is the course's own, using the idea of 10.1, unless it says otherwise.
+
+**1. The sample sd** (the opening question). It is biased low.
+
+> "The sample variance is unbiased. The square root is concave, so the average of the square root is
+> below the square root of the average: the sample sd underestimates sigma on average. With two dice
+> it is 1.375 against 1.708. For normal data the shortfall is 6 percent at five observations and
+> under 1 percent at thirty."
+
+**2. Covariance 7?** Two variables have variances 4 and 9. Can their covariance be 7? No. The same
+kind as chapter 7's checks of a feasible correlation.
+
+> "Cauchy–Schwarz: the covariance is at most the product of the standard deviations, 2 times 3,
+> which is 6. Seven would be a correlation of 7 over 6, above 1."
+
+**3. Reciprocal mean.** A positive variable has $E[X] = 2$ and $E[1/X] = \frac{1}{3}$. Possible? No.
+
+> "1 over x is convex, so E of 1 over X is at least 1 over E of X, which is 1/2. One third is below
+> that."
+
+**4. A trader's report.** A trader reports that daily returns have a mean absolute deviation from
+their average of 2.1 percent and a daily standard deviation of 1.9 percent. Possible? No.
+
+> "The mean absolute deviation is at most the sd, by Cauchy–Schwarz, so 2.1 over 1.9 cannot happen.
+> For normal data it is about 0.8 of the sd."
+
+## Summary
+
+- Jensen: $E[g(X)] \ge g(E[X])$ for convex $g$, the reverse for concave; the proof is a tangent line.
+- The square root is concave, so the sample sd is biased low: 1.375 against 1.708 for two dice, 0.94 at $n = 5$ for normal data.
+- Read the direction off before computing: $E[1/X] \ge 1/E[X]$, volatility drag, a call worth at least its intrinsic value.
+- Cauchy–Schwarz: $E[XY]^2 \le E[X^2]E[Y^2]$, so $|\operatorname{Cov}| \le \sigma_X\sigma_Y$ and the correlation lies in $[-1, 1]$.
+- With $|X - \mu|$ for $X$ and $1$ for $Y$: the mean absolute deviation never exceeds the standard deviation.

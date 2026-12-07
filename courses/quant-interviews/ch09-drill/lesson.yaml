@@ -1,6 +1,8 @@
 title: Drill · Conditional expectation
-summary: Timed problems for chapter 9, conditional expectation.
+summary: Worked problems and a 22-minute timed set for chapter 9, conditional expectation.
 kind: drill
-status: draft
+status: published
 requires:
-  - ch08-drill
+  - conditional-expectation
+  - random-sums
+  - fair-games

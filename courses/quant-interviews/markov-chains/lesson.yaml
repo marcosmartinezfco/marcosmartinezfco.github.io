@@ -1,9 +1,6 @@
-title: Conditional expectation and Markov chains
-summary: First-step analysis for questions like the expected number of flips until two heads in a row.
+title: "Name the states, write the matrix: hitting times and n steps"
+summary: How long until a chain gets there, and where is it after n steps? Pick states with just enough memory, then solve one small system.
 kind: lesson
 status: published
 requires:
-  - bayes
-  - expected-value
-youtube: SuMHLfz1g8I
-duration: '4:05'
+  - ch10-drill

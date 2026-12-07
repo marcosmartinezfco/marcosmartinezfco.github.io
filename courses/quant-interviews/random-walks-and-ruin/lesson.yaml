@@ -1,0 +1,6 @@
+title: Gambler's ruin and martingales
+summary: The chance of ruin and the length of the game from a fair coin, a biased coin and an infinite house, using fair-game martingales.
+kind: lesson
+status: published
+requires:
+  - stationary-distributions

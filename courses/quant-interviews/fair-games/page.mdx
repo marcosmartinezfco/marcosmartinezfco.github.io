@@ -1,0 +1,145 @@
+## Red and black: can you beat a half?
+
+A deck has 26 red and 26 black cards. You turn them over one at a time, and at any moment you may say
+"stop", and you win if the next card is red. If you never say stop, you bet on the last card. Can you
+do better than a half?
+
+*Source:* the same kind as the reported bets on a known deck (IMC, prep sites); the rules are the
+course's own: red and black cards turned one at a time, one "stop", and the last card if you never
+say it.
+
+## The result and why it holds
+
+**The result.** No. Any rule wins with probability exactly $\frac{1}{2}$. An exhaustive check of every
+rule on a 2 + 2 deck and of every rule that uses the counts on 3 + 3, and the best and worst rules by
+dynamic programming on the full 26 + 26 deck, all give $\frac{1}{2}$.
+
+**The red share is a fair game.** Let $M_n$ be the fraction of red cards left after $n$ cards are
+turned. If $r$ of the $N$ cards left are red, a red card comes off with chance $\frac{r}{N}$ and leaves
+$\frac{r - 1}{N - 1}$ red; a black one comes off with chance $\frac{N - r}{N}$ and leaves
+$\frac{r}{N - 1}$. The average is $\frac{r}{N}$, the share you started from:
+
+$$
+E[M_{n+1} \mid \text{past}] = M_n
+$$
+
+By Adam's law, $E[M_n] = M_0 = \frac{1}{2}$ for every $n$.
+
+**Stopping cannot change the mean.** The chance the next card is red, at the moment you stop, is
+$M_T$. A rule that decides from what it has seen is a stopping time, and the stopped fair game keeps
+its mean. The proof is one line, the same as [lesson 2's](/courses/quant-interviews/random-sums/):
+
+$$
+\begin{aligned}
+M_T &= M_0 \\
+&\quad + \sum_{k \ge 1} I(T \ge k) \\
+&\qquad \times (M_k - M_{k-1})
+\end{aligned}
+$$
+
+The event $\{T \ge k\}$ is known before card $k$ is turned, so by "taking out what's known" and then
+the fair-game step, each term has mean zero. So $E[M_T] = \frac{1}{2}$. The word "martingale" is the
+name chapter 11 gives a fair game; here it stays "fair game".
+
+**Where it breaks.** Let the game run until you are ahead. Flip a fair coin, $+1$ or $-1$ a flip, and
+stop the first time you are ahead by 1. You are ahead eventually with probability 1 (chapter 11
+proves it), so you "win 1 for sure". The steps are bounded, so if the expected time were finite, the
+stopped game would average 0. It always ends at $+1$, so the expected time must be infinite. The
+theorem needs a finite expected duration. Cut the game at 10 flips: you finish at $+1$ with
+probability $1 - \frac{\binom{10}{5}}{2^{10}} = \frac{193}{256}$, and otherwise finish at an average
+of $-\frac{193}{63}$:
+
+$$
+\frac{193}{256} - \frac{63}{256} \cdot \frac{193}{63} = 0
+$$
+
+The rare deep losses pay for the many small wins.
+
+**The theorem as this page states it.** A fair game, a stopping rule that uses only the past, a finite
+expected duration and bounded steps: the mean at the stop equals the mean at the start. Hitting
+probabilities and the proof beyond bounded stops are chapter 11's.
+
+## Worked variants
+
+**1. The market maker's quote is a fair game.** Take lesson 1's four cards. After the first card the
+quote is $q_1 = \frac{3x + 91}{4}$; after the second it is $q_2 = \frac{9s + 182}{11}$, where $s$ is the
+two-card sum. For $x = 12$, the average of $q_2$ over the 12 possible second cards is
+$\frac{127}{4} = q_1$: you cannot predict which way your own next quote moves. Asked "where will you
+quote after the next card?", say: "the same place, on average".
+
+**2. A deck game where stopping pays.** The same kind as the dynamic-programming problems of Green
+Book ch. 5; the game is the course's own. A deck has $r$ red and $b$ black cards. Each card turned
+pays $+1$ if red and $-1$ if black, and you may stop whenever you like. Now the next card is not a
+fair bet given the deck, since it pays $\frac{r - b}{r + b}$ on average, so the running total is not
+a fair game, and stopping pays. [Chapter 0's backward induction](/courses/quant-interviews/backward-induction/)
+gives
+
+$$
+\begin{aligned}
+V(r, b) &= \max(0,\ K) \\
+K &= \frac{r}{r + b}(1 + V(r - 1, b)) \\
+&\quad + \frac{b}{r + b}(-1 + V(r, b - 1))
+\end{aligned}
+$$
+
+where $K$ is the value of turning one more card, with $V(0, b) = 0$ and $V(r, 0) = r$. One red and one black: $V = \frac{1}{2}$. Two and two:
+$V = \frac{2}{3}$. The full 26 + 26 deck: $V = 2.6245$, computed by the programme in the drill. The
+contrast with the opener: there the red fraction was a fair game, and nothing you do changes its
+mean; here it is not, and the right stopping rule is worth 2.62.
+
+**3. A stopped fair coin.** Flip a fair coin, $+1$ per head and $-1$ per tail. Stop at the first head
+or after 3 flips. The payoffs are
+
+| Outcome | Payoff | Chance |
+|---|---|---|
+| H | $+1$ | $\frac{1}{2}$ |
+| TH | $0$ | $\frac{1}{4}$ |
+| TTH | $-1$ | $\frac{1}{8}$ |
+| TTT | $-3$ | $\frac{1}{8}$ |
+
+and the mean is $\frac{1}{2} + 0 - \frac{1}{8} - \frac{3}{8} = 0$. Change exactly one rule, stop after
+4 flips at the latest, and the table changes but not the mean; the drill checks it.
+
+## Interview problems
+
+**Red and black.** The same kind as the reported bets on a known deck (IMC); the rules are the
+opener's. Answer: $\frac{1}{2}$.
+
+> "The share of red cards left is a fair game, because on average removing a card leaves the share
+> where it was. My chance of winning when I stop is that share, so by the fair-game rule it averages
+> the starting 1 over 2 whatever rule I use."
+
+**Requoting.** Four cards from 1 to 13 are dealt face down (the rules of lesson 1). The first two flip
+as 4 and 9, so you quote $\frac{299}{11}$. What is your expected next quote, and the chance it goes
+up? The same kind as the reported DRW market on cards (Glassdoor). Answer: $\frac{299}{11}$ and
+$\frac{5}{11}$ (5 of the 11 remaining cards raise the quote, 6 lower it, none leaves it unchanged).
+
+> "Fair value is the average of the next fair values, so the expected quote is the same, 299 over 11.
+> But the average being flat does not mean half the moves are up: here 5 of 11 cards push it up, by
+> more on average, 918 over 275, and 6 push it down by less, 153 over 55."
+
+**Doubling.** Bet 1 dollar on a fair coin, and after each loss double the bet, until you win once. You
+hold 1,023 dollars, so you can place at most 10 bets. What is the chance you are wiped out, and your
+expected profit? The same kind as the reported "coin flip with an edge and a bankroll" at IMC (prep
+sites); the rules are the course's own. Answer: $\frac{1}{1024}$ and 0.
+
+> "I win 1 dollar unless ten losses in a row, 1 in 1024, and then I lose 1,023. So 1023 over 1024 minus
+> 1023 over 1024: zero. A fair bet stays fair however I size it. With unlimited money it still takes
+> 2 bets on average. What breaks the fair-game rule is the bet size, which has no bound, so the loss
+> I must be able to carry has infinite mean."
+
+**The edge game.** A coin lands heads with probability 0.6, $+1$ per head and $-1$ per tail, up to 10
+flips, stopping whenever you like. Best expected profit? The same kind as the reported "coin flip
+with an edge and a bankroll" (IMC); the rules are the course's own. Answer: 2. Change exactly one
+rule, heads with probability 0.4: 0.
+
+> "Each flip is worth 0.2 whatever has happened, so the total is a fair game plus 0.2 per flip:
+> stopping only gives up flips. 10 flips, 2. With 0.4 each flip costs 0.2, so I stop at once: 0."
+
+## Summary
+
+- A fair game has mean $M_0$ at every time; the red share of a deck is one, so no rule for stopping beats $\frac{1}{2}$ on red and black.
+- A stopping rule that uses only the past, with a finite expected duration and bounded steps, keeps the mean: $E[M_T] = M_0$.
+- It fails when the game can run forever on average (wait to be ahead) or the stakes have no bound (doubling): the rare deep loss pays for the many small wins.
+- A market maker's quote is a fair game: the average of the next quote is the current one, though not half the moves are up.
+- When each step is not fair given what is left, as in a $\pm 1$ deck, stopping pays: solve it by backward induction.

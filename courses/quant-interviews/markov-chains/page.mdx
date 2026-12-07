@@ -1,93 +1,129 @@
-## Why it works
+## An ant on a cube: how long to the far corner?
 
-Many waiting-time questions look hard because the wait has no fixed length. **First-step
-analysis** cuts through it: condition on what happens first, and note that after some steps the
-process starts over. The tool is the law of total expectation. For a wait $T$,
+An ant sits on one corner of a cube and at every step walks along a uniformly random one of the three
+edges at its corner. How many steps does it take on average to reach the opposite corner?
 
-$$
-\begin{aligned}
-&E[T] = \sum_s P(\text{first step is } s) \\
-&\qquad \times E[T \mid \text{first step is } s]
-\end{aligned}
-$$
+*Source:* the same kind as the "Markov chain problem" reported for Citadel (a Glassdoor snippet, 2025,
+with no rules given) and the Markov chains and random walks topic reported on prep sites for SIG, HRT,
+Jump and Optiver QR. The rules here are this page's own.
 
-where $E[T \mid s]$ is the expected wait given that the first step was $s$.
+## The result and why it holds
 
-This works cleanly when the process is a **Markov chain**: the next step depends only on the
-current state, not on the path that led there. Name the states, write one equation per state, and
-solve. A state where the process stops is **absorbing**.
+**The answer is 10 steps.** A linear solve over all eight corners agrees.
 
-<aside>
-A good state remembers just enough to decide what happens next, and nothing more. For "two heads in
-a row" that is only the length of the current run of heads: 0 or 1.
-</aside>
+A Markov chain is a process whose next move depends on the present state and on nothing earlier
+(Blitzstein 11.1, the Markov property and the transition matrix). So the job is to name states that
+hold just enough memory. Eight corners would mean eight equations, but only the distance to the target
+matters: from any corner at distance $d$ the chance of each move between distance classes is the same.
+That is the symmetry rule: the move probabilities between classes must not depend on which corner of
+the class you stand on. So the distance is itself a chain, with states 3, 2 and 1 (and 0, done).
 
-## A worked example
-
-**The question.** You flip a fair coin until you get two heads in a row. What is the expected number
-of flips?
-
-Two states matter: $E_0$ is the expected number of flips from a fresh start, and $E_1$ is the
-expected number after a head has just landed.
-
-- From the start, one flip is used. Heads (chance $\frac{1}{2}$) moves to state 1, tails stays at the start: $E_0 = 1 + \frac{1}{2}E_1 + \frac{1}{2}E_0$.
-- After one head, one flip is used. Heads finishes the game; tails sends you back to the start: $E_1 = 1 + \frac{1}{2}\cdot 0 + \frac{1}{2}E_0$.
-
-Substitute $E_1$ into the first equation:
+Let $E_d$ be the expected steps from distance $d$. From 3 every edge goes closer, so you must move to 2.
+From 2, two of three edges go closer and one goes back. From 1, one of three edges finishes and two go
+back:
 
 $$
 \begin{aligned}
-&E_0 = 1 + \frac{1}{2}\left(1 + \frac{1}{2}E_0\right) \\
-&\quad + \frac{1}{2}E_0 \\
-&= 1.5 + 0.75\,E_0 \\
-&\Rightarrow E_0 = 6
+E_3 &= 1 + E_2 \\
+E_2 &= 1 + \tfrac{2}{3}E_1 + \tfrac{1}{3}E_3 \\
+E_1 &= 1 + \tfrac{2}{3}E_2
 \end{aligned}
 $$
 
-so $E_1 = 4$. Walk the chain below. Heads moves the token right, tails sends it back to the start,
-and the run ends at DONE.
-
-<Walk />
-
-For longer chains write the equations as a matrix. If $Q$ holds the chances of moving between the
-unfinished states, the expected steps $\mathbf{e}$ solve $(I - Q)\,\mathbf{e} = \mathbf{1}$. For two
-heads, the states are "fresh" and "one head", and
+Put the first and third into the second:
 
 $$
 \begin{aligned}
-&Q = \begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & 0 \end{pmatrix} \\
-&(I - Q)\,\mathbf{e} = \mathbf{1} \\
-&\iff \begin{cases} E_0 = 1 + \tfrac12 E_1 + \tfrac12 E_0 \\ E_1 = 1 + \tfrac12 E_0 \end{cases} \\
-&\iff \mathbf{e} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}.
+E_2 &= 1 + \tfrac{2}{3}\left(1 + \tfrac{2}{3}E_2\right) + \tfrac{1}{3}\left(1 + E_2\right) \\
+&= 2 + \tfrac{7}{9}E_2
 \end{aligned}
 $$
 
-Each row is one of the equations above. The notebook solves two heads, three heads (14 flips) and a
-gambler's ruin this way.
+so $E_2 = 9$, $E_1 = 7$ and $E_3 = 10$.
 
-## The interview angle
+**The same thing as a matrix.** Let $Q$ hold the moves among the states not yet finished, in the order
+3, 2, 1. Each row of a transition matrix sums to 1, and $Q$ is that matrix with the finished state
+left out, so its rows sum to less than 1 only where the chain can finish. The vector $h$ of expected
+steps solves $(I - Q)\,h = \mathbf{1}$, where $\mathbf{1}$ is a column of ones: each state costs one
+step, then continues as $Q$ says.
 
-**Two heads in a row.** "What is the expected number of flips until you see two heads in a row?" The answer
-is 6. The usual follow-up asks for heads followed by tails, which takes only 4:
+$$
+Q = \begin{pmatrix} 0 & 1 & 0 \\ \tfrac{1}{3} & 0 & \tfrac{2}{3} \\ 0 & \tfrac{2}{3} & 0 \end{pmatrix}
+$$
 
-- In HT, once you hold a head, more heads keep you holding it. A tail finishes the game.
-- In HH, a tail after a head throws the head away and sends you back to the start.
+The solution is $h = (10, 9, 7)$, the three equations above in one line. Chapter 0's wait for HH is
+the same system with two states, start and one head:
 
-A trap sits beside it. Race the two patterns, flipping until HH or HT shows up. Each wins half the
-time, because the flip right after the first head decides it. The expected wait and the winner of
-a race are different questions.
+$$
+Q = \begin{pmatrix} \tfrac{1}{2} & \tfrac{1}{2} \\ \tfrac{1}{2} & 0 \end{pmatrix}
+$$
 
-Another favourite is the gambler's ruin. Start with £3, bet £1 on fair coin flips, and stop at £0 or
-£10. The game is fair, so your average fortune stays at £3 however long you play. At the end it is
-£10 with chance $w$ and £0 otherwise, so $10w = 3$ and $w = \frac{3}{10}$. The expected number of bets
-is the start times the distance to the goal, $3 \times (10 - 3) = 21$, a result worth remembering
-(check: from £1 aiming for £2 it gives one bet). The notebook checks all of these by solving the
-equations.
+Its solution is 6 from the start and 4 after one head. Nothing new is derived there.
+
+**Chances instead of times.** The same system with a different right-hand side gives absorption
+probabilities: replace the column of ones by the chance of landing in the finished state in one step
+from each state. The deuce game below uses it.
+
+**Several steps ahead.** The chance of being in state $j$ after $n$ steps from state $i$ is the
+$(i, j)$ entry of $P^n$ (Blitzstein 11.1). It is the sum over the middle state: to get from $i$ to $j$ in
+two steps, add up $p_{ik}\,p_{kj}$ over every $k$.
+
+## Worked variants
+
+**1. A volatility regime.** A calm day is followed by a calm day with chance 0.9, and a volatile day by
+a volatile day with chance 0.7. Today is calm; what is the chance it is volatile in two days? Squaring
+the matrix, with the states in the order calm, volatile:
+
+$$
+P^2 = \begin{pmatrix} \frac{21}{25} & \frac{4}{25} \\ \frac{12}{25} & \frac{13}{25} \end{pmatrix}
+$$
+
+So the answer is $\frac{4}{25} = 0.16$. *Rule change:* today is volatile, and the chance it is volatile
+in two days is $\frac{13}{25} = 0.52$. By hand it is a sum over tomorrow's state: through calm,
+$0.3 \times 0.1 = 0.03$; through volatile, $0.7 \times 0.7 = 0.49$; together $0.52$.
+
+**2. A bug on a line.** A bug moves between positions 0 and 4. It steps to a neighbour with equal
+chance, and at 0 it must step to 1. The expected steps from 0 to reach 4 are 16. *Rule change:* the line
+runs from 0 to 6, and the answer is 36. Lesson 3 explains both: $16 = 4^2$ and $36 = 6^2$.
+
+**3. Another start.** The ant starts at a corner next to the target: 7, which is $E_1$. From a
+corner two edges away: 9. The same solve answers every start at once.
+
+## Interview problems
+
+**The ant on the cube.** The opening question; the same kind as the reported Citadel "Markov chain
+problem". Answer: 10.
+
+> "Only the distance from the target matters, so three states: 3, 2 and 1 edges away. From 3 I must
+> move to 2. From 2, two of three edges go closer, one goes back. From 1, one of three finishes and
+> two go back. E one is 1 plus two thirds E two, E two is 1 plus two thirds E one plus a third E
+> three, and E three is 1 plus E two. Put the first and third into the second: E two is 9, so E three
+> is 10."
+
+**Win by two.** At deuce the first player to get two points ahead wins. The server wins each point with
+chance $\frac{3}{5}$. From deuce, what is the chance the server wins, and how many further points are
+played on average? The rules are this page's own.
+Answer: $\frac{9}{13}$ and $\frac{50}{13}$. *Rule change:* fair points, $\frac{1}{2}$ and 4.
+
+> "Three states: deuce, server ahead, server behind. From ahead: win with 3 fifths, else back to
+> deuce. From behind: back to deuce with 3 fifths, else lose. With w the win chance from deuce, w is
+> 3 fifths times (3 fifths plus 2 fifths w), plus 2 fifths times 3 fifths w. That is 9 over 25 plus 12
+> over 25 w, so w is 9 over 13. Each pass through deuce takes two points and returns with chance 12
+> over 25, so the expected points are 2 over (1 minus 12 over 25), which is 50 over 13."
+
+**Is it Markov?** A deck holds 4 red and 2 black cards, dealt one at a time without replacement. Is the
+colour sequence a Markov chain? This page's own problem, using the idea of Blitzstein 11.1. Answer:
+no. The chance the third card is red is $\frac{3}{5}$ given that the second is red, but $\frac{1}{2}$
+given that the first and second are both red.
+
+> "The next colour depends on how many of each are left, not only on the last colour. But the pair,
+> reds left and blacks left, is a Markov chain: from r and b the next card is red with chance r over
+> r plus b. The fix is always to put into the state what the future needs."
 
 ## Summary
 
-- First-step analysis: $E[T] = \sum_s P(s)\,E[T \mid s]$. Write one equation per state and solve.
-- A Markov chain forgets its past: the next step depends only on the current state.
-- Two heads in a row take 6 flips on average, heads then tails 4, three heads 14.
-- For a chain, $(I - Q)\,\mathbf{e} = \mathbf{1}$ gives the expected steps from every state at once.
-- Gambler's ruin from £3 to £10 on a fair coin: win chance $\frac{3}{10}$, expected bets 21.
+- Name the states so that they hold just enough memory, say why they are enough, and write one equation each. If the sequence is not Markov, put into the state what the future needs.
+- Symmetry lets you lump many states into few: the distance to the target gave the cube three states, and the ant needs 10 steps.
+- Expected hitting times solve $(I - Q)\,h = \mathbf{1}$, where $Q$ holds the moves among the unfinished states; a different right-hand side gives absorption probabilities.
+- After $n$ steps the chance of going from $i$ to $j$ is the $(i, j)$ entry of $P^n$, a sum over the middle state.
+- Win-by-two from deuce: $\frac{9}{13}$ with points of $\frac{3}{5}$, and $\frac{50}{13}$ further points.

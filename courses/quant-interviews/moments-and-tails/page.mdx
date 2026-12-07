@@ -1,0 +1,115 @@
+## Same mean, same standard deviation: what else do you ask?
+
+Two strategies have the same mean and the same standard deviation. One of them wins nine days in ten.
+What else do you ask, and how would you see the difference in the numbers?
+
+*Source:* Blitzstein & Hwang, *Introduction to Probability*, chapter 6 (the moments beyond the
+standard deviation), and the research track's need for returns, volatility and skew. No firm reports
+it; the question is the course's own.
+
+## The result and why it holds
+
+**The result.** Strategy A makes or loses 1 with chance $\frac{1}{2}$ each. Strategy B wins
+$\frac{1}{3}$ with chance $\frac{9}{10}$ and loses 3 with chance $\frac{1}{10}$. Both have mean 0 and
+variance 1. The skewness is 0 for A and $-\frac{8}{3}$ for B. The kurtosis is 1 for A and
+$\frac{73}{9} \approx 8.1$ for B, against the normal's 3 (B's excess kurtosis is $\frac{46}{9}$). B
+has the longer tail on the loss side and the heavier tails overall.
+
+**Central moments (Blitzstein, chapter 6).** With $\mu = E[X]$ and $\sigma$ the standard deviation, the
+variance is the second central moment, and the next two, standardised, are
+
+$$
+\begin{aligned}
+\text{skewness} &= \frac{E[(X - \mu)^3]}{\sigma^3} \\
+\text{kurtosis} &= \frac{E[(X - \mu)^4]}{\sigma^4}
+\end{aligned}
+$$
+
+None needs more than LOTUS. For B, where $\sigma = 1$:
+
+$$
+\begin{aligned}
+E[X^3] &= \frac{9}{10} \cdot \frac{1}{27} - \frac{1}{10} \cdot 27 \\
+&= -\frac{8}{3} \\
+E[X^4] &= \frac{9}{10} \cdot \frac{1}{81} + \frac{1}{10} \cdot 81 \\
+&= \frac{73}{9}
+\end{aligned}
+$$
+
+**The normal as the yardstick (Blitzstein 6.4 and 6.5).** The moment generating function is
+$M(t) = E[e^{tX}]$, and $E[X^k]$ is $k!$ times the coefficient of $t^k$ in its series. For a standard
+normal $Z$, $M(t) = e^{t^2/2}$ (stated here; Blitzstein derives it). Its series is
+
+$$
+\begin{aligned}
+e^{t^2/2} &= 1 + \frac{t^2}{2} + \frac{t^4}{8} \\
+&\quad + \frac{t^6}{48} + \cdots
+\end{aligned}
+$$
+
+so $E[Z^4] = 4! \cdot \frac{1}{8} = 3$ and $E[Z^6] = 6! \cdot \frac{1}{48} = 15$. The normal has skewness
+0 and kurtosis 3.
+
+**Independent sums.** Third central moments add, so $n$ independent copies have the skewness divided by
+$\sqrt{n}$. The fourth central moment of the sum is $n\,m_4 + 3n(n - 1)\sigma^4$, with $m_4$ one
+copy's, so the excess kurtosis (kurtosis minus 3) is divided by $n$. Sums look more normal; that says
+nothing about how bad one bad day is.
+
+## Worked variants
+
+**1. A and B over 100 independent days.** B's total is $\frac{100}{3} - \frac{10}{3}L$, where $L$ is
+the number of loss days, binomial with $n = 100$ and $p = \frac{1}{10}$. It has standard deviation 10,
+skewness $-0.267$ and excess kurtosis $0.051$: $-\frac{8}{3}$ divided by 10, and $\frac{46}{9}$
+divided by 100. The sum looks nearly normal; a loss day is still a loss day. An exact convolution
+checks it.
+
+**2. Binomial shapes (Blitzstein 4.7 and 4.8).** One indicator with chance $p$ has skewness
+$\frac{1 - 2p}{\sqrt{p(1 - p)}}$, and a binomial count of $n$ of them has that divided by $\sqrt{n}$.
+For $p = \frac{1}{10}$ the indicator has $\frac{8}{3}$, and for $n = 100$ the count has $0.267$ again:
+B's loss days are the binomial's. This is why counts of rare events look skewed.
+
+**3. A moment that does not exist.** Let $P(X > x) = x^{-3/2}$ for $x \ge 1$, a Pareto tail with
+density $a\,x^{-a-1}$ and $a = \frac{3}{2}$. Then
+
+$$
+\begin{aligned}
+E[X^k] &= \int_1^\infty a\,x^{k-a-1}\,dx \\
+&= \frac{a}{a - k} \quad \text{when } k < a
+\end{aligned}
+$$
+
+and the integral is infinite when $k \ge a$. The mean ($k = 1$) is 3, but $E[X^2]$ is infinite, so
+the variance and the standard deviation do not exist, and a sample variance of such data keeps
+jumping. The same tail with exponent 6 has a finite variance. Before quoting a standard deviation,
+ask whether the tail allows one.
+
+## Interview problems
+
+**The opener: skew and kurtosis.** The opening question; Blitzstein chapter 6 and the research track.
+
+> "Same mean and sd, so I look at the third and fourth central moments. A is symmetric: skew 0,
+> kurtosis 1. B has skew minus 8 over 3 and kurtosis 73 over 9, about 8, against the normal's 3. B
+> wins nine days in ten, but its losses are the large ones."
+
+**Three-sigma days.** The course's own, using chapter 5's normal. Strategy B has standard deviation 1
+and loses 3 one day in ten. How many 3-sigma loss days in a 250-day year, against a normal's?
+Answer: 25 against 0.34.
+
+> "Minus 3 is a 3-sigma day. B has it one day in ten, so 25 a year. A normal has it with chance
+> 0.00135, a third of a day a year (chapter 5's 0.3375). Kurtosis 8 against 3 is that gap."
+
+**Volatility regimes make fat tails.** The course's own, using $E[Z^4] = 3$. Daily returns are
+$N(0, 1)$ on calm days and $N(0, 9)$ one day in ten. What is the kurtosis? Answer: $\frac{25}{3}$
+(excess $\frac{16}{3}$), though every day is normal.
+
+> "Average over the two kinds of day. The variance is 0.9 plus 0.9, 1.8. The fourth moment of a
+> normal is 3 sigma to the fourth, so 3 times 0.9 plus 0.1 times 81, 27. 27 over 1.8 squared is 8.3.
+> Each day is normal, but a mix of vols is fat-tailed."
+
+## Summary
+
+- Skewness and kurtosis are the third and fourth central moments over $\sigma^3$ and $\sigma^4$; the normal has 0 and 3.
+- Equal mean and sd do not mean equal risk: B wins often and loses big, with skewness $-\frac{8}{3}$ and kurtosis $\frac{73}{9}$.
+- For $n$ independent copies the skewness is divided by $\sqrt{n}$ and the excess kurtosis by $n$.
+- A mix of volatilities is fat-tailed even when each day is normal.
+- A moment of a tail $x^{-a}$ exists only for $k < a$; no variance, no standard deviation to quote.

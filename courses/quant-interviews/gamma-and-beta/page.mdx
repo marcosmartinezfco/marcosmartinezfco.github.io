@@ -1,0 +1,119 @@
+## A coin you do not know: what do you believe after 7 heads in 10?
+
+A coin has an unknown probability $p$ of heads. Before you flip it, every $p$ between 0 and 1 is
+equally likely. You flip it 10 times and see 7 heads. What is the probability that the next flip is
+heads, and how likely is it that $p$ is above one half?
+
+*Source:* Laplace's rule of succession, a classic. The solution is the course's own, using the Beta
+distribution of Blitzstein & Hwang, *Introduction to Probability*, section 8.3. Chapter 2's bag of two
+coin types is the discrete version of this question; here the coin comes from a continuum of types.
+
+## The result and why it holds
+
+**The result.** After 7 heads and 3 tails, $p$ has a Beta(8, 4) distribution. Its mean is
+$\frac{8}{12} = \frac{2}{3}$, so the next flip is heads with probability $\frac{2}{3}$, not $\frac{7}{10}$.
+And $P(p > \tfrac{1}{2}) = \frac{227}{256} = 0.8867$.
+
+**Beta** (section 8.3). Beta($a$, $b$) has density proportional to $x^{a-1}(1-x)^{b-1}$ on $(0, 1)$ and
+mean $\frac{a}{a + b}$. Beta(1, 1) is the uniform.
+
+**The update.** The uniform prior times the likelihood of 7 heads and 3 tails is
+
+$$
+1 \cdot p^7\,(1 - p)^3 \;\propto\; p^{7}\,(1 - p)^{3}
+$$
+
+which is the Beta(8, 4) shape. In general, Beta($a$, $b$) after $h$ heads and $t$ tails becomes
+Beta($a + h$, $b + t$): the prior counts act as pseudo-flips. The next flip is heads with probability
+$E[p]$, the mean of the posterior: $\frac{8}{12}$. This is chapter 2's Bayes rule, with a continuum of
+coin types.
+
+**Beta and counts** (section 8.3). For whole numbers $a$ and $b$, Beta($a$, $b$) is the $a$-th smallest of $a + b - 1$ independent
+uniforms (the next lesson shows the density). It is above $x$ exactly when at most $a - 1$ of those
+uniforms fall below $x$:
+
+$$
+\begin{aligned}
+&P\big(\text{Beta}(a, b) > x\big) \\
+&\quad = P\big(\text{Bin}(a + b - 1,\ x) \le a - 1\big)
+\end{aligned}
+$$
+
+For Beta(8, 4) at one half: at most 7 heads in 11 fair flips, $\frac{1816}{2048} = \frac{227}{256}$.
+
+**Gamma** (section 8.4). Gamma($n$, $\lambda$) is the $n$-th arrival time of a Poisson process of rate
+$\lambda$, the sum of $n$ independent exponentials (the previous lesson did $n = 2$). Its mean is
+$\frac{n}{\lambda}$. The $n$-th arrival is after $t$ exactly when the count in $(0, t]$ is below $n$, and
+the count is Poisson($\lambda t$) (chapter 5):
+
+$$
+P(T_n > t) = P\big(\text{Poisson}(\lambda t) < n\big)
+$$
+
+Chapter 4's negative binomial is the same sum for geometrics.
+
+**Beta and Gamma together** (section 8.5, stated). Take independent $X \sim$ Gamma($a$) and
+$Y \sim$ Gamma($b$) with the same rate. Then $\frac{X}{X + Y}$ is Beta($a$, $b$), and it is
+independent of $X + Y$. The proof is a two-variable change of variables on chapter 7's joint
+densities; the drill checks the statement by simulation.
+
+## Worked variants
+
+**1. Gamma by counting.** Buses come at rate $\frac{1}{10}$ a minute. The third bus arrives after 30
+minutes on average. It comes later than 30 minutes exactly when at most 2 buses came in 30 minutes,
+a Poisson count with mean 3:
+
+$$
+\begin{aligned}
+P(T_3 > 30) &= e^{-3}\left(1 + 3 + \frac{9}{2}\right) \\
+&= 0.4232
+\end{aligned}
+$$
+
+**2. An update by hand.** Start with Beta(2, 2), a mild belief near one half, and see 3 heads and
+1 tail: Beta(5, 3), with mean $\frac{5}{8} = 0.625$. The uniform prior gives Beta(4, 2), with mean
+$\frac{2}{3}$. The prior counts pull the estimate back.
+
+**3. Beta-Gamma at work.** Arrivals come at rate $\frac{1}{10}$ and the fifth arrival comes at minute 50.
+By Beta-Gamma, $\frac{T_2}{T_5}$ is Beta(2, 3) and independent of $T_5$, so the expected time of the
+second arrival is $50 \cdot \frac{2}{5} = 20$ minutes, whatever the exact time of the fifth.
+
+## Interview problems
+
+**The opener.** Laplace's rule, a classic; the course's own solution, using 8.3. Answer: $\frac{2}{3}$
+and $\frac{227}{256}$.
+
+> "A uniform prior is Beta(1, 1). Seven heads and three tails make it Beta(8, 4): add the counts. Next
+> flip heads: the mean, 8 over 12, two thirds, a little under 7 over 10. The chance p is over a half
+> is the chance of at most 7 heads in 11 fair flips: 1816 over 2048, 89 percent."
+
+A remark, not a problem: with 5 tails and no heads the rule says a tail comes next with probability
+$\frac{6}{7}$, where maximum likelihood would say 100 percent. That contrast waits for Statistics for traders.
+
+**Two in a row.** The course's own, using 8.3. A uniform prior, then 3 heads in 5 flips. What is the
+chance that the next two flips are both heads? Answer: $\frac{5}{14} = 0.3571$.
+
+> "The posterior is Beta(4, 3), so the next flip is heads with probability 4 over 7. After that head
+> it is Beta(5, 3), so the flip after is heads with 5 over 8. Multiply: 5 over 14. It is not 4 over
+> 7 squared, because the first head changes what I believe about p."
+
+**Waiting for the fourth fill.** The course's own, using 8.4. Fills arrive at rate 2 a minute. The
+fourth fill takes 2 minutes on average. With $T_4$ the time of the fourth fill,
+
+$$
+\begin{aligned}
+P(T_4 > 3) &= e^{-6}(1 + 6 + 18 + 36) \\
+&= 61\,e^{-6} = 0.1512
+\end{aligned}
+$$
+
+> "The fourth fill is later than 3 minutes when 3 minutes held at most 3 fills: Poisson with mean 6.
+> Sum the first four terms: 61 e to the minus 6, 15 percent."
+
+## Summary
+
+- Beta($a$, $b$) lives on $(0, 1)$ with mean $\frac{a}{a + b}$; a uniform prior is Beta(1, 1).
+- After $h$ heads and $t$ tails a Beta($a$, $b$) belief becomes Beta($a + h$, $b + t$), and the next flip is heads with probability the new mean.
+- For whole $a$ and $b$, Beta($a$, $b$) is above $x$ exactly when at most $a - 1$ of $a + b - 1$ uniforms fall below it: a binomial sum.
+- Gamma($n$, $\lambda$) is the $n$-th arrival time, with mean $\frac{n}{\lambda}$ and $P(T_n > t) = P(\text{Poisson}(\lambda t) < n)$.
+- For independent Gamma($a$) and Gamma($b$), the ratio $\frac{X}{X + Y}$ is Beta($a$, $b$) and independent of the total.

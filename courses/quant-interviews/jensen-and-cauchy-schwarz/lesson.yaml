@@ -1,0 +1,6 @@
+title: "Which way does it go? Jensen and Cauchy–Schwarz"
+summary: Say which way an approximation errs before you compute it, and why a correlation cannot pass 1.
+kind: lesson
+status: published
+requires:
+  - markov-and-chebyshev
