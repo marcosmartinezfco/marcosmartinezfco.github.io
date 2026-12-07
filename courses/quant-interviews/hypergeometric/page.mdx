@@ -31,8 +31,18 @@ $$
 P(X = k) = \frac{\binom{w}{k}\binom{b}{n-k}}{\binom{N}{n}}
 $$
 
-- **It adds to 1** because the draws are sorted by their number of white balls. That is Vandermonde's identity from chapter 1, $\sum_k \binom{w}{k}\binom{b}{n-k} = \binom{w+b}{n}$.
-- **Draws and white swap roles.** The same PMF equals $\binom{n}{k}\binom{N-n}{w-k} / \binom{N}{w}$: choose the white positions among the $N$, or the drawn ones.
+- **It adds to 1** because the draws are sorted by their number of white balls. That is Vandermonde's identity from chapter 1:
+
+$$
+\sum_k \binom{w}{k}\binom{b}{n-k} = \binom{w+b}{n}
+$$
+
+- **Draws and white swap roles.** Choose the white positions among the $N$ balls, or the drawn ones: the same PMF is
+
+$$
+\frac{\binom{n}{k}\binom{N-n}{w-k}}{\binom{N}{w}}
+$$
+
 - **Not independent.** The $i$-th card has the same distribution as the first, since each card is equally likely to be any card. But given that the first card is an ace, the second is an ace with probability $\frac{3}{51}$, not $\frac{4}{52}$. So the count is hypergeometric, not binomial.
 - **Link to the binomial.** Take independent $X \sim \text{Bin}(m, p)$ and $Y \sim \text{Bin}(n, p)$. Given $X + Y = r$, $X$ is hypergeometric, because $p$ cancels. And as the urn grows, drawing without replacement matters less, so the hypergeometric approaches $\text{Bin}(n, w/N)$ (the drill shows this).
 
@@ -68,7 +78,7 @@ without replacement, against $\binom{10}{5} / 2^{10} = \frac{63}{256} \approx 0.
 > squared times three quarters cubed, about 26 percent."
 
 **No ace in a 13-card hand.** Blitzstein 3.4 (the hypergeometric distribution); also the bridge-hand version of the same question. Answer:
-$\frac{\binom{48}{13}}{\binom{52}{13}} = \frac{6327}{20825} \approx 0.3038$.
+$\binom{48}{13} / \binom{52}{13} = \frac{6327}{20825} \approx 0.3038$.
 
 > "All thirteen from the forty-eight non-aces: 39 times 38 times 37 times 36 over 52 times 51 times
 > 50 times 49, about 30 percent."
