@@ -257,7 +257,7 @@ class Hypergeometric(LessonScene):
     def bridge(self) -> None:
         aces = dict.fromkeys(ACES, PEACH)
         ask = [tx("13-card hand, no ace", 32), tx("all 13 from the 48 non-aces", 28, GHOST)]
-        self.say(*self.look(aces), *self.put(*ask), hold=0.4)
+        self.say(*self.look(aces), *self.put(*ask), hold=0.8)
         chance = hyper(4, 48, 13, 0)
         top = r"\frac{\binom{48}{13}}{\binom{52}{13}}"
         frac = mx(
@@ -265,7 +265,7 @@ class Hypergeometric(LessonScene):
             34,
             PEACH,
         )
-        self.say(*self.put(frac, tx("about 30 percent", 28, GHOST)), hold=0.4)
+        self.say(*self.put(frac, tx("about 30 percent", 28, GHOST)), hold=1.7)
 
     def answer(self) -> None:
         self.say(
