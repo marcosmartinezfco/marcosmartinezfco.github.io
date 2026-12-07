@@ -1,6 +1,9 @@
 title: Drill · Transformations
-summary: Timed problems for chapter 8, transformations.
+summary: Worked problems and a 22-minute timed set for chapter 8, transformations.
 kind: drill
-status: draft
+status: published
 requires:
-  - ch07-drill
+  - change-of-variables
+  - sums-and-convolutions
+  - gamma-and-beta
+  - order-statistics

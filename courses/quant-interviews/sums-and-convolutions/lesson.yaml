@@ -1,0 +1,6 @@
+title: 'Sums of independent draws: the sum past 1 and e'
+summary: The density of a sum is a convolution; it explains why uniform draws until the total passes 1 take e draws on average.
+kind: lesson
+status: published
+requires:
+  - change-of-variables

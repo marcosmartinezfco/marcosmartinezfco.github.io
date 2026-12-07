@@ -145,6 +145,7 @@ parts:
   lessons:
   - ch07-drill
 - title: Ch. 8 · Transformations
+  interview: true
   weeks:
   - 7
   - 7
@@ -156,6 +157,10 @@ parts:
     chapters: '4.6'
     use: order statistics problems
   lessons:
+  - change-of-variables
+  - sums-and-convolutions
+  - gamma-and-beta
+  - order-statistics
   - ch08-drill
 - title: Ch. 9 · Conditional expectation
   weeks:
