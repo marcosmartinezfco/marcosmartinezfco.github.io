@@ -22,7 +22,7 @@ $$
 \end{aligned}
 $$
 
-This pays the conditional variance that [chapter 6](/courses/quant-interviews/variance/) deferred.
+This takes [chapter 6's](/courses/quant-interviews/variance/) variance one step further, to a count that is itself random.
 For the walk, take $Y = N$ the die. Given $N = n$ steps the mean position is 0 and the variance is
 $n$. So the average of the variances is $E[N] = \frac{7}{2}$, and the variance of the means is
 $\operatorname{Var}(0) = 0$. The position has mean 0, so its expected square is its variance:
@@ -115,8 +115,7 @@ variance $10 \times 4 + 10 \times 25 = 290$, standard deviation about 17.0.
 > variance 10 times mean squared 25. Poisson variance equals its mean. 290."
 
 **Heads before two in a row.** Flip a fair coin until two heads in a row. Expected number of heads in
-all the flips? The course's own, using Wald; the wait of 6 is [chapter 0's](/courses/quant-interviews/interview-method/)
-and is not re-solved. Answer: 3.
+all the flips? The course's own, using Wald; the wait of 6 is [chapter 0's](/courses/quant-interviews/interview-method/). Answer: 3.
 
 > "The wait is chapter 0's 6 flips and it never looks ahead, so Wald: 6 times a half, 3. Not 2: heads
 > also turn up in the failed tries. Here N depends on the flips, so the random-sum formula of the
