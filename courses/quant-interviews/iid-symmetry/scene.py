@@ -165,7 +165,7 @@ OPTIONS = {  # per line: panel x, panel top, clear the screen first
 
 def hold(i: int) -> float:
     words = len(LINES[i].split())
-    return 0.9 if words >= 28 else 0.4 if words >= 22 else 0.0
+    return 0.9 if words >= 28 else 0.4 if words >= 22 else 0.3 if i == 43 else 0.0  # 44: voice clip
 
 
 def box(mobs: list[mn.Mobject], colour: object = IN, buff: float = 0.1) -> mn.SurroundingRectangle:
