@@ -1,0 +1,119 @@
+## How many rolls until every face has shown?
+
+How many rolls of a die until every face has shown at least once?
+
+*Source:* the coupon collector, reported at HRT on prep sites (a Glassdoor snippet). The report gives
+no rules, so this page states its own: a fair six-sided die.
+
+## The result and why it holds
+
+**The answer is $\frac{147}{10} = 14.7$ rolls**, which is $6\,H_6$:
+
+$$
+6\,H_6 = 6\left(1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6}\right) = \frac{147}{10}
+$$
+
+A seeded simulation lands within 0.1 of it.
+
+**Geometric mean (Blitzstein 4.3).** The wait $T$ for a first success with chance $p$ per trial
+(a trial per roll, independent) has $P(T = k) = (1 - p)^{k-1}p$ and $E[T] = \frac{1}{p}$. Two short
+proofs. First step: with probability $p$ you stop after one trial, otherwise you have spent one trial
+and start again, so
+
+$$
+E = 1 + (1 - p)E \quad\Rightarrow\quad pE = 1 \quad\Rightarrow\quad E = \frac{1}{p}
+$$
+
+Or the tail sum of the last lesson: $T \ge k$ means the first $k - 1$ trials failed, so
+$P(T \ge k) = (1 - p)^{k-1}$ and $E[T] = \sum_{k \ge 1} (1 - p)^{k-1} = \frac{1}{p}$. With
+$p = \frac{1}{6}$ this is chapter 0's first six: 6.
+
+**The coupon collector by stages.** Once you hold $k$ different faces, each roll shows a new one with
+probability $\frac{6 - k}{6}$, so that stage lasts $\frac{6}{6 - k}$ rolls on average. The total wait
+is the sum of the six stage waits, and linearity adds them with no independence argument:
+
+$$
+\frac{6}{6} + \frac{6}{5} + \frac{6}{4} + \frac{6}{3} + \frac{6}{2} + \frac{6}{1} = 14.7
+$$
+
+For $n$ faces it is $n H_n$, about $n \ln n$.
+
+**The negative binomial (Blitzstein 4.3).** The wait for the $r$-th success is a sum of $r$ geometric
+waits, so its mean is $\frac{r}{p}$ (linearity again).
+
+## Worked variants
+
+**1. Ten toys in a cereal box.** Ten equally likely toys: $10\,H_{10} = \frac{7381}{252} \approx 29.29$
+boxes. That is twice the wait of a die for under twice the coupons, because the last coupon alone
+costs 10 boxes.
+
+**2. Fair from biased.** Green Book ch. 4 **[title check]**, the trick of chapter 1: flip twice, HT
+means heads, TH means tails, otherwise repeat. A round decides with probability $2p(1 - p)$ and costs
+2 flips, so the expected number of flips is
+
+$$
+\frac{2}{2p(1 - p)} = \frac{1}{p(1 - p)}
+$$
+
+For $p = 0.7$ that is $\frac{100}{21} \approx 4.76$. Chapter 1's four-flip question gave 0.6636;
+this is its expected-value sibling.
+
+**3. The Poisson paradigm (Blitzstein 4.7 and 4.8).** The Poisson distribution has
+$P(N = k) = e^{-\lambda}\frac{\lambda^k}{k!}$ and mean $\lambda$ (the series of $e^\lambda$ gives it;
+the variance waits for chapter 6). Why it appears: fills arrive at 3 per minute. Cut the minute into
+1000 slices; each holds a fill with chance 0.003, so the count is binomial with $n = 1000$ and
+$p = 0.003$, mean $np = 3$ (lesson 2), and
+
+$$
+P(\text{none}) = 0.997^{1000} = 0.04956 \approx e^{-3} = 0.0498
+$$
+
+More slices, and the binomial becomes the Poisson. A second desk at 2 per minute adds 0.002 to each
+slice (both in one slice is negligible), so the merged count is the limit of a binomial with
+$n = 1000$ and $p = 0.005$: Poisson with mean 5.
+
+The paradigm: a count of many rare, weakly dependent events is about Poisson, with mean the sum of
+their probabilities. Chapter 1's problems fit it. For the hat check the mean is 1, so $P(\text{no match})
+\approx e^{-1} = 0.3679$ (exact for 5 hats: $\frac{44}{120} = 0.3667$). For 23 birthdays the mean is
+$\frac{253}{365}$, so $P(\text{no match}) \approx e^{-253/365} = 0.5000$ and $P(\text{match})$ is about
+0.5000, against the exact 0.5073. Interview use: find the mean by indicators, then read the
+probability off $e^{-\text{mean}}$.
+
+## Interview problems
+
+**Coupon collector with a die.** Reported at HRT on prep sites. Answer: $\frac{147}{10}$.
+
+> "Stages: six over six, six over five, down to six over one, because after k faces a new one comes
+> with chance 6 minus k over 6. That is 14.7."
+
+**Four suits.** Draw cards with replacement from a deck until every suit has appeared. The same kind
+as the reported coupon collector; Blitzstein 4.3 (geometric stages). Answer: $4\,H_4 = \frac{25}{3}
+\approx 8.33$.
+
+> "Four coupons: four over four, four over three, four over two, four over one. That is 1 plus 4
+> thirds plus 2 plus 4, which is 25 over 3."
+
+**Fair from biased, with $p = 0.7$.** Expected flips; Green Book ch. 4 **[title check]**, the trick of
+chapter 1. Answer: $\frac{100}{21}$.
+
+> "A pair decides with probability 2 times 0.7 times 0.3, that is 0.42, and costs two flips. Two over
+> 0.42 is 100 over 21, about 4.8."
+
+**Three sixes.** Expected rolls until three sixes; Blitzstein 4.3 (negative binomial). Answer: 18.
+
+> "Three geometric waits of six each, so eighteen."
+
+**Merged Poisson streams.** Fills arrive as a Poisson stream at 3 per minute from one desk and 2 per
+minute from another. The chance of exactly 2 fills in one minute from both together; Blitzstein 4.7.
+Answer: $\frac{25}{2}e^{-5} \approx 0.0842$ (the slices give 0.0839).
+
+> "Merged streams add their rates: Poisson 5. The chance of 2 is 25 over 2 times e to the minus 5,
+> about 0.084."
+
+## Summary
+
+- A geometric wait with chance $p$ per trial lasts $\frac{1}{p}$ on average, by the restart equation or the tail sum.
+- A wait for the $r$-th success is a sum of geometric waits: $\frac{r}{p}$.
+- The coupon collector adds the stage waits $\frac{n}{n-k}$: $n H_n$, 14.7 for a die.
+- Fair from biased costs $\frac{1}{p(1-p)}$ flips on average.
+- A count of many rare, weakly dependent events is about Poisson, so find the mean by indicators and read the chance off $e^{-\text{mean}}$.

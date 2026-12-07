@@ -76,19 +76,21 @@ parts:
   lessons:
   - ch03-drill
 - title: Ch. 4 · Expectation
+  interview: true
   weeks:
   - 4
   - 4
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: ch. 4
-    use: expectation and indicators
+    use: expectation, linearity, indicators, geometric and Poisson
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
     chapters: '4.5'
     use: expected value problems
   lessons:
   - expected-value
   - indicators
+  - waiting-times
   - ch04-drill
 - title: Ch. 5 · Continuous random variables
   weeks:
