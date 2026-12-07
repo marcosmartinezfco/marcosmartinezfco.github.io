@@ -15,3 +15,19 @@ for (const path of pages) {
 		expect(split.split).toEqual([]);
 	});
 }
+
+// Scripts only shrink when the stylesheet's sizing classes match the renderer's.
+for (const path of pages) {
+	test(`sub- and superscripts are scaled down on ${path}`, async ({ page }) => {
+		await page.goto(path);
+		const ratios = await page.$$eval('.katex .msupsub', (subs) =>
+			subs.map(
+				(sub) =>
+					parseFloat(getComputedStyle(sub.querySelector('.mord') ?? sub).fontSize) /
+					parseFloat(getComputedStyle(sub.closest('.katex') ?? sub).fontSize),
+			),
+		);
+		expect(ratios.length).toBeGreaterThan(0);
+		expect(ratios.filter((ratio) => ratio > 0.95)).toEqual([]);
+	});
+}
