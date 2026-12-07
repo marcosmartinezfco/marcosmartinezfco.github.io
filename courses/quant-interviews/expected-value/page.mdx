@@ -14,8 +14,8 @@ outcomes gives the same two numbers.
 
 **Linearity (Blitzstein 4.2).** For any two payouts, $E[X + Y] = E[X] + E[Y]$, independent or not.
 A fair d4 averages 2.5, so three of them average $3 \times 2.5 = \frac{15}{2}$, with no table of 64
-outcomes. (The definition $E[X] = \sum_x x\,P(X = x)$ and the average 3.5 of a fair die are the
-whole of the basics.)
+outcomes. The basics, in one line: $E[X] = \sum_x x\,P(X = x)$, a fair die averages 3.5, and
+$E[aX + b] = aE[X] + b$.
 
 **The highest die is not a sum**, so linearity alone does not give it. The tail sum does. A payout
 $X$ in $\{1, 2, \dots, m\}$ is a sum of indicators of "at least $k$" (an indicator is 1 when the
@@ -23,7 +23,8 @@ event happens and 0 when not; the next lesson develops them), so
 
 $$
 \begin{aligned}
-X &= I(X \ge 1) + I(X \ge 2) + \dots + I(X \ge m) \\
+X &= I(X \ge 1) + I(X \ge 2) \\
+&\quad + \dots + I(X \ge m) \\
 E[X] &= \sum_{k=1}^{m} P(X \ge k)
 \end{aligned}
 $$
