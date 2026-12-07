@@ -1,6 +1,6 @@
 title: Drill · Random variables
-summary: Timed problems for chapter 3, random variables.
+summary: Worked problems and a 22-minute timed set for chapter 3, random variables.
 kind: drill
-status: draft
+status: published
 requires:
-  - ch02-drill
+  - hypergeometric

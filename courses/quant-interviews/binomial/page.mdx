@@ -1,0 +1,96 @@
+## What is the chance that exactly two of six drawn cards are prime?
+
+Cards numbered 1 to 18 are in a bag. You draw a card, note it and put it back, six times. What is the
+chance that exactly two of the six are prime?
+
+*Source:* the same kind as the SIG assessment sample reported on JobTestPrep, whose reported question
+asks for the expected number of primes among the six. This page asks for the distribution instead;
+the expectation waits for chapter 4. Tool: Blitzstein & Hwang, *Introduction to Probability*,
+chapter 3 (the section on the binomial distribution).
+
+## The result and why it holds
+
+**The answer.** There are 7 primes from 1 to 18 (2, 3, 5, 7, 11, 13, 17), so each draw is prime with
+probability $p = \frac{7}{18}$. Then
+
+$$
+P(X = 2) = \binom{6}{2}\left(\frac{7}{18}\right)^2\left(\frac{11}{18}\right)^4 = \frac{3587045}{11337408} \approx 0.3164
+$$
+
+**Why.** Each draw is a trial that succeeds (a prime) with probability $p$, and the trials are
+independent because the card goes back. A particular pattern of $k$ successes and $n-k$ failures has probability
+$p^k(1-p)^{n-k}$, and there are $\binom{n}{k}$ patterns (chapter 1). So the number of successes
+$X \sim \text{Bin}(n, p)$ has
+
+$$
+P(X = k) = \binom{n}{k}\, p^k (1-p)^{n-k}
+$$
+
+The probabilities add to $(p + (1-p))^n = 1$ by the binomial theorem; the story is that every trial is a success or a failure.
+Two facts follow from the story:
+
+- **Counts add.** If $X \sim \text{Bin}(n, p)$ and $Y \sim \text{Bin}(m, p)$ are independent, $X + Y$ counts the successes in $n + m$ independent trials, so $X + Y \sim \text{Bin}(n+m, p)$. Vandermonde's identity from chapter 1 is the same fact written in PMFs.
+- **Count failures instead.** $n - X \sim \text{Bin}(n, 1-p)$.
+
+The binomial needs independent trials with the same $p$ every time. When either fails it is not binomial; the next lesson shows one case.
+
+## Worked variants
+
+**1. A best-of-seven series.** A team wins each game with $p = 0.6$, independently, and the series goes to the first to four wins.
+Play all seven games as if nobody stopped. The first to four is whoever wins at least four of the seven, so
+
+$$
+P(\text{series win}) = P(\text{Bin}(7, 0.6) \ge 4) = \frac{11097}{15625} = 0.7102
+$$
+
+A recursion over "first to four" gives the same number, with more work.
+
+**2. One more flip.** A flips 6 fair coins and B flips 5. The chance that A has strictly more heads is $\frac{1}{2}$.
+Compare A's first five flips with B's five. If A is ahead after five, A wins, since the sixth flip cannot hurt.
+If A is behind after five, the best the sixth flip gives is a tie, so A loses. By the symmetry of the two sides,
+"A ahead" and "A behind" after five flips are equally likely. If they tie, A needs the sixth flip to be heads: probability $\frac{1}{2}$. The total is
+$\frac{1}{2}$. With a biased coin the symmetry breaks and the answer is no longer $\frac{1}{2}$; the drill finds by how much.
+
+**3. The most likely count.** Consecutive probabilities have the ratio
+
+$$
+\frac{P(k+1)}{P(k)} = \frac{(n-k)\,p}{(k+1)(1-p)}
+$$
+
+so the PMF rises while $(n-k)p > (k+1)(1-p)$. For $n = 7$ and $p = 0.6$ the most likely count is 4, with $P(4) = \frac{4536}{15625} = 0.2903$.
+
+## Interview problems
+
+**Exactly two primes in six draws.** The same kind as the SIG sample on JobTestPrep. Answer:
+$\frac{3587045}{11337408}$, about 0.316.
+
+> "Seven primes of eighteen, so $p$ is seven eighteenths. Choose which two of the six draws are prime: 15.
+> Times seven eighteenths squared, times eleven eighteenths to the fourth. About 0.32."
+
+**Even and odd game over four rolls.** Of the kind reported on prep sites. Each even roll pays $+3$ and each odd roll
+$-2$. After four rolls the total is $5K - 8$, where $K$ is the number of even rolls and $K \sim \text{Bin}(4, \frac{1}{2})$. The totals
+$-8, -3, 2, 7, 12$ have probabilities $\frac{1}{16}, \frac{4}{16}, \frac{6}{16}, \frac{4}{16}, \frac{1}{16}$. Chance of finishing ahead: $\frac{11}{16}$.
+
+> "Each even is plus three, each odd minus two, so with $K$ evens in four rolls the total is 3K minus 2
+> times (4 minus K), which is 5K minus 8. That is positive when $K$ is at least 2. Binomial four, one
+> half: 6 plus 4 plus 1 is 11 of 16."
+
+**Five coins, plus or minus one dollar.** Reported in a Glassdoor candidate review. Each head wins one dollar and each tail loses one
+dollar, over five flips. The chance of finishing ahead is $\frac{1}{2}$;
+the chance of finishing at exactly plus one dollar is $\frac{10}{32} = \frac{5}{16}$.
+
+> "An odd number of flips can't tie, and heads and tails are symmetric, so a half. Plus one dollar is
+> three heads: ten of thirty-two."
+
+**Six coins against five.** Blitzstein chapter 3 (the binomial, and a symmetry argument). Answer: $\frac{1}{2}$.
+
+> "Compare the first five. If I lead, I stay ahead. If he leads, the best I can do is tie, so I lose.
+> Those two cases are equally likely. If it is tied, my sixth flip wins half the time. So a half."
+
+## Summary
+
+- Count the successes in $n$ independent trials with the same chance $p$: $P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$.
+- It adds to 1 by the binomial theorem; independent binomials with the same $p$ add, and $n - X \sim \text{Bin}(n, 1-p)$.
+- For a series, play all the games: the winner of a first-to-four series is whoever wins at least four of seven.
+- A symmetry argument beats a sum: six coins against five is exactly a half for a fair coin.
+- A payoff that is linear in the count, such as $5K - 8$, turns a game into a binomial question.

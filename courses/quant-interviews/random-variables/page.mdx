@@ -1,0 +1,90 @@
+## What is the distribution of the larger of two dice?
+
+Roll two fair dice and take the larger. How likely is each value, and what is the chance that the
+larger is at least 5?
+
+*Source:* Blitzstein & Hwang, *Introduction to Probability*, chapter 3 (the section on cumulative
+distribution functions, with a maximum as its example). Dice questions turn up in almost every
+reported prop-trading screen; no firm is named for this one.
+
+## The result and why it holds
+
+**The answer.** The larger die $X$ takes the value $k$ with probability
+
+$$
+P(X = k) = \frac{2k-1}{36}, \qquad k = 1, \dots, 6
+$$
+
+so the values 1 to 6 have probabilities $\frac{1}{36}, \frac{3}{36}, \frac{5}{36}, \frac{7}{36}, \frac{9}{36}, \frac{11}{36}$, which add to $\frac{36}{36}$. The chance that the larger is at least 5 is $\frac{20}{36} = \frac{5}{9}$.
+
+**Why.** The sample space is the 36 ordered pairs $(a, b)$. A random variable is a function that gives each
+outcome a number, here $X(a, b) = \max(a, b)$. Its PMF (probability mass function) lists
+$P(X = k)$ for each value, and the values add to 1. You could count the pairs behind each value.
+The faster route goes through the CDF, $P(X \le k)$. The larger is at most $k$ exactly when both
+dice are at most $k$, and the dice are independent, so
+
+$$
+P(X \le k) = \left(\frac{k}{6}\right)^2 = \frac{k^2}{36}
+$$
+
+Subtract neighbours to get the PMF, and take a complement for "at least":
+
+$$
+\begin{aligned}
+P(X = k) &= \frac{k^2}{36} - \frac{(k-1)^2}{36} = \frac{2k-1}{36} \\
+P(X \ge 5) &= 1 - P(X \le 4) = 1 - \frac{16}{36} = \frac{5}{9}
+\end{aligned}
+$$
+
+The move "the maximum is at most $k$ exactly when all of them are" is the same one chapter 8 uses
+for order statistics.
+
+## Worked variants
+
+**1. The smaller die.** The smaller is at least $k$ exactly when both dice are at least $k$, which has probability
+$\left(\frac{7-k}{6}\right)^2$. So $P(\min = k) = \frac{13-2k}{36}$, which gives $\frac{11}{36}, \frac{9}{36}, \frac{7}{36}, \frac{5}{36}, \frac{3}{36}, \frac{1}{36}$. The minimum has the
+maximum's PMF reversed: $k$ becomes $7 - k$.
+
+**2. A function of a random variable.** A die pays $+3$ if the roll is even and $-2$ if it is odd. The payoff
+$g(X)$ takes the value $+3$ with probability $\frac{1}{2}$ and $-2$ with probability $\frac{1}{2}$: add the PMF over every
+roll that leads to the same payoff. Over two rolls the total is $+6$ with probability $\frac{1}{4}$, $+1$ with
+probability $\frac{1}{2}$ and $-4$ with probability $\frac{1}{4}$. You finish ahead with probability $\frac{3}{4}$.
+This game is of the kind reported on prep sites.
+
+**3. Independence is not automatic.** Let $X$ be the larger and $Y$ the smaller of the same two dice. One cell is enough to
+test them. The chance that the larger is 6 and the smaller is 1 is $\frac{2}{36} = \frac{1}{18}$. The product of the
+two separate chances is $\frac{11}{36} \cdot \frac{11}{36} = \frac{121}{1296}$. These differ, so the larger and the smaller are
+dependent: knowing the larger tells you something about the smaller. The two dice themselves are independent.
+
+## Interview problems
+
+**The opener.** Blitzstein chapter 3 (the maximum and the CDF). Answer: $\frac{5}{9}$.
+
+> "Larger at most 4 means both dice at most 4: 16 of 36. So at least 5 is 20 of 36, five ninths. In
+> general the chance that the larger is at most $k$ is $k$ squared over 36."
+
+**Difference of two dice.** Blitzstein chapter 3 (the section on functions of random variables). Find the PMF of the absolute difference
+$|X - Y|$ of two dice and the chance that it is at most 1. The values 0 to 5 have probabilities
+$\frac{6}{36}, \frac{10}{36}, \frac{8}{36}, \frac{6}{36}, \frac{4}{36}, \frac{2}{36}$, and the answer is $\frac{16}{36} = \frac{4}{9}$.
+
+> "Zero: six ties. A difference $d$ from one to five: two orders times $6 - d$ pairs, so 10, 8, 6, 4, 2.
+> Zero or one is 16 of 36, four ninths."
+
+**Even and odd payoff over two rolls.** Reported on prep sites. A roll pays $+3$ if even and $-2$ if odd. Chance of
+finishing ahead after two rolls: $\frac{3}{4}$.
+
+> "Each roll is plus three or minus two, half each. Two rolls: both plus is plus six, one of each is
+> plus one, both minus is minus four. Ahead means not both minus: three quarters."
+
+**Are the larger and the smaller independent?** Blitzstein chapter 3 (the section on independence of random variables). Answer: no.
+
+> "Check one cell. Six and one together is 2 over 36. The two separate chances are 11 over 36 each,
+> and the product, 121 over 1296, is not 1 over 18. One cell that fails is enough."
+
+## Summary
+
+- A random variable gives each outcome a number; its PMF lists the chances and adds to 1.
+- For a maximum, go through the CDF: the maximum is at most $k$ exactly when all values are, so for two dice it is $\frac{k^2}{36}$.
+- The larger of two dice has PMF $\frac{2k-1}{36}$, and the chance that it is at least 5 is $\frac{5}{9}$.
+- For a function of a random variable, add the PMF over every value that gives the same result.
+- One cell that fails the product rule proves two random variables dependent.
