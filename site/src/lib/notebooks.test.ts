@@ -20,4 +20,21 @@ describe('summarise', () => {
 		const json = notebook([{ cell_type: 'code', source: 'print(1)' }]);
 		expect(summarise(json, 'price.ipynb')).toEqual({ title: 'price.ipynb', description: '' });
 	});
+
+	it('writes the description and title as plain text, without markdown marks', () => {
+		const json = notebook([
+			{
+				cell_type: 'markdown',
+				source: [
+					'# The *Ch 1* `drill`\n',
+					'\n',
+					'Read Blitzstein, *Introduction to Probability*, **chapter 1** and [notes](https://x.y).',
+				],
+			},
+		]);
+		expect(summarise(json, 'd.ipynb')).toEqual({
+			title: 'The Ch 1 drill',
+			description: 'Read Blitzstein, Introduction to Probability, chapter 1 and notes.',
+		});
+	});
 });
