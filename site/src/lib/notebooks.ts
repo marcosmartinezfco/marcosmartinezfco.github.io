@@ -14,6 +14,10 @@ interface Cell {
 	source: string | string[];
 }
 
+/** Drops the inline markdown marks (emphasis, code, links) so a card shows plain text. */
+const plain = (text: string): string =>
+	text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/(\*{1,2}|`)(.+?)\1/g, '$2');
+
 /** Title from the first markdown heading, description from the first paragraph after it. */
 export function summarise(notebookJson: string, fallbackTitle: string): NotebookSummary {
 	const cells = (JSON.parse(notebookJson) as { cells: Cell[] }).cells;
@@ -25,7 +29,10 @@ export function summarise(notebookJson: string, fallbackTitle: string): Notebook
 		.filter(Boolean);
 	const heading = lines.find((line) => line.startsWith('#'));
 	const description = lines.find((line) => !line.startsWith('#')) ?? '';
-	return { title: heading ? heading.replace(/^#+\s*/, '') : fallbackTitle, description };
+	return {
+		title: heading ? plain(heading.replace(/^#+\s*/, '')) : fallbackTitle,
+		description: plain(description),
+	};
 }
 
 export interface NotebookLinks extends NotebookSummary {

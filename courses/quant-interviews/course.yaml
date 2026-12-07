@@ -126,9 +126,6 @@ parts:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: 4.6 and ch. 6
     use: variance, skewness and kurtosis, sample moments, MGFs lightly
-  - title: Green Book (Zhou), A Practical Guide to Quant Interviews
-    chapters: ch. 4
-    use: variance problems
   - title: Blitzstein's exercises, Heard on the Street or a prep site
     chapters: by topic
     use: more variance and moment problems

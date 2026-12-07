@@ -66,3 +66,6 @@ export function sectionNumbers(hasRoutine: boolean): { routine: string; steps: s
 	const first = hasRoutine ? 2 : 1;
 	return { routine: '01', steps: two(first), tryIt: two(first + 1) };
 }
+
+/** Drills are read-and-practise pages: only the other kinds have a video. */
+export const hasVideo = (kind: string): boolean => kind !== 'drill';

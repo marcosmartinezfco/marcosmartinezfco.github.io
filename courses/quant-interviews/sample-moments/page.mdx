@@ -36,8 +36,8 @@ $$
 One cause: the data sit closer to their own mean than to the true one, because the sample mean is
 fitted to them. The standard deviation of the sample mean itself is $\frac{\sigma}{\sqrt{n}}$, the
 square-root law on an average. Unbiased for the variance does not make the square root unbiased for
-the standard deviation; chapter 10 and the statistics lesson say more. The significance test and other
-standard errors are in the statistics lesson, which links back here for this proof.
+the standard deviation; chapter 10 says more. The significance test and other
+standard errors come with the statistics lessons later in the course.
 
 ## Worked variants
 
@@ -63,11 +63,12 @@ percent.
 > "The sum has sd root 60, the average divides by 60: 1 over root 60, 0.13 percent. Whether a gap is
 > significant compares it with this, in the statistics lesson."
 
-**Daily vol without demeaning.** The course's own, using the idea of Blitzstein 6.3. Daily vol is
-taken as the root mean square of returns, without subtracting the mean, divided by $n$. Is it biased?
-Answer: no if the true mean is 0; with true mean $\mu$ each squared return averages $\sigma^2 + \mu^2$.
-At $\sigma = 1$ percent and $\mu = 0.05$ percent that is $\frac{401}{400}$ of $\sigma^2$, 0.25 percent
-high, while demeaning 20 days and still dividing by $n$ costs $\frac{19}{20}$, 5 percent low.
+**Daily variance without demeaning.** The course's own, using the idea of Blitzstein 6.3. Daily
+variance is taken as the mean of squared returns, without subtracting the mean, divided by $n$ (its
+root is the daily vol). Is it biased for $\sigma^2$? Answer: no if the true mean is 0; with true mean
+$\mu$ each squared return averages $\sigma^2 + \mu^2$. At $\sigma = 1$ percent and $\mu = 0.05$
+percent that is $\frac{401}{400}$ of $\sigma^2$, 0.25 percent high, while demeaning 20 days and still
+dividing by $n$ costs $\frac{19}{20}$, 5 percent low.
 
 > "Each squared return averages sigma squared plus mu squared, so with no demeaning and the true mean
 > known to be zero it is unbiased. The n minus 1 is the price of estimating the mean; if you demean and

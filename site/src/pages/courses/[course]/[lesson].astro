@@ -9,6 +9,7 @@ import VideoEmbed from '../../../components/VideoEmbed.astro';
 import { demos } from '../../../demos/demos';
 import Base from '../../../layouts/Base.astro';
 import { getCatalog } from '../../../lib/catalog';
+import { hasVideo } from '../../../lib/course';
 import { loadLesson } from '../../../lib/lesson';
 import { splitTitle, two } from '../../../lib/site';
 
@@ -68,9 +69,11 @@ const project = lesson.data.kind === 'project';
 		</div>
 	</div>
 
-	<div data-enter style="--enter: 10" class="mt-14">
-		<VideoEmbed youtube={lesson.data.youtube} title={lesson.data.title} />
-	</div>
+	{hasVideo(lesson.data.kind) && (
+		<div data-enter style="--enter: 10" class="mt-14">
+			<VideoEmbed youtube={lesson.data.youtube} title={lesson.data.title} />
+		</div>
+	)}
 
 	<div class="mt-16">
 		<Prose>
