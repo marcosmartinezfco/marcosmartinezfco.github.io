@@ -17,6 +17,9 @@ updates:
     schedule:
       interval: weekly
     ignore:
+      # katex follows rehype-katex's ^0.16, so the stylesheet and the renderer stay one version.
+      - dependency-name: katex
+        versions: [">=0.17"]
       # astro check and typescript-eslint do not support TypeScript 7 yet; lift when they do.
       - dependency-name: typescript
         versions: [">=7"]

@@ -1,6 +1,8 @@
 title: Drill · Moments
-summary: Timed problems for chapter 6, moments.
+summary: Worked problems and an 18-minute timed set for chapter 6, moments.
 kind: drill
-status: draft
+status: published
 requires:
   - variance
+  - moments-and-tails
+  - sample-moments
