@@ -1,8 +1,6 @@
-title: Variance
-summary: How far results swing around the average, and why two games with the same value feel different.
+title: 'Variance: the swing of a game and the square-root law'
+summary: Say how wide the swing of a game is, why independent payouts add their variances, and the variances of the geometric and the Poisson.
 kind: lesson
 status: published
 requires:
-  - expected-value
-youtube: MTmcaaR-M5w
-duration: '3:16'
+  - ch05-drill
