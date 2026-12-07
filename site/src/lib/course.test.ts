@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	every,
+	hasVideo,
 	neighbours,
 	resolveRequire,
 	sectionNumbers,
@@ -90,5 +91,15 @@ describe('sectionNumbers', () => {
 
 	it('starts at steps when the course has no plan', () => {
 		expect(sectionNumbers(false)).toMatchObject({ steps: '01', tryIt: '02' });
+	});
+});
+
+describe('hasVideo', () => {
+	it('gives no video slot to a drill', () => {
+		expect(hasVideo('drill')).toBe(false);
+	});
+
+	it('keeps the video slot for the other kinds', () => {
+		expect(['lesson', 'project', 'guide'].every(hasVideo)).toBe(true);
 	});
 });

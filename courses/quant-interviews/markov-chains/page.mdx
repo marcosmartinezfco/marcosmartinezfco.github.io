@@ -5,7 +5,10 @@ analysis** cuts through it: condition on what happens first, and note that after
 process starts over. The tool is the law of total expectation. For a wait $T$,
 
 $$
-E[T] = \sum_s P(\text{first step is } s) \times E[T \mid \text{first step is } s]
+\begin{aligned}
+&E[T] = \sum_s P(\text{first step is } s) \\
+&\qquad \times E[T \mid \text{first step is } s]
+\end{aligned}
 $$
 
 where $E[T \mid s]$ is the expected wait given that the first step was $s$.
@@ -33,7 +36,12 @@ expected number after a head has just landed.
 Substitute $E_1$ into the first equation:
 
 $$
-E_0 = 1 + \frac{1}{2}\left(1 + \frac{1}{2}E_0\right) + \frac{1}{2}E_0 = 1.5 + 0.75\,E_0 \quad\Rightarrow\quad E_0 = 6
+\begin{aligned}
+&E_0 = 1 + \frac{1}{2}\left(1 + \frac{1}{2}E_0\right) \\
+&\quad + \frac{1}{2}E_0 \\
+&= 1.5 + 0.75\,E_0 \\
+&\Rightarrow E_0 = 6
+\end{aligned}
 $$
 
 so $E_1 = 4$. Walk the chain below. Heads moves the token right, tails sends it back to the start,
@@ -46,10 +54,12 @@ unfinished states, the expected steps $\mathbf{e}$ solve $(I - Q)\,\mathbf{e} = 
 heads, the states are "fresh" and "one head", and
 
 $$
-Q = \begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & 0 \end{pmatrix}, \qquad
-(I - Q)\,\mathbf{e} = \mathbf{1} \iff
-\begin{cases} E_0 = 1 + \tfrac12 E_1 + \tfrac12 E_0 \\ E_1 = 1 + \tfrac12 E_0 \end{cases}
-\iff \mathbf{e} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}.
+\begin{aligned}
+&Q = \begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & 0 \end{pmatrix} \\
+&(I - Q)\,\mathbf{e} = \mathbf{1} \\
+&\iff \begin{cases} E_0 = 1 + \tfrac12 E_1 + \tfrac12 E_0 \\ E_1 = 1 + \tfrac12 E_0 \end{cases} \\
+&\iff \mathbf{e} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}.
+\end{aligned}
 $$
 
 Each row is one of the equations above. The notebook solves two heads, three heads (14 flips) and a
