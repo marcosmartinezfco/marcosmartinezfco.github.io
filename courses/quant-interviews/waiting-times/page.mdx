@@ -31,7 +31,7 @@ E &= \frac{1}{p}
 \end{aligned}
 $$
 
-Or the tail sum of the last lesson: $T \ge k$ means the first $k - 1$ trials failed, so
+Or the tail sum of the expected-value lesson: $T \ge k$ means the first $k - 1$ trials failed, so
 $P(T \ge k) = (1 - p)^{k-1}$ and $E[T] = \sum_{k \ge 1} (1 - p)^{k-1} = \frac{1}{p}$. With
 $p = \frac{1}{6}$ this is chapter 0's first six: 6.
 
@@ -43,7 +43,7 @@ $$
 \frac{6}{6} + \frac{6}{5} + \frac{6}{4} + \frac{6}{3} + \frac{6}{2} + \frac{6}{1} = 14.7
 $$
 
-For $n$ faces it is $n H_n$, about $n \ln n$.
+For $n$ faces it is $n H_n$, where $H_n = 1 + \frac{1}{2} + \dots + \frac{1}{n}$ is the harmonic sum: about $n \ln n$.
 
 **The negative binomial (Blitzstein 4.3).** The wait for the $r$-th success is a sum of $r$ geometric
 waits, so its mean is $\frac{r}{p}$ (linearity again).
