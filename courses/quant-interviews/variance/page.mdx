@@ -5,7 +5,10 @@ pays anything from 1 to 6. Variance measures that swing: the average squared dis
 expected value.
 
 $$
-\operatorname{Var}(X) = E\big[(X - E[X])^2\big] = E[X^2] - E[X]^2
+\begin{aligned}
+&\operatorname{Var}(X) = E\big[(X - E[X])^2\big] \\
+&= E[X^2] - E[X]^2
+\end{aligned}
 $$
 
 For a fair die, $E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6}$, so the variance is
@@ -21,7 +24,11 @@ Two rules make variance easy to work with. For independent payouts $X$ and $Y$ t
 and scaling by a constant $a$ multiplies the variance by $a^2$:
 
 $$
-\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) \qquad \operatorname{Var}(aX) = a^2 \operatorname{Var}(X)
+\begin{aligned}
+&\operatorname{Var}(X + Y) \\
+&= \operatorname{Var}(X) + \operatorname{Var}(Y) \\
+&\operatorname{Var}(aX) = a^2 \operatorname{Var}(X)
+\end{aligned}
 $$
 
 ## A worked example
