@@ -294,7 +294,7 @@ class Bayes(LessonScene):
         rows = VGroup(*(t(n, 28, c) for n, c in zip(notes, (INK, INK, INK, INK, GHOST, GHOST), strict=True)))
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.4)
         self.say(*self.swap(), FadeIn(rows[0]))
-        self.say(FadeIn(rows[1]), hold=0.4)
+        self.say(FadeIn(rows[1]), hold=1.3)
         self.say(FadeIn(rows[2]))
         for row in rows[3:]:
             self.say(FadeIn(row))
