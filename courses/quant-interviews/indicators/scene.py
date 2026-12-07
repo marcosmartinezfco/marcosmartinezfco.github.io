@@ -220,7 +220,7 @@ class Indicators(LessonScene):
         right = histogram(pmf_b, "putting back", 3.5)
         total = MathTex(rf"\binom{{18}}{{6}}={tex_int(hands())}", color=GHOST, font_size=34)
         total.move_to([-3.5, 2.45, 0])
-        self.say(FadeOut(self.shown), FadeIn(total), FadeIn(left[2]), hold=0.4)
+        self.say(FadeOut(self.shown), FadeIn(total), FadeIn(left[2]), hold=1.3)
         self.say(FadeIn(left[0]), FadeIn(left[1]))
         note = r"\text{average }\tfrac{7}{3}\approx 2.33"
         left_note = MathTex(note, color=MINT, font_size=32).move_to([-3.5, -2.7, 0])
