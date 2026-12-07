@@ -165,7 +165,7 @@ class MentalMaths(LessonScene):
         optiver = words(f"Optiver: pass mark about {PASS_MARK} of 80", 32)
         self.put(stack(optiver, tex(r"\text{Flow: } +1 \text{ right}, \; -3 \text{ wrong}", 40), edge=LEFT))
         slow = (tex(r"17 \times 19", 80), words("digit by digit: far too slow", 34, PEACH))
-        self.put(stack(*slow), also=(Indicate(self.clock, color=PEACH),))
+        self.put(stack(*slow), also=(Indicate(self.clock, color=PEACH),), hold=0.4)
         middle, gap, _ = around_middle(17, 19)
         left, step = MID + LEFT * 2.2 + UP * 0.2, 2.2
         shapes = [Line(left + LEFT * 0.8, left + RIGHT * (2 * step + 0.8), color=GHOST)]
@@ -211,7 +211,7 @@ class MentalMaths(LessonScene):
             tex(rf"47 \to 50,\quad 50 \times 8 = {adj[0]}", 42),
             tex(rf"3 \times 8 = {adj[1]},\quad {adj[0]} - {adj[1]} = {adj[2]}", 42, PEACH),
         )
-        self.put(stack(*steps, buff=0.5, y=0.6), keep=True, hold=0.8)
+        self.put(stack(*steps, buff=0.5, y=0.6), keep=True, hold=1.2)
         _, expo, square = power_of_two_square()
         power = tex(rf"256^2 = (2^8)^2 = 2^{{{expo}}} = {num(square)}", 44, PEACH)
         self.put(stack(power), row=2, hold=0.8)
@@ -263,7 +263,7 @@ class MentalMaths(LessonScene):
     def back(self) -> None:
         _, _, answer = around_middle(17, 19)
         done = tex(rf"17 \times 19 = {SIDE}^2 - 1 = {answer}", 64, PEACH)
-        self.put(stack(done), row=0, also=(Indicate(self.clock, color=PEACH),))
+        self.put(stack(done), row=0, also=(Indicate(self.clock, color=PEACH),), hold=0.9)
         targets = tex(r" \to ".join(map(str, TARGETS)), 64, PEACH)
         self.put(
             stack(words("Zetamac, 2 minutes", 36), targets, words("techinterview.org plan", 24, GHOST)), row=6
