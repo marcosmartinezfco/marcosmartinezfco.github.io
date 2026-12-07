@@ -61,7 +61,7 @@ deviations. The chapter 5 table gives $1 - \Phi(1.3118) = 0.0948$.
 is the price of a dollar in euros, and $-R$ is also $N(0, 0.2^2)$, so $\frac{1}{S}$ has the same
 distribution as $S$. Hence $E[S] = E\!\left[\frac{1}{S}\right] = 1.0202$: both prices rise on average.
 There is no free lunch, because each average is taken in a different currency, and $\frac{1}{x}$ is
-convex, so Jensen's gap pushes both up. This is a standard result with its reason on the page.
+convex, so Jensen's gap pushes both up.
 
 **2. Two branches.** Let $X$ be uniform on $(-1, 1)$ and $Y = X^2$. The map is not monotone, so add
 the two branches $x = \pm\sqrt{y}$, each with density $\frac{1}{2}$:
@@ -114,5 +114,5 @@ wait is in [symmetry of iid draws](/courses/quant-interviews/iid-symmetry/).
 - A function of a random variable has the CDF of the event $g(X) \le y$; for a monotone map, $f_Y(y) = f_X(x)\left|\frac{dx}{dy}\right|$, and for two branches you add them.
 - If $R \sim N(\mu, \sigma^2)$ then $S = e^R$ has mean $e^{\mu + \sigma^2/2}$ and median $e^{\mu}$: the mean sits above the median.
 - The mean comes from completing the square, with no density needed; probabilities come from the CDF method and the normal table.
-- $S$ and $\frac{1}{S}$ both average above 1 (Siegel's paradox), because Jensen's gap is not a free lunch.
+- $S$ and $\frac{1}{S}$ both average above 1 (Siegel's paradox): Jensen's gap lifts both, and it is no free lunch, because each average is in a different currency.
 - $\frac{1}{U}$ has tail $\frac{1}{y}$ and an infinite mean: always check the tail integral.

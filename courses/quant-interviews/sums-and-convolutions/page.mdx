@@ -68,15 +68,15 @@ $$
 \end{aligned}
 $$
 
-by the binomial theorem. The total is Poisson(4), and $P(\text{total} = 0) = e^{-4} = 0.0183$. Given a
-total of 3, the factors $e^{-4}$ and $\frac{1}{3!}$ cancel in
-$P(A = k \mid \text{total} = n) = \frac{P(A = k)\,P(B = n - k)}{P(\text{total} = n)}$, leaving the
-binomial probabilities with $p = \frac{1.5}{4}$:
+by the binomial theorem. The total is Poisson(4), and $P(\text{total} = 0) = e^{-4} = 0.0183$. In
+$P(A = k \mid \text{total} = n) = \frac{P(A = k)\,P(B = n - k)}{P(\text{total} = n)}$ the $e^{-4}$
+cancels and the factorials make $\binom{n}{k}$, which leaves the binomial with $p = \frac{1.5}{4}$.
+For a total of 3:
 
 $$
 \begin{aligned}
-P(A = 1 \mid \text{total} = 3) &= 3 \cdot \frac{3}{8}\left(\frac{5}{8}\right)^2 \\
-&= \frac{225}{512} = 0.4395
+&P(A = 1 \mid \text{total} = 3) \\
+&\quad = 3 \cdot \frac{3}{8}\left(\frac{5}{8}\right)^2 = \frac{225}{512} = 0.4395
 \end{aligned}
 $$
 

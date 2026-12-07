@@ -28,7 +28,7 @@ Beta($a + h$, $b + t$): the prior counts act as pseudo-flips. The next flip is h
 $E[p]$, the mean of the posterior: $\frac{8}{12}$. This is chapter 2's Bayes rule, with a continuum of
 coin types.
 
-**Beta and counts** (section 8.3). Beta($a$, $b$) is the $a$-th smallest of $a + b - 1$ independent
+**Beta and counts** (section 8.3). For whole numbers $a$ and $b$, Beta($a$, $b$) is the $a$-th smallest of $a + b - 1$ independent
 uniforms (the next lesson shows the density). It is above $x$ exactly when at most $a - 1$ of those
 uniforms fall below $x$:
 
@@ -70,9 +70,9 @@ P(T_3 > 30) &= e^{-3}\left(1 + 3 + \frac{9}{2}\right) \\
 \end{aligned}
 $$
 
-**2. An update by hand.** Start with Beta(2, 2), a mild belief near one half, and see 3 heads in 3
-flips: Beta(5, 2), with mean $\frac{5}{7} = 0.7143$. The uniform prior gives Beta(4, 1), with mean
-0.8. The prior counts pull the estimate back.
+**2. An update by hand.** Start with Beta(2, 2), a mild belief near one half, and see 3 heads and
+1 tail: Beta(5, 3), with mean $\frac{5}{8} = 0.625$. The uniform prior gives Beta(4, 2), with mean
+$\frac{2}{3}$. The prior counts pull the estimate back.
 
 **3. Beta-Gamma at work.** Arrivals come at rate $\frac{1}{10}$ and the fifth arrival comes at minute 50.
 By Beta-Gamma, $\frac{T_2}{T_5}$ is Beta(2, 3) and independent of $T_5$, so the expected time of the
@@ -114,6 +114,6 @@ $$
 
 - Beta($a$, $b$) lives on $(0, 1)$ with mean $\frac{a}{a + b}$; a uniform prior is Beta(1, 1).
 - After $h$ heads and $t$ tails a Beta($a$, $b$) belief becomes Beta($a + h$, $b + t$), and the next flip is heads with probability the new mean.
-- Beta($a$, $b$) is above $x$ exactly when at most $a - 1$ of $a + b - 1$ uniforms fall below it: a binomial sum.
+- For whole $a$ and $b$, Beta($a$, $b$) is above $x$ exactly when at most $a - 1$ of $a + b - 1$ uniforms fall below it: a binomial sum.
 - Gamma($n$, $\lambda$) is the $n$-th arrival time, with mean $\frac{n}{\lambda}$ and $P(T_n > t) = P(\text{Poisson}(\lambda t) < n)$.
 - For independent Gamma($a$) and Gamma($b$), the ratio $\frac{X}{X + Y}$ is Beta($a$, $b$) and independent of the total.
