@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
+// Set A11Y_PORT so a run never reuses another checkout's server on the default port.
 const port = process.env.A11Y_PORT ?? '4322';
 const ci = 'CI' in process.env;
 

@@ -76,7 +76,7 @@ It MAY embed demos from `site/src/demos/`.
 
 The other kinds use these structures:
 - A project page SHALL state the goal, the lessons it uses, its steps and its result.
-- A drill page SHALL name the chapters to read, the sources of its problems and the target times.
+- A drill page SHALL name the chapters to read, the sources of its problems and the target times. It has no video, so its page SHALL NOT show the player or the "video coming soon" placeholder.
 - A guide page has no fixed sections.
 
 Every number on a page SHALL be checked by a test, by the lesson's notebook or by its part's drill notebook.
