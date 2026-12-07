@@ -1,17 +1,16 @@
-"""Step 3, Counting: the video for the page in this folder (see `script.md`)."""
+"""Step 4, Counting: the video for the page in this folder (see `script.md`)."""
 
+from collections import Counter
 from fractions import Fraction
-from itertools import combinations, permutations
-from math import comb, prod
+from itertools import combinations, combinations_with_replacement, permutations, product
+from math import comb, factorial, prod
 
-import numpy as np
 from manim import (
     DOWN,
-    LEFT,
     RIGHT,
     UL,
     UP,
-    Circle,
+    Create,
     Dot,
     FadeIn,
     FadeOut,
@@ -20,280 +19,282 @@ from manim import (
     Line,
     MathTex,
     Rectangle,
-    RoundedRectangle,
-    Succession,
+    Square,
     Text,
     Transform,
     VGroup,
-    Write,
 )
-from video_style import GHOST, INK, LAVENDER, MINT, PEACH, PINK, LessonScene
+from video_style import GHOST, INK, LAVENDER, MINT, PEACH, PLATE, LessonScene
 
-RUNNERS = "ABCDE"
-MEDALS = 3
-DECK, HAND = 52, 5
-SUITS = (MINT, PEACH, LAVENDER, PINK)
-LEFT_COLUMN = LEFT * 4.9
-FLAT_AT = RIGHT * 2.4 + UP * 0.4
-GROUPED_AT = RIGHT * 2.4 + UP * 1.4
+SIZE, STEP, ORIGIN = 4, 1.0, (-6.3, -2.0)
+WORD, FIVE_R = "RRUURURU", "RURRURUR"
+ITEMS, DRAWS = 3, 3
+PANEL, BOTTOM, ROW_AT = RIGHT * 3.6 + DOWN * 0.3, DOWN * 2.5, RIGHT * 3.6 + UP * 2.0
+COLS, ROWS = (-0.5, 3.5), (0.7, -0.7)
 
 
-def podiums(n: int = len(RUNNERS), k: int = MEDALS) -> list[tuple[str, ...]]:
-    return list(permutations(RUNNERS[:n], k))
+def grid_counts(size: int = SIZE) -> dict[tuple[int, int], int]:
+    counts: dict[tuple[int, int], int] = {}
+    for j in range(size + 1):
+        for i in range(size + 1):
+            counts[i, j] = 1 if i == 0 or j == 0 else counts[i - 1, j] + counts[i, j - 1]
+    return counts
 
 
-def teams(n: int = len(RUNNERS), k: int = MEDALS) -> list[tuple[str, ...]]:
-    return list(combinations(RUNNERS[:n], k))
+def routes(across: int, up: int) -> int:
+    return comb(across + up, across)
 
 
-def arrangements(k: int, n: int) -> list[str]:
-    """Every row of k stars (S) and n - 1 bars (B): the ways to share k identical items among n."""
-    return [
-        "".join("S" if i in at else "B" for i in range(k + n - 1)) for at in combinations(range(k + n - 1), k)
-    ]
+def ordered_picks(n: int, k: int) -> int:
+    return prod(n - i for i in range(k))
 
 
-def shares(row: str) -> list[int]:
-    return [len(part) for part in row.split("B")]
+def sampling_counts(n: int, k: int) -> dict[str, int]:
+    items = range(n)
+    return {
+        "ordered_with": len(list(product(items, repeat=k))),
+        "ordered_without": len(list(permutations(items, k))),
+        "unordered_without": len(list(combinations(items, k))),
+        "unordered_with": len(list(combinations_with_replacement(items, k))),
+    }
 
 
-def sharing_count(k: int, n: int) -> int:
-    return comb(k + n - 1, k)
+def sampling_formulas(n: int, k: int) -> dict[str, int]:
+    return {
+        "ordered_with": n**k,
+        "ordered_without": ordered_picks(n, k),
+        "unordered_without": comb(n, k),
+        "unordered_with": comb(n + k - 1, k),
+    }
 
 
-def full_house_steps() -> list[int]:
-    """Rank of the three, its suits, rank of the pair, its suits."""
-    return [13, comb(4, 3), 12, comb(4, 2)]
+def multiset_chances() -> dict[tuple[int, ...], Fraction]:
+    seen = Counter(tuple(sorted(d)) for d in product(range(ITEMS), repeat=DRAWS))
+    return {m: Fraction(c, ITEMS**DRAWS) for m, c in seen.items()}
 
 
-def full_houses() -> int:
-    return prod(full_house_steps())
+def chance_classes() -> list[tuple[int, int]]:
+    shapes: dict[int, list[Fraction]] = {}
+    for multiset, chance in multiset_chances().items():
+        shapes.setdefault(len(set(multiset)), []).append(chance * ITEMS**DRAWS)
+    return [(len(v), int(v[0])) for _, v in sorted(shapes.items())]
 
 
-def hands() -> int:
-    return comb(DECK, HAND)
+def check_tex() -> str:
+    parts = [rf"{c}\cdot {o}" if c > 1 else str(o) for c, o in chance_classes()]
+    total = sum(c * o for c, o in chance_classes())
+    return rf"\frac{{{' + '.join(parts)}}}{{{ITEMS**DRAWS}}} = \frac{{{total}}}{{{ITEMS**DRAWS}}} = 1"
 
 
-def full_house_chance() -> Fraction:
-    return Fraction(full_houses(), hands())
+def vandermonde_terms(men: int, women: int, size: int) -> list[int]:
+    return [comb(men, k) * comb(women, size - k) for k in range(size + 1)]
 
 
-def flat_spot(index: int) -> np.ndarray:
-    return FLAT_AT + RIGHT * 0.75 * (index % 10 - 4.5) + DOWN * 0.42 * (index // 10 - 2.5)
+def mx(tex: str, size: int = 36, colour: object = INK) -> MathTex:
+    return MathTex(tex, color=colour, font_size=size)
 
 
-def grouped_spot(podium: tuple[str, ...]) -> np.ndarray:
-    team = tuple(sorted(podium))
-    order = list(permutations(team)).index(podium)
-    return GROUPED_AT + RIGHT * 0.8 * (order - 2.5) + DOWN * 0.38 * teams().index(team)
+def tx(text: str, size: int = 30, colour: object = INK) -> Text:
+    return Text(text, font_size=size, color=colour)
 
 
-def chip(podium: tuple[str, ...], index: int) -> Text:
-    return Text("".join(podium), font_size=20, color=INK).move_to(flat_spot(index))
+def pt(i: float, j: float) -> list[float]:
+    return [ORIGIN[0] + STEP * i, ORIGIN[1] + STEP * j, 0]
 
 
-def hand_of_cards() -> VGroup:
-    """Three cards of one rank and two of another."""
-    cards = VGroup()
-    for rank, colour in zip("KKK77", (PEACH,) * 3 + (MINT,) * 2, strict=True):
-        card = RoundedRectangle(width=0.9, height=1.3, corner_radius=0.1, color=colour, stroke_width=3)
-        cards.add(VGroup(card, Text(rank, font_size=34, color=colour)))
-    return cards.arrange(RIGHT, buff=0.25)
+def boxes(mark: str | None, word: str = WORD) -> VGroup:
+    cells = VGroup(*(VGroup(Square(0.55), tx(c, 26)).set_color(MINT if c == mark else GHOST) for c in word))
+    return cells.arrange(RIGHT, buff=0.08).move_to(ROW_AT)
 
 
-def star_row(row: str) -> VGroup:
-    """Stars as dots and bars as short lines, with each person's share underneath."""
-    bar = Line(UP * 0.3, DOWN * 0.3, color=GHOST, stroke_width=4)
-    symbols = VGroup(*(Dot(radius=0.14, color=PEACH) if s == "S" else bar.copy() for s in row))
-    symbols.arrange(RIGHT, buff=0.35)
-    note = Text(" ".join(str(s) for s in shares(row)), font_size=28, color=INK).next_to(symbols, DOWN, 0.4)
-    return VGroup(symbols, note)
+def route() -> VGroup:
+    x = y = 0
+    out = VGroup()
+    for letter in WORD:
+        nx, ny = (x + 1, y) if letter == "R" else (x, y + 1)
+        out.add(Line(pt(x, y), pt(nx, ny), color=PEACH, stroke_width=8))
+        x, y = nx, ny
+    return out
 
 
-def digits(value: int) -> str:
-    return f"{value:,}".replace(",", "{,}")
+def region(start: int, colour: object, pad: float) -> Rectangle:
+    box = Rectangle(width=2 * STEP + 2 * pad, height=2 * STEP + 2 * pad, color=colour)
+    return box.move_to(pt(start + 1, start + 1))
 
 
 class Counting(LessonScene):
     def construct(self) -> None:
-        self.add(Text("Counting", font_size=30, color=GHOST).to_corner(UL))
-        self.work = VGroup()
-        self.question()
-        self.intuition()
-        self.derivation()
-        self.demonstration()
-        self.back_to_question()
-        self.recap()
+        self.add(tx("Counting without listing", 30, GHOST).to_corner(UL))
+        self.panel, self.work, self.counts = VGroup(), VGroup(), grid_counts()
+        lines = [Line(pt(0, k), pt(SIZE, k), color=PLATE) for k in range(SIZE + 1)]
+        lines += [Line(pt(k, 0), pt(k, SIZE), color=PLATE) for k in range(SIZE + 1)]
+        self.dots = {k: Dot(pt(*k), radius=0.07, color=GHOST) for k in self.counts}
+        self.grid = VGroup(*lines, *self.dots.values())
+        self.ends = VGroup(Dot(pt(0, 0), radius=0.14, color=MINT), Dot(pt(4, 4), radius=0.14, color=PEACH))
+        self.ends.add(
+            tx("(0, 0)", 22, GHOST).move_to(pt(0, 0) + DOWN * 0.6),
+            tx("(4, 4)", 22, GHOST).move_to(pt(4, 4) + RIGHT * 0.95),
+        )
+        self.centre = Square(0.22, color=PEACH).move_to(pt(2, 2))
+        shift = RIGHT * 0.22 + UP * 0.24
+        self.nums = {k: mx(str(n), 26).move_to(pt(*k)).shift(shift) for k, n in self.counts.items()}
+        for part in (self.question, self.intuition, self.derivation, self.fill_grid):
+            part()
+        for part in (self.table, self.trap, self.answers, self.recap):
+            part()
 
-    def keep(self, *mobs: object) -> tuple[object, ...]:
-        self.work.add(*mobs)
-        return mobs
+    def swap(self, *new: object, at: object = PANEL) -> list:
+        old, self.panel = self.panel, VGroup(*new).arrange(DOWN, buff=0.4).move_to(at)
+        return [FadeOut(old), FadeIn(self.panel)]
 
     def clear(self) -> FadeOut:
-        gone = FadeOut(*self.work)
-        self.work = VGroup()
+        gone = FadeOut(self.panel, *self.work)
+        self.panel, self.work = VGroup(), VGroup()
         return gone
 
     def question(self) -> None:
-        text = Text("How many 5-card hands\nare a full house?", font_size=44, color=INK, line_spacing=1.2)
-        text.move_to(UP * 1.8)
-        cards = hand_of_cards().move_to(DOWN * 0.7)
-        total = MathTex(rf"\binom{{52}}{{5}} = {digits(hands())}", color=PEACH, font_size=44)
-        total.move_to(DOWN * 2.8)
-        runners = VGroup(
-            *(VGroup(Circle(0.28, color=GHOST), Text(r, font_size=24, color=INK)) for r in RUNNERS)
-        ).arrange(RIGHT, buff=0.5)
-        self.runners = runners.move_to(UP * 0.6)
-        self.keep(text, cards, total)
-        self.say(Write(text), run_time=2)
-        self.say(FadeIn(cards))
-        self.say(Write(total))
-        self.say(FadeOut(text, cards, total), FadeIn(runners))
+        self.work.add(self.grid, self.ends, self.centre)
+        self.say(FadeIn(self.grid, self.ends), run_time=1.5)
+        self.say(*self.swap(tx("each step:  → or ↑", 34), tx("how many routes?", 40, PEACH)))
+        self.say(*self.swap(tx("avoid (2, 2)?", 44, PEACH)), Create(self.centre))
+        self.say(*self.swap(tx("reported at SIG on prep sites", 28, GHOST), tx("the plain grid version", 30)))
+        self.say(*self.swap(tx("counting   →   a trap", 40, PEACH)))
 
     def intuition(self) -> None:
-        runners = self.runners
-        product = MathTex(r"5 \times 4 \times 3", r"= 60", color=PEACH, font_size=38)
-        product.move_to(LEFT_COLUMN + UP * 1.6)
-        self.say(self.clear(), runners.animate.move_to(RIGHT * 2.4 + UP * 2.8), Write(product[0]))
-        chips = VGroup(*(chip(p, i) for i, p in enumerate(podiums())))
-        self.keep(runners, product, chips)
-        self.say(FadeIn(chips), FadeIn(product[1]), run_time=2)
-        order = Text("order ignored:\na team", font_size=28, color=MINT).move_to(LEFT_COLUMN + UP * 0.3)
-        self.keep(order)
-        self.say(FadeIn(order))
-        same = [c for c, p in zip(chips, podiums(), strict=True) if set(p) == set("ABC")]
-        self.say(*(c.animate.set_color(PEACH) for c in same), run_time=1.5)
-        moves = [
-            c.animate.move_to(grouped_spot(p)).set_color(self.team_colour(p))
-            for c, p in zip(chips, podiums(), strict=True)
-        ]
-        self.say(LaggedStart(*moves, lag_ratio=0.02), run_time=4)
-        six = MathTex(r"3! = 6", color=MINT, font_size=38).move_to(LEFT_COLUMN + DOWN * 0.8)
-        ten = MathTex(rf"\frac{{60}}{{6}} = {len(teams())}", color=PEACH, font_size=44)
-        self.keep(six, ten.move_to(LEFT_COLUMN + DOWN * 2.0))
-        self.say(FadeIn(six), Write(ten))
-
-    def team_colour(self, podium: tuple[str, ...]) -> object:
-        index = teams().index(tuple(sorted(podium)))
-        return PEACH if index == 0 else (GHOST if index % 2 else INK)
+        self.say(*self.swap(mx(r"a \times b", 60, PEACH), tx("independent choices multiply", 30)))
+        self.say(*self.swap(tx("R = right      U = up", 32), tx("every route: 4 R and 4 U", 34, MINT)))
+        self.row, self.path = boxes(None), route()
+        self.say(FadeIn(self.row), Create(self.path))
+        self.say(Transform(self.row, boxes("R")), *self.swap(tx("fix the 4 R positions", 34, MINT)))
+        self.say(*self.swap(tx("choose 4 of 8 positions", 38, PEACH)))
+        self.work.add(self.row, self.path)
 
     def derivation(self) -> None:
-        perm = MathTex(
-            r"{}_nP_k = n(n-1)\cdots(n-k+1)", r"= \frac{n!}{(n-k)!}", color=INK, font_size=42
-        ).move_to(RIGHT * 1.0 + UP * 1.6)
-        self.say(self.clear(), Write(perm[0]))
-        self.say(Write(perm[1]))
-        choose = MathTex(r"\binom{n}{k} = \frac{n!}{", r"k!", r"\,(n-k)!}", color=INK, font_size=42).move_to(
-            RIGHT * 1.0 + UP * 0.2
-        )
-        example = MathTex(rf"\binom{{5}}{{3}} = \frac{{60}}{{6}} = {comb(5, 3)}", color=PEACH, font_size=42)
-        example.move_to(RIGHT * 1.0 + DOWN * 1.4)
-        self.keep(perm, choose, example)
-        self.say(Write(choose), FadeIn(example))
-        order = (
-            VGroup(
-                Text("order matters: permutations", font_size=32, color=PEACH),
-                Text("order does not: combinations", font_size=32, color=MINT),
-            )
-            .arrange(DOWN, aligned_edge=LEFT)
-            .move_to(RIGHT * 1.0 + DOWN * 2.9)
-        )
-        self.keep(order)
-        self.say(FadeIn(order))
-        self.stars_and_bars()
-        self.small_case()
+        ordered, orders = ordered_picks(8, 4), factorial(4)
+        self.say(*self.swap(mx(rf"8 \cdot 7 \cdot 6 \cdot 5 = {ordered}", 40)), hold=0.4)
+        self.say(*self.swap(tx("every set counted in every order", 30, GHOST)))
+        self.say(*self.swap(mx(rf"4! = 4 \cdot 3 \cdot 2 \cdot 1 = {orders}", 40)))
+        total = mx(rf"\binom{{8}}{{4}} = \frac{{{ordered}}}{{{orders}}} = {routes(4, 4)}", 44, PEACH)
+        self.say(*self.swap(total), Indicate(self.ends[1], color=PEACH), hold=0.4)
+        self.say(*self.swap(tx("story proofs:\ncount one thing two ways", 32, GHOST)))
+        same = [mx(r"\binom{n}{k} = \binom{n}{n-k}", 44, PEACH), tx("5 R, 3 U", 26, GHOST)]
+        same.insert(1, mx(rf"\binom{{8}}{{5}} = \binom{{8}}{{3}} = {comb(8, 5)}", 36))
+        self.say(*self.swap(*same), Transform(self.row, boxes("U", FIVE_R)), FadeOut(self.path), hold=0.9)
+        mark = [self.dots[k].animate.scale(2.2).set_color(MINT) for k in ((3, 4), (4, 3))]
+        last = tx("last step into a point:\nfrom the left or from below", 30)
+        self.say(*self.swap(last), FadeOut(self.row), *mark)
+        self.say(*self.swap(tx("routes to a point =\nleft + below", 34, PEACH)))
+        pascal = mx(r"\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}", 36, PEACH)
+        self.say(*self.swap(pascal))
+        self.say(*self.swap(pascal.copy(), tx("fix one person: out, or in", 28, GHOST)), hold=0.4)
+        committee = tx("4 people from\n5 men and 7 women", 32)
+        self.say(*self.swap(committee))
+        self.say(*self.swap(committee.copy(), mx(r"\sum_k \binom{5}{k}\binom{7}{4-k}", 38)))
+        terms = vandermonde_terms(5, 7, 4)
+        added = mx(" + ".join(map(str, terms)) + rf" = {sum(terms)}", 34)
+        self.say(*self.swap(added, mx(rf"\binom{{12}}{{4}} = {comb(12, 4)}", 44, PEACH)))
 
-    def stars_and_bars(self) -> None:
-        third = Text("third tool: stars and bars", font_size=36, color=MINT).move_to(RIGHT * 1.0 + UP * 3.0)
-        self.say(self.clear(), FadeIn(third))
-        coins = VGroup(*(Dot(radius=0.18, color=PEACH) for _ in range(3))).arrange(RIGHT, buff=0.4)
-        people = Text("3 coins, 5 people", font_size=34, color=INK)
-        VGroup(coins, people).arrange(DOWN, buff=0.3).move_to(RIGHT * 1.0 + UP * 1.6)
-        rows = arrangements(3, 5)
-        row = star_row(rows[3]).move_to(RIGHT * 1.0 + DOWN * 0.1)
-        self.say(FadeIn(coins, people, row))
-        other, last = star_row(rows[20]).move_to(row), star_row(rows[30]).move_to(row)
-        self.say(Succession(Transform(row, other), Transform(row, last)), run_time=2)
-        total = MathTex(rf"\binom{{7}}{{3}} = {sharing_count(3, 5)}", color=PEACH, font_size=46)
-        total.move_to(RIGHT * 1.0 + DOWN * 1.5)
-        self.keep(third, coins, people, row, total)
-        self.say(Write(total))
-
-    def demonstration(self) -> None:
-        ranks = (
-            VGroup(*(Rectangle(width=0.5, height=0.5, color=GHOST, stroke_width=3) for _ in range(13)))
-            .arrange(RIGHT, buff=0.1)
-            .move_to(RIGHT * 2.5 + UP * 2.0)
+    def fill_grid(self) -> None:
+        edge = [n for k, n in self.nums.items() if 0 in k]
+        by_sum = [[n for k, n in self.nums.items() if 0 not in k and sum(k) == d] for d in range(2, 9)]
+        self.work.add(*self.nums.values())
+        back = [self.dots[k].animate.scale(1 / 2.2).set_color(GHOST) for k in ((3, 4), (4, 3))]
+        self.say(*self.swap(tx("edges: one way each", 34)), FadeIn(*edge), *back, hold=0.4)
+        rule = mx(r"\text{point} = \text{left} + \text{below}", 36, PEACH)
+        self.say(
+            *self.swap(rule), LaggedStart(*(FadeIn(*d) for d in by_sum), lag_ratio=0.8), run_time=4, hold=0.4
         )
-        suits_a, suits_b = self.suit_row(UP * 0.7, (0, 1, 2)), self.suit_row(DOWN * 0.6, (1, 3))
-        formula = MathTex(
-            "13", r"\times 4", r"\times 12", r"\times 6", "=", r"3{,}744", color=PEACH, font_size=48
+        corner, mid = self.counts[4, 4], self.counts[2, 2]
+        got = self.swap(
+            mx(rf"\binom{{8}}{{4}} = {corner}", 44, PEACH), mx(rf"\text{{centre}} = {mid}", 40, MINT)
         )
-        formula.move_to(RIGHT * 2.5 + DOWN * 2.3)
-        self.say(self.clear(), FadeIn(ranks))
-        self.keep(ranks, suits_a, suits_b, formula)
-        words = [("13 ranks", 2.0), (r"\binom43 = 4", 0.7), ("12 left", 2.0), (r"\binom42 = 6", -0.6)]
-        notes = [self.caption(text, y) for text, y in words]
-        self.say(ranks[5].animate.set_fill(PEACH, 0.8), FadeIn(notes[0], formula[0]))
-        self.say(FadeIn(suits_a, notes[1], formula[1]))
-        self.say(ranks[9].animate.set_fill(MINT, 0.8), FadeOut(notes[0]), FadeIn(notes[2], formula[2]))
-        self.say(FadeIn(suits_b, notes[3], formula[3]))
-        self.say(FadeIn(formula[4]), Write(formula[5]), hold=1.0)
-        self.keep(*notes[1:])
+        self.say(*got, Indicate(self.nums[4, 4], color=PEACH), Indicate(self.nums[2, 2], color=MINT))
 
-    def caption(self, text: str, y: float) -> Text | MathTex:
-        shown = MathTex(text, font_size=38) if "binom" in text else Text(text, font_size=30)
-        return shown.set_color(INK).move_to(LEFT * 3.9 + UP * y)
+    def cell(self, row: int, col: int, tex: str, colour: object = INK) -> FadeIn:
+        cell = mx(tex, 40, colour).move_to([COLS[col], ROWS[row], 0])
+        self.work.add(cell)
+        return FadeIn(cell)
 
-    def suit_row(self, at: np.ndarray, chosen: tuple[int, ...]) -> VGroup:
-        """Four suits; the chosen ones are filled."""
-        circles = (Circle(0.22, color=c, stroke_width=3) for c in SUITS)
-        row = VGroup(*(c.set_fill(c.color, 0.8 if i in chosen else 0) for i, c in enumerate(circles)))
-        return row.arrange(RIGHT, buff=0.3).move_to(RIGHT * 2.5 + at)
-
-    def back_to_question(self) -> None:
-        answer = MathTex(rf"{digits(full_houses())} \text{{ full houses}}", color=PEACH, font_size=52)
-        answer.move_to(UP * 2.6)
-        total = MathTex(rf"\binom{{52}}{{5}} = {digits(hands())}", color=INK, font_size=46)
-        total.move_to(UP * 1.4)
-        self.say(self.clear(), Write(answer), Write(total))
-        self.say(Indicate(total, color=PEACH))
-        chance = MathTex(
-            rf"P = \frac{{{digits(full_houses())}}}{{{digits(hands())}}} \approx {full_house_chance():.5f}",
-            color=PEACH,
-            font_size=46,
+    def table(self) -> None:
+        by = sampling_formulas(5, 3)
+        labels = [("put back", COLS[0], 1.9), ("not put back", COLS[1], 1.9)]
+        labels += [("order\nmatters", -4.3, ROWS[0]), ("order does\nnot matter", -4.3, ROWS[1])]
+        heads = VGroup(*(tx(t, 28, GHOST).move_to([x, y, 0]) for t, x, y in labels))
+        gone = FadeOut(self.panel, *self.work)
+        self.work = VGroup(heads)
+        self.say(gone, FadeIn(heads), *self.swap(tx("draw 3 from 5", 36, PEACH), at=BOTTOM)[1:])
+        self.say(*self.swap(tx("order?  put back?", 34), at=BOTTOM))
+        self.say(self.cell(0, 0, rf"5^3 = {by['ordered_with']}"), hold=0.4)
+        self.say(self.cell(0, 1, rf"5 \cdot 4 \cdot 3 = {by['ordered_without']}"))
+        top, ten = by["ordered_without"], by["unordered_without"]
+        divide = rf"\frac{{{top}}}{{{factorial(3)}}} = \binom{{5}}{{3}} = {ten}"
+        self.say(self.cell(1, 1, divide), hold=0.4)
+        self.say(*self.swap(tx("a draw ignoring order:\na multiset", 30, MINT), at=BOTTOM))
+        stars = mx(r"\star \mid \star\star \mid \mid \mid", 44)
+        self.say(
+            *self.swap(stars, mx(r"k = 3 \text{ stars}, \quad n - 1 = 4 \text{ bars}", 30, GHOST), at=BOTTOM),
+            hold=0.4,
         )
-        self.say(Write(chance))
-        bar = Rectangle(width=8, height=0.5, color=GHOST, stroke_width=3).move_to(DOWN * 1.5)
-        sliver = Rectangle(width=0.06, height=0.5, color=PEACH, stroke_width=3).set_fill(PEACH, 1)
-        sliver.move_to(bar.get_left(), aligned_edge=LEFT)
-        tag = Text(f"1 in {round(1 / full_house_chance())}", font_size=30, color=PEACH).next_to(
-            bar, DOWN, 0.3
-        )
-        self.say(FadeIn(bar, sliver, tag))
-        self.keep(answer, total, chance, bar, sliver, tag)
-        self.say(Indicate(answer, color=INK))
+        self.say(self.cell(1, 0, rf"\binom{{7}}{{3}} = {by['unordered_with']}", PEACH), Indicate(self.panel))
 
-    def small_case(self) -> None:
-        title = Text("3 coins, 2 people", font_size=36, color=INK).move_to(UP * 2.4)
-        self.say(self.clear(), FadeIn(title))
-        rows = VGroup(*(star_row(r) for r in arrangements(3, 2))).arrange_in_grid(2, 2, buff=(1.2, 0.4))
-        rows.move_to(LEFT * 1.5 + DOWN * 0.4)
-        check = MathTex(rf"\binom{{4}}{{3}} = {sharing_count(3, 2)}", color=PEACH, font_size=46)
-        self.keep(title, rows, check.move_to(RIGHT * 3.5))
-        self.say(FadeIn(rows), Write(check), run_time=2)
+    def trap(self) -> None:
+        unequal = tx("35 multisets:\nnot equally likely", 36, PEACH)
+        self.say(*self.swap(unequal, at=BOTTOM), Indicate(self.work[-1], color=PEACH))
+        total, multisets = ITEMS**DRAWS, len(multiset_chances())
+        top = [
+            mx(rf"3^3 = {total}\ \text{{ordered outcomes}}", 36),
+            mx(rf"{multisets}\ \text{{multisets}}", 36, PEACH),
+        ]
+        self.say(
+            FadeOut(self.panel, *self.work),
+            *self.swap(tx("a, b, c: three draws", 30, GHOST), *top, at=UP * 1.9)[1:],
+        )
+        names = ("a,a,a", "a,a,b", "a,b,c")
+        rows = [
+            mx(rf"\{{{n}\}}\ \ \tfrac{{{o}}}{{{total}}}\ \ \text{{each, {c} such}}")
+            for n, (c, o) in zip(names, chance_classes(), strict=True)
+        ]
+        rows = VGroup(*rows).arrange(DOWN, buff=0.35).move_to(DOWN * 0.5)
+        self.work = VGroup(rows)
+        self.say(FadeIn(rows[0]))
+        self.say(FadeIn(rows[1], rows[2]), hold=0.4)
+        closing = VGroup(mx(check_tex(), 36, PEACH), tx("counting multisets is not probability", 28, GHOST))
+        closing.arrange(DOWN, buff=0.2).move_to(DOWN * 2.75)
+        self.work.add(closing)
+        self.say(FadeIn(closing), hold=0.9)
+
+    def answers(self) -> None:
+        c = self.counts[2, 2]
+        through = c * c
+        shown = [self.grid, self.ends, self.centre, *self.nums.values()]
+        gone = self.clear()
+        self.work.add(*shown)
+        first = self.swap(mx(rf"\binom{{8}}{{4}} = {routes(4, 4)}", 44, PEACH))
+        self.say(gone, FadeIn(*shown), first[1])
+        into, out = region(0, MINT, 0.4), region(2, PEACH, 0.4)
+        self.work.add(into, out)
+        self.say(
+            *self.swap(mx(rf"\binom{{4}}{{2}} = {c}", 44, MINT)), Create(into), Indicate(self.nums[2, 2])
+        )
+        self.say(*self.swap(mx(rf"{c} \cdot {c} = {through}", 44, PEACH)), Create(out), hold=0.4)
+        done = mx(rf"{routes(4, 4)} - {through} = {routes(4, 4) - through}", 50, PEACH)
+        self.say(*self.swap(done, tx("avoid the centre", 30, GHOST)))
 
     def recap(self) -> None:
         points = [
-            "Probability = a count divided by a count.",
-            "Order matters: permutations. Else divide by k!.",
-            "Identical items to share: stars and bars.",
-            "Build in steps and multiply. Check small.",
+            ("independent choices multiply;\nroute = 4 of 8 positions", INK),
+            ("story proofs: count one thing two ways", MINT),
+            ("sampling: four counts", LAVENDER),
+            (mx(r"\text{no order, put back: } \binom{n+k-1}{k}", 28, LAVENDER), None),
+            ("but multisets are not equally likely", PEACH),
+            ("page: demo, sweets, pairings, problems · drill after step 6", GHOST),
         ]
-        rows = VGroup(*(Text(p, font_size=32, color=INK) for p in points)).arrange(DOWN, aligned_edge=LEFT)
-        rows.shift(UP * 0.5)
-        more = Text("Page: the counting demo · Notebook: the exercises", font_size=28, color=PEACH)
-        more.next_to(rows, DOWN, 0.8)
-        self.say(self.clear(), FadeIn(rows[0]))
-        for row in (*rows[1:], more):
-            self.say(FadeIn(row))
+        cards = (
+            VGroup(*(t if c is None else tx(t, 28, c) for t, c in points))
+            .arrange(DOWN, buff=0.3)
+            .move_to(DOWN * 0.1)
+        )
+        self.say(self.clear(), FadeIn(cards[0]))
+        for card in cards[1:]:
+            self.say(FadeIn(card), hold=0.4 if card is cards[-1] else 0)
+        self.wait(1)  # the 15 fps preview drifts a frame or two behind the subtitles

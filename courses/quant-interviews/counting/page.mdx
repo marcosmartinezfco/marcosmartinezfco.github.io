@@ -16,7 +16,7 @@ $ab$.
 the rest are U:
 
 $$
-\binom{8}{4} = 70
+\binom{8}{4} = \frac{8 \cdot 7 \cdot 6 \cdot 5}{4!} = \frac{1680}{24} = 70
 $$
 
 Through the centre: 6 ways in, 6 ways out, so $\binom{4}{2}\binom{4}{2} = 36$ routes pass through
@@ -25,7 +25,8 @@ $(2,2)$ and $70 - 36 = 34$ avoid it.
 **Story proofs.** Blitzstein proves identities by telling a story that counts the same thing two ways.
 
 - $\binom{n}{k} = \binom{n}{n-k}$: choosing the $k$ positions that are R is the same as choosing the
-  $n-k$ that are U (or: choose $k$ people to include, or $n-k$ to leave out).
+  $n-k$ that are U (or: choose $k$ people to include, or $n-k$ to leave out). For instance
+  $\binom{8}{5} = \binom{8}{3} = 56$.
 - $k\binom{n}{k} = n\binom{n-1}{k-1}$: pick a committee of $k$ and a chair among them, or pick the chair
   first and then the other $k-1$ members.
 - $\sum_k \binom{n}{k} = 2^n$: every subset of $n$ things is in or out.
@@ -42,15 +43,17 @@ matter, and is an item put back?
 | order does not matter | $\binom{n+k-1}{k} = 35$ | $\binom{n}{k} = 10$ |
 
 The 35 is Bose-Einstein, or stars and bars: a multiset of size $k$ is an arrangement of $k$ stars and
-$n-1$ bars.
+$n-1$ bars. The 10 is the 60 ordered draws divided by the $3! = 6$ orders of each set:
+$60 / 6 = 10$.
 
 <Counting />
 
 **The trap.** Those 35 multisets are *not* equally likely when you draw with replacement. From
-$\{a,b,c\}$, three draws give 10 multisets. $\{a,a,a\}$ has probability $\frac{1}{27}$, each of the 6
-multisets like $\{a,a,b\}$ has $\frac{3}{27}$, and $\{a,b,c\}$ has $\frac{6}{27}$. Check:
-$3 \cdot \frac{1}{27} + 6 \cdot \frac{3}{27} + \frac{6}{27} = 1$. So counting multisets is a tool for
-counting, not for probabilities. Equally likely outcomes are the next lesson's subject.
+$\{a,b,c\}$, three draws give $3^3 = 27$ equally likely ordered outcomes and 10 multisets.
+$\{a,a,a\}$ has probability $\frac{1}{27}$, each of the 6 multisets like $\{a,a,b\}$ has $\frac{3}{27}$,
+and $\{a,b,c\}$ has $\frac{6}{27}$. Check:
+$3 \cdot \frac{1}{27} + 6 \cdot \frac{3}{27} + \frac{6}{27} = \frac{3 + 18 + 6}{27} = 1$. So counting
+multisets is a tool for counting, not for probabilities. Equally likely outcomes are the next lesson's subject.
 
 ## Worked variants
 
@@ -64,7 +67,8 @@ $$
 \sum_k \binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}
 $$
 
-With $m = 5$, $n = 7$, $r = 4$ both sides are 495 $= \binom{12}{4}$. The special case
+With $m = 5$, $n = 7$, $r = 4$ the terms are $35 + 175 + 210 + 70 + 5 = 495 = \binom{12}{4}$.
+The special case
 $\sum_k \binom{n}{k}^2 = \binom{2n}{n}$ gives 252 for $n = 5$.
 
 **3. Overcounting.** Split 8 people into 4 unordered pairs (Blitzstein 1.4 to 1.5, the partnerships

@@ -33,8 +33,9 @@ $$
 P(\text{no match}) \approx e^{-\binom{n}{2}/365}
 $$
 
-Set this to one half: $\binom{n}{2} = 365 \ln 2 = 252.999$, and $\binom{23}{2} = 253$. Intuition fails
-because pairs grow like $n^2/2$, not like $n$.
+Set this to one half: $\binom{n}{2} = 365 \ln 2 = 252.999$, and $\binom{23}{2} = 253$. At $n = 23$ the
+shortcut gives $P(\text{match}) \approx 0.500$, against the exact $0.5073$. Intuition fails because pairs
+grow like $n^2/2$, not like $n$.
 
 **Where the naive definition breaks.**
 

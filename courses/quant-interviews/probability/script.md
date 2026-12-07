@@ -1,78 +1,80 @@
-# Probability
+# Naive probability, and where it breaks
 
 Every line under a `##` heading is one subtitle and one voice clip, in order; `scene.py` reads them from this file.
 
 **Learning targets.** After this video you can:
-- say what a probability means: a long-run share;
-- use the three rules, "or" adds, "and" multiplies, "at least one" is one minus "none", and say when each is allowed;
-- answer the birthday question by counting the complement.
+- use the naive definition well: count the sample space and the event the same way, with or without replacement;
+- answer the birthday question with "at least one is one minus none", and with the pairs shortcut, in one spoken line;
+- name the three ways the naive definition fails, and rebuild the sample space when outcomes are not equally likely.
 
 **Concepts used.**
-- Probability as a long-run share: TAUGHT HERE (section 2).
-- Equally likely cases and counting pairs: TAUGHT HERE (section 3).
-- Outcomes that cannot happen together, and the "or" rule: TAUGHT HERE (section 3).
-- Independent events, and the "and" rule: TAUGHT HERE (section 3).
-- The complement rule, one minus the chance of none: TAUGHT HERE (section 3), used in sections 4 and 5.
-- Fractions and multiplying fractions: ASSUMED (school maths).
+- Probability as favourable over total, for equally likely outcomes: TAUGHT HERE (section 1, in a line; the lesson is about using it well).
+- Ordered with replacement and without replacement, and n choose k: TAUGHT IN STEP 4 (counting).
+- Sampling without replacement as a chain of shrinking fractions: TAUGHT HERE (section 2, on two cards).
+- "At least one is one minus none": TAUGHT HERE (section 3).
+- Pairs, n choose two, and the exponential shortcut: TAUGHT HERE (section 3); that one minus a small number is about e to the minus that number, and the logarithm, are ASSUMED (school maths). The video says the pairs are treated as independent, which is only approximately true.
+- Multisets are not equally likely: TAUGHT IN STEP 4 (the trap on the counting page), used in section 4.
+- The non-naive definition with unequal weights: DEFERRED to the next step (inclusion-exclusion and the axioms); the video only says where naive stops.
+- Fractions, multiplying fractions: ASSUMED (school maths).
 
 **Thread.**
-1. The question: how many people before a shared birthday is more likely than not? Counting birthday lists directly is hopeless, so we say out loud that we first learn the rules on something small, dice, and then come back.
-2. Intuition: to use dice we need to know what a probability means: a long-run share, seen on a die.
-3. Derivation: the rules need two things at once, so two dice, every pair equally likely, give the three rules. Rule three is flagged as the one birthdays need.
-4. Demonstration: the rules answer a dice question (at least one six), and the complement beats the tempting wrong answer.
-5. Back to the question: the same complement move, now on birthdays, with rule two for the product, gives twenty-three, fewer than most guess.
+1. The question: how many people before a shared birthday is more likely than not? The tool is the naive definition, favourable over total, so the work is to count both the same way.
+2. Intuition: two cards from a deck, drawn without replacement, show how to count ordered pairs and how the same answer is a chain of shrinking fractions. The room is the same with one change: replacement.
+3. Derivation: for n people the space is ordered with replacement, a match-free room is ordered without replacement, and at least one match is one minus none. Then the speed route: count the pairs, which is why the answer is so small.
+4. Demonstration: exact chance and the pair shortcut side by side as the room grows. Then the other half of the lesson: the three ways the naive definition fails, on two dice, multisets, a finite-space clause and a biased coin.
+5. Back to the question: the answer, said in one line with its reason, and the spoken trap to avoid.
 6. Recap: the page's summary.
 
 ## 1. The question
 
-Here is a classic interview question. How many people must be in a room before two of them sharing a birthday is more likely than not?
-Your first guess is probably far too high, and listing every possible set of birthdays is hopeless.
-So let us learn the rules on something small first: dice. Then we come back and answer it.
-First, what does a probability actually mean? Take one die.
+Here is the birthday question. How many people must be in a room before two of them share a birthday is more likely than not? Ignore leap years.
+A guess of a hundred or more feels natural, because there are three hundred sixty-five days. The real answer is far smaller.
+The tool is the naive definition: when every outcome is equally likely, a probability is favourable over total.
+So all the work is counting the favourable cases and all the cases the same way, with the tools from the last step.
 
 ## 2. Intuition
 
-Roll a fair die. The chance of a six is one in six. But what does that mean?
-It means that over many rolls, about one roll in six is a six.
-Watch the share of sixes as the rolls pile up. Early on, it jumps around.
-After a few thousand rolls, it settles close to one sixth.
-A probability is a long-run share. That is all it is.
+First, a small case of sampling. Draw two cards from a deck, without putting the first back. What is the chance both are aces?
+Count ordered pairs without replacement: fifty-two choices, then fifty-one, so two thousand six hundred fifty-two pairs.
+Both aces: four choices, then three, so twelve pairs. Twelve over two thousand six hundred fifty-two is one in two hundred twenty-one.
+The same answer comes one card at a time: four fifty-seconds, then three fifty-firsts. Sampling without replacement is a chain of shrinking fractions.
+The room is the same idea with one change. Each birthday is drawn with replacement: any of three hundred sixty-five days, every time.
 
 ## 3. Derivation
 
-The rules need two things at once, so take two dice: there are thirty-six pairs, and each one is equally likely.
-So a probability is a count of pairs, divided by thirty-six.
-Rule one, or. Take one die: a five or a six is two faces out of six, so one sixth plus one sixth, one third.
-We may add because a roll cannot be a five and a six at once.
-Rule two, and. Now both dice show a six: just one pair out of thirty-six.
-That is one sixth times one sixth. We may multiply because the dice are independent: one tells us nothing about the other.
-Rule three saves the most work, and it is the one birthdays will need.
-The chance something happens is one minus the chance it does not.
+So for n people, the sample space is ordered with replacement: three hundred sixty-five to the n birthday lists, all equally likely.
+No match means every birthday is different: ordered without replacement. Three hundred sixty-five choices, then three sixty-four, then three sixty-three, and so on.
+Favourable over total gives the chance of no match. A match is hard to count, but none is easy, so at least one is one minus none.
+Check it. With twenty-two people the chance of a match is point four seven five seven. With twenty-three, point five zero seven three.
+That product is slow by hand, so here is a speed route. Count the pairs of people: n choose two.
+For twenty-three people that is two hundred fifty-three pairs, and each pair shares a birthday with chance one in three hundred sixty-five.
+So a pair avoids a match with chance one minus that, which is about e to the minus one over three hundred sixty-five.
+Treat the pairs as independent and multiply. That is not exactly true, but close: no match is about e to the minus n choose two over three sixty-five.
+Set that to one half. Taking logs, n choose two equals three sixty-five times the log of two: two hundred fifty-two point nine nine nine.
+And n choose two for twenty-three people is exactly two hundred fifty-three. The shortcut gives point five zero zero, against the exact point five zero seven.
 
 ## 4. Demonstration
 
-Now, what is the chance of at least one six with two dice?
-The tempting answer adds: one sixth plus one sixth, one third.
-But look at the pairs. Six pairs have a six on the first die, and six pairs have a six on the second.
-The pair six and six is in both groups. Adding counts it twice.
-Use the complement instead. No six needs both dice to miss: five sixths times five sixths, twenty-five over thirty-six.
-So at least one six is one minus twenty-five over thirty-six: eleven over thirty-six, about zero point three one.
-Count the lit pairs: eleven out of thirty-six. The rule and the count agree.
+Watch the exact chance and the pair shortcut as the room grows. They almost coincide, and both cross one half at twenty-three.
+Pairs grow like n squared over two, not like n, and that is why intuition fails.
+At thirty people the chance is point seven zero six three; at a hundred, point nine nine nine nine nine nine seven.
+Everything so far leaned on equally likely outcomes. The naive definition breaks in three ways. First, roll two dice and add them.
+The sum has eleven values, two to twelve, but they are not equally likely. Seven has six of the thirty-six ordered pairs: six over thirty-six, not one in eleven.
+The fix is to build the sample space from equally likely pieces: the thirty-six ordered pairs, then count the pairs for each sum.
+The same trap hides in counting. The multisets from the last step are not equally likely: a, a, a is one in twenty-seven, but a, a, b is three in twenty-seven.
+Second, the space must be finite. That is a clause to know, not a trap you will meet in an interview.
+Third, the weights may be unequal, as with a biased coin. Favourable over total would say one half, which is wrong.
+That needs the non-naive definition, which the next step states.
 
 ## 5. Back to the question
 
-Back to birthdays. At least one shared birthday is hard to count, but none is easy: the same complement move as with the sixes.
-The second person misses the first person's day with chance three hundred sixty-four over three hundred sixty-five.
-The third misses both with three hundred sixty-three over three hundred sixty-five, and so on down the room.
-Multiply those chances, rule two again, since the birthdays are independent. That gives no match, so subtract it from one.
-With twenty-two people, the chance of a match is about zero point four eight.
-With twenty-three, it is about zero point five one. So the answer is twenty-three, far fewer than most people guess.
-In an interview, say the complement out loud as soon as you hear at least.
+So the answer is twenty-three people. Say it with its reason: two hundred fifty-three pairs, and three sixty-five log two is two hundred fifty-three.
+And avoid the spoken trap: fifty-fifty, because it either happens or it does not. A thing that can happen is not thereby equally likely.
 
 ## 6. Recap
 
-A probability is the share of times something happens in the long run.
-Add for or when outcomes exclude each other. Multiply for and when events are independent.
-For at least one, count the complement: one minus the chance of none. That gave twenty-three for birthdays.
-Check an answer by listing the equally likely cases, or by simulating.
-The page has the dice demo, and the notebook has the exercises.
+Naive probability is favourable over total, counted the same way for the event and the whole space.
+At least one is one minus none. The birthday answer is twenty-three, from two hundred fifty-three pairs.
+It fails when outcomes are not equally likely: two dice, multisets, biased coins. Rebuild the space from equally likely pieces.
+The page also has the chess final, where symmetry beats a sum, and a fair decision from a biased coin.
+The page has the dice demo and the variants, and the drill at the end of this chapter has the exercises.
