@@ -44,6 +44,8 @@ const pages = [
 	'/courses/quant-interviews/jensen-and-cauchy-schwarz/',
 	'/courses/quant-interviews/law-of-large-numbers/',
 	'/courses/quant-interviews/central-limit-theorem/',
+	'/courses/quant-interviews/price-a-dice-game/',
+	'/courses/quant-interviews/ch12-drill/',
 	'/writing/low-carbon-trade-lessons/',
 	'/all/',
 	'/404.html',

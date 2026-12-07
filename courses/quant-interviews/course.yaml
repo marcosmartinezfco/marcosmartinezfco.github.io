@@ -223,6 +223,7 @@ parts:
   - random-walks-and-ruin
   - ch11-drill
 - title: Ch. 12 · Price a dice game
+  interview: true
   weeks:
   - 10
   - 10

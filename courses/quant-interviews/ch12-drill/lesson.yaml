@@ -1,6 +1,6 @@
-title: Drill · Price a dice game
-summary: Timed problems for chapter 12, price a dice game.
+title: Drill · The first mock
+summary: The first mixed mock across chapters 0 to 11, with a self-scoring sheet
 kind: drill
-status: draft
+status: published
 requires:
   - price-a-dice-game
