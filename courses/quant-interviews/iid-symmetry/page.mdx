@@ -1,0 +1,95 @@
+## Draw until you beat the first
+
+Draw independent continuous numbers $X_1, X_2, \dots$. Stop at the first one bigger than $X_1$. How
+many draws do you expect to make?
+
+*Source:* "waiting time to beat the first observation", listed on prep sites. The reports give no
+rules, so the page states its own: the draws are iid and continuous, and $X_1$ counts as the first
+draw.
+
+## The result and why it holds
+
+**The result.** Infinite. The wait $T$ is finite with probability 1, but $E[T]$ diverges.
+
+**Symmetry.** Continuous draws tie with probability 0, so all $n!$ orderings of $n$ iid draws are
+equally likely (Blitzstein & Hwang, *Introduction to Probability*, section 5.7). Hence for every $i$
+
+$$
+P(X_i \text{ is the largest of } n) = \frac{1}{n}
+$$
+
+**The wait.** $T > n$ exactly when $X_1$ is the largest of the first $n$ draws, so
+
+$$
+P(T > n) = \frac{1}{n} \quad (n \ge 1)
+$$
+
+The expectation of a count is the sum of its tail probabilities:
+
+$$
+\begin{aligned}
+E[T] &= \sum_{n \ge 0} P(T > n) \\
+&= 1 + \sum_{n \ge 1} \frac{1}{n} = \infty
+\end{aligned}
+$$
+
+The harmonic series grows like $\ln n$: its partial sum up to $10^6$ is only 14.39, which is why the
+average is infinite yet any simulation stays small.
+
+**Records.** Draw $k$ is a record, bigger than all before it, with probability $\frac{1}{k}$. By
+linearity (chapter 4), the expected number of records in $n$ draws is the harmonic number
+
+$$
+H_n = 1 + \frac{1}{2} + \cdots + \frac{1}{n}
+$$
+
+Chapter 0's uniform stopping value needed an integral. Symmetry needs none.
+
+## Worked variants
+
+**1. Largest first, smallest second.** Among five iid draws, the chance that $X_1$ is the largest
+and $X_2$ the smallest is $\frac{1}{5} \times \frac{1}{4} = \frac{1}{20}$. Brute force over the 120
+orderings finds 6 of them.
+
+**2. Records.** The chance that draw $k$ is a record is $\frac{1}{k}$. In 10 draws the expected
+number of records is
+
+$$
+H_{10} = \frac{7381}{2520} = 2.929
+$$
+
+Brute force over all orderings for $n = 7$ matches $H_7$.
+
+**3. Largest before smallest.** Among $n \ge 2$ iid draws, the largest comes before the smallest
+with probability $\frac{1}{2}$: swap the two positions and the probability is the same. For $n = 6$,
+360 of the 720 orderings.
+
+## Interview problems
+
+**Beat the first.** Reported on prep sites; the rules are stated above. The opening question.
+Answer: infinite.
+
+> "T is bigger than n exactly when X one is the biggest of the first n: probability 1 over n by
+> symmetry. Sum 1 over n: it diverges. So the wait is finite for sure, but its average is infinite."
+
+**Largest first, smallest second.** Blitzstein 5.7. Five iid draws: $P(X_1 \text{ largest and } X_2 \text{ smallest}) = \frac{1}{20}$.
+
+> "Any of the 5 is equally likely to be the largest, then any of the other 4 the smallest: 1 over 5
+> times 1 over 4."
+
+**Records in 10 draws.** The same kind as the reported order statistics (HRT, Glassdoor); Blitzstein
+5.7. Answer: $\frac{7381}{2520} = 2.93$.
+
+> "Draw k is the biggest so far with probability 1 over k, by symmetry. Add them: 1 plus a half up to
+> a tenth, 2.93."
+
+**The larger comes before the smaller.** Blitzstein 5.7. Answer: $\frac{1}{2}$.
+
+> "Swap the two positions: same probability, so a half."
+
+## Summary
+
+- Iid continuous draws never tie, so every ordering is equally likely: each draw is the largest of $n$ with probability $\frac{1}{n}$.
+- Beat the first: $P(T > n) = \frac{1}{n}$, so $T$ is finite for sure but $E[T] = \infty$.
+- Draw $k$ is a record with probability $\frac{1}{k}$, so $n$ draws hold $H_n$ records on average.
+- Questions about "which comes first" among iid draws are answered by swapping positions, with no integral.
