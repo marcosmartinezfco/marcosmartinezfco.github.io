@@ -19,7 +19,10 @@ lessons:
   markov-chains:
     replaces: SuMHLfz1g8I
   bayes:
-    replaces: 7LhQeCBQON0
+    video: -U9hmA22Av4
+    duration: '6:40'
+    playlist: true
+    captions: true
   price-a-dice-game:
     replaces: NeaHcRV2Lhs
   counting:
@@ -42,5 +45,15 @@ lessons:
   inclusion-exclusion:
     video: S6XIyGDdxpM
     duration: '5:32'
+    playlist: true
+    captions: true
+  conditioning:
+    video: teC9ne0f1sQ
+    duration: '4:50'
+    playlist: true
+    captions: true
+  conditioning-traps:
+    video: lcGSpFc0tPw
+    duration: '6:56'
     playlist: true
     captions: true

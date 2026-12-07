@@ -35,6 +35,12 @@ P(B) &= P(B \mid A)\,P(A) \\
 \end{aligned}
 $$
 
+For one buy: $P(B) = 0.6 \times \frac{1}{2} + 0.4 \times \frac{1}{2} = \frac{1}{2}$, so
+$P(\text{up} \mid B) = \frac{0.3}{0.5} = \frac{3}{5}$. Counted on 1,000 days: 300 of the 500 up days
+and 200 of the 500 down days show a buy, and 300 of those 500 buy days are up days. A second buy:
+$\frac{3}{5} \times 0.6 = 0.36$ against $\frac{2}{5} \times 0.4 = 0.16$, so
+$\frac{0.36}{0.36 + 0.16} = \frac{9}{13}$.
+
 **The odds form is the one to say aloud.** Posterior odds are prior odds times the likelihood ratio:
 
 $$
@@ -66,11 +72,14 @@ good test leaves them small.
 
 **1. The rare-condition test** (Blitzstein 2.3, the rare-disease test; no firm is named for it).
 99% of the sick test positive, 99% of the healthy test negative, and 1 person in 100 is sick. In
-10,000 people, 99 sick people test positive and so do 99 healthy ones: the chance of being sick after
-a positive is $\frac{1}{2}$. In odds, $\frac{1}{99} \times 99 = 1$. With a 90% test the counts are 90
-against 990, so $\frac{1}{12}$; in odds $\frac{1}{99} \times 9 = \frac{1}{11}$. A second independent
-positive multiplies the odds by 99 again, which gives $\frac{99}{100}$. Move the sliders and watch
-the peach dots: make the condition rarer and the false positives take over.
+10,000 people, 100 are sick and 9,900 are healthy: 99 sick people test positive and so do 99 healthy
+ones (1% of 9,900), so the chance of being sick after a positive is $\frac{1}{2}$. In odds, the
+likelihood ratio is $\frac{0.99}{0.01} = 99$ and $\frac{1}{99} \times 99 = 1$. With a 90% test (it also
+clears 90% of the healthy) the counts are 90 against 990, 10% of 9,900, so $\frac{1}{12}$; in odds
+the likelihood ratio is $\frac{0.9}{0.1} = 9$, and $\frac{1}{99} \times 9 = \frac{1}{11}$. A second positive,
+independent of the first given whether the person is sick, multiplies the odds by 99 again, which
+gives $\frac{99}{100}$. Move the sliders and watch the peach dots: make the condition rarer and the
+false positives take over.
 
 <Bayes />
 
