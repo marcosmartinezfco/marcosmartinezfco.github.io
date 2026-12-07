@@ -1,0 +1,118 @@
+## A year of returns: the average price and the typical price
+
+A stock's log return over a year is normal with mean 0 and standard deviation 20 percent. What is
+the average price after a year, as a multiple of today's? What is the typical (median) price? And
+how likely is a gain of more than 30 percent?
+
+*Source:* the same kind as the reported lognormality (Citadel Securities, Glassdoor). The reports give
+no question text, so the page states its own: the course's own question, using the idea of
+Blitzstein & Hwang, *Introduction to Probability*, section 8.1.
+
+## The result and why it holds
+
+**The result.** Write the price multiple as $S = e^R$, with $R \sim N(0, 0.2^2)$. Then
+
+$$
+\begin{aligned}
+E[S] &= e^{0.02} = 1.0202 \\
+\text{median}(S) &= 1 \\
+P(S > 1.3) &= 0.0948
+\end{aligned}
+$$
+
+The average price rises by 2 percent while the typical price does not move.
+
+**The density of $S$.** The rule for a monotone change of variables (section 8.1): if $R = \ln S$,
+then $f_S(s) = f_R(r)\,\left|\frac{dr}{ds}\right|$, and here $\frac{dr}{ds} = \frac{1}{s}$. With
+$\sigma = 0.2$ and $\varphi$ the standard normal density,
+
+$$
+f_S(s) = \frac{1}{\sigma s}\,\varphi\!\left(\frac{\ln s}{\sigma}\right), \qquad s > 0
+$$
+
+The density is not symmetric: it has a long right tail, and nothing below 0. The method behind the
+formula is the CDF method: find $P(g(X) \le y)$, then differentiate.
+
+**The mean, without the density.** Write $R = \sigma Z$ with $Z$ standard normal. By LOTUS
+(chapter 4), $E[e^{\sigma Z}] = \int e^{\sigma z}\,\varphi(z)\,dz$. Complete the square:
+
+$$
+\sigma z - \frac{z^2}{2} = \frac{\sigma^2}{2} - \frac{(z - \sigma)^2}{2}
+$$
+
+So the integrand is $e^{\sigma^2/2}$ times a normal density centred at $\sigma$, which integrates to 1:
+
+$$
+E[e^{\sigma Z}] = e^{\sigma^2/2}
+$$
+
+This is the normal MGF $M(t) = e^{t^2/2}$ of chapter 6, now proved. With $\sigma = 0.2$ it is
+$e^{0.02}$. The exponential is convex, so $E[g(X)]$ lies above $g(E[X])$, chapter 4's warning.
+
+**The median.** An increasing map carries the median along: the median of $S$ is $e^{\text{median}(R)} = e^0 = 1$.
+
+**Probabilities.** The CDF method turns a price question into a return question:
+$P(S > 1.3) = P(R > \ln 1.3)$, and $\ln 1.3 = 0.2624$ is $\frac{0.2624}{0.2} = 1.3118$ standard
+deviations. The chapter 5 table gives $1 - \Phi(1.3118) = 0.0948$.
+
+## Worked variants
+
+**1. Siegel's paradox.** Take the same $S$ as the price of a euro in dollars. Then $\frac{1}{S} = e^{-R}$
+is the price of a dollar in euros, and $-R$ is also $N(0, 0.2^2)$, so $\frac{1}{S}$ has the same
+distribution as $S$. Hence $E[S] = E\!\left[\frac{1}{S}\right] = 1.0202$: both prices rise on average.
+There is no free lunch, because each average is taken in a different currency, and $\frac{1}{x}$ is
+convex, so Jensen's gap pushes both up.
+
+**2. Two branches.** Let $X$ be uniform on $(-1, 1)$ and $Y = X^2$. The map is not monotone, so add
+the two branches $x = \pm\sqrt{y}$, each with density $\frac{1}{2}$:
+
+$$
+\begin{aligned}
+f_Y(y) &= 2 \cdot \frac{1}{2} \cdot \frac{1}{2\sqrt{y}} \\
+&= \frac{1}{2\sqrt{y}}, \qquad 0 < y < 1
+\end{aligned}
+$$
+
+Then $P(Y < \tfrac{1}{4}) = P(|X| < \tfrac{1}{2}) = \frac{1}{2}$, the same as the integral of the density from 0 to $\frac{1}{4}$.
+
+**3. Mean against median in dollars.** Start at $S_0 = 100$ with the same $R$. The average price
+after a year is $100 \times 1.0202 = 102.02$, the median is 100, and $P(S_1 > 130) = 0.0948$, the
+multiple of the opener written in dollars.
+
+## Interview problems
+
+**The opener.** The same kind as the reported lognormality (Citadel Securities, Glassdoor); the
+course's own question, using the idea of 8.1. Answer: 1.0202, 1 and 0.0948.
+
+> "The price is e to the log return. The log return is symmetric, so the median is e to zero: one.
+> The mean is e to the sigma squared over two, e to the 0.02, 1.02: the exponential is convex, so the
+> mean sits above the median. For 30 percent: log 1.3 is 0.26, that is 1.31 standard deviations,
+> 9.5 percent."
+
+**A drift that keeps the average price flat.** The course's own, using the idea of 8.1. Let
+$S_T = 100\,e^{R}$ with $R \sim N(\mu, 0.3^2)$ and $E[S_T] = 100$. Find $\mu$, the median price and
+$P(S_T > 100)$. Answer: $\mu = -\frac{0.3^2}{2} = -0.045$, the median $100\,e^{-0.045} = 95.60$, and
+$P(R > 0) = 1 - \Phi(0.15) = 0.4404$.
+
+> "The mean is e to mu plus sigma squared over two, so I need mu equal to minus 0.045. Then the
+> typical price is 95.6, below 100, and the chance of ending above 100 is a bit under a half:
+> 44 percent."
+
+**The reciprocal of a uniform.** The course's own, using the idea of 8.1. Let $U$ be uniform on
+$(0, 1)$ and $Y = \frac{1}{U}$. Find $P(Y > 10)$ and $E[Y]$. Answer: $P(Y > 10) = 0.1$, and $E[Y]$
+is infinite. The density of $Y$ is $\frac{1}{y^2}$ on $(1, \infty)$.
+
+> "Y is above y exactly when U is below one over y: chance one over y. The tail integral of one over
+> y diverges (the tail rule from chapter 7), so the mean is infinite, and Y is finite with
+> probability one. Same shape as chapter 5's beat-the-first wait."
+
+The tail rule is in [joint distributions](/courses/quant-interviews/joint-distributions/), and the
+wait is in [symmetry of iid draws](/courses/quant-interviews/iid-symmetry/).
+
+## Summary
+
+- A function of a random variable has the CDF of the event $g(X) \le y$; for a monotone map, $f_Y(y) = f_X(x)\left|\frac{dx}{dy}\right|$, and for two branches you add them.
+- If $R \sim N(\mu, \sigma^2)$ then $S = e^R$ has mean $e^{\mu + \sigma^2/2}$ and median $e^{\mu}$: the mean sits above the median.
+- The mean comes from completing the square, with no density needed; probabilities come from the CDF method and the normal table.
+- $S$ and $\frac{1}{S}$ both average above 1 (Siegel's paradox): Jensen's gap lifts both, and it is no free lunch, because each average is in a different currency.
+- $\frac{1}{U}$ has tail $\frac{1}{y}$ and an infinite mean: always check the tail integral.

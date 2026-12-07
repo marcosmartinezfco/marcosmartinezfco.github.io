@@ -1,0 +1,6 @@
+title: Covariance, correlation and two-asset portfolios
+summary: Covariance from E[XY], what correlations can coexist, the minimum-variance split of two assets, and the floor diversification cannot break.
+kind: lesson
+status: published
+requires:
+  - joint-distributions
