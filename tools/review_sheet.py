@@ -35,14 +35,18 @@ def pages(lines: list[Line]) -> list[list[Line]]:
 
 
 def grab(video: Path, times: list[float]) -> list[Image.Image]:
-    """The frame shown at each time, in order."""
+    """The frame shown at each time, in order; a time past the end gets the last frame."""
     frames: list[Image.Image] = []
+    last = None
     with av.open(str(video)) as container:
         for frame in container.decode(video=0):
+            last = frame
             while len(frames) < len(times) and frame.time is not None and frame.time >= times[len(frames)]:
                 frames.append(frame.to_image())
             if len(frames) == len(times):
                 break
+    if last is not None:
+        frames += [last.to_image()] * (len(times) - len(frames))
     return frames
 
 
