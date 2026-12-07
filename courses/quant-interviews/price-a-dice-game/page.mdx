@@ -1,43 +1,169 @@
 ## Goal
 
-An interviewer offers a game: roll one die and get paid the number shown, in pounds. You may roll
-once more if you do not like the first number, but then you must keep the second. What would you
-pay to play?
+An interviewer says: "You roll two fair dice and are paid the sum, in pounds. You may pick one die and
+re-roll it once, keeping the new value. What would you pay? Now make me a market on it. Now I change
+a rule."
 
-The goal is a fair price you can defend, checked by simulation, plus a feel for how much a single
-game can swing around it.
+*Source:* dice-game expected-value questions with rules that change are reported at Jane Street (by
+TraderMath, a prep site, and in a 2025 Glassdoor review: "early rounds mostly dice games ... heavy on
+EV, conditional probability, conditional expectation"). "Make a market on the sum of two dice" is
+reported by Citadel Securities candidates on Glassdoor. The reports give no rules, so the rules on
+this page are the course's own. Call the game above **game A**.
+
+The goal is a fair price you can defend, a quote you can survive, and a one-line answer to each rule
+change. This is the Block 1 project: it uses chapters 0 to 11.
 
 ## Lessons it uses
 
-- [How to tackle an interview question](/courses/quant-interviews/interview-method/): restate, guess, work backwards, check by simulation.
-- [Expected value](/courses/quant-interviews/expected-value/): the average payout is the price.
-- [Variance](/courses/quant-interviews/variance/): how far one game lands from that price.
+| Chapter | What the project takes from it |
+|---|---|
+| Ch. 0: [the method](/courses/quant-interviews/interview-method/), [backward induction](/courses/quant-interviews/backward-induction/) | restate, guess, check by simulation; work back from the last decision |
+| Ch. 1 and 3: [counting](/courses/quant-interviews/counting/), [random variables](/courses/quant-interviews/random-variables/) | the 36 equally likely pairs; the CDF of the larger and the smaller die |
+| Ch. 2: [conditioning](/courses/quant-interviews/conditioning/) | mixing two kinds of arrival (the law of total probability) |
+| Ch. 4: [expected value](/courses/quant-interviews/expected-value/) | linearity and the tail sum |
+| Ch. 5: [the normal](/courses/quant-interviews/normal-distribution/) | the normal and its quantiles |
+| Ch. 6: [variance](/courses/quant-interviews/variance/) | $E[X^2] - E[X]^2$ and the $\sqrt{n}$ law |
+| Ch. 9: [conditional expectation](/courses/quant-interviews/conditional-expectation/), [fair games](/courses/quant-interviews/fair-games/) | $E[X \mid \text{first die}]$, Adam's law, first-step analysis |
+| Ch. 10: [the central limit theorem](/courses/quant-interviews/central-limit-theorem/) | the net profit of many trades is close to normal |
+| Ch. 11: [random walks and ruin](/courses/quant-interviews/random-walks-and-ruin/) | the time a position takes to reach a limit |
+
+Chapters 7 and 8 are not used here. The first mock, the next step, is where they come back.
 
 ## Steps
 
-1. If you stop, you keep the first roll; if you reroll, you expect 3.5. Reroll whenever the first
-   roll is below 3.5, that is a 1, 2 or 3.
-2. Work out the expected payout of that strategy: half the time you keep 4, 5 or 6 (average 5), half
-   the time you reroll (average 3.5), so the value is $\frac{5 + 3.5}{2} = 4.25$.
-3. Check the answer by simulating the game in the notebook, and try every other rule ("reroll at most
-   $k$") to see that 3 is the best.
-4. Work out the variance of the payout, so you know how much a single game can swing. The payout is
-   the first roll on a 4, 5 or 6 and a fresh roll otherwise:
+The notebook computes every number below, and it ends with a timed set on a new dice game.
 
-   $$
-   E[X^2] = \frac{4^2 + 5^2 + 6^2}{6} + \frac{1}{2}\cdot\frac{91}{6} = \frac{245}{12}
-   \qquad
-   \operatorname{Var}(X) = \frac{245}{12} - 4.25^2 \approx 2.35
-   $$
+### Step A: fair value
 
-5. Extend it by working backwards. With two rerolls allowed, a reroll is worth the 4.25 you just
-   found, so reroll a 1 to 4 and keep a 5 or 6: $\frac{5 + 6}{6} + \frac{4}{6} \times 4.25 = \frac{14}{3}$.
+Work backwards (chapter 0). A die you re-roll is worth $\frac{7}{2}$, so re-roll the lower die when it
+shows a 1, 2 or 3 and keep it at 4 or more. The higher die is always kept, so with $A$ and $B$ the two
+dice and $X$ the payout:
+
+$$
+E[X] = E[\max(A, B)] + E[L]
+$$
+
+Here $L = \max\big(\min(A, B), \tfrac{7}{2}\big)$ is the lower die, or the worth of a fresh die if that
+is more. The first term is $\frac{161}{36}$, from chapter 4. For the second, the lower die has
+$P(\min = k) = \frac{13 - 2k}{36}$ (chapter 3): it is at most 3 with probability $\frac{27}{36}$ and then counts
+as $\frac{7}{2}$, and it is a 4, 5 or 6 with probabilities $\frac{5}{36}, \frac{3}{36}, \frac{1}{36}$.
+
+$$
+\begin{aligned}
+E[L] &= \tfrac{7}{2} \cdot \tfrac{27}{36} \\
+&\quad + \tfrac{4 \cdot 5 + 5 \cdot 3 + 6 \cdot 1}{36} \\
+&= \tfrac{21}{8} + \tfrac{41}{36} = \tfrac{271}{72}
+\end{aligned}
+$$
+
+$$
+E[X] = \frac{161}{36} + \frac{271}{72} = \frac{593}{72} \approx 8.24
+$$
+
+Check it, as chapter 0 says. Listing all 36 pairs and trying every option on each gives $\frac{593}{72}$.
+A seeded simulation of a million games lands within 0.01 of 8.236.
+
+Then the swing. The payout runs from 2 to 12, and its exact variance is
+$\operatorname{Var}(X) = \frac{26423}{5184} \approx 5.10$, a standard deviation of $\sigma \approx 2.26$.
+Two plain dice have variance $\frac{35}{6} \approx 5.83$ (standard deviation 2.42). The re-roll buys
+$\frac{89}{72} \approx 1.24$ pounds of price and cuts the swing, because it cuts off the low payouts.
+
+*Say it aloud:* "Re-roll the lower die if it is 3 or less. The price is about 8.24. One game swings
+about 2.3."
+
+### Step B: make a market
+
+Quote a bid $m - h$ and an ask $m + h$ around the fair value $m = \frac{593}{72}$. The counterparty is
+a stranger with no information who buys at your ask or sells at your bid with equal chance, one unit,
+each trade a fresh game. Each trade nets you $h$ plus a noise term with mean 0 and variance
+$\sigma^2$, since the direction of the trade does not depend on the payout. After $n$ trades:
+
+$$
+\begin{aligned}
+\text{mean} &= n\,h \\
+\text{standard deviation} &= \sigma\sqrt{n}
+\end{aligned}
+$$
+
+By the central limit theorem (chapter 10) the net profit is close to normal, so with $\Phi$ the
+standard normal CDF this is a normal approximation, not an exact value:
+
+$$
+P(\text{net loss}) \approx \Phi\!\left(-\frac{h\sqrt{n}}{\sigma}\right)
+$$
+
+With $h = 0.5$ and $n = 100$ the mean is 50 and the standard deviation is $2.26 \times 10 = 22.58$, so
+the chance of a net loss is $\Phi(-2.2147) = 0.0134$, about 1.3%. A seeded simulation of 20,000
+sessions agrees to within half a percent. To lose with chance 1% over 100 trades, the half-width is
+
+$$
+h = \frac{2.326 \times 2.2577}{10} = 0.525
+$$
+
+You earn $h$ per trade on average. The spread pays for the noise, not for being right.
+
+**The first die is revealed.** The fair value becomes $E[X \mid \text{first die} = x]$ (chapter 9):
+
+| First die | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Fair value | 7 | $\frac{43}{6}$ | $\frac{15}{2}$ | $\frac{33}{4}$ | $\frac{37}{4}$ | $\frac{41}{4}$ |
+
+Their average is $\frac{593}{72}$, so the next quote is a fair game (chapter 9). The move is not
+symmetric: a 6 moves the fair value up by $\frac{145}{72} = 2.01$ and a 1 moves it down by
+$\frac{89}{72} = 1.24$.
+
+**Why a spread must cover more than noise.** This is a taste of the next block, not a model. A
+counterparty who sees the first die trades when the requote is more than $h$ from your quote. Your
+expected loss per such arrival, with a symmetric quote, is $\frac{257}{432}$ at $h = \frac{1}{2}$,
+$\frac{2}{9}$ at $h = 1$ and $\frac{37}{432}$ at $h = \frac{3}{2}$. Nobody informed can profit once
+$h \ge \frac{145}{72} = 2.01$, which is wider than the noise alone suggests.
+
+**The inventory limit.** With buys and sells equally likely and a position limit of 5 each way, the
+position is a symmetric random walk (chapter 11). First-step analysis, solved exactly in the notebook,
+gives an expected $5 \times 5 = 25$ trades to reach $+5$ or $-5$, and $+5$ comes first with
+probability $\frac{1}{2}$. So 100 trades hit the limit many times over.
+
+*Say it aloud:* "Fair value 8.24, swing 2.3. Over 100 trades the spread has to cover 23 pounds of
+noise, so half a pound each way loses 1.3% of the time. If someone can see a die, I quote wider."
+
+### Step C: the interviewer changes a rule
+
+Each change moves exactly one rule of game A, and each is answered with a named tool.
+
+1. **Each re-roll costs 1 pound.** A fresh die is worth $\frac{7}{2} - 1 = \frac{5}{2}$, so re-roll a 1 or a 2
+   only (chapter 0, a cost per re-roll). The price is $\frac{91}{12} \approx 7.58$.
+2. **The dice have 8 sides.** A fresh die is worth $\frac{9}{2}$, so re-roll the lower die at 4 or less.
+   The price is $\frac{341}{32} \approx 10.66$.
+3. **You may re-roll up to twice**, one die each time. Work backwards: the one-re-roll game is the value
+   of the second decision. The price is $\frac{1295}{144} \approx 8.99$, against $\frac{593}{72} \approx 8.24$.
+
+The notebook gets all three from one function, checking each by dynamic programming over all pairs
+and the first by its closed form.
+
+*Interview move, at every step:* ask what the interviewer wants before the roll, and restate the
+rules. Say the price and the swing together. For a market, say the fair value, the width and what trade
+would change it.
 
 ## Result
 
-- With one reroll, reroll a 1, 2 or 3 and keep a 4, 5 or 6. The fair price is **£4.25**.
-- The variance of the payout is about 2.35, a standard deviation of about £1.53. That is less
-  than a plain die's 2.92, because the rule never keeps a 1, 2 or 3.
-- With two rerolls the price rises to $\frac{14}{3} \approx$ £4.67.
+- With one re-roll of two dice, re-roll the lower die at 3 or less. The fair price is **$\frac{593}{72}$,
+  about 8.24 pounds**, and one game swings about 2.26.
+- A quote of $8.24 \pm 0.5$ to uninformed strangers loses over 100 trades 1.3% of the time. The
+  spread pays for noise, and the requote after a revealed die is a fair game.
+- The three rule changes cost one line each: $\frac{91}{12}$, $\frac{341}{32}$ and $\frac{1295}{144}$.
 
-The notebook checks each number by simulation.
+What comes later, in the next parts: the adverse-selection model, quote skew and a notebook bot to
+quote against in `market-making-2`, and fair value and width as a topic of their own in
+`market-making-1` (trading games, weeks 11 to 15). How to size bets when you have an edge is
+`betting-and-kelly`. The full mock-interview kit, with a partner-run mock, is `mock-interview-kit`
+(interview mode, weeks 10 to 26), and estimation questions before a market are `estimation-fermi`.
+
+## Summary
+
+- Backward induction pins the rule: re-roll a die that shows less than a fresh die is worth.
+- The price of game A is $E[\max(A, B)] + E[\max(\min(A, B), \frac{7}{2})] = \frac{593}{72}$, checked by
+  listing every pair and by a seeded simulation.
+- The swing comes from $E[X^2] - E[X]^2$: $\sigma \approx 2.26$, below the 2.42 of two plain dice.
+- A spread pays for noise: $n$ trades earn $n h$ with standard deviation $\sigma\sqrt{n}$, not for
+  information about the dice.
+- A requote after a revealed die is a fair game, and a rule change moves one input of one function.

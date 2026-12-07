@@ -20,6 +20,8 @@ const pages = [
 	'/courses/quant-interviews/random-variables/',
 	'/courses/quant-interviews/binomial/',
 	'/courses/quant-interviews/hypergeometric/',
+	'/courses/quant-interviews/price-a-dice-game/',
+	'/courses/quant-interviews/ch12-drill/',
 	'/writing/low-carbon-trade-lessons/',
 	'/all/',
 	'/404.html',

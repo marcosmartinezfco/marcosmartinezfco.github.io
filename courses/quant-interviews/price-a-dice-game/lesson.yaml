@@ -1,10 +1,6 @@
 title: Price a dice game
-summary: Put a fair price on a game an interviewer describes, then check it by simulation.
+summary: "Price a dice game end to end: fair value, a quote with a spread, then the interviewer changes the rules."
 kind: project
 status: published
 requires:
-  - expected-value
-  - variance
-  - interview-method
-youtube: NeaHcRV2Lhs
-duration: '2:29'
+  - ch11-drill
