@@ -27,7 +27,10 @@ $$
 The expectation of a count is the sum of its tail probabilities:
 
 $$
-E[T] = \sum_{n \ge 0} P(T > n) = 1 + \sum_{n \ge 1} \frac{1}{n} = \infty
+\begin{aligned}
+E[T] &= \sum_{n \ge 0} P(T > n) \\
+&= 1 + \sum_{n \ge 1} \frac{1}{n} = \infty
+\end{aligned}
 $$
 
 The harmonic series grows like $\ln n$: its partial sum up to $10^6$ is only 14.39, which is why the

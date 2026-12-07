@@ -11,10 +11,13 @@ an at-the-money call (strike 100) worth, ignoring interest?
 **The result.** The call pays $(S - 100)^+$ and is worth
 
 $$
-E[(S - 100)^+] = \frac{\sigma}{\sqrt{2\pi}} = 0.7979 \text{ dollars} \quad (\sigma = 2)
+\begin{aligned}
+E[(S - 100)^+] &= \frac{\sigma}{\sqrt{2\pi}} \\
+&= 0.7979 \text{ dollars}
+\end{aligned}
 $$
 
-which is $0.399\,\sigma$. Here $\sigma$ is the dollar standard deviation of the price at expiry,
+for $\sigma = 2$, which is $0.399\,\sigma$. Here $\sigma$ is the dollar standard deviation of the price at expiry,
 $S\,\sigma_{\text{vol}}\sqrt{T}$: a stock at 100 with a 2% standard deviation to expiry. So
 $\frac{\sigma}{\sqrt{2\pi}}$ is the rule $0.4\,S\,\sigma_{\text{vol}}\sqrt{T}$. That rule is the
 Black-Scholes at-the-money value to first order, and for short-dated options the normal model gives
@@ -31,7 +34,11 @@ The constant is the Gaussian integral, found by the polar-coordinates trick. The
 $\sigma \max(Z, 0)$, and since $z\,\varphi(z) = -\varphi'(z)$,
 
 $$
-E[\max(Z, 0)] = \int_0^\infty z\,\varphi(z)\,dz = \varphi(0) = \frac{1}{\sqrt{2\pi}} = 0.3989
+\begin{aligned}
+E[\max(Z, 0)] &= \int_0^\infty z\,\varphi(z)\,dz \\
+&= \varphi(0) \\
+&= \frac{1}{\sqrt{2\pi}} = 0.3989
+\end{aligned}
 $$
 
 By symmetry $E|Z| = 2\varphi(0) = 0.7979$: a straddle.

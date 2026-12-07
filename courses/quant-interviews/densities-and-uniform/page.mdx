@@ -29,7 +29,10 @@ density $2x$.
 $F^{-1}(U)$ has CDF $F$:
 
 $$
-P\big(F^{-1}(U) \le x\big) = P\big(U \le F(x)\big) = F(x)
+\begin{aligned}
+P\big(F^{-1}(U) \le x\big) &= P\big(U \le F(x)\big) \\
+&= F(x)
+\end{aligned}
 $$
 
 Conversely, $F(X)$ is uniform for any $X$ with CDF $F$. To simulate anything with a CDF you can
@@ -57,9 +60,10 @@ uniforms are uniform on the unit square, the picture of chapter 0's broken stick
 gap exceeds $\frac{1}{4}$ of an hour: two triangles of side $\frac{3}{4}$.
 
 $$
-P(\text{miss}) = 2 \cdot \frac{1}{2}\left(\frac{3}{4}\right)^2 = \frac{9}{16}
-\qquad\Rightarrow\qquad
-P(\text{meet}) = \frac{7}{16}
+\begin{aligned}
+P(\text{miss}) &= 2 \cdot \frac{1}{2}\left(\frac{3}{4}\right)^2 = \frac{9}{16} \\
+P(\text{meet}) &= 1 - \frac{9}{16} = \frac{7}{16}
+\end{aligned}
 $$
 
 A seeded simulation agrees to within 0.01.

@@ -17,7 +17,10 @@ paradox.
 **The exponential.** For an exponential with rate $\lambda$,
 
 $$
-P(T > t) = e^{-\lambda t}, \qquad E[T] = \int_0^\infty e^{-\lambda t}\,dt = \frac{1}{\lambda}
+\begin{aligned}
+P(T > t) &= e^{-\lambda t} \\
+E[T] &= \int_0^\infty e^{-\lambda t}\,dt = \frac{1}{\lambda}
+\end{aligned}
 $$
 
 It has no memory: $P(T > s + t \mid T > s) = P(T > t)$, and it is the only continuous distribution
