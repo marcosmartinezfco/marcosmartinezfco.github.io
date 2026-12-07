@@ -74,9 +74,13 @@ parts:
     chapters: ch. 3
     use: discrete random variables
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
-    chapters: '4.4'
+    chapters: ch. 4
     use: discrete distribution problems
+  interview: true
   lessons:
+  - random-variables
+  - binomial
+  - hypergeometric
   - ch03-drill
 - title: Ch. 4 · Expectation
   weeks:

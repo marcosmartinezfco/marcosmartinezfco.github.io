@@ -1,0 +1,6 @@
+title: "Random variables: PMF, CDF and the max of two dice"
+summary: The distribution of the larger of two dice, the CDF shortcut, a function of a random variable, and when two variables are independent.
+kind: lesson
+status: published
+requires:
+  - ch02-drill
