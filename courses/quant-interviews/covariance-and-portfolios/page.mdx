@@ -31,7 +31,7 @@ $$
 
 For independent variables the last term vanishes, the case chapter 6 stated.
 
-**One indicator example: hat matches.** $n$ hats are returned at random and $I_i$ is 1 when guest $i$
+**Hat matches: the covariance of indicators.** $n$ hats are returned at random and $I_i$ is 1 when guest $i$
 gets their own. Each $I_i$ has $p = \frac{1}{n}$. A pair has
 $E[I_i I_j] = \frac{1}{n(n-1)}$, so
 
@@ -77,8 +77,8 @@ $$
 $\text{corr}(X, Z)$ lies between $ab - \sqrt{(1 - a^2)(1 - b^2)}$ and $ab + \sqrt{(1 - a^2)(1 - b^2)}$.
 The picture: a correlation is the cosine of an angle between the variables, and angles add at most. For
 $a = b = 0.9$ each angle is 25.84 degrees, the two add to 51.68, and
-$\cos(51.68^\circ) = 2(0.81) - 1 = 0.62$. The reason is that a correlation matrix must have a
-non-negative determinant, a fact the `linear-algebra` lesson will explain; here it is only stated.
+$\cos(51.68^\circ) = 2(0.81) - 1 = 0.62$. The reason: a correlation matrix is the covariance matrix of the standardised variables, so no
+combination of them can have negative variance, and that forces its determinant to be non-negative. Here it is only stated.
 
 ## Worked variants
 
@@ -104,7 +104,7 @@ Diversification removes the independent part, never the common part.
 
 ## Interview problems
 
-**Two stocks, the best split.** Reported for D. E. Shaw and Squarepoint (see the question above). Answer:
+**Two stocks, the best split.** The same kind as the questions reported for D. E. Shaw and Squarepoint (see above); the numbers are the course's own. Answer:
 $\frac{3}{4}$ in the 20% stock; volatility 18.37%.
 
 > "Variance is w squared times 0.04, plus one minus w squared times 0.09, plus two w times one minus w
@@ -119,8 +119,8 @@ is "it could be anything": two strong correlations pin the third down.
 > "Correlation is like a cosine. The angle for 0.9 is about 26 degrees. X and Z are at most twice that
 > apart, 52 degrees, cosine 0.62; at least zero apart, correlation 1. Same as 2 times 0.81 minus 1."
 
-**The larger and the smaller of two uniforms.** The course's own, using Blitzstein 7.3; it puts a number
-on the dependence chapter 3 found for dice. Their correlation is $\frac{1}{2}$.
+**The larger and the smaller of two uniforms.** The course's own, using Blitzstein 7.3; it is the
+continuous version of the dice pair that chapter 3 found dependent. Their correlation is $\frac{1}{2}$.
 
 > "The larger is below x with chance x squared, so its mean is the integral of one minus x squared, two
 > thirds. The square of the larger is below t when the larger is below root t, chance t, so its mean
