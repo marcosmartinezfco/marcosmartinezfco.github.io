@@ -115,7 +115,7 @@ def histogram(pmf: list[Fraction], title: str, centre: float) -> VGroup:
         bar.move_to([centre + (k - 3) * 0.7, BASE, 0], aligned_edge=DOWN)
         bars.add(bar)
         nums.add(Text(str(k), font_size=24, color=GHOST).next_to(bar, DOWN, 0.15))
-    name = Text(title, font_size=26, color=INK).move_to([centre, 2.0, 0])
+    name = Text(title, font_size=26, color=INK).move_to([centre, 1.65, 0])
     return VGroup(bars, nums, name)
 
 
@@ -219,7 +219,7 @@ class Indicators(LessonScene):
         left = histogram(pmf_h, "no putting back", -3.5)
         right = histogram(pmf_b, "putting back", 3.5)
         total = MathTex(rf"\binom{{18}}{{6}}={tex_int(hands())}", color=GHOST, font_size=34)
-        total.move_to([-3.5, 2.7, 0])
+        total.move_to([-3.5, 2.45, 0])
         self.say(FadeOut(self.shown), FadeIn(total), FadeIn(left[2]), hold=0.4)
         self.say(FadeIn(left[0]), FadeIn(left[1]))
         note = r"\text{average }\tfrac{7}{3}\approx 2.33"
@@ -227,7 +227,7 @@ class Indicators(LessonScene):
         self.say(FadeIn(pointer(-3.5, mean(pmf_h))), FadeIn(left_note))
         right_note = MathTex(note, color=MINT, font_size=32).move_to([3.5, -2.7, 0])
         self.say(FadeIn(right), FadeIn(pointer(3.5, mean(pmf_b))), FadeIn(right_note))
-        formula = MathTex(r"n\cdot p=6\cdot\tfrac{7}{18}", color=PEACH, font_size=34).move_to([3.5, 2.7, 0])
+        formula = MathTex(r"n\cdot p=6\cdot\tfrac{7}{18}", color=PEACH, font_size=34).move_to([3.5, 2.45, 0])
         self.say(Write(formula))
         same = Text("two shapes, one average", font_size=32, color=PEACH).move_to([0, -3.4, 0])
         self.say(FadeIn(same))
