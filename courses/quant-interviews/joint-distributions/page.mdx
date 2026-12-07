@@ -1,0 +1,120 @@
+## Told the sum is below one, are they still independent?
+
+$X$ and $Y$ are independent uniform numbers on $(0, 1)$. You are told $X + Y < 1$. Are they still
+independent? What is the chance $X$ is above $\frac{1}{2}$?
+
+*Source:* the course's own, using Blitzstein & Hwang, *Introduction to Probability*, section 7.1
+(joint, marginal and conditional distributions). It is the same kind as the conditional-probability
+questions reported on prep sites for SIG, Akuna, DRW, Citadel, Jump and Jane Street.
+
+## The result and why it holds
+
+**The result.** No, they are dependent, and $P(X > \frac{1}{2} \mid X + Y < 1) = \frac{1}{4}$, against
+$\frac{1}{2}$ with no condition. The conditional mean is $E[X \mid X + Y < 1] = \frac{1}{3}$.
+
+**Read the region.** A pair that is uniform on a region has density $\frac{1}{\text{area}}$ there, so a
+probability is an area share. Given $X + Y < 1$ the point is uniform on the triangle with corners at
+$(0,0)$, $(1,0)$ and $(0,1)$. Its area is $\frac{1}{2}$, so the density is 2.
+
+**The marginal.** Integrating out $y$ means measuring the slice above $x$, which is $1 - x$ long:
+
+$$
+\begin{aligned}
+& f_X(x) = 2(1 - x) \qquad 0 < x < 1 \\
+& P\left(X > \tfrac{1}{2} \mid X + Y < 1\right) \\
+& \quad = \int_{1/2}^{1} 2(1 - x)\,dx \\
+& \quad = \frac{1/8}{1/2} = \frac{1}{4}
+\end{aligned}
+$$
+
+The part with $X > \frac{1}{2}$ is a small triangle of area $\frac{1}{8}$. The mean follows from the
+same density: $E[X \mid X + Y < 1] = \int_0^1 2x(1 - x)\,dx = \frac{1}{3}$.
+
+**The independence verdict.** Independent means the joint equals the product of the marginals at every
+point. A constant density on a region that is not a rectangle fails at once, because a corner has
+density 0 while both marginals are positive there. Here the corner is $X, Y > \frac{3}{4}$:
+
+$$
+\begin{aligned}
+& P\left(X > \tfrac{3}{4},\ Y > \tfrac{3}{4} \mid X + Y < 1\right) = 0 \\
+& P\left(X > \tfrac{3}{4} \mid X + Y < 1\right)^2 \\
+& \quad = \left(\tfrac{1}{16}\right)^2 = \tfrac{1}{256}
+\end{aligned}
+$$
+
+**The tail rule.** For $X \ge 0$, $E[X] = \int_0^\infty P(X > t)\,dt$, the continuous form of the tail
+sum of chapter 4. It turns a mean into an area, which is how the next results are found.
+
+**Two-dimensional LOTUS (Blitzstein 7.2).** The mean of $g(X, Y)$ is the sum or integral of $g$ times
+the joint. For independent variables it factors, so $E[XY] = E[X]\,E[Y]$. Chapter 4's LOTUS was the
+one-variable case.
+
+## Worked variants
+
+**1. A die and the sum.** Roll two dice; $X$ is the first die and $S$ the sum. Every pair $(x, s)$
+with $s - x$ from 1 to 6 has probability $\frac{1}{36}$, and every other pair has 0 (brute force over
+the 36 outcomes). Given $S = 10$ the outcomes are $(4,6)$, $(5,5)$ and $(6,4)$, so
+$P(X = 6 \mid S = 10) = \frac{1}{3}$.
+
+- The sum 7 is independent of the first die: $P(S = 7 \mid X = x) = \frac{1}{6}$ for all six values of
+  $x$, and $P(S = 7) = \frac{1}{6}$.
+- The whole sum is not: $P(S = 2) = \frac{1}{36}$, but $P(S = 2 \mid X = 1) = \frac{1}{6}$ and
+  $P(S = 2 \mid X = 6) = 0$.
+
+Chapter 3 showed from one cell that the larger and the smaller of two dice are dependent. This table
+is a different pair.
+
+**2. The distance between two uniform numbers.** For independent uniform $X$ and $Y$, the event
+$|X - Y| > d$ is the unit square minus two triangles of leg $1 - d$, so
+
+$$
+\begin{aligned}
+& P(|X - Y| > d) = (1 - d)^2 \\
+& E|X - Y| = \int_0^1 (1 - d)^2\,dd = \frac{1}{3}
+\end{aligned}
+$$
+
+by the tail rule (the same value comes from 2D LOTUS over the square). Chapter 5's meeting problem is
+the same square: $P(|X - Y| < \frac{1}{4}) = 1 - \left(\frac{3}{4}\right)^2 = \frac{7}{16}$.
+
+**3. A point in the unit disk.** The marginal of $x$ is not uniform. Its density is
+$\frac{2}{\pi}\sqrt{1 - x^2}$, and
+
+$$
+P\left(|X| < \tfrac{1}{2}\right) = \frac{\sqrt{3}}{2\pi} + \frac{1}{3} = 0.6090
+$$
+
+which is above $\frac{1}{2}$: the disk is thicker in the middle.
+
+## Interview problems
+
+**Told the sum is below one.** The course's own, using Blitzstein 7.1; the opening question. Dependent;
+$\frac{1}{4}$.
+
+> "Given the sum is below one, the point is uniform on the triangle with corners at the origin, one on
+> each axis, area a half. The slice above x is one minus x long, so X has density two times one minus
+> x. The part with X over a half is a small triangle of area an eighth. An eighth over a half: a
+> quarter. Not independent: both coordinates above three quarters is impossible, but each has positive
+> probability."
+
+**A product below a quarter.** The course's own, using Blitzstein 7.2. Two independent uniform numbers:
+$P(XY < \frac{1}{4}) = \frac{1}{4} + \frac{\ln 4}{4} = 0.5966$.
+
+> "Draw the square and the curve y equals one over four x. For x below a quarter every y works: area a
+> quarter. For x above a quarter, y has to be below one over four x: integrate from a quarter to one,
+> which is a quarter times log 4. Add: 0.597."
+
+**One variable below twice the other.** The course's own, using Blitzstein 7.1. Two independent uniform
+numbers: $P(X > Y \mid X < 2Y) = \frac{1}{3}$.
+
+> "X below 2Y fails on a triangle of area a quarter, where X is above 2Y, so it holds with probability
+> three quarters. Inside it, X above Y is the strip between the lines y equals x and y equals x over
+> two, area a quarter. A quarter over three quarters: a third."
+
+## Summary
+
+- A uniform density on a region makes every probability an area share, and the slice length is the marginal.
+- Independent means the joint is the product of the marginals everywhere; a region that is not a rectangle fails.
+- Given $X + Y < 1$, $P(X > \frac{1}{2}) = \frac{1}{4}$ and the pair is dependent.
+- The tail rule $E[X] = \int_0^\infty P(X > t)\,dt$ gives $E|X - Y| = \frac{1}{3}$ from one square.
+- 2D LOTUS finds $E[g(X, Y)]$; for independent variables $E[XY] = E[X]\,E[Y]$.

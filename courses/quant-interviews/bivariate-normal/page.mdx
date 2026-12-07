@@ -1,0 +1,124 @@
+## How likely are both stocks up on the same day?
+
+Two stocks' daily returns are jointly normal, each with mean 0, and have correlation 0.5. How likely is it
+that both are up on a given day?
+
+*Source:* the course's own, using Blitzstein & Hwang, *Introduction to Probability*, section 7.5
+(multivariate normal, the two-variable case).
+
+## The result and why it holds
+
+**The result.** The chance is $\frac{1}{3}$. In general
+
+$$
+\begin{aligned}
+& P(X > 0,\ Y > 0) = \frac{1}{4} + \frac{\arcsin \rho}{2\pi}
+\end{aligned}
+$$
+
+which is $\frac{1}{4}$ at $\rho = 0$, $\frac{1}{3}$ at $\rho = 0.5$ (a seeded simulation gives 0.3336) and
+$\frac{1}{2}$ at $\rho = 1$.
+
+**The construction.** A pair is jointly normal when every linear combination of $X$ and $Y$ is normal
+(Blitzstein 7.5). Take $X$ and $Z$ independent standard normals and set
+
+$$
+\begin{aligned}
+& Y = \rho X + \sqrt{1 - \rho^2}\,Z
+\end{aligned}
+$$
+
+Then $Y$ is standard normal and has correlation $\rho$ with $X$. Any jointly normal pair with standard
+margins is built this way.
+
+**The wedge.** The pair $(X, Z)$ has a density that depends only on $x^2 + z^2$, so the plane looks the
+same in every direction and a probability is an angle over $2\pi$. "$X > 0$" is a half-plane and "$Y > 0$"
+is another, and their boundaries meet at angle $\arccos \rho$. The overlap is a wedge of angle
+$\pi - \arccos \rho$:
+
+$$
+\begin{aligned}
+& P(X > 0,\ Y > 0) = \frac{\pi - \arccos \rho}{2\pi} \\
+& \quad = \frac{1}{3} \quad \text{at } \rho = 0.5
+\end{aligned}
+$$
+
+This is the course's own argument, not the book's; the drill notebook confirms it by simulation.
+
+**Conditioning.** Given $X = x$, $Y$ is normal with mean $\rho x$ and variance $1 - \rho^2$. This follows
+from the construction. As a topic, conditional expectation comes in chapter 9, and the slope $\rho
+\sigma_Y / \sigma_X$ is the regression coefficient of the `regression-and-beta` lesson.
+
+**Sums.** A sum of jointly normal variables is normal, with variance
+$\text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$ (the covariance lesson). Chapter 5 gave the
+independent case; its proof is chapter 8.
+
+## Worked variants
+
+**1. A tighter pair.** At $\rho = 0.8$: $P(X > 0, Y > 0) = \frac{1}{4} + \frac{\arcsin 0.8}{2\pi} = 0.3976$.
+
+**2. A conditional move.** Stock A is down 2 standard deviations today and the correlation is 0.6.
+Standardised, stock B is normal with mean $-1.2$ and standard deviation 0.8, so
+
+$$
+\begin{aligned}
+& P(B < 0 \mid A = -2) \\
+& \quad = \Phi(1.5) = 0.9332
+\end{aligned}
+$$
+
+The standard deviation shrank from 1 to 0.8: a correlated stock is less surprising once the other has
+moved.
+
+**3. Uncorrelated is not independent.** Two plain cases first. For the sum $S$ and difference $D$ of two
+dice, $\text{Cov}(S, D) = \text{Var}(X_1) - \text{Var}(X_2) = 0$, yet
+
+$$
+\begin{aligned}
+& P(S = 2,\ D = 0) = \frac{1}{36} \\
+& P(S = 2)\,P(D = 0) \\
+& \quad = \frac{1}{36} \cdot \frac{6}{36} = \frac{1}{216}
+\end{aligned}
+$$
+
+The uniform point in the disk of the first lesson also has uncorrelated, dependent coordinates. For a
+jointly normal pair, uncorrelated does give independent (Blitzstein 7.5).
+
+The trap looks like a counterexample to that. Let $X$ be standard normal, $S$ an independent fair $+1$
+or $-1$, and $Y = SX$. Then $Y$ is standard normal and $\text{Cov}(X, Y) = E[S]\,E[X^2] = 0$, so they
+are uncorrelated, yet $|Y| = |X|$ always, so they are dependent. The pair is not jointly normal:
+$X + Y$ is 0 with probability $\frac{1}{2}$, and a normal is never exactly 0 with positive probability.
+
+## Interview problems
+
+**Both up on the same day.** The course's own, using Blitzstein 7.5; the opening question. Answer:
+$\frac{1}{3}$.
+
+> "Build the second stock as half the first plus root three over two of an independent normal. In the
+> plane of those two independent normals, everything looks the same in every direction, so a
+> probability is an angle. The two half-planes are 60 degrees tilted, so the overlap wedge is 120
+> degrees out of 360: a third."
+
+**A sum of correlated normals.** The course's own, using Blitzstein 7.5 (sums of jointly normal
+variables). $X$ and $Y$ are standard normal with correlation 0.5:
+$P(X + Y > 2) = 1 - \Phi\left(\frac{2}{\sqrt{3}}\right) = 0.1241$.
+
+> "The variance of the sum is 1 plus 1 plus 2 times 0.5, which is 3. Two is 1.155 standard deviations.
+> About 12 percent. With no correlation the variance is 2 and it would be 7.9 percent."
+
+**The larger of two correlated normals.** The course's own, using Blitzstein 7.5, with chapter 5's
+$E|Z|$. $X$ and $Y$ are standard normal with correlation 0.5:
+$E[\max(X, Y)] = \sqrt{\frac{1 - \rho}{\pi}} = \frac{1}{\sqrt{2\pi}} = 0.3989$.
+
+> "The max is the average plus half the distance: X plus Y over two, mean zero, plus half of the
+> absolute value of X minus Y. X minus Y is normal with variance 2 minus 2 rho, which is 1. The mean of
+> the absolute value of a standard normal is root of 2 over pi, so half of that is 1 over root 2 pi:
+> 0.399."
+
+## Summary
+
+- A jointly normal pair with standard margins is $Y = \rho X + \sqrt{1 - \rho^2}\,Z$ with $X$, $Z$ independent.
+- $P(\text{both} > 0) = \frac{1}{4} + \frac{\arcsin \rho}{2\pi}$: a wedge angle over $2\pi$, $\frac{1}{3}$ at $\rho = 0.5$.
+- Given $X = x$, $Y$ is normal with mean $\rho x$ and variance $1 - \rho^2$.
+- A sum of jointly normal variables is normal with variance $\text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$.
+- Uncorrelated implies independent only for a jointly normal pair; $Y = SX$ is the trap.

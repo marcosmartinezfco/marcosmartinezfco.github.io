@@ -1,0 +1,6 @@
+title: The bivariate normal, both up on the same day
+summary: The construction Y = rho X + sqrt(1 - rho^2) Z, the chance both are positive, conditioning on one, sums, and uncorrelated versus independent.
+kind: lesson
+status: published
+requires:
+  - covariance-and-portfolios
