@@ -1,297 +1,300 @@
-"""Step 4, Conditional probability and Bayes: the video for the page in this folder (see `script.md`)."""
+"""Step 8, Bayes' rule, odds and the base rate: the video for the page in this folder (see `script.md`)."""
 
 from fractions import Fraction
-from math import ceil, sqrt
+from itertools import accumulate
 
-import numpy as np
 from manim import (
     DOWN,
     LEFT,
-    RESAMPLING_ALGORITHMS,
     RIGHT,
     UL,
     UP,
     FadeIn,
     FadeOut,
-    FadeTransform,
-    Group,
-    ImageMobject,
     Indicate,
     MathTex,
     Rectangle,
-    Succession,
+    ReplacementTransform,
+    Square,
     Text,
     VGroup,
-    Write,
 )
-from video_style import GHOST, INK, LAVENDER, MINT, PEACH, PLATE, LessonScene
+from video_style import GHOST, INK, MINT, PEACH, PLATE, LessonScene
 
-WORLD = 10_000
-PRIOR = Fraction(1, 100)
-SENS = Fraction(99, 100)
-SPEC = Fraction(99, 100)
-GRID = 100
-PICTURE_AT = RIGHT * -3.0 + DOWN * 0.2
-SIDE = RIGHT * 3.6
-BAR = 6.0
+BUY_UP, BUY_DOWN = Fraction(6, 10), Fraction(4, 10)  # chance of a buy on an up day, on a down day
+HALF, PEOPLE, SICK_RATE = Fraction(1, 2), 10_000, Fraction(1, 100)
 
 
-def counts(sens: Fraction = SENS, spec: Fraction = SPEC) -> tuple[int, int, int, int]:
-    """Of WORLD people: sick, healthy, sick who test positive, healthy who test positive."""
-    sick = int(WORLD * PRIOR)
-    healthy = WORLD - sick
-    return sick, healthy, int(sick * sens), int(healthy * (1 - spec))
+def beliefs(tape: str) -> list[Fraction]:
+    return list(accumulate(tape, posterior, initial=HALF))[1:]
 
 
-def posterior(sens: Fraction = SENS, spec: Fraction = SPEC) -> Fraction:
-    _, _, true_pos, false_pos = counts(sens, spec)
-    return Fraction(true_pos, true_pos + false_pos)
+def to_odds(p: Fraction) -> Fraction:
+    return p / (1 - p)
 
 
-def bayes(prior: Fraction, sens: Fraction, false_alarm: Fraction) -> Fraction:
-    return prior * sens / (prior * sens + (1 - prior) * false_alarm)
-
-
-def after_positives(times: int) -> Fraction:
-    """The chance of being sick after `times` independent positives: each multiplies the odds."""
-    odds = PRIOR / (1 - PRIOR) * (SENS / (1 - SPEC)) ** times
+def to_prob(odds: Fraction) -> Fraction:
     return odds / (1 + odds)
 
 
-def rgba(colour: object, alpha: int = 255) -> list[int]:
-    return [round(v * 255) for v in colour.to_rgb()] + [alpha]
+def posterior(prior: Fraction, trade: str) -> Fraction:
+    """Belief in an up day after one more trade, "B" for a buy and "S" for a sell (the odds form)."""
+    return to_prob(to_odds(prior) * ratio(trade))
 
 
-def people_image(stage: int, sens: Fraction = SENS, spec: Fraction = SPEC) -> np.ndarray:
-    """The 100 x 100 people: 0 all, 1 sick column marked, 2 sick tested, 3 all tested, 4 positives only."""
-    sick_rows = round(float(sens) * GRID)
-    alarm_rows = round(float(1 - spec) * GRID)
-    img = np.tile(np.array(rgba(PLATE), dtype=np.uint8), (GRID, GRID, 1))
-    if stage >= 1:
-        img[:, 0] = rgba(PEACH)
-    if stage >= 2:
-        img[sick_rows:, 0] = rgba(GHOST)
-    if stage >= 3:
-        img[GRID - alarm_rows :, 1:] = rgba(LAVENDER)
-    if stage >= 4:
-        img[np.isin(img[:, :, 0], [rgba(PLATE)[0], rgba(GHOST)[0]])] = rgba(INK, 0)
-    return img
+def ratio(trade: str) -> Fraction:
+    return BUY_UP / BUY_DOWN if trade == "B" else (1 - BUY_UP) / (1 - BUY_DOWN)
 
 
-def positives_image(true_pos: int, false_pos: int) -> np.ndarray:
-    """The positives regrouped into one block: sick ones (peach) first, then healthy ones (lavender)."""
-    total = true_pos + false_pos
-    width = round(sqrt(0.6 * total))
-    cells = np.zeros((ceil(total / width) * width, 4), dtype=np.uint8)
-    cells[:true_pos] = rgba(PEACH)
-    cells[true_pos:total] = rgba(LAVENDER)
-    return cells.reshape(-1, width, 4)
+def counts(sens: Fraction, spec: Fraction) -> tuple[int, int, int, int]:
+    """Out of 10,000 people: sick, healthy, sick who test positive, healthy who test positive."""
+    sick = int(PEOPLE * SICK_RATE)
+    return sick, PEOPLE - sick, int(sick * sens), int((PEOPLE - sick) * (1 - spec))
 
 
-def picture(array: np.ndarray, height: float = 4.4) -> ImageMobject:
-    dots = np.repeat(np.repeat(array, 4, axis=0), 4, axis=1)  # each person is a dot: 3 pixels and a gap
-    dots[3::4, :, 3] = 0
-    dots[:, 3::4, 3] = 0
-    image = ImageMobject(dots, resampling_algorithm=RESAMPLING_ALGORITHMS["nearest"])
-    image.height = height
-    return image.move_to(PICTURE_AT)
+def rare_odds(sens: Fraction, spec: Fraction, positives: int = 1) -> Fraction:
+    """Posterior odds of being sick after `positives` positive tests, independent given sick or not."""
+    return to_odds(SICK_RATE) * (sens / (1 - spec)) ** positives
 
 
-def bar(chance: float) -> VGroup:
-    """A belief bar: the sick share in peach, the rest in plate."""
-    rest = Rectangle(width=BAR, height=0.6, color=GHOST, stroke_width=3).set_fill(PLATE, 1)
-    sick = Rectangle(width=max(BAR * chance, 0.03), height=0.6, color=PEACH, stroke_width=3).set_fill(
-        PEACH, 1
-    )
-    return VGroup(rest, sick.move_to(rest.get_left(), aligned_edge=LEFT))
+def m(tex: str, size: int = 40, colour: object = INK) -> MathTex:
+    return MathTex(tex, color=colour, font_size=size)
 
 
-def ratio_tex(top: int, bottom: int, shown: Fraction) -> str:
-    return rf"\frac{{{top}}}{{{bottom:,}}} = \frac{{{shown.numerator}}}{{{shown.denominator}}}".replace(
-        ",", "{,}"
-    )
+def t(text: str, size: int = 30, colour: object = INK) -> Text:
+    return Text(text, font_size=size, color=colour)
 
 
-def tex_part(formula: MathTex, part: str, colour: object) -> None:
-    formula.set_color_by_tex(part, colour)
+def frac(f: Fraction) -> str:
+    return f"{f.numerator}/{f.denominator}"
+
+
+def fr(f: Fraction) -> str:
+    return rf"\tfrac{{{f.numerator}}}{{{f.denominator}}}"
+
+
+RB, RS = fr(ratio("B")), fr(ratio("S"))  # the likelihood ratios of a buy and a sell, as TeX
+
+
+def bar(p: Fraction, width: float = 9.0, y: float = 1.0) -> VGroup:
+    shares = ((p, PEACH), (1 - p, MINT))
+    rects = [
+        Rectangle(width=width * float(s), height=0.9, stroke_color=c).set_fill(c, 0.35) for s, c in shares
+    ]
+    return VGroup(*rects).arrange(RIGHT, buff=0).move_to(UP * y)
+
+
+def tag(b: VGroup, up: str, down: str) -> VGroup:
+    return VGroup(t(up, 26, PEACH).next_to(b[0], DOWN, 0.2), t(down, 26, MINT).next_to(b[1], DOWN, 0.2))
+
+
+def buy_parts(b: VGroup) -> VGroup:
+    """The part of each bar that is a buy: 60% of the up part, 40% of the down part."""
+    out = VGroup()
+    for rect, rate, colour in ((b[0], BUY_UP, PEACH), (b[1], BUY_DOWN, MINT)):
+        part = Rectangle(width=rect.width * float(rate), height=0.9, stroke_color=colour)
+        out.add(part.set_fill(colour, 0.9).align_to(rect, LEFT).align_to(rect, UP))
+    return out
+
+
+def tape(trades: str) -> VGroup:
+    cells = VGroup(*(VGroup(Square(0.7, stroke_color=PLATE), t(c, 30)) for c in trades))
+    return cells.arrange(RIGHT, buff=0.15).move_to(UP * 2.8)
+
+
+def pos_view(sick: int, healthy: int, scale: float) -> VGroup:
+    """Positive tests: one bar of sick people (peach) and one of healthy people (mint), each counted."""
+    rows = VGroup()
+    for n, name, c in ((sick, "sick", PEACH), (healthy, "healthy", MINT)):
+        rect = Rectangle(width=max(n * scale, 0.05), height=0.6, stroke_color=c).set_fill(c, 0.6)
+        rows.add(VGroup(rect, t(f"{n} {name} positive", 26, c).next_to(rect, RIGHT, 0.3)))
+    return rows.arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to(DOWN * 2.2).to_edge(LEFT, buff=0.6)
+
+
+def odds_tex(sens: Fraction, spec: Fraction) -> str:
+    prior, out = to_odds(SICK_RATE), rare_odds(sens, spec)
+    lhs = rf"{prior.numerator} : {prior.denominator} \times {sens / (1 - spec)}"
+    return rf"{lhs} = {out.numerator} : {out.denominator} \Rightarrow {fr(to_prob(out))}"
+
+
+def ratio_tex(p: Fraction, n: int) -> str:
+    odds = to_odds(p) * ratio("B") ** n
+    return rf"{to_odds(p).numerator} \times \left({RB}\right)^{n} = {odds.numerator} : {odds.denominator}"
 
 
 class Bayes(LessonScene):
     def construct(self) -> None:
-        self.add(Text("Conditional probability and Bayes", font_size=30, color=GHOST).to_corner(UL))
-        self.work = Group()
-        self.question()
-        self.intuition()
-        self.derivation()
-        self.demonstration()
-        self.back_to_question()
-        self.recap()
+        self.add(t("Bayes' rule, odds and the base rate", 30, GHOST).to_corner(UL))
+        self.work, self.bar, self.tags, self.tape, self.extra = VGroup(), VGroup(), VGroup(), VGroup(), []
+        parts = (self.question, self.intuition, self.formula, self.odds_form)
+        for part in (*parts, self.rare_counts, self.rare_odds, self.answer, self.recap):
+            part()
 
-    def keep(self, *mobs: object) -> tuple[object, ...]:
-        self.work.add(*mobs)
-        return mobs
+    def swap(self, *new: object, at: object = DOWN * 2.0) -> list:
+        old, self.work = (self.work, *self.extra), VGroup(*new).arrange(DOWN, buff=0.3).move_to(at)
+        self.extra = []
+        return [FadeOut(*old), FadeIn(self.work)]
 
-    def clear(self) -> FadeOut:
-        gone = FadeOut(*self.work)
-        self.work = Group()
-        return gone
+    def renew(self, name: str, new: VGroup) -> list:
+        old = getattr(self, name)
+        setattr(self, name, new)
+        return [FadeOut(old), FadeIn(new)]
 
-    def side(self, text: str, colour: object, y: float) -> Text:
-        return self.keep(Text(text, font_size=34, color=colour).move_to(SIDE + UP * y))[0]
+    def retag(self, up: str, down: str) -> list:
+        return self.renew("tags", tag(self.bar, up, down))
+
+    def belief(self, p: Fraction, width: float = 6.0, y: float = 2.3) -> list:
+        old, self.bar = self.bar, bar(p, width, y)
+        return [ReplacementTransform(old, self.bar), *self.retag(f"{frac(p)} up", f"{frac(1 - p)} down")]
 
     def question(self) -> None:
-        test = Text("test: 99% accurate\n1 person in 100 is sick", font_size=40, color=INK, line_spacing=1.2)
-        test.move_to(UP * 1.8)
-        ask = MathTex(r"P(\text{sick} \mid +) = \,?", color=PEACH, font_size=54).move_to(DOWN * 0.3)
-        guess = Text("99%?", font_size=44, color=GHOST).move_to(RIGHT * 4.0 + DOWN * 0.3)
-        rule = (
-            VGroup(
-                MathTex(r"P(+ \mid \text{sick}) = 0.99", color=INK, font_size=44),
-                MathTex(r"P(- \mid \text{healthy}) = 0.99", color=INK, font_size=44),
-            )
-            .arrange(DOWN, buff=0.4)
-            .move_to(DOWN * 1.6)
-        )
-        self.say(Write(test), run_time=2)
-        self.say(FadeIn(rule))
-        self.say(Write(ask))
-        self.say(Succession(FadeIn(guess), Indicate(guess, color=PEACH)), run_time=2)
-        self.keep(test, ask, rule, guess)
+        self.bar, self.tape = bar(HALF), tape("BBB")
+        self.tags = tag(self.bar, "up day 1/2", "down day 1/2")
+        self.say(FadeIn(self.bar, self.tags))
+        self.ask = t("up day?", 34, PEACH).next_to(self.tape, RIGHT, 0.6)
+        self.say(FadeIn(self.tape, self.ask))
+        up, down = t("up day: a trade is a buy 60%", 32, PEACH), t("down day: a trade is a buy 40%", 32, MINT)
+        self.say(*self.swap(up, down))
+        indep = t("given the day, each trade is a fresh 60/40 draw: chances multiply", 28, GHOST)
+        self.work.add(indep.next_to(self.work, DOWN, 0.3))
+        self.say(FadeIn(indep))
+        known = m(r"\text{known: } P(\text{buy} \mid \text{up}) = 0.6", 36, MINT)
+        wanted = m(r"\text{wanted: } P(\text{up} \mid \text{BBB}) = \;?", 36, PEACH)
+        self.say(*self.swap(known, wanted), Indicate(self.tape, color=INK))
+        self.say(*self.swap(t("Bayes' rule", 44, PEACH), t("odds: the fast way to say it", 36, MINT)))
 
     def intuition(self) -> None:
-        stages = [picture(people_image(s)) for s in range(5)]
-        notes = [
-            ("10,000 people", INK, 1.8),
-            ("100 sick", PEACH, 0.8),
-            ("99 test positive", PEACH, -0.2),
-            ("9,900 healthy:\n99 test positive", LAVENDER, -1.5),
-        ]
-        self.say(self.clear(), FadeIn(stages[0]), FadeIn(self.side(*notes[0])))
-        self.say(FadeTransform(stages[0], stages[1]), FadeIn(self.side(*notes[1])))
-        self.say(FadeTransform(stages[1], stages[2]), FadeIn(self.side(*notes[2])))
-        self.say(FadeTransform(stages[2], stages[3]), FadeIn(self.side(*notes[3])))
-        self.say(FadeTransform(stages[3], stages[4]))
-        block = picture(positives_image(*counts()[2:]))
-        self.say(FadeTransform(stages[4], block))
-        self.people = block
+        shown = (*self.renew("tape", tape("B")), *self.retag("500 up", "500 down"))
+        self.say(*shown, *self.swap(t("1,000 days", 32, GHOST)), hold=0.4)
+        buys = buy_parts(self.bar)
+        up_row, down_row = (
+            t("up days: 0.6 × 500 = 300 buys", 30, PEACH),
+            t("down days: 0.4 × 500 = 200 buys", 30, MINT),
+        )
+        self.say(FadeIn(buys), *self.swap(up_row, down_row), hold=0.4)
+        after = beliefs("B")[0]
+        old, old_tags, self.bar, self.tags = self.bar, self.tags, bar(after), VGroup()
+        keep = t("keep only the days with a buy: 500 days", 30, GHOST)
+        move, fade = ReplacementTransform(buys, self.bar), FadeOut(old, old_tags)
+        self.say(move, fade, *self.retag("300 up", "200 down"), *self.swap(keep))
+        three_fifths = t("300 of the 500 buy days are up days: 3/5", 30)
+        even = t("= 60% only because the prior is even", 28, GHOST)
+        self.say(Indicate(self.bar[0], color=INK), *self.swap(three_fifths, even), hold=0.9)
+        prior = m(rf"\text{{prior }} {fr(HALF)} \;\to\; \text{{posterior }} {fr(after)}", 40, PEACH)
+        self.say(*self.swap(prior))
+        up, down = after * BUY_UP, (1 - after) * BUY_DOWN
+        row_up = m(rf"{fr(after)} \times 0.6 = {up:g}", 38, PEACH)
+        row_down = m(rf"{fr(1 - after)} \times 0.4 = {down:g}", 38, MINT)
+        shown = (*self.renew("tape", tape("BB")), *self.retag(f"{frac(after)} up", f"{frac(1 - after)} down"))
+        self.say(*shown, *self.swap(row_up, row_down), hold=0.4)
+        second = beliefs("BB")[1]
+        keep = m(rf"\frac{{{up:g}}}{{{up:g} + {down:g}}} = {fr(second)}", 40, PEACH)
+        again = t("each trade: the old posterior is the new prior", 28, GHOST)
+        self.say(*self.belief(second, 9.0, 1.0), *self.swap(keep, again), hold=0.4)
 
-    def derivation(self) -> None:
-        _, _, true_pos, false_pos = counts()
-        half = MathTex(ratio_tex(true_pos, true_pos + false_pos, posterior()), color=INK, font_size=52)
-        half.move_to(SIDE + UP * 1.5)
-        self.say(self.clear(), FadeIn(half))
-        flip = (
-            VGroup(
-                MathTex(
-                    rf"{counts()[1]:,} \times 1\% = {false_pos}".replace(",", "{,}"),
-                    color=LAVENDER,
-                    font_size=40,
-                ),
-                MathTex(rf"{counts()[0]} \times 99\% = {true_pos}", color=PEACH, font_size=40),
-            )
-            .arrange(DOWN, buff=0.4)
-            .move_to(SIDE + DOWN * 0.8)
-        )
-        self.say(FadeIn(flip), Indicate(self.people, color=INK, scale_factor=1.05))
-        self.keep(half, flip)
-        self.conditional_and_bayes()
+    def formula(self) -> None:
+        low, gone, self.work = DOWN * 1.1, FadeOut(self.work, self.ask), VGroup()
+        bayes = m(r"P(\text{up}\mid\text{B}) = \frac{P(\text{B}\mid\text{up})P(\text{up})}{P(\text{B})}", 46)
+        shown = (*self.belief(HALF), *self.renew("tape", VGroup()), gone)
+        self.say(*shown, FadeIn(bayes.move_to(UP * 0.6)), hold=0.4)
+        known = m(r"\text{known: } P(\text{B}\mid\text{up}) = 0.6", 34, MINT)
+        wanted = m(r"\text{wanted: } P(\text{up}\mid\text{B})", 34, PEACH)
+        self.say(*self.swap(known, wanted, at=low), Indicate(bayes, color=PEACH), hold=0.4)
+        total = t("total probability: add the ways a buy can happen", 30, MINT)
+        general = m(r"P(B) = P(B\mid\text{up})P(\text{up}) + P(B\mid\text{down})P(\text{down})", 36)
+        self.say(*self.swap(total, general, at=low), hold=0.4)
+        buy, first = BUY_UP * HALF + BUY_DOWN * (1 - HALF), posterior(HALF, "B")
+        numbers = m(rf"P(\text{{B}}) = 0.6 \cdot 0.5 + 0.4 \cdot 0.5 = {fr(buy)}", 40, PEACH)
+        self.say(*self.swap(numbers, at=low))
+        result = rf"P(\text{{up}}\mid\text{{B}}) = \frac{{{BUY_UP * HALF:g}}}{{{buy:g}}} = {fr(first)}"
+        self.say(*self.belief(first), *self.swap(m(result, 40, PEACH), at=low))
+        self.extra = [bayes]
 
-    def conditional_and_bayes(self) -> None:
-        cond = MathTex(r"P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}", color=INK, font_size=46)
-        cond.move_to(SIDE + UP * 1.6)
-        legend = Text("A = sick    B = positive", font_size=28, color=GHOST).move_to(SIDE + UP * 0.6)
-        self.say(self.clear(), Write(cond), FadeIn(legend))
-        self.say(Indicate(cond, color=PEACH))
-        hit = f"{float(SENS):.2f} \\times {float(PRIOR):.2f}"
-        miss = f"{float(1 - SPEC):.2f} \\times {float(1 - PRIOR):.2f}"
-        top = MathTex(
-            rf"\frac{{ {hit} }}{{ {hit} + {miss} }}",
-            substrings_to_isolate=[hit, miss],
-            font_size=46,
-            color=INK,
-        ).move_to(SIDE + DOWN * 0.3)
-        tex_part(top, hit, PEACH)
-        tex_part(top, miss, LAVENDER)
-        self.say(FadeIn(top), Indicate(self.people, color=INK, scale_factor=1.05))
-        rule = MathTex(
-            r"P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}",
-            substrings_to_isolate=["P(B \\mid A)", "P(A)"],
-            font_size=46,
-            color=INK,
-        ).move_to(SIDE + DOWN * 2.0)
-        tex_part(rule, "P(B \\mid A)", MINT)
-        tex_part(rule, "P(A)", LAVENDER)
-        self.keep(cond, legend, top, rule)
-        self.say(Write(rule))
-        self.say(Indicate(rule, color=PEACH))
+    def odds_form(self) -> None:
+        mid, after, trio = DOWN * 0.3, posterior(HALF, "B"), beliefs("BBB")[2]
+        odds0 = m(r"\text{odds, up : down} \quad 1 : 1", 44)
+        self.say(*self.belief(HALF), *self.swap(odds0, at=mid), hold=0.4)
+        count = m(r"1 : 1 \;\to\; 300 : 200 = 3 : 2", 40)
+        times = m(rf"1 \times \frac{{0.6}}{{0.4}} = {fr(to_odds(after))}", 40, PEACH)
+        self.say(*self.belief(after), *self.swap(count, times, at=mid), hold=0.4)
+        rule = t("posterior odds = prior odds × likelihood ratio", 38, PEACH)
+        ratio_line = m(rf"\text{{likelihood ratio}} = \frac{{0.6}}{{0.4}} = {RB}", 38)
+        self.say(*self.swap(rule, ratio_line, at=mid), hold=0.4)
+        buy_sell = m(rf"\text{{buy: }} \times {RB} \qquad \text{{sell: }} \times {RS}", 44, PEACH)
+        self.say(*self.swap(buy_sell, at=mid))
+        line = m(rf"{ratio_tex(HALF, 3)} \;\Rightarrow\; {fr(trio)}", 40, PEACH)
+        fourth = m(rf"\text{{a fourth buy: }} {fr(beliefs('BBBB')[3])}", 36, GHOST)
+        self.say(*self.belief(trio), *self.swap(line, fourth, at=mid), hold=0.9)
+        up, down = BUY_UP**3, BUY_DOWN**3
+        cubes = m(rf"0.6^3 = {up:g} \qquad 0.4^3 = {down:g}", 38)
+        direct = m(rf"\frac{{{up:g}}}{{{up:g} + {down:g}}} \approx {float(trio):.4f}", 40, PEACH)
+        self.say(*self.swap(cubes, direct, at=mid), hold=0.9)
+        u = r"\text{up}"
+        keep = m(rf"P({u} \mid B, E) = \frac{{P(B \mid {u}, E)\,P({u} \mid E)}}{{P(B \mid E)}}", 38)
+        earlier = t("E = the earlier trades, kept right of every bar", 28, GHOST)
+        self.say(*self.swap(keep, earlier, at=mid), hold=0.4)
+        same = m(rf"\text{{BBS, BSB, SBB: }} {fr(beliefs('BBS')[-1])} \text{{ each}}", 42, PEACH)
+        rule = m(rf"{RB} \cdot {RB} \cdot {RS} = {RB}", 40)
+        self.say(*self.belief(beliefs("BBS")[-1]), *self.swap(same, rule, at=mid), hold=0.4)
 
-    def demonstration(self) -> None:
-        sens = spec = Fraction(9, 10)
-        sick, healthy, true_pos, false_pos = counts(sens, spec)
-        full = picture(people_image(3, sens, spec))
-        self.say(self.clear(), FadeTransform(self.people, full))
-        notes = [
-            (f"{true_pos} of {sick} sick", PEACH, 1.2),
-            (f"{false_pos} of {healthy:,} healthy", LAVENDER, 0.2),
-        ]
-        self.say(*(FadeIn(self.side(*n)) for n in notes))
-        block = picture(positives_image(true_pos, false_pos))
-        self.say(FadeTransform(full, block))
-        answer = MathTex(
-            ratio_tex(true_pos, true_pos + false_pos, posterior(sens, spec)), color=PEACH, font_size=52
-        )
-        answer.move_to(SIDE + DOWN * 1.5)
-        self.say(FadeIn(answer))
-        self.say(Indicate(block, color=INK, scale_factor=1.05))
-        self.keep(block, answer)
+    def rare_counts(self) -> None:
+        one = Fraction(99, 100)
+        sick, healthy, tp, fp = counts(one, one)
+        title = t("a rare condition, a good test", 40, PEACH).move_to(UP * 2.5)
+        self.say(FadeOut(self.bar, self.tags), FadeIn(title), *self.swap(), hold=0.4)
+        facts = t("catches 99% of the sick\nclears 99% of the healthy\n1 person in 100 is sick", 34)
+        self.say(*self.swap(facts, at=UP * 1.3), hold=0.4)
+        pop = bar(SICK_RATE, 10.0, 1.2)
+        names = t(f"{sick} sick · {healthy:,} healthy", 26, PEACH).next_to(pop, DOWN, 0.2)
+        people = t(f"{PEOPLE:,} people", 30, GHOST).next_to(pop, UP, 0.2)
+        self.say(*self.swap(pop, names, people, at=UP * 0.8), hold=0.4)
+        self.pos = pos_view(tp, fp, 0.04)
+        self.say(FadeIn(self.pos), hold=0.4)
+        half = t(f"{tp} / ({tp} + {fp}) = {Fraction(tp, tp + fp)}", 34, PEACH)
+        self.say(FadeIn(half.move_to(RIGHT * 4 + DOWN * 2.2)), Indicate(self.pos, color=INK), hold=0.4)
+        self.title, self.half = title, half
 
-    def back_to_question(self) -> None:
-        chances = [PRIOR, posterior(), after_positives(2)]
-        bars = (
-            VGroup(*(bar(float(c)) for c in chances)).arrange(DOWN, buff=1.0).move_to(LEFT * 0.8 + DOWN * 0.2)
-        )
-        tags = VGroup(
-            *(
-                Text(t, font_size=30, color=c).next_to(b, RIGHT, 0.4)
-                for t, c, b in zip(
-                    ("prior: 1/100", "1 positive: 1/2", "2 positives: 99/100"),
-                    (INK, PEACH, MINT),
-                    bars,
-                    strict=True,
-                )
-            )
-        )
-        self.say(self.clear(), FadeIn(bars[0], tags[0]))
-        self.say(FadeIn(bars[1], tags[1]))
-        rare = Text("the rarer the condition, the lower the bar", font_size=30, color=GHOST).move_to(
-            DOWN * 3.0
-        )
-        self.say(Indicate(tags[0], color=PEACH), FadeIn(rare))
-        self.keep(rare)
-        times = VGroup(*(MathTex(r"\text{odds} \times 99", color=GHOST, font_size=36) for _ in range(2)))
-        for label, upper, lower in zip(times, bars[:2], bars[1:], strict=True):
-            label.move_to((upper.get_bottom() + lower.get_top()) / 2)
-        odds = [Text(t, font_size=28, color=GHOST) for t in ("odds 1 to 99", "1 to 1", "99 to 1")]
-        for label, b in zip(odds, bars, strict=True):
-            label.move_to(b.get_left() + LEFT * 1.3)
-        self.say(FadeIn(odds[0]))
-        self.say(FadeIn(times))
-        self.say(FadeIn(odds[1], odds[2], bars[2], tags[2]))
-        self.keep(bars, tags, times, *odds)
+    def rare_odds(self) -> None:
+        one, nine, top = Fraction(99, 100), Fraction(9, 10), UP * 1.2
+        self.say(*self.swap(m(odds_tex(one, one), 40, MINT), at=top))
+        _, _, tp, fp = counts(nine, nine)
+        result = t(f"{tp} / ({tp} + {fp}) = {Fraction(tp, tp + fp)}", 34, PEACH)
+        result.move_to(RIGHT * 4 + DOWN * 3.4)
+        view = pos_view(tp, fp, 0.006)
+        self.say(ReplacementTransform(self.pos, view), FadeOut(self.half), FadeIn(result), hold=0.9)
+        self.say(*self.swap(m(odds_tex(nine, nine), 38, MINT), at=top), hold=0.4)
+        two = rare_odds(one, one, 2)
+        second = m(rf"1 : 1 \times 99 = {two} : 1 \Rightarrow {fr(to_prob(two))}", 40, PEACH)
+        end = bar(to_prob(two), 8.0, -1.0)
+        names = tag(end, f"{frac(to_prob(two))} sick", f"{frac(1 - to_prob(two))} healthy")
+        self.say(FadeOut(view, result), FadeIn(end, names), *self.swap(second, at=UP * 0.5), hold=0.9)
+        demo = t("page demo: sliders. rarer condition, more false positives", 30, GHOST)
+        self.say(FadeIn(demo.move_to(DOWN * 2.8)))
+        self.extra = [end, names, demo]
+
+    def answer(self) -> None:
+        final = beliefs("BBB")[2]
+        n, d = to_odds(final).numerator, to_odds(final).denominator
+        tex = rf"{ratio_tex(HALF, 3)} \Rightarrow \tfrac{{{n}}}{{{n} + {d}}} = {fr(final)}"
+        line = m(rf"{tex} \approx {final * 100:.0f}\%", 40, PEACH)
+        self.say(FadeOut(self.title), *self.swap(line, at=UP * 1.5), hold=0.4)
+        wrong = m(r"P(\text{buy}\mid\text{up}) = 0.6 \;\neq\; P(\text{up}\mid\text{BBB})", 38, GHOST)
+        self.say(FadeIn(wrong.move_to(DOWN * 0.8)))
+        self.extra = [wrong]
 
     def recap(self) -> None:
-        points = [
-            "Conditional: count only where the evidence holds.",
-            "Bayes: prior to posterior.",
-            "99% accurate, 1 in 100 sick: a positive means 50%.",
-            "Say it in counts out of 10,000 people.",
-        ]
-        rows = VGroup(*(Text(p, font_size=32, color=INK) for p in points)).arrange(DOWN, aligned_edge=LEFT)
-        rows.shift(UP * 0.5)
-        more = Text("Page: the test sliders · Notebook: the exercises", font_size=28, color=PEACH)
-        more.next_to(rows, DOWN, 0.8)
-        self.say(self.clear(), FadeIn(rows[0]))
-        self.say(FadeIn(rows[1]))
+        notes = (
+            "Bayes' rule reverses a conditional; total probability is the denominator",
+            "Odds: posterior = prior × likelihood ratio; 27 : 8 gives 27/35",
+            "Rare condition, good test: 99 against 99, a coin flip",
+            "Count the people out of 10,000",
+            "Page: next trade, marbles in a bag, a coin from a bag",
+            "Chapter drill: this lesson in code, then timed problems",
+        )
+        rows = VGroup(*(t(n, 28, c) for n, c in zip(notes, (INK, INK, INK, INK, GHOST, GHOST), strict=True)))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.4)
+        self.say(*self.swap(), FadeIn(rows[0]))
+        self.say(FadeIn(rows[1]), hold=0.4)
         self.say(FadeIn(rows[2]))
-        self.say(FadeIn(rows[3]))
-        self.say(FadeIn(more))
+        for row in rows[3:]:
+            self.say(FadeIn(row))
