@@ -276,7 +276,7 @@ class InterviewMethod(LessonScene):
         bar, equation, solved = new = self.duel_view(2)
         self.work.add(*new, rule)
         show = Succession(FadeIn(bar, equation, rule), Indicate(equation[3], color=INK))
-        self.say(FadeOut(*view), show, run_time=3)
+        self.say(FadeOut(*view), show, run_time=3, hold=0.4)
         self.say(Write(solved))
         answer = tex(rf"P(HH\ \text{{first}}) = {frac(hh_first_chance())}", 54, PEACH).move_to(spot(0, 0.6))
         self.say(self.clear(), *(r.animate.set_color(INK) for r in self.rows), Write(answer))
