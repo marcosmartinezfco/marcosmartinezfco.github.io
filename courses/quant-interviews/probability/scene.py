@@ -153,7 +153,7 @@ class Probability(LessonScene):
         both = rf"4 \times 3 = {aces} \Rightarrow \tfrac{{{aces}}}{{{total}}}"
         both += rf" = \tfrac{{1}}{{{chance.denominator}}}"
         favourable = mx(both, 36, PEACH).move_to(DOWN * 1.5)
-        self.say(Write(favourable), Indicate(VGroup(*cards[:4]), color=INK), hold=0.4)
+        self.say(Write(favourable), Indicate(VGroup(*cards[:4]), color=INK), hold=0.9)
         chain = mx(r"\tfrac{4}{52} \times \tfrac{3}{51}", 40, MINT).move_to(DOWN * 2.8)
         self.say(Write(chain), hold=0.4)
         self.work.add(cards, cap, count, favourable, chain)
@@ -285,5 +285,5 @@ class Probability(LessonScene):
         )
         self.say(self.clear(), FadeIn(rows[0]))
         for row in rows[1:]:
-            self.say(FadeIn(row))
+            self.say(FadeIn(row), hold=0.5 if row is rows[2] else 0.0)
         self.say(FadeIn(more))
