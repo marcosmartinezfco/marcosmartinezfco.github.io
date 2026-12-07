@@ -93,6 +93,7 @@ parts:
   - waiting-times
   - ch04-drill
 - title: Ch. 5 · Continuous random variables
+  interview: true
   weeks:
   - 5
   - 5
@@ -101,10 +102,13 @@ parts:
     chapters: ch. 5
     use: continuous distributions
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
-    chapters: '4.4'
+    chapters: ch. 4, the continuous problems
     use: continuous distribution problems
   lessons:
-  - distributions
+  - densities-and-uniform
+  - iid-symmetry
+  - exponential-and-waiting
+  - normal-distribution
   - ch05-drill
 - title: Ch. 6 · Moments
   weeks:
@@ -283,3 +287,5 @@ parts:
   - ml-without-overfitting
   - linear-algebra
   - time-series
+moved:
+  distributions: waiting-times

@@ -1,0 +1,7 @@
+title: Exponential waits and the bus paradox
+summary: Memorylessness, the race of exponential waits, and why the gap you land in is twice the average gap.
+kind: lesson
+status: published
+requires:
+  - densities-and-uniform
+  - waiting-times

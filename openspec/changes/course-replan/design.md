@@ -113,7 +113,7 @@ From the owner's reading list, cut to what interviews or the project need. Chapt
 | probability, counting | ch. 1 |
 | interview-method | ch. 0 |
 | bayes | ch. 2 |
-| distributions | ch. 3 and 5 |
+| distributions | ch. 3, 4 and 5 |
 | expected-value, indicators | ch. 4 |
 | variance | ch. 6 |
 | optimisation | ch. 7 (two-asset variance); the rest removed |

@@ -1,6 +1,9 @@
 title: Drill · Continuous random variables
-summary: Timed problems for chapter 5, continuous random variables.
+summary: Worked problems and a 22-minute timed set for chapter 5, continuous random variables.
 kind: drill
-status: draft
+status: published
 requires:
-  - distributions
+  - densities-and-uniform
+  - iid-symmetry
+  - exponential-and-waiting
+  - normal-distribution
