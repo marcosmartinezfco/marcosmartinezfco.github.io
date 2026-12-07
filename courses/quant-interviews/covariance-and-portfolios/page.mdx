@@ -12,7 +12,8 @@ Neither report gives numbers, so these are the course's own. Short selling is al
 **The result.** Put $\frac{3}{4}$ in the 20% stock and $\frac{1}{4}$ in the 30% stock. The variance is
 $\frac{27}{800} = 0.03375$, so the volatility is 18.37%, below both stocks. A 50/50 split has
 volatility exactly 20%. As a check, the best portfolio has the same covariance with each stock,
-0.03375 for both, and that equals its variance.
+0.03375 for both, and that equals its variance. A seeded simulation of 200,000 pairs agrees: lowest
+at $w = \frac{3}{4}$, volatility 18.4%.
 
 **Covariance.** Blitzstein 7.3 defines $\text{Cov}(X, Y) = E[XY] - E[X]\,E[Y]$, with $E[XY]$ by the 2D
 LOTUS of the last lesson. Correlation is the scale-free form, $\rho = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y}$,
@@ -29,7 +30,9 @@ $$
 \end{aligned}
 $$
 
-For independent variables the last term vanishes, the case chapter 6 stated.
+For independent variables the last term vanishes, the case chapter 6 stated. The weights may be
+negative: with $b = -1$, $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X, Y)$.
+Covariance is symmetric, so it is linear in its second slot as well as its first.
 
 **Hat matches: the covariance of indicators.** $n$ hats are returned at random and $I_i$ is 1 when guest $i$
 gets their own. Each $I_i$ has $p = \frac{1}{n}$. A pair has
@@ -83,7 +86,8 @@ combination of them can have negative variance, and that forces its determinant 
 ## Worked variants
 
 **1. Five days of correlated P&L.** Chapter 5 added five independent days. Now daily P&L is
-$N(0, 100^2)$ and every pair of days has correlation 0.2:
+$N(0, 100^2)$ and every pair of days has correlation 0.2. The days are jointly normal, so the total
+is normal (the bivariate-normal lesson states this):
 
 $$
 \begin{aligned}
@@ -98,7 +102,7 @@ against 0.0899 for independent days (sd 223.6). The trap is using 223.6 because 
 independent of the next".
 
 **2. The diversification floor.** Twenty assets with volatility 20% each and every pair correlated
-0.3, held in equal weights, have variance $\frac{1 + 19 \times 0.3}{20}$ of one asset's, so the
+0.3, held in equal weights, have variance $\frac{1 + 19 \times 0.3}{20} = 0.335$ of one asset's, so the
 volatility is 11.58%. With more assets it only falls to $20\% \times \sqrt{0.3} = 10.95\%$.
 Diversification removes the independent part, never the common part.
 
