@@ -16,12 +16,16 @@ $$
 A seeded simulation lands within 0.1 of it.
 
 **Geometric mean (Blitzstein 4.3).** The wait $T$ for a first success with chance $p$ per trial
-(a trial per roll, independent) has $P(T = k) = (1 - p)^{k-1}p$ and $E[T] = \frac{1}{p}$. Two short
+(independent trials) has $P(T = k) = (1 - p)^{k-1}p$ and $E[T] = \frac{1}{p}$. Two short
 proofs. First step: with probability $p$ you stop after one trial, otherwise you have spent one trial
 and start again, so
 
 $$
-E = 1 + (1 - p)E \quad\Rightarrow\quad pE = 1 \quad\Rightarrow\quad E = \frac{1}{p}
+\begin{aligned}
+E &= 1 + (1 - p)E \\
+pE &= 1 \\
+E &= \frac{1}{p}
+\end{aligned}
 $$
 
 Or the tail sum of the last lesson: $T \ge k$ means the first $k - 1$ trials failed, so
@@ -65,7 +69,10 @@ the variance waits for chapter 6). Why it appears: fills arrive at 3 per minute.
 $p = 0.003$, mean $np = 3$ (lesson 2), and
 
 $$
-P(\text{none}) = 0.997^{1000} = 0.04956 \approx e^{-3} = 0.0498
+\begin{aligned}
+P(\text{none}) &= 0.997^{1000} = 0.04956 \\
+&\approx e^{-3} = 0.0498
+\end{aligned}
 $$
 
 More slices, and the binomial becomes the Poisson. A second desk at 2 per minute adds 0.002 to each
