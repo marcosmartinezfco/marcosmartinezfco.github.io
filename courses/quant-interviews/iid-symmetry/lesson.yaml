@@ -1,0 +1,6 @@
+title: 'Symmetry of iid draws: beat the first'
+summary: Why the wait to beat the first draw has an infinite average, and how symmetry gives records and orderings with no integral.
+kind: lesson
+status: published
+requires:
+  - densities-and-uniform

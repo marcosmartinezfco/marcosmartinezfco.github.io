@@ -4,7 +4,6 @@ import Bayes from './Bayes.astro';
 import BrokenStick from './BrokenStick.astro';
 import Counting from './Counting.astro';
 import DicePairs from './DicePairs.astro';
-import Distributions from './Distributions.astro';
 import Hats from './Hats.astro';
 import PrincipalAxes from './PrincipalAxes.astro';
 import Spread from './Spread.astro';
@@ -18,7 +17,6 @@ export const demos: Record<string, unknown> = {
 	BrokenStick,
 	Counting,
 	DicePairs,
-	Distributions,
 	Hats,
 	PrincipalAxes,
 	Spread,

@@ -1,0 +1,93 @@
+## Turn a uniform number into one with density 2x
+
+You have a function that returns a uniform random number on $(0, 1)$. Use it to produce a random
+number whose density is $2x$ on $(0, 1)$.
+
+*Source:* universality of the uniform, Blitzstein & Hwang, *Introduction to Probability*, section 5.3.
+It is the same kind as the reported "simulate it in Python", an optional step in HRT's probability
+phone screen (QuantVault).
+
+## The result and why it holds
+
+A density is non-negative and integrates to 1; its running integral is the CDF
+$F(x) = P(X \le x)$, and the density is the derivative of $F$. A single point has probability 0, so a
+density can exceed 1. For the uniform on $(a, b)$ the density is $\frac{1}{b-a}$, so a probability is
+a length over a length (section 5.1 and 5.2).
+
+**The result.** Take $X = \sqrt{U}$ for $U$ uniform on $(0, 1)$.
+
+**Why.** The density $2x$ has CDF $F(x) = x^2$. Then
+
+$$
+P(\sqrt{U} \le x) = P(U \le x^2) = x^2
+$$
+
+because a uniform is below $x^2$ with probability $x^2$. So $\sqrt{U}$ has the CDF $x^2$, hence the
+density $2x$.
+
+**In general** (section 5.3). If $F$ is continuous and increasing and $U$ is uniform, then
+$F^{-1}(U)$ has CDF $F$:
+
+$$
+\begin{aligned}
+P\big(F^{-1}(U) \le x\big) &= P\big(U \le F(x)\big) \\
+&= F(x)
+\end{aligned}
+$$
+
+Conversely, $F(X)$ is uniform for any $X$ with CDF $F$. To simulate anything with a CDF you can
+invert, sample $U$ and apply $F^{-1}$.
+
+An aside for chapter 8: $x^2$ is also the CDF of the larger of two independent uniforms, so that
+maximum and $\sqrt{U}$ have the same distribution.
+
+Chapter 0's uniform stopping value used $E[\max(U, v)]$, an integral. Lesson 2 handles iid draws by
+symmetry and needs none.
+
+## Worked variants
+
+**1. A uniform point in a disk (the trap).** Taking the radius $R = U$ piles points near the centre.
+The chance of landing within radius $r$ must equal the area share $r^2$, so $R = \sqrt{U}$, with the
+angle $2\pi U'$ for a second uniform $U'$. For the unit disk, $P(R \le \tfrac{1}{2}) = \tfrac{1}{4}$;
+the wrong recipe gives $\tfrac{1}{2}$.
+
+**2. An exponential from a uniform.** The CDF is $F(x) = 1 - e^{-\lambda x}$, so
+$X = -\frac{\ln U}{\lambda}$ (both $U$ and $1 - U$ are uniform). For $\lambda = 2$:
+$P(X > 1) = e^{-2} = 0.1353$. The exponential itself is lesson 3.
+
+**3. Two people meet.** Each arrives at a uniform time in one hour and waits 15 minutes. Independent
+uniforms are uniform on the unit square, the picture of chapter 0's broken stick. They miss when the
+gap exceeds $\frac{1}{4}$ of an hour: two triangles of side $\frac{3}{4}$.
+
+$$
+\begin{aligned}
+P(\text{miss}) &= 2 \cdot \frac{1}{2}\left(\frac{3}{4}\right)^2 = \frac{9}{16} \\
+P(\text{meet}) &= 1 - \frac{9}{16} = \frac{7}{16}
+\end{aligned}
+$$
+
+A seeded simulation agrees to within 0.01.
+
+## Interview problems
+
+**Density $2x$ from a uniform.** Blitzstein 5.3; the opening question. Answer: $X = \sqrt{U}$.
+
+> "The CDF is x squared. Invert it: sample U and return the square root. Check: the square root of U
+> is below x exactly when U is below x squared, which has probability x squared."
+
+**Estimate $\pi$ by simulation.** The same kind as the reported "estimate pi geometrically"
+(Citadel, Glassdoor). Draw uniform points in the unit square; the share inside the quarter disk
+$x^2 + y^2 < 1$ is $\frac{\pi}{4}$, so $\pi \approx 4 \times$ the share. A seeded simulation lands
+within 0.01 of $\frac{\pi}{4}$.
+
+> "The quarter disk has area pi over 4 and the square has area 1, so a uniform point lands inside
+> with probability pi over 4. Four times the hit rate. The error shrinks like one over root n, so
+> each extra digit costs a hundred times more points."
+
+## Summary
+
+- A density integrates to 1, its running integral is the CDF, and uniform probabilities are length ratios.
+- Universality: $F^{-1}(U)$ has CDF $F$. For density $2x$, $F = x^2$ and $X = \sqrt{U}$.
+- A uniform point in a disk has $R = \sqrt{U}$, not $U$: probability follows area.
+- An exponential is $-\ln(U)/\lambda$; independent uniforms live on a square, where meetings are areas ($\frac{7}{16}$).
+- Estimate $\pi$ by the hit rate of the quarter disk, times 4; each extra digit costs 100 times the points.
