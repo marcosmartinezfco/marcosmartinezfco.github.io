@@ -343,7 +343,14 @@ CARDS = [
 # fmt: on
 
 
+SLOW = {14: 0.5, 52: 1.1}  # extra seconds where the 4K voice ran past its slot
+
+
 class MomentsAndTails(LessonScene):
+    def say(self, *animations: mn.Animation, run_time: float = 1.0, hold: float = 0.0) -> None:
+        self.said = getattr(self, "said", -1) + 1
+        super().say(*animations, run_time=run_time, hold=hold + SLOW.get(self.said, 0.0))
+
     def construct(self) -> None:
         self.shapes = overlays()
         self.add(mn.Text("Moments and tails", font_size=30, color=GH).to_corner(mn.UL))
