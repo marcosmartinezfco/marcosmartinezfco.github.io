@@ -44,8 +44,9 @@ for order statistics.
 
 ## Worked variants
 
-**1. The smaller die.** The smaller is at least $k$ exactly when both dice are at least $k$, which has probability
-$\left(\frac{7-k}{6}\right)^2$. So $P(\min = k) = \frac{13-2k}{36}$, which gives $\frac{11}{36}, \frac{9}{36}, \frac{7}{36}, \frac{5}{36}, \frac{3}{36}, \frac{1}{36}$. The minimum has the
+**1. The smaller die.** The smaller is at least $k$ exactly when both dice are at least $k$. Each die is at
+least $k$ on $7 - k$ faces, so this has probability $\left(\frac{7-k}{6}\right)^2$; for $k = 4$ it is
+$\left(\frac{3}{6}\right)^2 = \frac{9}{36}$. So $P(\min = k) = \frac{13-2k}{36}$, which gives $\frac{11}{36}, \frac{9}{36}, \frac{7}{36}, \frac{5}{36}, \frac{3}{36}, \frac{1}{36}$. The minimum has the
 maximum's PMF reversed: $k$ becomes $7 - k$.
 
 **2. A function of a random variable.** A die pays $+3$ if the roll is even and $-2$ if it is odd. The payoff
