@@ -1,0 +1,123 @@
+## Four face-down cards: where do you quote?
+
+Four cards from 1 to 13 are dealt face down. What is a fair price for their sum? Now the first card
+is flipped and it is a 12. Where do you quote?
+
+*Source:* reported at DRW on prep sites (Glassdoor snippets): "make a market on the sum of four
+face-down cards as they flip". The report gives no rules, so this page states its own: one card of
+each rank from 1 to 13, four dealt without replacement, and you are paid the sum.
+
+## The result and why it holds
+
+**The result.** Before any flip the fair price is $4 \times 7 = 28$. After a 12 it is
+$\frac{127}{4} = 31.75$. Averaged over the 13 first cards that could show, the new quotes give back
+28 (a brute-force list of all 17,160 ordered deals agrees).
+
+**A number and a random variable (Blitzstein 9.2).** Let $S$ be the sum and $X_1$ the first card.
+$E[S \mid X_1 = x]$ is a number: the fair price once you have seen $x$. $E[S \mid X_1]$ is the
+random variable that takes that value when $X_1 = x$: your next quote, before you know what it will
+be. Here it is $\frac{3X_1 + 91}{4}$.
+
+**Computing it.** Write $S = X_1 + R$, with $R$ the other three cards. Given $X_1 = x$ the three
+other positions look alike, each holding one of the 12 remaining cards, whose total is $91 - x$. So
+each averages $\frac{91 - x}{12}$, and linearity adds three of them. The known card comes out as it
+is ("taking out what's known", Blitzstein 9.3): $E[X_1 + R \mid X_1] = X_1 + E[R \mid X_1]$.
+
+$$
+\begin{aligned}
+E[S \mid X_1 = x] &= x + 3 \cdot \frac{91 - x}{12} \\
+&= \frac{3x + 91}{4}
+\end{aligned}
+$$
+
+For $x = 12$ that is $12 + 3 \cdot \frac{79}{12} = \frac{127}{4}$.
+
+**Adam's law (Blitzstein 9.3).** The average of the conditional means is the plain mean:
+
+$$
+E[S] = E\big[\,E[S \mid X_1]\,\big]
+$$
+
+Check: $E\!\left[\frac{3X_1 + 91}{4}\right] = \frac{3 \cdot 7 + 91}{4} = 28$, because the average first card
+is 7. In words: the average of tomorrow's fair values is today's.
+
+**The recipe.** Pick the $Y$ that, once known, makes the rest easy; write $E[X \mid Y = y]$; average
+over $y$. First-step analysis is this law with $Y$ the first step:
+$E[T] = \sum_s P(s)\,E[T \mid s]$. Chapter 0's [HH wait](/courses/quant-interviews/interview-method/)
+was it with three cases, and nothing is re-solved here. Chapter 2's law of total probability is Adam's
+law for an indicator. Chapter 8's [Laplace coin](/courses/quant-interviews/gamma-and-beta/) is Adam's
+law over the unknown bias: the next flip is a head with chance $E[p \mid \text{data}] = \frac{2}{3}$.
+
+For iid draws, symmetry gives a shortcut: $E[X_1 \mid X_1 + \dots + X_n] = \frac{X_1 + \dots + X_n}{n}$,
+because the draws are interchangeable. Chapter 5's
+[symmetry of iid draws](/courses/quant-interviews/iid-symmetry/) is the continuous version of the
+same idea.
+
+One clause on why this is worth having (Blitzstein 9.4, a starred section): $E[X \mid Y]$ is also the
+best guess of $X$ from $Y$ in the mean-square sense. Regression later in the course approximates it,
+and chapter 7's $E[Y \mid X = x] = \rho x$ for a
+[normal pair](/courses/quant-interviews/bivariate-normal/) was exactly this.
+
+## Worked variants
+
+**1. A die decides how many fair coins you flip.** Expected heads? Given $N = n$ coins the mean is
+$\frac{n}{2}$, so $E = \frac{E[N]}{2} = \frac{7}{4}$. Summing over $n$ from 1 to 6 gives the same.
+*The course's own, using the idea of Blitzstein 9.3.* The
+[next lesson](/courses/quant-interviews/random-sums/) asks the variance of the same game.
+
+**2. A first-step wait.** Roll a fair die once, then keep rolling until a roll is at least the first.
+Expected number of further rolls? Given a first roll $k$, each later roll succeeds with chance
+$\frac{7 - k}{6}$, so the wait is $\frac{6}{7 - k}$ (chapter 4's
+[geometric wait](/courses/quant-interviews/waiting-times/), mean $\frac{1}{p}$). Averaging over the six values of $k$:
+
+$$
+\begin{aligned}
+E[\text{further rolls}] &= \frac{1}{6}\sum_{k=1}^{6} \frac{6}{7 - k} \\
+&= H_6 = \frac{49}{20}
+\end{aligned}
+$$
+
+Ties count as success. With a strict "beat" a first 6 could never be beaten and the wait would be
+infinite. Chapter 5's continuous version is infinite for a subtler reason: the wait ends with
+probability 1, but its mean diverges. *The course's own, using the idea of Blitzstein 9.3.*
+
+**3. Conditioning on an event (Blitzstein 9.1).** For an event $A$,
+$E[X \mid A] = \frac{E[X\,I(A)]}{P(A)}$: the average of $X$ over the outcomes in $A$. Two fair dice,
+given that at least one is a six: 11 outcomes, whose sums add to 102, so the expected sum is
+$\frac{102}{11}$. This is chapter 2's
+[at-least-one trap](/courses/quant-interviews/conditioning-traps/) again. Change exactly one rule,
+"the first die is a six", and the answer is $6 + 3.5 = \frac{19}{2}$. *The course's own.*
+
+## Interview problems
+
+**The four cards.** Reported at DRW on prep sites (Glassdoor snippets); rules as on this page.
+Answer: 28 before the flip, $\frac{127}{4}$ after a 12.
+
+> "Each card averages 7, so four cards are 28. After a 12 the other three come from 12 cards
+> averaging 79 over 12, so 12 plus 3 times 79 over 12, which is 127 over 4. The average of my next
+> quotes over every possible first card is 28 again."
+
+**Three dice sum to 14.** Expected value of the first die? The same kind as the reported
+"conditional expectation" at Millennium (quantt.co.uk and QuantVault guides) and in a 2025 Jane
+Street review (Glassdoor); no problem is given, so this one is the course's own. Answer:
+$\frac{14}{3}$.
+
+> "The three dice are interchangeable, so given the sum their conditional means are equal and add to
+> 14: each is 14 over 3. No need to list outcomes."
+
+**A d6 or a d8.** A bag holds a fair six-sided and a fair eight-sided die, one chosen with equal
+chance and rolled twice. The first roll is a 3. Expected second roll? The same kind as the reported
+Bayesian updating on sequential trade direction (IMC), with the course's own numbers. Answer:
+$\frac{55}{14}$.
+
+> "Equal priors, so Bayes gives odds 1 over 6 to 1 over 8: four to three. The d6 now has probability
+> 4 over 7. Then the second roll averages 4 over 7 of 3.5 plus 3 over 7 of 4.5, which is 55 over 14,
+> about 3.93, against 4 before the 3."
+
+## Summary
+
+- $E[X \mid Y = y]$ is a number, the fair value once you know $y$; $E[X \mid Y]$ is the random variable "your next quote".
+- Adam's law: $E\big[E[X \mid Y]\big] = E[X]$. The average of your next fair values is today's.
+- Pick the $Y$ that makes the rest easy, find the conditional mean (symmetry and linearity do most of the work), then average over $y$.
+- First-step analysis is Adam's law with $Y$ the first step; for iid draws, $E[X_1 \mid S_n] = \frac{S_n}{n}$.
+- In an interview, say the fair value, then requote after each piece of information.

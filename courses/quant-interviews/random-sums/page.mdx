@@ -1,0 +1,141 @@
+## A die decides how many steps you walk
+
+Roll a die. Whatever it shows, take that many steps of a random walk, each step $+1$ or $-1$ with
+equal chance. Where do you expect to finish, and what is the expected squared distance from the
+start?
+
+*Source:* the same kind as the reported "random walk + dice" at Jump (Glassdoor; many Jump reviews
+there are from 2014 to 2016). The report gives no rules, so this page states its own.
+
+## The result and why it holds
+
+**The result.** The expected position is 0. The expected squared distance is $\frac{7}{2}$ (a list of
+every path for each of the six die values agrees).
+
+**Eve's law (Blitzstein 9.5).** Adam's law averages the conditional means. Eve's law splits the
+variance the same way: the average spread inside each case, plus the spread of the case averages.
+
+$$
+\begin{aligned}
+\operatorname{Var}(X) &= E\big[\operatorname{Var}(X \mid Y)\big] \\
+&\quad + \operatorname{Var}\big(E[X \mid Y]\big)
+\end{aligned}
+$$
+
+This pays the conditional variance that [chapter 6](/courses/quant-interviews/variance/) deferred.
+For the walk, take $Y = N$ the die. Given $N = n$ steps the mean position is 0 and the variance is
+$n$. So the average of the variances is $E[N] = \frac{7}{2}$, and the variance of the means is
+$\operatorname{Var}(0) = 0$. The position has mean 0, so its expected square is its variance:
+$\frac{7}{2}$.
+
+**A random sum (Blitzstein 9.3 and 9.5).** Let $S = X_1 + \dots + X_N$ with $N$ independent of the
+$X$'s, each $X_i$ with mean $\mu$ and variance $\sigma^2$. Given $N = n$, the sum has mean $n\mu$ and
+variance $n\sigma^2$. So Adam gives the mean and Eve the variance:
+
+$$
+\begin{aligned}
+E[S] &= E[N]\,\mu \\
+\operatorname{Var}(S) &= E[N]\,\sigma^2 + \operatorname{Var}(N)\,\mu^2
+\end{aligned}
+$$
+
+The term $\operatorname{Var}(N)\,\mu^2$ vanishes when $\mu = 0$ (the walk: a random count adds no
+spread to the mean position) and is the main term when $\mu$ is large.
+
+**Wald's identity.** Often the count depends on the draws: "keep going until something happens". Call
+$N$ a stopping time when the decision to stop uses only what you have already seen. If the $X$'s are
+iid with mean $\mu$ and $E[N]$ is finite, then $E[S_N] = E[N]\,\mu$. The proof uses indicators and
+chapter 4's [tail sum](/courses/quant-interviews/expected-value/):
+
+$$
+\begin{aligned}
+S_N &= \sum_{k \ge 1} X_k I(N \ge k) \\
+E[X_k I(N \ge k)] &= \mu P(N \ge k) \\
+E[S_N] &= \mu \sum_{k \ge 1} P(N \ge k) \\
+&= \mu\, E[N]
+\end{aligned}
+$$
+
+The event $\{N \ge k\}$ is decided by $X_1, \dots, X_{k-1}$, so it is independent of $X_k$, and the
+expectation of the product is the product of the expectations. Nothing here needs $N$ to be
+independent of the $X$'s; it needs only that you cannot see the future when you stop. A rule that
+peeks ahead ("stop just before the largest roll") is not a stopping time, and the identity fails for
+it.
+
+## Worked variants
+
+**1. A die decides how many dice to roll and add.** Here $N$ is independent of the rolls. With
+$E[N] = \mu = \frac{7}{2}$ and $\operatorname{Var}(N) = \sigma^2 = \frac{35}{12}$:
+
+$$
+\begin{aligned}
+E[S] &= \frac{7}{2} \cdot \frac{7}{2} = \frac{49}{4} \\
+\operatorname{Var}(S) &= \frac{7}{2} \cdot \frac{35}{12} + \frac{35}{12} \cdot \frac{49}{4} \\
+&= \frac{735}{16}
+\end{aligned}
+$$
+
+Enumerating the distribution of the total exactly gives the same $\frac{49}{4}$ and $\frac{735}{16}$.
+
+**2. A rule change: the variance of the heads.** In [lesson 1's](/courses/quant-interviews/conditional-expectation/)
+game a die decides how many fair coins you flip. Given $N = n$ the heads have mean $\frac{n}{2}$ and
+variance $\frac{n}{4}$, so Eve's law gives
+
+$$
+\begin{aligned}
+\operatorname{Var} &= \frac{E[N]}{4} + \frac{\operatorname{Var}(N)}{4} \\
+&= \frac{7}{8} + \frac{35}{48} = \frac{77}{48}
+\end{aligned}
+$$
+
+The mean is lesson 1's $\frac{7}{4}$. Inside-case spread plus spread of the case means; enumerated
+exactly, it agrees.
+
+**3. Wald at work.** Roll a die until the first 6 and add up all your rolls, the 6 included. The wait
+$N$ is geometric with $E[N] = 6$ (chapter 4), and it depends on the rolls, so the random-sum formula
+does not apply; Wald does. $E[S] = 6 \times \frac{7}{2} = 21$. A seeded simulation of 200,000 plays
+lands within 0.1 of it. Check by splitting: on average 5 rolls are not the closing 6, each of them a
+value from 1 to 5 averaging 3, so 15, plus the closing 6. Change exactly one rule, do not count the
+closing 6, and the answer is $21 - 6 = 15$. *The course's own; chapter 0 has the plain wait of 6.*
+
+## Interview problems
+
+**The walk and the die.** The same kind as the reported "random walk + dice" at Jump (Glassdoor);
+rules as on this page. Answer: mean position 0, mean squared distance $\frac{7}{2}$.
+
+> "Given n steps the squared distance averages n, so the expected squared distance is the expected n,
+> 7 over 2. Even though the mean position is 0."
+
+**Orders in an hour.** A desk gets a Poisson number of orders in an hour with mean 10. Each order has
+size with mean 5 and standard deviation 2, independent of the count. Mean and variance of the hourly
+total? The course's own, using the idea of Blitzstein 9.5 (Poisson from chapter 4). Answer: mean 50,
+variance $10 \times 4 + 10 \times 25 = 290$, standard deviation about 17.0.
+
+> "Mean is 10 times 5. Variance: the expected count times the size variance, 40, plus the count
+> variance 10 times mean squared 25. Poisson variance equals its mean. 290."
+
+**Heads before two in a row.** Flip a fair coin until two heads in a row. Expected number of heads in
+all the flips? The course's own, using Wald; the wait of 6 is [chapter 0's](/courses/quant-interviews/interview-method/)
+and is not re-solved. Answer: 3.
+
+> "The wait is chapter 0's 6 flips and it never looks ahead, so Wald: 6 times a half, 3. Not 2: heads
+> also turn up in the failed tries. Here N depends on the flips, so the random-sum formula of the
+> first half does not apply, but Wald does."
+
+An exact first-step solution and a seeded simulation give 3 as well.
+
+**A coin with an edge.** A coin lands heads with probability 0.6. Heads pays $+1$ and tails $-1$.
+Play until the first tail and keep the total, the tail included. Expected total? The same kind as
+the reported "coin flip with an edge and a bankroll" at IMC (prep sites); the rules are the course's
+own. Answer: $\frac{1}{2}$.
+
+> "Waiting for a tail takes 2.5 flips on average, each flip is worth 0.2, so 0.5. Check: the total is
+> the number of heads minus 1."
+
+## Summary
+
+- Eve's law: $\operatorname{Var}(X) = E[\operatorname{Var}(X \mid Y)] + \operatorname{Var}(E[X \mid Y])$: spread inside each case plus spread of the case averages.
+- A random sum with $N$ independent of the draws has mean $E[N]\,\mu$ and variance $E[N]\,\sigma^2 + \operatorname{Var}(N)\,\mu^2$.
+- Wald: if $N$ is a stopping time with finite mean, $E[S_N] = E[N]\,\mu$, even when $N$ depends on the draws.
+- Proof of Wald: $S_N = \sum_k X_k\, I(N \ge k)$, and $\{N \ge k\}$ is known before draw $k$.
+- Always check which case you are in: independent count (use both formulas) or a stopping time (use Wald for the mean only).
