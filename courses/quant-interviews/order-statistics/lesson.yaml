@@ -1,0 +1,7 @@
+title: 'Order statistics: the k-th smallest of n uniforms'
+summary: The k-th smallest of n uniform draws has mean k over n plus 1, and the draws cut the interval into equal pieces on average.
+kind: lesson
+status: published
+requires:
+  - gamma-and-beta
+  - iid-symmetry

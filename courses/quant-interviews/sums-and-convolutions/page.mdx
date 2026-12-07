@@ -1,0 +1,143 @@
+## Draw until the total passes 1: how many draws?
+
+Draw independent uniform numbers on $(0, 1)$ one after another and stop the first time the running
+total is above 1. How many draws do you expect to make?
+
+*Source:* a classic puzzle. The solution is the course's own, using the idea of Blitzstein & Hwang,
+*Introduction to Probability*, section 8.2.
+
+## The result and why it holds
+
+**The result.** The expected number of draws is $e = 2.7183$. A seeded simulation of a million runs
+lands within 0.01 of it.
+
+**The convolution** (section 8.2). If $X$ and $Y$ are independent with densities $f_X$ and $f_Y$, the
+sum $S = X + Y$ has density
+
+$$
+f_S(s) = \int f_X(x)\,f_Y(s - x)\,dx
+$$
+
+Picture $f_Y$ flipped and slid across $f_X$: the density of the sum is the overlap. For counts, the
+integral becomes a sum over $k$. For two uniforms the overlap grows, then shrinks: the density is
+$s$ on $(0, 1)$ and $2 - s$ on $(1, 2)$, a triangle with its peak at 1.
+
+**The sum of $n$ uniforms.** Let $S_n$ be the sum of the first $n$ draws. By induction, $S_n$ has
+density $\frac{s^{n-1}}{(n-1)!}$ on $(0, 1)$. The step is one convolution with a uniform, which for
+$s \le 1$ is the integral of the old density from 0 to $s$:
+
+$$
+\int_0^s \frac{t^{n-1}}{(n-1)!}\,dt = \frac{s^n}{n!}
+$$
+
+So $P(S_n \le s) = \frac{s^n}{n!}$ for $0 \le s \le 1$, and in particular $P(S_n \le 1) = \frac{1}{n!}$.
+
+**The wait.** Let $N$ be the number of draws. The wait exceeds $n$ exactly when the first $n$ draws
+still sum to at most 1 (for $n = 0$ this is certain). The tail sum of chapter 4 gives
+
+$$
+\begin{aligned}
+E[N] &= \sum_{n \ge 0} P(N > n) \\
+&= 1 + 1 + \frac{1}{2} + \frac{1}{6} + \cdots \\
+&= e
+\end{aligned}
+$$
+
+Chapter 5's beat-the-first wait used the same tail sum with terms $\frac{1}{n}$, which diverge. Here the
+terms are $\frac{1}{n!}$, which shrink fast.
+
+**Link back.** Chapter 0's broken stick read a probability as an area in the unit square. The area below
+$x + y = 1$ is $\frac{1}{2}$; in $n$ dimensions the corner has volume $\frac{1}{n!}$.
+
+## Worked variants
+
+**1. Two uniforms, the triangle.** $P(X + Y > \tfrac{3}{2})$ is the corner of the square above the line
+$x + y = \frac{3}{2}$, with area $\frac{1}{2}\left(\frac{1}{2}\right)^2 = \frac{1}{8}$. It is the area under
+the right side of the triangle, $\int_{3/2}^{2}(2 - s)\,ds$, too.
+
+**2. Sums of independent Poissons.** Desk A fills at rate 1.5 a minute and desk B at 2.5. The total
+count over a minute splits over $k$ fills at A:
+
+$$
+\begin{aligned}
+&P(A + B = n) \\
+&\quad = \sum_k e^{-1.5}\frac{1.5^k}{k!} \\
+&\qquad \times e^{-2.5}\frac{2.5^{n-k}}{(n-k)!} \\
+&\quad = \frac{e^{-4}}{n!}\sum_k \binom{n}{k}\,1.5^k\,2.5^{n-k} \\
+&\quad = \frac{e^{-4}\,4^n}{n!}
+\end{aligned}
+$$
+
+by the binomial theorem. The total is Poisson(4), and $P(\text{total} = 0) = e^{-4} = 0.0183$. In
+$P(A = k \mid \text{total} = n) = \frac{P(A = k)\,P(B = n - k)}{P(\text{total} = n)}$ the $e^{-4}$
+cancels and the factorials make $\binom{n}{k}$, which leaves the binomial with $p = \frac{1.5}{4}$.
+For a total of 3:
+
+$$
+\begin{aligned}
+&P(A = 1 \mid \text{total} = 3) \\
+&\quad = 3 \cdot \frac{3}{8}\left(\frac{5}{8}\right)^2 = \frac{225}{512} = 0.4395
+\end{aligned}
+$$
+
+These numbers differ from chapter 4's merged desks, which reached Poisson(5) by slices; here it is the
+convolution.
+
+**3. Sums of independent normals** (the proof chapter 5 promised). For two standard normals the
+density of $X + Y$ is $\int \varphi(x)\,\varphi(s - x)\,dx$. Complete the square:
+
+$$
+\frac{x^2}{2} + \frac{(s - x)^2}{2} = \left(x - \frac{s}{2}\right)^2 + \frac{s^2}{4}
+$$
+
+The integral is a normal density in $x$ times $e^{-s^2/4}$, so the sum is $N(0, 2)$.
+
+For the general case use chapter 6's MGF. If $X = \mu + \sigma Z$, then
+$M_X(t) = e^{\mu t}\,M_Z(\sigma t) = e^{\mu t + \sigma^2 t^2/2}$. Independent sums multiply MGFs, so
+$N(m_1, s_1^2) + N(m_2, s_2^2)$ has MGF
+
+$$
+e^{(m_1 + m_2)\,t + (s_1^2 + s_2^2)\,t^2/2}
+$$
+
+which is the MGF of $N(m_1 + m_2,\ s_1^2 + s_2^2)$. An MGF that exists near 0 determines the
+distribution (stated; Blitzstein 6.4), so means add and variances add. For two standard normals, the
+product $e^{t^2/2} \times e^{t^2/2} = e^{t^2}$ is the MGF of $N(0, 2)$ (Blitzstein 6.6).
+
+Chapter 7 quoted $P(X + Y > 2) = 0.0786$ for two independent standard normals; this is why:
+$1 - \Phi(\sqrt{2}) = 0.0786$.
+
+## Interview problems
+
+**The opener.** A classic; the course's own solution, using the idea of 8.2. Answer: $e$.
+
+> "N is above n exactly when the first n draws sum to less than one. That is a corner of the
+> n-dimensional cube, volume one over n factorial. Add the tails: 1, 1, a half, a sixth, and so on: e."
+
+**The sum of two exponentials.** The course's own, using the idea of 8.2; it is the bridge to the next
+lesson. Let $X$ and $Y$ be independent exponentials with rate 1. The density of $X + Y$ is
+
+$$
+\int_0^s e^{-x}\,e^{-(s - x)}\,dx = s\,e^{-s}
+$$
+
+and $P(X + Y > 3) = 4\,e^{-3} = 0.1991$.
+
+> "The convolution is the integral of e to the minus s over a stretch of length s: s e to the minus s.
+> The tail beyond 3 is 1 plus 3, times e to the minus 3: 0.199."
+
+**The product of two uniforms.** A classic; the course's own solution, using 8.1 and 8.2. Let $U$ and
+$V$ be independent and uniform on $(0, 1)$. Find $P(UV < \tfrac{1}{2})$. Answer:
+$\frac{1 + \ln 2}{2} = 0.8466$.
+
+> "Minus log of a uniform is exponential, so minus log of the product is a sum of two exponentials,
+> with density s e to the minus s. The product is below a half when that sum is above log 2:
+> (1 + log 2) times e to the minus log 2, that is (1 + log 2) over 2, 85 percent."
+
+## Summary
+
+- The density of an independent sum is the convolution $f_S(s) = \int f_X(x)\,f_Y(s - x)\,dx$; for counts it is a sum over $k$.
+- $P(S_n \le s) = \frac{s^n}{n!}$ for $s \le 1$, so uniform draws until the total passes 1 take $\sum \frac{1}{n!} = e$ draws on average.
+- Independent Poisson counts add their rates, and given the total, one part is binomial.
+- Independent normals add their means and their variances: completing the square for two standard ones, MGFs in general.
+- The sum of two rate-1 exponentials has density $s\,e^{-s}$, the first step toward Gamma.

@@ -1,0 +1,7 @@
+title: 'Gamma and Beta: the n-th arrival and a coin you do not know'
+summary: Gamma is the wait for the n-th arrival, Beta is a belief about an unknown probability, and counts update it.
+kind: lesson
+status: published
+requires:
+  - sums-and-convolutions
+  - exponential-and-waiting
