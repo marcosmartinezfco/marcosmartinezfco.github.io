@@ -1,0 +1,6 @@
+title: "Sums of many small pieces: the CLT and normal approximations"
+summary: Turn a sum of many independent pieces into a probability in one line, size a sample, and know when the normal is the wrong tool.
+kind: lesson
+status: published
+requires:
+  - law-of-large-numbers

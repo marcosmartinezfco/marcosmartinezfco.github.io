@@ -171,6 +171,7 @@ parts:
   lessons:
   - ch09-drill
 - title: Ch. 10 · Inequalities and limit theorems
+  interview: true
   weeks:
   - 8
   - 8
@@ -182,6 +183,10 @@ parts:
     chapters: by topic
     use: problems for this chapter, as the Green Book has none
   lessons:
+  - markov-and-chebyshev
+  - jensen-and-cauchy-schwarz
+  - law-of-large-numbers
+  - central-limit-theorem
   - ch10-drill
 - title: Ch. 11 · Markov chains
   weeks:

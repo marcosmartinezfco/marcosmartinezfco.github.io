@@ -1,0 +1,107 @@
+## Count against fraction: what does the law say?
+
+A fair coin is flipped $n$ times, independently. As $n$ grows, does the number of heads get closer to
+$n/2$? Does the fraction of heads get closer to $\frac{1}{2}$?
+
+*Source:* the same kind as the reported "CLT for coin flips" in the Optiver cognitive round
+(QuantVault, QR-leaning). No rules are reported, so the page states its own: a fair coin, independent
+flips.
+
+## The result and why it holds
+
+**The result.** The fraction does; the count does not. The number of heads has standard deviation
+$\frac{\sqrt{n}}{2}$: 5 at $n = 100$, 50 at $n = 10{,}000$ and 500 at $n = 1{,}000{,}000$. The fraction
+has standard deviation $\frac{1}{2\sqrt{n}}$: 0.05, 0.005 and 0.0005. A hundred times more flips makes
+the count's typical gap ten times bigger and the fraction's gap ten times smaller. Later flips do not
+make up for an early gap; they dilute it.
+
+**The weak law** (Blitzstein ch. 10). Let $\bar X = \frac{X_1 + \dots + X_n}{n}$ be the average of $n$
+independent draws with the same mean $\mu$ and variance $\sigma^2$. It has mean $\mu$ and variance
+$\frac{\sigma^2}{n}$ (chapter 6). Chebyshev (lesson 1) gives, for any $\varepsilon > 0$,
+
+$$
+\begin{aligned}
+P\big(|\bar X - \mu| \ge \varepsilon\big) &\le \frac{\sigma^2}{n\,\varepsilon^2} \\
+&\to 0 \text{ as } n \to \infty
+\end{aligned}
+$$
+
+The strong law, named and not proved here, says more: with probability 1 the whole running average
+converges to $\mu$.
+
+**The scale.** The error of an average is of the order $\frac{\sigma}{\sqrt{n}}$. To halve it takes
+4 times the data; to gain one decimal digit takes 100 times.
+
+**What the law does not say.** It is about the average. It says nothing about the sum, and nothing
+about the next draw: independent draws forget the past.
+
+**Where it fails.** It needs a finite mean. The Cauchy distribution, with density
+$\frac{1}{\pi(1 + x^2)}$ (the ratio of two independent standard normals), has no mean. Its average of
+$n$ draws is again a single standard Cauchy, whatever $n$ is, so $P(|\text{average}| < 1) = \frac{1}{2}$
+for every $n$. The page states this standard fact (a proof by characteristic functions is out of
+scope), and the notebook shows it by seeded simulation for $n = 1, 10, 1000$. The central limit
+theorem of lesson 4 fails for the same reason.
+
+## Worked variants
+
+**1. The law of averages.** After 10 heads in a row from a fair coin, the next flip is heads with
+chance $\frac{1}{2}$. The fraction of heads after 1,000 flips in all (the 10 and 990 more) has mean
+$\frac{10 + 495}{1000} = 0.505$: the early streak is diluted, not cancelled. The course's own, using
+the idea of the law of large numbers.
+
+**2. A guaranteed sample size.** How many flips so that the fraction of heads is within 0.01 of $p$
+with probability at least 95%, whatever $p$ is? The variance of one flip is at most $\frac{1}{4}$, so
+Chebyshev needs
+
+$$
+\begin{aligned}
+n &\ge \frac{\sigma^2}{\varepsilon^2\,\delta} \\
+&= \frac{0.25}{0.0001 \times 0.05} \\
+&= 50{,}000
+\end{aligned}
+$$
+
+where $\delta = 0.05$ is the allowed failure chance. Safe, and far more than is needed. The course's own.
+
+**3. Monte Carlo.** Throw $n$ darts at a unit square. The fraction inside the quarter circle
+estimates $\frac{\pi}{4}$, so 4 times the fraction estimates $\pi$ (chapter 5's dart estimate). The
+same kind as the reported "estimate pi geometrically" (Citadel, Glassdoor). With
+$p = \frac{\pi}{4}$ the standard deviation of the estimate is $4\sqrt{\frac{p(1 - p)}{n}}$, which is
+0.00164 at $n = 1{,}000{,}000$. Ten times the accuracy needs a hundred times the darts.
+
+## Interview problems
+
+**1. Count or fraction** (the opening question). The count of heads drifts away from $n/2$; the
+fraction converges to $\frac{1}{2}$.
+
+> "The count of heads has standard deviation root n over 2, so it drifts further from n over 2: 5 at
+> a hundred flips, 500 at a million. The fraction has standard deviation 1 over 2 root n, which
+> shrinks, so it converges to a half. Later flips do not compensate; they dilute."
+
+**2. Cauchy draws.** Does the average of $n$ independent Cauchy draws settle down, and what is
+$P(|\text{average of 100}| < 1)$? It does not settle, and the probability is $\frac{1}{2}$. The same
+kind as the reported "CLT for Cauchy" on quantt.co.uk (prep site); the numbers are the course's own.
+
+> "The Cauchy has no mean, so the law of large numbers does not apply, and the CLT of the next
+> lesson fails for the same reason. The average of n Cauchy draws has exactly the same distribution
+> as one draw. Within 1 of zero has probability 1 over 2 for one draw, so also for the average of a
+> hundred."
+
+**3. Estimating a volatility.** You estimate a daily volatility $\sigma$ from $n$ days of returns,
+with mean zero and normal shape, by the average of the squared returns. How many days make the
+average's relative standard deviation 5 percent? 800 days. The course's own, using the idea of the
+law of large numbers and chapter 6's kurtosis of 3.
+
+> "The law of large numbers makes the average of squares converge to sigma squared. The squares have
+> variance E of r to the fourth minus sigma to the fourth, which is 3 sigma to the fourth minus
+> sigma to the fourth, 2 sigma to the fourth, since the normal's fourth moment is 3 sigma to the
+> fourth. The average has relative sd root of 2 over n; for 5 percent, n is 2 over 0.0025, 800
+> days."
+
+## Summary
+
+- The average of iid draws with a finite mean settles at the mean; the weak law is Chebyshev applied to $\bar X$, whose variance is $\frac{\sigma^2}{n}$.
+- The count's error grows like $\sqrt{n}$ and the fraction's shrinks like $\frac{1}{\sqrt{n}}$; later flips dilute an early gap, they never cancel it.
+- Halving an average's error costs 4 times the data; one more digit costs 100 times.
+- Chebyshev gives a safe sample size (50,000 flips for 0.01 at 95%) that is far above what is needed.
+- With no mean, as for the Cauchy, the average of $n$ draws is as spread out as one draw, so the law fails.
