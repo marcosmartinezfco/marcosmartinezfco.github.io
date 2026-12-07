@@ -260,7 +260,7 @@ class ConditioningTraps(LessonScene):
         pairs = mx(rf"P(A,B) = P(A,C) = P(B,C) = {tex(pair)} = {tex(half)} \times {tex(half)}", 34)
         self.say(*self.put(each, pairs, at=side), hold=0.4)
         three = mx(rf"P(A,B,C) = {tex(triple)} \neq {tex(cube)}", 38, PEACH)
-        self.say(cells[0].animate.set_fill(PEACH, 0.5), *self.put(three, at=side), hold=0.4)
+        self.say(cells[0].animate.set_fill(PEACH, 0.5), *self.put(three, at=side), hold=0.9)
         last = tx("pairwise independent is not\nmutually independent", 32, MINT)
         self.say(*self.put(last, at=side), hold=0.3)
 
