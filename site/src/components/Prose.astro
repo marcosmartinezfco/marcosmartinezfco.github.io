@@ -60,10 +60,15 @@
 		@apply text-ink mt-5 font-serif text-lg leading-relaxed lg:first:mt-14;
 	}
 	[data-prose] > :global(ul) {
-		@apply grid list-disc gap-2 pl-6;
+		@apply grid list-disc grid-cols-1 gap-2 pl-6;
 	}
 	[data-prose] > :global(ol) {
-		@apply grid list-decimal gap-2 pl-6;
+		@apply grid list-decimal grid-cols-1 gap-2 pl-6;
+	}
+	/* A grid item never shrinks below its content unless told it may; a wide formula then scrolls in its own box. */
+	[data-prose] > :global(ul > li),
+	[data-prose] > :global(ol > li) {
+		@apply min-w-0;
 	}
 	[data-prose] > :global(* > li)::marker {
 		@apply text-peach;
