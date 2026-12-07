@@ -1,0 +1,160 @@
+## A hundred dice, a sum above 370
+
+Roll 100 fair dice, independently. What is the probability that the sum is above 370?
+
+*Source:* the same kind as the reported "CLT for coin flips" in the Optiver cognitive round
+(QuantVault, QR-leaning); the dice version is the course's own, using the idea of 10.3 of
+Blitzstein & Hwang, *Introduction to Probability*. Chapter 6 found the mean 350 and the
+standard deviation 17.08 and left the probability for this lesson. The central limit theorem and
+t-tests are also reported as statistics-round topics (a Man Group intern report from 2026, and
+Glassdoor), which is why the lesson is in the chapter.
+
+## The result and why it holds
+
+**The result.** The sum has mean 350 and variance $100 \times \frac{35}{12} = 291.7$, so a standard
+deviation of 17.08. "Above 370" for whole numbers is 371 or more, so cut at 370.5, halfway between
+370 and 371. The standardised cut and the tail are
+
+$$
+\begin{aligned}
+z &= \frac{370.5 - 350}{17.08} \\
+&= 1.20 \\
+P(\text{sum} > 370) &\approx 1 - \Phi(1.20) \\
+&= 0.1150
+\end{aligned}
+$$
+
+where $\Phi$ is the standard normal CDF. Multiplying out all the dice gives the exact value, 0.1152.
+Without the correction (cut at 370, $z = 1.17$) the answer is 0.1208.
+
+**The theorem** (Blitzstein 10.3). Let $X_1, \dots, X_n$ be independent with the same mean $\mu$ and
+finite variance $\sigma^2$, and $S_n = X_1 + \dots + X_n$. The standardised sum
+$\frac{S_n - n\mu}{\sigma\sqrt{n}}$ has mean 0 and variance 1, and for large $n$ it is close to a
+standard normal. Equivalently $S_n$ is about $N(n\mu, n\sigma^2)$, and the average $\bar X$ is about
+$N(\mu, \sigma^2/n)$. The shape of one $X_i$ does not matter, only its mean and variance.
+
+**A sketch by MGFs** (chapter 6's moment generating functions, and chapter 8's sums of normals). The
+standardised variable of one draw has mean 0 and variance 1, so its MGF is
+$M(s) = 1 + \frac{s^2}{2} + (\text{smaller terms})$. For the standardised sum of $n$ draws:
+
+$$
+\begin{aligned}
+M\!\left(\tfrac{t}{\sqrt{n}}\right)^n &= \left(1 + \frac{t^2}{2n} + \cdots\right)^n \\
+&\to e^{t^2/2}
+\end{aligned}
+$$
+
+and $e^{t^2/2}$ is the MGF of the standard normal. The sketch assumes the MGF exists; the theorem
+needs only a finite variance.
+
+**The continuity correction.** An integer-valued sum is a staircase and the normal a smooth curve, so
+cut halfway between integers: $P(S > 370)$ is $P(S \ge 371)$, cut at 370.5.
+
+**How good is it.** For one draw with skewness $\gamma$ and excess kurtosis $\kappa$ (chapter 6), the
+sum of $n$ draws has skewness $\frac{\gamma}{\sqrt{n}}$ and excess kurtosis $\frac{\kappa}{n}$ exactly.
+Reading small values as "the normal is now good enough" is a rule of thumb, not a theorem. A lumpy
+or very skewed draw needs many more terms than a die.
+
+**The sample size.** The average's standard error is $\frac{\sigma}{\sqrt{n}}$ (chapter 6). To land
+within $\varepsilon$ of $\mu$ with 95% probability, $1.96\,\frac{\sigma}{\sqrt{n}} \le \varepsilon$, so
+
+$$
+n \ge \left(\frac{1.96\,\sigma}{\varepsilon}\right)^2
+$$
+
+Halving $\varepsilon$ costs four times $n$. If $\sigma$ itself must be estimated, the right tool is
+the Student-t distribution, taught in a later lesson on estimators and tests.
+
+**Where it fails.**
+- No finite variance, such as the Cauchy of lesson 3.
+- Dependence that does not fade, such as volatility clustering and trending data.
+- The far tail of any sum, where the normal's relative error can be large even when its centre is good.
+
+## Worked variants
+
+**1. Chapter 6's even/odd game.** In the 100-roll game of lesson 1, behind means at most 39 evens,
+counting an even roll as a head of 100 flips with mean 50 and standard deviation 5. Cut at 39.5:
+
+$$
+\begin{aligned}
+z &= \frac{39.5 - 50}{5} \\
+&= -2.1 \\
+P(\text{behind}) &\approx \Phi(-2.1) \\
+&= 0.0179
+\end{aligned}
+$$
+
+against the exact 0.0176 and Chebyshev's guarantee of $\frac{1}{4}$. Without the correction (cut at 40,
+$z = -2$) the answer is 0.0228, 30 percent too high. The course's own, using the idea of 10.3.
+
+**2. How many trades.** Each trade's P&L has standard deviation \$0.30 and the true mean is unknown.
+How many independent trades until the average is within 1 cent of the true mean with 95%
+probability? The same kind as the reported "years until you are 97.5% sure a price exceeds 100"
+(Optiver QR, QuantVault); no rules are reported, so the page states its own.
+
+$$
+\begin{aligned}
+n &\ge \left(\frac{1.96 \times 0.30}{0.01}\right)^2 \\
+&= 3457.4
+\end{aligned}
+$$
+
+so 3,458 trades. Chebyshev's guaranteed version (lesson 3's method) needs
+$\frac{0.09}{0.0001 \times 0.05} = 18{,}000$. This is not about the edge itself; whether the mean is
+above zero is a question for a later lesson on estimators and tests.
+
+**3. When ten is not enough.** A strategy wins \$1 on 99 percent of days and loses \$99 on 1 percent:
+mean 0, variance 99, standard deviation 9.95 and skewness $-9.85$. Over 100 days the total is
+$100 - 100K$, with $K$ the number of bad days. It is exactly 0 with probability 0.370, positive with
+0.366 and negative with 0.264. The normal with the correction (cut at $-50$) gives 0.308 for
+"negative", and the skewness of the sum is still $-0.98$. Over 10,000 days the exact probability of
+a negative total is 0.473 and the normal gives 0.480 (skewness $-0.098$): now it works. The course's
+own, using the idea of 10.3.
+
+## Interview problems
+
+**1. A hundred dice** (the opening question). 0.115.
+
+> "Mean 350, variance 100 times 35 over 12, about 292, standard deviation 17. Above 370 is 371 or
+> more, so cut at 370.5: z is 20.5 over 17.1, which is 1.2. The tail beyond 1.2 is about 11.5
+> percent. I use the normal because the sum is of 100 independent rolls."
+
+**2. Four years of a Sharpe of 1.** Annual returns are independent with mean 1 and standard deviation
+1 (a Sharpe ratio of 1, in the same units). What is the chance of a loss over 4 years? 0.0228. The
+same kind as the reported "Sharpe 1 for 4 years, P(loss)" for Point72 (Glassdoor); no rules are
+reported, so the page states its own and says each year is itself a sum of many daily returns, so
+the normal is fair.
+
+> "Each year is a sum of many daily returns, so by the CLT it is close to normal, and so is the
+> four-year sum. Four independent years add: mean 4, sd 2. A loss is 2 standard deviations below the
+> mean: 2.3 percent. That assumes the mean and sd are known; asking whether a measured Sharpe of 1 is
+> real is a statistics question for a later step."
+
+**3. Monthly against daily.** Why are monthly returns closer to normal than daily ones, and when do
+you distrust it? The course's own, using chapter 6's skewness and kurtosis and the reported
+statistics-round CLT questions.
+
+> "A month is a sum of about 21 days. The skewness of a sum falls like one over root n and the excess
+> kurtosis like one over n: a daily excess kurtosis of 6 becomes 6 over 21, about 0.29, and a daily
+> skewness of minus 0.5 becomes minus 0.11. I would distrust it when days are not independent, such
+> as volatility clustering, and far out in the tails, where the normal can be off by a large factor
+> even when the middle is fine."
+
+**4. A desk's orders.** A desk gets a Poisson number of orders a day with mean 100, each with size of
+mean 5 and standard deviation 2, independent of the count. What is the chance the day's total exceeds
+550? About 0.177. The course's own, using chapter 9's random sums.
+
+> "Chapter 9's formulas: mean 100 times 5, 500. The count is Poisson, so its variance is also 100:
+> variance is E of N times sigma squared plus Var of N times mu squared, 100 times 4 plus 100 times
+> 25, 2,900, sd 53.9. A hundred orders is many small pieces, so the total is close to normal. 550 is
+> 0.93 standard deviations up: about 17.7 percent."
+
+A seeded simulation with gamma-shaped order sizes gives 0.174.
+
+## Summary
+
+- The standardised sum $\frac{S_n - n\mu}{\sigma\sqrt{n}}$ is close to a standard normal; $S_n$ is about $N(n\mu, n\sigma^2)$, whatever the shape of one draw.
+- For an integer-valued sum, cut halfway: "above 370" is 370.5. It moves 0.1208 to 0.1150, against the exact 0.1152.
+- The sample size for an average is $n \ge \left(\frac{1.96\,\sigma}{\varepsilon}\right)^2$; Chebyshev's guaranteed version needs about five times more here.
+- A sum's skewness falls like $\frac{1}{\sqrt{n}}$ and its excess kurtosis like $\frac{1}{n}$; a very lumpy draw, such as the rare large loss, needs thousands of terms.
+- It fails with no finite variance, with dependence that does not fade, and far out in the tails.

@@ -1,0 +1,6 @@
+title: "Averages settle, sums do not: the law of large numbers"
+summary: Why the fraction of heads converges while the count of heads drifts, how many observations pin an average down, and where the law fails.
+kind: lesson
+status: published
+requires:
+  - jensen-and-cauchy-schwarz
