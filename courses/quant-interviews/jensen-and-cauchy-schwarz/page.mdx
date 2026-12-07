@@ -66,7 +66,7 @@ A quadratic in $t$ that is never negative has discriminant at most 0:
 $4E[XY]^2 - 4E[X^2]\,E[Y^2] \le 0$, so $E[XY]^2 \le E[X^2]\,E[Y^2]$. Apply it to the centred
 variables $X - \mu_X$ and $Y - \mu_Y$ and you get $\operatorname{Cov}(X, Y)^2 \le \operatorname{Var}(X)\operatorname{Var}(Y)$, that is
 $|\operatorname{Cov}| \le \sigma_X \sigma_Y$, so the correlation lies between $-1$ and 1. Chapter 7 stated
-that; this proves it. Taking $Y = 1$ gives $\big(E|X - \mu|\big)^2 \le \operatorname{Var}(X)$: the mean absolute
+that; this proves it. Putting $|X - \mu|$ for $X$ and $1$ for $Y$ in $E[XY]^2 \le E[X^2]\,E[Y^2]$ gives $\big(E|X - \mu|\big)^2 \le \operatorname{Var}(X)$: the mean absolute
 deviation never exceeds the standard deviation. For a die it is 1.5 against 1.708.
 
 No firm report in the evidence names these two ideas. They are the quick checks behind the reported
@@ -130,4 +130,4 @@ their average of 2.1 percent and a daily standard deviation of 1.9 percent. Poss
 - The square root is concave, so the sample sd is biased low: 1.375 against 1.708 for two dice, 0.94 at $n = 5$ for normal data.
 - Read the direction off before computing: $E[1/X] \ge 1/E[X]$, volatility drag, a call worth at least its intrinsic value.
 - Cauchy–Schwarz: $E[XY]^2 \le E[X^2]E[Y^2]$, so $|\operatorname{Cov}| \le \sigma_X\sigma_Y$ and the correlation lies in $[-1, 1]$.
-- Taking $Y = 1$: the mean absolute deviation never exceeds the standard deviation.
+- With $|X - \mu|$ for $X$ and $1$ for $Y$: the mean absolute deviation never exceeds the standard deviation.
