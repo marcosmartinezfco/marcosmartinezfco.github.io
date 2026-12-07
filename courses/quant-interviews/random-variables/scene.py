@@ -267,7 +267,7 @@ class RandomVariables(LessonScene):
         shown = self.tex(rf"P(X=6,\ Y=1) = {over(joint_cells())} = {frac(joint)}", PEACH, 0.8)
         self.say(FadeIn(top), FadeIn(low), FadeIn(both), FadeIn(shown), run_time=2)
         times = rf"{over(count_max(6))} \cdot {over(count_min(1))} = {frac(both_p)} \neq {frac(joint)}"
-        self.say(FadeIn(self.tex(times, INK, -0.7)), run_time=2)
+        self.say(FadeIn(self.tex(times, INK, -0.7)), run_time=2, hold=0.5)
         self.say(FadeIn(self.note("X and Y: dependent\nthe two dice: independent", PEACH, -2.0)))
 
     def answer(self) -> None:
