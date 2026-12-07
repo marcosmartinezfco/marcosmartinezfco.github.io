@@ -49,6 +49,7 @@ parts:
   - inclusion-exclusion
   - ch01-drill
 - title: Ch. 2 · Conditional probability
+  interview: true
   weeks:
   - 2
   - 3
@@ -60,7 +61,9 @@ parts:
     chapters: '4.3'
     use: conditional probability problems
   lessons:
+  - conditioning
   - bayes
+  - conditioning-traps
   - ch02-drill
 - title: Ch. 3 · Random variables
   weeks:
@@ -71,9 +74,13 @@ parts:
     chapters: ch. 3
     use: discrete random variables
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
-    chapters: '4.4'
+    chapters: ch. 4
     use: discrete distribution problems
+  interview: true
   lessons:
+  - random-variables
+  - binomial
+  - hypergeometric
   - ch03-drill
 - title: Ch. 4 · Expectation
   interview: true
