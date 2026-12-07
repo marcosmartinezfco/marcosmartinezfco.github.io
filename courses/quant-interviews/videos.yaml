@@ -1,52 +1,35 @@
 playlist: PLKcxxmwrHudY
 lessons:
   probability:
-    video: XOjqcRYWV0M
-    duration: '3:40'
-    playlist: true
-    captions: true
+    replaces: XOjqcRYWV0M
   expected-value:
-    video: pxPdVO0z7kI
-    duration: '2:39'
-    playlist: true
-    captions: true
+    replaces: pxPdVO0z7kI
   indicators:
-    video: he9j9aB5Pp4
-    duration: '3:15'
-    playlist: true
-    captions: true
+    replaces: he9j9aB5Pp4
   variance:
-    video: MTmcaaR-M5w
-    duration: '3:16'
-    playlist: true
-    captions: true
+    replaces: MTmcaaR-M5w
   interview-method:
-    video: gcSScA8uAKs
-    duration: '3:38'
+    video: iREnt43u2Fs
+    duration: '4:58'
     playlist: true
     captions: true
   markov-chains:
-    video: SuMHLfz1g8I
-    duration: '4:05'
-    playlist: true
-    captions: true
+    replaces: SuMHLfz1g8I
   bayes:
-    video: 7LhQeCBQON0
-    duration: '3:21'
-    playlist: true
-    captions: true
+    replaces: 7LhQeCBQON0
   price-a-dice-game:
-    video: NeaHcRV2Lhs
-    duration: '2:29'
-    playlist: true
-    captions: true
+    replaces: NeaHcRV2Lhs
   counting:
-    video: lyxYzhL1BYs
-    duration: '3:46'
+    replaces: lyxYzhL1BYs
+  distributions:
+    replaces: 4Asj5adBnG4
+  backward-induction:
+    video: XTqmBiegT8s
+    duration: '5:39'
     playlist: true
     captions: true
-  distributions:
-    video: 4Asj5adBnG4
-    duration: '4:10'
+  fast-arithmetic:
+    video: oQyVVKZrqks
+    duration: '5:19'
     playlist: true
     captions: true

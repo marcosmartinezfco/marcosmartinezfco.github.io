@@ -17,13 +17,14 @@ minutes. Reports say candidates fail such tests on speed, not on knowledge.
 
 **Five tricks, each with its one-line reason.**
 
-- $17 \times 19 = 18^2 - 1 = 323$: a pair around a middle number is the middle squared minus the
+- $17 \times 19 = 18^2 - 1 = 324 - 1 = 323$: a pair around a middle number is the middle squared minus the
   gap squared.
 - $47 \times 8 = 400 - 24 = 376$: round 47 up to 50 and take off $3 \times 8$.
 - $256^2 = 2^{16} = 65{,}536$: know the powers of two.
-- $365 \times 3.65 = 36.5^2 = 1332.25$: 365 is 36.5 times 10 and 3.65 is 36.5 divided by 10, so the product is 36.5 squared.
-- $\tfrac{1}{13} \approx 0.0769$, so 0.08 to two places: $13 \times 8 = 104$, which is just over 100,
-  so $\tfrac{1}{13}$ is just under $0.08$.
+- $365 \times 3.65 = 36.5^2 = 36 \cdot 37 + 0.25 = 1332.25$: 365 is 36.5 times 10 and 3.65 is 36.5 divided by 10, so the
+  product is 36.5 squared, and $(n + 0.5)^2 = n(n+1) + 0.25$.
+- $\tfrac{1}{13} \approx 0.0769$: $13 \times 8 = 104$ is 4% over 100, so $\tfrac{1}{13}$ is about 4% under
+  $0.08$, near 0.077, which is 0.08 to two places.
 
 **The scoring rule.** With +1 for a right answer and −$k$ for a wrong one, a guess is worth
 $p - k(1 - p)$ where $p$ is your chance of being right. That is positive when
