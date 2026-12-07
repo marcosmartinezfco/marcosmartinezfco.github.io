@@ -1,0 +1,124 @@
+## A guarantee on ending behind, with no distribution
+
+A game: roll a fair die a hundred times, independently. An even roll wins 3 chips and an odd roll
+loses 2. The total after a hundred rolls has mean 50 and standard deviation 25. Without working out
+its distribution, give a guaranteed upper bound on the chance of ending behind, meaning a total
+below 0.
+
+*Source:* the even/odd game of TraderMath's Jane Street guide (prep site), the same game as in
+chapter 6, where the standard deviation and the exact answer were found. The question asked here,
+a guarantee with no distribution, is the course's own, using the idea of 10.1 of Blitzstein &
+Hwang, *Introduction to Probability*. No firm report in the evidence names Markov or
+Chebyshev; they are the quick checks behind the reported problems of the next two lessons.
+
+## The result and why it holds
+
+**The result.** Ending behind means the total is at least 50 below its mean, which is two standard
+deviations of 25. Chebyshev says the chance of being two or more standard deviations away, on either
+side, is at most $\frac{1}{2^2}$:
+
+$$
+\begin{aligned}
+P(\text{behind}) &\le \frac{1}{2^2} \\
+&= \frac{1}{4}
+\end{aligned}
+$$
+
+That holds whatever the shape. The exact answer, from chapter 6, is 0.0176. A total below 0 means at
+most 39 evens in 100 rolls (the total is $5 \times \text{evens} - 200$), and the exact binomial
+probability of that is 0.0176, fourteen times smaller than $\frac{1}{4}$. The bound is safe and
+loose. The next lessons get close to 0.0176 in a line.
+
+**Markov** (Blitzstein 10.1). A tail probability is $P(X \ge a)$, and an indicator $I(X \ge a)$ is
+1 when the event happens and 0 otherwise. If $X \ge 0$ and $a > 0$, then pointwise
+$a\, I(X \ge a) \le X$: when $X$ is at least $a$ the left side is $a$, and when it is not the left
+side is 0. Take expectations (the indicator and the fundamental bridge of chapter 4):
+
+$$
+\begin{aligned}
+a\,P(X \ge a) &\le E[X] \\
+P(X \ge a) &\le \frac{E[X]}{a}
+\end{aligned}
+$$
+
+It needs $X \ge 0$ and nothing else.
+
+**Chebyshev** (Blitzstein 10.1). Apply Markov to the non-negative variable $(X - \mu)^2$ with
+threshold $(k\sigma)^2$, where $\mu$ and $\sigma$ are the mean and standard deviation of $X$:
+
+$$
+\begin{aligned}
+&P(|X - \mu| \ge k\sigma) \\
+&= P\big((X - \mu)^2 \ge k^2\sigma^2\big) \\
+&\le \frac{\sigma^2}{k^2\sigma^2} \\
+&= \frac{1}{k^2}
+\end{aligned}
+$$
+
+Equivalently $P(|X - \mu| \ge c) \le \frac{\sigma^2}{c^2}$.
+
+**How tight.** With only a mean, or a mean and a standard deviation, no better guarantee exists.
+Markov is attained by a two-point variable, one at 0 and one at $a$. Chebyshev is attained by the
+variable that is $-2$, $0$, $2$ with chances $\frac{1}{8}$, $\frac{3}{4}$, $\frac{1}{8}$: mean 0,
+variance 1, and $P(|X| \ge 2) = \frac{1}{4}$ exactly. For the normal the same tails are far smaller
+(0.0455, 0.0027 and 0.000063 at $k = 2, 3, 4$, against $\frac{1}{4}$, $\frac{1}{9}$, $\frac{1}{16}$):
+a bound that holds for every shape is weak for a nice one.
+
+**When to reach for it.** You know only a mean, or a mean and a standard deviation, and you are asked
+for a guarantee. The cost is looseness. When the shape is known and many independent pieces are
+added, use the central limit theorem, in lesson 4 of this chapter. Lesson 3 uses Chebyshev to prove
+the law of large numbers.
+
+## Worked variants
+
+**1. Markov on a die.** A die is at least 0 with mean 3.5, so
+$P(X \ge 6) \le \frac{3.5}{6} = \frac{7}{12}$. The exact value is $\frac{1}{6}$. Markov is loose
+even for a die; its use is that it needs only the mean.
+
+**2. Chebyshev cannot be improved.** The bound $\frac{1}{4}$ at $k = 2$ is met with equality by the
+three-point variable above: $-2, 0, 2$ with chances $\frac{1}{8}, \frac{3}{4}, \frac{1}{8}$ has mean
+0 and variance 1, and $P(|X| \ge 2) = \frac{1}{8} + \frac{1}{8} = \frac{1}{4}$.
+
+**3. Chebyshev against the normal.** At $k = 2, 3, 4$ the bounds are $\frac{1}{4}$, $\frac{1}{9}$,
+$\frac{1}{16}$, and the normal tails are 0.0455, 0.0027 and 0.000063 (the first two are from
+chapter 5's table). Change exactly one rule, that the shape is known to be normal, and the bound for
+$k = 2$ is replaced by 0.0455.
+
+## Interview problems
+
+Each source below is the course's own, using the idea of 10.1, unless it says
+otherwise.
+
+**1. Ending behind** (the opening question, the same game as chapter 6). At most $\frac{1}{4}$; the
+exact figure is 0.0176.
+
+> "Ending behind means the total is below 0, which is 50 under the mean of 50, two standard
+> deviations of 25. Chebyshev: the chance of being two or more standard deviations away is at most
+> one over two squared, a quarter, so behind is at most a quarter, whatever the shape. With fair
+> independent dice the exact figure is 1.8 percent; the normal approximation in a later lesson gets
+> close in one line."
+
+**2. Fill times.** An order's fill time is never negative and averages 2 seconds. At least what
+fraction fill within 10 seconds? At least $\frac{4}{5}$.
+
+> "Markov: the chance it takes 10 seconds or more is at most 2 over 10, one fifth, so at least four
+> fifths are filled within 10 seconds. It only needs the average and that times are non-negative."
+
+**3. Mean 10, variance 4.** A variable has mean 10 and variance 4. Give a lower bound for
+$P(6 < X < 14)$. At least $\frac{3}{4}$.
+
+> "The range 6 to 14 is within 4 of the mean, which is 2 standard deviations of 2. Chebyshev puts at
+> most 1 over 4 outside, so at least three quarters inside."
+
+**4. Can it be a half?** A non-negative variable has mean 1. Can $P(X \ge 3)$ be $\frac{1}{2}$? No.
+
+> "Markov caps it at 1 over 3. A half would need a mean of at least one half times 3, which is
+> 3 over 2."
+
+## Summary
+
+- Markov: for $X \ge 0$, $P(X \ge a) \le \frac{E[X]}{a}$, from $a\, I(X \ge a) \le X$ and a bridge.
+- Chebyshev: $P(|X - \mu| \ge k\sigma) \le \frac{1}{k^2}$, Markov applied to $(X - \mu)^2$.
+- Both are exactly tight for some distribution, so they are safe and often loose: $\frac{1}{4}$ against 0.0176 in the chip game.
+- Use them when you know only a mean, or a mean and a standard deviation, and are asked for a guarantee.
+- No firm report in the evidence names them; they are the quick checks behind the reported problems that follow.

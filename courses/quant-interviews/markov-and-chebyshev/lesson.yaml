@@ -1,0 +1,6 @@
+title: "A guarantee with no distribution: Markov and Chebyshev"
+summary: A bound on a tail from a mean, or from a mean and a standard deviation, whatever the shape.
+kind: lesson
+status: published
+requires:
+  - ch09-drill

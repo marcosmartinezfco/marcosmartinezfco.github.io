@@ -1,0 +1,115 @@
+## Four uniform numbers: where does the largest sit?
+
+You draw 4 independent uniform numbers on $(0, 1)$. What is the expected value of the largest, of the
+second largest and of the smallest?
+
+*Source:* the same kind as the reported order statistics (HRT, Glassdoor). The reports give no
+problem text and no rules, so the page states its own: the draws are independent and uniform on $(0, 1)$.
+
+## The result and why it holds
+
+**The result.** The three expected values are $\frac{4}{5}$, $\frac{3}{5}$ and $\frac{1}{5}$. In general
+the $k$-th smallest of $n$ uniforms has mean $\frac{k}{n + 1}$: the sample cuts $(0, 1)$ into $n + 1$
+pieces of mean length $\frac{1}{n + 1}$, and the $k$-th point sits $k$ pieces up.
+
+**Max and min by the CDF.** The largest is at most $x$ when all $n$ draws are, so
+$P(\max \le x) = x^n$. This is the method of chapter 3's two dice. The density is $n\,x^{n-1}$, and by
+the tail sum of chapter 4,
+
+$$
+E[\max] = \int_0^1 (1 - x^n)\,dx = \frac{n}{n + 1}
+$$
+
+For $n = 2$ the CDF is $x^2$, which is also the CDF of $\sqrt{U}$ in chapter 5: the larger of two
+uniforms and $\sqrt{U}$ have the same distribution. For the smallest, $P(\min > x) = (1 - x)^n$.
+
+**The $k$-th smallest** (section 8.6). It lies in $(x, x + dx)$ when one draw is there, $k - 1$ are
+below and $n - k$ are above. Count the ways to choose which draws:
+
+$$
+\begin{aligned}
+f_{(k)}(x)\,dx &= \frac{n!}{(k - 1)!\,(n - k)!} \\
+&\quad \times x^{k-1}(1 - x)^{n-k}\,dx
+\end{aligned}
+$$
+
+That is the Beta($k$, $n - k + 1$) density of the previous lesson, with mean $\frac{k}{n + 1}$.
+
+**The same mean, with no integral.** Add a fresh uniform $U_{n+1}$. Given the first $n$ draws, it falls
+below their $k$-th smallest value $X_{(k)}$ with probability $X_{(k)}$ itself, so the overall chance is
+$E[X_{(k)}]$. It falls below $X_{(k)}$ exactly when its rank among all $n + 1$ draws is at most $k$.
+That rank is equally likely to be $1, \dots, n + 1$ (chapter 5, symmetry of iid draws), so the chance is
+$\frac{k}{n + 1}$. Hence $E[X_{(k)}] = \frac{k}{n + 1}$.
+
+**Spacings.** The $n + 1$ gaps each have mean $\frac{1}{n + 1}$. Put $n + 1$ uniform points on a circle
+of length 1 and cut at one of them: the other $n$ are $n$ uniforms on the stick, and by rotation every
+arc has the same law. Chapter 0's broken stick asked the triangle probability for two cuts; this lesson
+asks for the lengths.
+
+**Poisson arrivals** (chapter 5, stated). Given exactly $n$ arrivals of a Poisson process in $(0, t]$,
+their times are $n$ independent uniform points on $(0, t)$, sorted. The statement follows from the
+exponential gaps. Given exactly three buses in an hour, they come on average at minutes 15, 30 and 45:
+the sorted uniforms on $(0, 60)$ have means $\frac{k}{4}$ of the hour.
+
+**Exponentials against uniforms.** The largest of $n$ exponentials grows like $\ln n$ (chapter 5's
+staging); the largest of $n$ uniforms creeps up to 1. For comparison, the best of ten independent
+standard normals averages $+1.54$ (found numerically), the selection problem of Statistics for traders.
+
+## Worked variants
+
+**1. The median of three.** The density is $6x(1 - x)$ on $(0, 1)$, a Beta(2, 2), so the mean is $\frac{1}{2}$
+and
+
+$$
+\begin{aligned}
+&P\left(\text{median} < \tfrac{1}{4}\right) \\
+&\quad = \int_0^{1/4} 6x(1 - x)\,dx \\
+&\quad = \frac{5}{32}
+\end{aligned}
+$$
+
+Its standard deviation is 0.2236 against 0.2887 for one uniform: the median is tighter than a single draw.
+
+**2. The range of ten.** $E[\max - \min] = \frac{10}{11} - \frac{1}{11} = \frac{9}{11} = 0.8182$.
+
+**3. The best of several offers.** Five independent offers, each uniform between 90 and 110. Take the best.
+The expected value is $90 + 20 \cdot \frac{5}{6} = 106.67$.
+
+## Interview problems
+
+**The opener.** The same kind as the reported order statistics (HRT, Glassdoor). Answer: $\frac{4}{5}$,
+$\frac{3}{5}$ and $\frac{1}{5}$.
+
+> "The four points cut the stick into five pieces, each of average length one fifth. The largest sits
+> four pieces up: four fifths. The second largest, three fifths. The smallest, one fifth. Or: add a
+> fifth point, and ask where it ranks."
+
+**A second-price auction.** The course's own, using 8.6. Seven bidders have independent values
+uniform on $(0, 1)$; the highest bidder wins and pays the second-highest value. What is the expected
+price, and what does the winner keep? Answer: the price is $\frac{6}{8} = \frac{3}{4}$ (the 6th smallest
+of 7), the winner's value averages $\frac{7}{8}$, so the winner keeps $\frac{1}{8}$.
+
+> "Seven points cut the interval into eight pieces of average one eighth. The top value is seven pieces
+> up: 7 over 8. The second highest is six pieces up: 3 over 4. The winner keeps one piece, an eighth."
+
+**The longest piece.** A classic; the course's own solution. A stick is cut at 3 uniform random
+points. The expected length of the longest piece is
+
+$$
+\frac{1}{4}\left(1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4}\right) = \frac{25}{48} = 0.5208
+$$
+
+> "The four pieces look like four exponentials divided by their total, and that ratio does not depend
+> on the total. The largest of four exponentials averages 1 plus a half plus a third plus a quarter,
+> by staging; the total averages 4. So 25 over 12 over 4: 25 over 48."
+
+The exponential representation of the spacings is stated here, from the Beta-Gamma idea of the previous
+lesson; the drill checks the answer by simulation.
+
+## Summary
+
+- $P(\max \le x) = x^n$ and $P(\min > x) = (1 - x)^n$: the CDF method, and $E[\max] = \frac{n}{n + 1}$.
+- The $k$-th smallest of $n$ uniforms is Beta($k$, $n - k + 1$) with mean $\frac{k}{n + 1}$, which symmetry also gives with no integral.
+- The $n$ points cut $(0, 1)$ into $n + 1$ pieces of mean length $\frac{1}{n + 1}$, so spacings answer most auction and offer questions.
+- Given exactly $n$ Poisson arrivals in a window, their times are sorted uniforms.
+- The longest of the pieces comes from the exponential representation of spacings: $\frac{25}{48}$ for three cuts.

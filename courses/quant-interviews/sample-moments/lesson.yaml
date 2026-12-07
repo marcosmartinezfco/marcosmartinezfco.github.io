@@ -1,0 +1,6 @@
+title: 'Sample moments: why divide by n - 1'
+summary: Why the 1/n sample variance is too small, the standard deviation of an average, and when not to subtract the mean.
+kind: lesson
+status: published
+requires:
+  - variance

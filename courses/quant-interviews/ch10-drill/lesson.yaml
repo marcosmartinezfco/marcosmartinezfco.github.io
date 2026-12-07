@@ -1,6 +1,9 @@
 title: Drill · Inequalities and limit theorems
-summary: Timed problems for chapter 10, inequalities and limit theorems.
+summary: Worked problems and a 19-minute timed set for chapter 10, inequalities and limit theorems.
 kind: drill
-status: draft
+status: published
 requires:
-  - ch09-drill
+  - markov-and-chebyshev
+  - jensen-and-cauchy-schwarz
+  - law-of-large-numbers
+  - central-limit-theorem

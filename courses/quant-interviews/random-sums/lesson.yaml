@@ -1,0 +1,6 @@
+title: "Random sums: Wald's identity and Eve's law"
+summary: The mean and variance of a sum with a random number of terms, and Wald's identity when the count depends on the draws.
+kind: lesson
+status: published
+requires:
+  - conditional-expectation
