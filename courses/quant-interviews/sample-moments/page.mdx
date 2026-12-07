@@ -1,0 +1,82 @@
+## Why divide by n - 1 and not n?
+
+Why do we divide by $n - 1$ and not $n$ when we estimate a variance from data?
+
+*Source:* reported on prep sites as "why is the 1/n variance biased" (quantt.co.uk research
+questions). The page states its own proof, after Blitzstein & Hwang, *Introduction to Probability*,
+section 6.3.
+
+## The result and why it holds
+
+**The result.** For independent draws $X_1, \dots, X_n$ with variance $\sigma^2$, the $\frac{1}{n}$
+sample variance averages $\frac{n - 1}{n}\sigma^2$: too small. Dividing by $n - 1$ fixes it. Checked
+exactly on two dice: over all 36 pairs the $\frac{1}{n}$ version averages $\frac{35}{24}$ and the
+$(n - 1)$ version $\frac{35}{12} = \sigma^2$.
+
+**Why.** Let $\mu$ be the true mean and $\bar{X}$ the sample mean. The spread around the true mean
+splits in two:
+
+$$
+\begin{aligned}
+\sum_i (X_i - \mu)^2 &= \sum_i (X_i - \bar{X})^2 \\
+&\quad + n\,(\bar{X} - \mu)^2
+\end{aligned}
+$$
+
+Take expectations. The left side averages $n\sigma^2$. The sample mean has variance $\frac{\sigma^2}{n}$
+(the square-root law of the variance lesson), so the last term averages $n \cdot \frac{\sigma^2}{n} = \sigma^2$:
+
+$$
+\begin{aligned}
+E\Big[\sum_i (X_i - \bar{X})^2\Big] &= n\sigma^2 - \sigma^2 \\
+&= (n - 1)\sigma^2
+\end{aligned}
+$$
+
+One cause: the data sit closer to their own mean than to the true one, because the sample mean is
+fitted to them. The standard deviation of the sample mean itself is $\frac{\sigma}{\sqrt{n}}$, the
+square-root law on an average. Unbiased for the variance does not make the square root unbiased for
+the standard deviation; chapter 10 and the statistics lesson say more. The significance test and other
+standard errors are in the statistics lesson, which links back here for this proof.
+
+## Worked variants
+
+**1. A small data set.** Returns of 2, $-1$, 4 and 7 percent. The mean is 3, and the sum of squared
+deviations is $1 + 16 + 1 + 16 = 34$. So the $(n - 1)$ variance is $\frac{34}{3}$ and the $\frac{1}{n}$
+variance is $\frac{17}{2}$.
+
+## Interview problems
+
+**Why $n - 1$.** The opening question; reported on prep sites (quantt.co.uk).
+
+> "Deviations from the sample mean are smaller than from the true mean, because the sample mean is
+> fitted to the data. Exactly: the sum of squares around mu equals the sum around the sample mean plus
+> n times the squared gap of the mean, and that gap has variance sigma squared over n. So the sum of
+> squared deviations averages n minus 1 times sigma squared, and the 1 over n version averages n minus
+> 1 over n of sigma squared; dividing by n minus 1 removes it."
+
+**Sixty daily returns.** The first step of the reported "is a 10% vs 11% return difference significant
+over 60 days" (quantt.co.uk, a prep site). Each return has standard deviation 1 percent and the returns
+are independent. What is the standard deviation of their average? Answer: $\frac{1}{\sqrt{60}} = 0.129$
+percent.
+
+> "The sum has sd root 60, the average divides by 60: 1 over root 60, 0.13 percent. Whether a gap is
+> significant compares it with this, in the statistics lesson."
+
+**Daily vol without demeaning.** The course's own, using the idea of Blitzstein 6.3. Daily vol is
+taken as the root mean square of returns, without subtracting the mean, divided by $n$. Is it biased?
+Answer: no if the true mean is 0; with true mean $\mu$ each squared return averages $\sigma^2 + \mu^2$.
+At $\sigma = 1$ percent and $\mu = 0.05$ percent that is $\frac{401}{400}$ of $\sigma^2$, 0.25 percent
+high, while demeaning 20 days and still dividing by $n$ costs $\frac{19}{20}$, 5 percent low.
+
+> "Each squared return averages sigma squared plus mu squared, so with no demeaning and the true mean
+> known to be zero it is unbiased. The n minus 1 is the price of estimating the mean; if you demean and
+> still divide by n you are 19 over 20 low at 20 days. If the mean is known to be about zero, don't
+> estimate it: divide by n. The bias from a daily mean of 5 basis points is a quarter of a percent."
+
+## Summary
+
+- The $\frac{1}{n}$ sample variance averages $\frac{n - 1}{n}\sigma^2$; divide by $n - 1$ to remove the bias.
+- The cause: the sample mean is fitted to the data, so deviations from it are smaller than from the true mean.
+- The standard deviation of a sample mean is $\frac{\sigma}{\sqrt{n}}$.
+- Do not demean a mean you know to be near zero; demeaning and dividing by $n$ is the costly mistake.

@@ -1,62 +1,124 @@
-## Why it works
+## Even roll wins 3 chips, odd roll loses 2: how big is the swing?
 
-Two games can have the same expected value and feel nothing alike. One pays 3.5 every time; a die
-pays anything from 1 to 6. Variance measures that swing: the average squared distance from the
-expected value.
+A fair die is rolled. An even number wins 3 chips and an odd number loses 2. Each roll is worth half a
+chip, so 100 rolls are worth 50. How big is the swing of that total, and is the edge safe?
+
+*Source:* the even/odd game on TraderMath's Jane Street guide (a prep site). The report gives the
+payouts and the advice to ask questions; no variance question is reported. This page states its own
+rules (a fair die, independent rolls), and the standard deviation and the 100-roll total are the
+course's extension.
+
+## The result and why it holds
+
+**The result.** One roll has variance $\frac{25}{4}$ and standard deviation $\frac{5}{2}$. A hundred
+independent rolls have variance 625 and standard deviation 25. The edge of 50 chips is two standard
+deviations: real, but not safe. The exact chance of ending behind is 0.0176, about 1 game in 57: the
+total is $5K - 200$ with $K$ the number of even rolls, so "behind" means fewer than 40 evens in 100,
+a binomial tail (chapter 3). Reading that probability straight off the standard deviation needs the
+central limit theorem, chapter 10.
+
+**The shortcut (Blitzstein & Hwang, *Introduction to Probability*, section 4.6).** The variance is
+the average squared distance from the mean $\mu = E[X]$. One line of linearity turns it into
+something you can compute:
 
 $$
-\operatorname{Var}(X) = E\big[(X - E[X])^2\big] = E[X^2] - E[X]^2
+\begin{aligned}
+\operatorname{Var}(X) &= E\big[(X - \mu)^2\big] \\
+&= E[X^2] - 2\mu E[X] + \mu^2 \\
+&= E[X^2] - \mu^2
+\end{aligned}
 $$
 
-For a fair die, $E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6}$, so the variance is
-$\frac{91}{6} - 3.5^2 = \frac{35}{12} \approx 2.92$. The standard deviation, its square root, is
-about 1.71 and comes back in the same units as the payout.
-
-<aside>
-Squaring stops distances above and below the average from cancelling out, and punishes big misses
-more than small ones.
-</aside>
-
-Two rules make variance easy to work with. For independent payouts $X$ and $Y$ the variances add,
-and scaling by a constant $a$ multiplies the variance by $a^2$:
+$E[X^2]$ is LOTUS from chapter 4: square each payout, then average. The standard deviation
+$\sigma = \sqrt{\operatorname{Var}(X)}$ is the square root, back in chips. For the game:
 
 $$
-\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) \qquad \operatorname{Var}(aX) = a^2 \operatorname{Var}(X)
+\begin{aligned}
+E[X^2] &= \frac{9 + 4}{2} = \frac{13}{2} \\
+\operatorname{Var}(X) &= \frac{13}{2} - \frac{1}{4} \\
+&= \frac{25}{4}
+\end{aligned}
 $$
 
-## A worked example
+**The square-root law.** Scaling and shifting: $\operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$.
+For independent $X$ and $Y$, $E[XY] = E[X]E[Y]$, so the variances add:
 
-**The question.** Game A is a fair die. Game B is a coin that pays £1 on heads and £6 on tails.
-Both pay 3.5 on average. Which one is riskier, and by how much?
+$$
+\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)
+$$
 
-Game B pays 2.5 away from the average either way, so its variance is
-$2.5^2 = 6.25$, more than twice the die's $\frac{35}{12} \approx 2.92$.
+So $n$ independent copies have variance $n \operatorname{Var}(X)$ and standard deviation
+$\sqrt{n}\,\sigma$: the mean grows like $n$, the swing only like $\sqrt{n}$. Chapter 5 stated this for
+normal P&L; it holds for any independent payouts. Here $100 \cdot \frac{25}{4} = 625$, and
+$\sqrt{625} = 25$. Say "independent" every time: pieces that move together need covariance, which is
+chapter 7.
+
+**The trap.** Two dice added, $X + Y$, and one die doubled, $2X$, have the same mean and different
+variances, $\frac{35}{6}$ against $\frac{35}{3}$, because $2X$ copies its own error. A fair
+$n$-sided die has variance $\frac{n^2 - 1}{12}$; for $n = 6$ that is $\frac{35}{12}$. An indicator
+with chance $p$ has variance $p(1 - p)$, so a binomial count has $np(1 - p)$.
+
+## Worked variants
+
+**1. Same mean, different risk.** A fair die has mean $\frac{7}{2}$ and variance
+$\frac{35}{12} \approx 2.92$. A coin that pays 1 or 6 has the same mean and variance
+$\frac{25}{4} = 6.25$, more than twice as much.
 
 <Spread />
 
-Adding and scaling are different. Two separate dice, $X + Y$, have variance
-$2 \times \frac{35}{12} = \frac{35}{6} \approx 5.83$. One die doubled, $2X$, has variance
-$4 \times \frac{35}{12} = \frac{35}{3} \approx 11.67$. Both average 7, but a doubled die copies its
-own error, while two dice partly cancel each other's.
+**2. Rule changes.** In the game above let an odd roll lose 3 instead of 2. The mean is now 0 and
+the variance 9, so each roll swings by 3 and a hundred rolls by 30: a fair game is not risk-free.
+Chapter 4 warned that $E[g(X)] \ne g(E[X])$; a second game pays that bill. Flip 5 coins and win \$1
+per head and lose \$1 per tail (reported on Glassdoor in a candidate review of Optiver; the review
+asks the expected value, and the variance is the course's extension). The score $S$ has $E[S] = 0$, so
+$E[S]^2$ tells you nothing; LOTUS over the 32 outcomes gives
 
-## The interview angle
+$$
+\begin{aligned}
+E[S^2] &= \frac{20 \cdot 1 + 10 \cdot 9 + 2 \cdot 25}{32} \\
+&= 5
+\end{aligned}
+$$
 
-**Sum of dice.** "You roll 100 dice and add them up. What are the mean and standard deviation of the
-total?"
+so $\operatorname{Var}(S) = 5$ and the standard deviation is 2.24. Check: $S = 2B - 5$ with $B$ the
+number of heads, a binomial with $n = 5$ and $p = \frac{1}{2}$, so $\operatorname{Var}(B) = \frac{5}{4}$
+and scaling by 2 multiplies it by 4.
 
-The mean is $100 \times 3.5 = 350$. The dice are independent, so the variances add:
-$100 \times \frac{35}{12} \approx 291.7$, and the standard deviation is $\sqrt{291.7} \approx 17.08$.
+**3. The Poisson variance (Blitzstein 4.7 and 4.8).** Chapter 4 cut a minute into 1000 slices, each
+with a fill at chance 0.003. The count is binomial with variance
+$1000 \times 0.003 \times 0.997 = 2.991$, so the Poisson with mean 3 has variance 3: for a Poisson,
+the variance equals the mean. The aside: if one-minute counts of fills have a variance far above
+their mean, the fills come in clumps and are not a Poisson stream.
 
-The sum of $n$ dice has mean $3.5n$ and standard deviation $\sqrt{35n/12}$. The mean grows with
-$n$, the spread only with $\sqrt{n}$, which is why long runs of independent bets look smoother than
-single ones. The notebook confirms the 100-dice numbers by simulation.
+## Interview problems
 
-Mention the assumption: independent rolls. If the payouts move together, covariance enters, and the
-notebook shows a die paired with its opposite face, whose sum never varies.
+**The even/odd chips, 100 rolls.** The opening question; the same TraderMath prep-site game.
+Answer: mean 50, standard deviation 25.
+
+> "One roll: the payout squared averages 13 over 2, the mean is a half, so the variance is 13 over 2
+> minus a quarter, 25 over 4, sd 2.5. Assuming independent rolls, variances add: 625 for the hundred,
+> sd 25. The edge is two sd's: real but not certain. The exact chance of being down is fewer than 40
+> evens in 100, under 2 percent; the quick read off the sd needs the CLT, which comes later. I would
+> also ask the stake limit."
+
+**A hundred fair dice added.** The course's own, using the idea of Blitzstein 4.6. Answer: mean 350,
+standard deviation 17.08.
+
+> "Each die has variance 35 over 12, independent, so the hundred have 875 over 3, about 291.7, sd
+> 17.1. The mean grows with n, the sd with its square root."
+
+**Rolls until the first six.** The course's own, using Blitzstein 4.3 and 4.6 (the mean 6 is chapter
+4). Answer: variance 30.
+
+> "T is the wait, E of T is 6. First step: with chance 1 over 6 it is 1, otherwise 1 plus a fresh
+> wait, and 1 plus T squared averages 1 plus 2 E of T plus E of T squared, that is 1 plus 12 plus E of
+> T squared. So E of T squared is 1 over 6 plus 5 over 6 times 13 plus E of T squared, which gives 66,
+> so the variance is 66 minus 36, 30. In general it is 1 minus p over p squared."
 
 ## Summary
 
-- Variance is the average squared distance from the expected value.
-- Use $E[X^2] - E[X]^2$ for quick calculations; take the square root to get back to payout units.
-- Independent variances add; scaling by $a$ multiplies variance by $a^2$.
-- 100 dice add to 350 with a standard deviation of about 17.08.
+- $\operatorname{Var}(X) = E[X^2] - E[X]^2$, in squared units; the standard deviation is back in the payout's units. A fair $n$-sided die has variance $\frac{n^2 - 1}{12}$.
+- Independent variances add, so the swing of $n$ independent payouts grows like $\sqrt{n}$; one payout doubled has four times the variance, not twice.
+- Binomial $np(1 - p)$, geometric $\frac{1 - p}{p^2}$, Poisson equal to its mean.
+- After "what is it worth?", say how wide the swing is, and state that the pieces are independent.
+- Covariance and dependent sums wait for chapter 7; reading a probability off a standard deviation, for chapter 10.

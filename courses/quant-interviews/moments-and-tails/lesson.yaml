@@ -1,0 +1,7 @@
+title: 'Moments: skew, kurtosis and heavy tails'
+summary: What to ask after the mean and the standard deviation, the normal's moments from its generating function, and tails with no variance.
+kind: lesson
+status: published
+requires:
+  - variance
+  - normal-distribution
