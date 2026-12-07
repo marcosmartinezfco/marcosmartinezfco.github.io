@@ -226,7 +226,7 @@ class Counting(LessonScene):
         self.say(*self.swap(tx("order?  put back?", 34), at=BOTTOM))
         self.say(self.cell(0, 0, rf"5^3 = {by['ordered_with']}"), hold=0.4)
         self.say(self.cell(0, 1, rf"5 \cdot 4 \cdot 3 = {by['ordered_without']}"))
-        top, ten = by["ordered_without"], by["unordered_without"]
+        top, ten, big = by["ordered_without"], by["unordered_without"], by["unordered_with"]
         divide = rf"\frac{{{top}}}{{{factorial(3)}}} = \binom{{5}}{{3}} = {ten}"
         self.say(self.cell(1, 1, divide), hold=0.4)
         self.say(*self.swap(tx("a draw ignoring order:\na multiset", 30, MINT), at=BOTTOM))
@@ -235,7 +235,7 @@ class Counting(LessonScene):
             *self.swap(stars, mx(r"k = 3 \text{ stars}, \quad n - 1 = 4 \text{ bars}", 30, GHOST), at=BOTTOM),
             hold=0.4,
         )
-        self.say(self.cell(1, 0, rf"\binom{{7}}{{3}} = {by['unordered_with']}", PEACH), Indicate(self.panel))
+        self.say(self.cell(1, 0, rf"\binom{{7}}{{3}} = {big}", PEACH), Indicate(self.panel), hold=0.9)
 
     def trap(self) -> None:
         unequal = tx("35 multisets:\nnot equally likely", 36, PEACH)
