@@ -1,0 +1,6 @@
+title: "Condition on what you've seen: E[X | Y] and Adam's law"
+summary: Quote a fair value, then requote after each piece of news; the average of your next quotes is today's.
+kind: lesson
+status: published
+requires:
+  - ch08-drill

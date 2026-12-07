@@ -1,0 +1,6 @@
+title: "A fair game stays fair: stopping rules and the doubling trap"
+summary: Why no stopping rule beats a fair game, where that argument breaks, and the deck games where stopping does pay.
+kind: lesson
+status: published
+requires:
+  - random-sums

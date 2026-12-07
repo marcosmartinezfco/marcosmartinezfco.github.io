@@ -171,6 +171,7 @@ parts:
   - order-statistics
   - ch08-drill
 - title: Ch. 9 · Conditional expectation
+  interview: true
   weeks:
   - 7
   - 8
@@ -182,6 +183,9 @@ parts:
     chapters: '5.3'
     use: dynamic programming problems
   lessons:
+  - conditional-expectation
+  - random-sums
+  - fair-games
   - ch09-drill
 - title: Ch. 10 · Inequalities and limit theorems
   weeks:
