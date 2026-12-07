@@ -1,0 +1,6 @@
+title: "Waiting times: the geometric, the coupon collector and the Poisson"
+summary: How long until the first success, until every face has shown, and how many arrivals in a minute.
+kind: lesson
+status: published
+requires:
+  - indicators

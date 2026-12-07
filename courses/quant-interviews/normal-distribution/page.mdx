@@ -1,0 +1,105 @@
+## What is an at-the-money call worth?
+
+A stock will be normally distributed tomorrow with mean 100 and standard deviation 2 dollars. What is
+an at-the-money call (strike 100) worth, ignoring interest?
+
+*Source:* the at-the-money approximation $0.4\,S\,\sigma\sqrt{T}$, reported on prep sites
+(techinterview.org options pages). This lesson is its normal-distribution proof.
+
+## The result and why it holds
+
+**The result.** The call pays $(S - 100)^+$ and is worth
+
+$$
+\begin{aligned}
+E[(S - 100)^+] &= \frac{\sigma}{\sqrt{2\pi}} \\
+&= 0.7979 \text{ dollars}
+\end{aligned}
+$$
+
+for $\sigma = 2$, which is $0.399\,\sigma$. Here $\sigma$ is the dollar standard deviation of the price at expiry,
+$S\,\sigma_{\text{vol}}\sqrt{T}$: a stock at 100 with a 2% standard deviation to expiry. So
+$\frac{\sigma}{\sqrt{2\pi}}$ is the rule $0.4\,S\,\sigma_{\text{vol}}\sqrt{T}$. That rule is the
+Black-Scholes at-the-money value to first order, and for short-dated options the normal model gives
+the same answer.
+
+**Standardise** (Blitzstein & Hwang, *Introduction to Probability*, section 5.4). Write
+$X = \mu + \sigma Z$ with $Z$ standard normal, density
+
+$$
+\varphi(z) = \frac{e^{-z^2/2}}{\sqrt{2\pi}}
+$$
+
+The constant is the Gaussian integral, found by the polar-coordinates trick. The payoff is
+$\sigma \max(Z, 0)$, and since $z\,\varphi(z) = -\varphi'(z)$,
+
+$$
+\begin{aligned}
+E[\max(Z, 0)] &= \int_0^\infty z\,\varphi(z)\,dz \\
+&= \varphi(0) \\
+&= \frac{1}{\sqrt{2\pi}} = 0.3989
+\end{aligned}
+$$
+
+By symmetry $E|Z| = 2\varphi(0) = 0.7979$: a straddle.
+
+**Values to know.** $\Phi(1) = 0.8413$. The one-sided 5% point is 1.645, the 2.5% point 1.96 and the
+0.5% point 2.576 (exactly 1.6449, 1.9600 and 2.5758). A two-sided 2-sigma move has probability
+0.0455, about 1 in 22. The bands are 68%, 95% and 99.7% for 1, 2 and 3 sigma.
+
+**Sums.** Independent normals add to a normal: means add, variances add, so the standard deviation
+grows like $\sqrt{n}$, not $n$ (proof in chapter 8). Why sums of other things are also close to normal
+is chapter 10.
+
+## Worked variants
+
+**1. Tail days.** Daily P&L is $N(0, 100^2)$. A loss over 150 is $1.5$ standard deviations:
+$1 - \Phi(1.5) = 0.0668$. At least one such day in 20, independent:
+
+$$
+1 - (1 - 0.0668)^{20} = 0.7491
+$$
+
+**2. Out of the money.** The same stock (mean 100, standard deviation 2), strike 104: two standard
+deviations up. With the same integral and a shifted lower limit,
+
+$$
+E[(Z - a)^+] = \varphi(a) - a\,\big(1 - \Phi(a)\big)
+$$
+
+For $a = 2$ this is 0.00849, so the call is worth $2 \times 0.00849 = 0.0170$ dollars.
+
+**3. Five days.** Daily P&L is independent $N(0, 100^2)$. The total has variance $5 \times 100^2$, so
+its standard deviation is $100\sqrt{5} = 223.6$. Then $P(\text{total} < -300) = \Phi(-1.342) = 0.0899$.
+The trap is using $5 \times 100 = 500$ as the standard deviation.
+
+## Interview problems
+
+**The at-the-money call.** The reported at-the-money rule (prep sites); the opening question.
+Answer: 0.7979 dollars.
+
+> "Standardise: the payoff is sigma times the positive part of a standard normal. Its mean is phi of
+> zero, one over root two pi, about 0.4. Here sigma is the dollar sd, S times vol times root T, so
+> this is the 0.4 S vol root T rule: 80 cents."
+
+**A 2-sigma loss in a day.** Blitzstein 5.4. Probability 0.02275, so about 5.7 days in a 250-day year
+(0.3375 days for 3 sigma).
+
+> "Two and a half percent one side; 250 days, linearity of expectation: about 6 days a year; at 3
+> sigma, a third of a day."
+
+**The five-day total.** Blitzstein 5.4, sums of independent normals. $P(\text{total} < -300) = 0.0899$.
+
+> "Variances add, so the sd is 100 root 5, 224. 300 is 1.34 sd. About 9 percent."
+
+**The straddle.** Blitzstein 5.4. For $X$ normal with standard deviation $\sigma$,
+$E|X - \mu| = 0.8\,\sigma$.
+
+> "Twice the call: 2 over root two pi sigma, 0.8 sigma."
+
+## Summary
+
+- Standardise: $X = \mu + \sigma Z$, and know $\Phi(1) = 0.8413$ and the points 1.645, 1.96 and 2.576.
+- $E[\max(Z, 0)] = \varphi(0) = \frac{1}{\sqrt{2\pi}} = 0.3989$, so an at-the-money call is worth $0.4\,\sigma$ and a straddle $0.8\,\sigma$.
+- Out of the money: $E[(Z - a)^+] = \varphi(a) - a\,(1 - \Phi(a))$.
+- Independent normals add means and variances, so the standard deviation scales like $\sqrt{n}$.

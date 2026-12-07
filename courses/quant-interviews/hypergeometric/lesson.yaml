@@ -1,0 +1,8 @@
+title: "Drawing without replacement: hypergeometric"
+summary: Two hearts in five cards with and without putting back, the hypergeometric by its story, and why it is not binomial.
+kind: lesson
+status: published
+requires:
+  - binomial
+  - counting
+  - ch02-drill

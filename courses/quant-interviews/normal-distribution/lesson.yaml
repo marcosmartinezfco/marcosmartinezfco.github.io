@@ -1,0 +1,6 @@
+title: The normal, standardised
+summary: Standardise, know the table values by heart, and price an at-the-money call from the one integral E[max(Z, 0)].
+kind: lesson
+status: published
+requires:
+  - densities-and-uniform

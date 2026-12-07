@@ -1,8 +1,6 @@
-title: Indicators and linearity
-summary: "Split a count into yes/no pieces and add their expectations: the trick behind the hat and coupon problems."
+title: "Indicators: expected counts without counting"
+summary: Split a count into yes/no pieces and add their chances, whether or not the pieces depend on each other.
 kind: lesson
 status: published
 requires:
   - expected-value
-youtube: he9j9aB5Pp4
-duration: '3:15'

@@ -1,74 +1,107 @@
-## Why it works
+## Three four-sided dice: what is their fair value?
 
-Play a game many times and the average payout settles on one number. That number is the expected
-value: each outcome weighted by how often it happens. For a fair die every face turns up a sixth of
-the time, so the average roll is <mark>3.5</mark>, a value the die never shows.
+Three four-sided dice. What is the fair value of their sum? And of the highest one? Say the number
+before anything else.
 
-$$
-\begin{aligned}
-&E[X] = \sum_x x \, P(X = x) \\
-&= \frac{1 + 2 + 3 + 4 + 5 + 6}{6} \\
-&= 3.5
-\end{aligned}
-$$
+*Source:* the Jane Street London intern report of "fair value of 3 d4s", reported on prep sites (a
+Glassdoor snippet). The report gives no rules, so this page states its own: you are paid the number
+on the dice. The "highest" part is the course's extension.
 
-Here $X$ is the payout and $\sum_x$ means "add one term for every value $x$ the payout can take".
+## The result and why it holds
 
-<aside>
-An interviewer who asks "what is this game worth?" wants the expected value first, then the risk.
-</aside>
+**The sum is $\frac{15}{2} = 7.5$ and the highest die is $\frac{55}{16} = 3.4375$.** Listing all 64
+outcomes gives the same two numbers.
 
-Load the die and the average moves. Make a six come up half the time and the other faces share the
-remaining half, a tenth each. The six now pulls the average up to 4.5.
+**Linearity (Blitzstein 4.2).** For any two payouts, $E[X + Y] = E[X] + E[Y]$, independent or not.
+A fair d4 averages 2.5, so three of them average $3 \times 2.5 = \frac{15}{2}$, with no table of 64
+outcomes. The basics, in one line: $E[X] = \sum_x x\,P(X = x)$, a fair die averages 3.5, and
+$E[aX + b] = aE[X] + b$.
 
-<LoadedDie />
-
-## A worked example
-
-**The question.** A casino lets you pay £4 to roll a die and keep the pounds shown. Is it worth
-playing?
-
-The expected payout is £3.5, so the expected profit is the payout minus the stake:
-
-$$
-E[\text{profit}] = 3.5 - 4 = -0.5
-$$
-
-You lose 50p per game on average. A single game can win £2 or lose £3, which is why one game proves
-nothing. Play a million times and the average profit settles next to $-£0.50$; the notebook shows it.
-
-A game is fair when its expected profit is zero, so the fair price of this die is £3.5.
-
-## See it settle
-
-Roll a fair die again and again and keep the average so far. It wanders at first, then locks onto
-the expected value.
-
-<RunningAverage />
-
-## The interview angle
-
-**Higher of two dice.** "You roll two dice and are paid the higher of the two numbers in pounds. What would
-you pay to play?"
-
-The higher of two dice is not the higher of two averages (that would give 3.5). Work through the
-36 equally likely pairs. The higher number is $m$ in $2m - 1$ of them:
+**The highest die is not a sum**, so linearity alone does not give it. The tail sum does. A payout
+$X$ in $\{1, 2, \dots, m\}$ is a sum of indicators of "at least $k$" (an indicator is 1 when the
+event happens and 0 when not; the next lesson develops them), so
 
 $$
 \begin{aligned}
-&E = \frac{1\cdot1 + 2\cdot3 + 3\cdot5}{36} \\
-&\quad + \frac{4\cdot7 + 5\cdot9 + 6\cdot11}{36} \\
-&= \frac{161}{36} \approx 4.47
+X &= I(X \ge 1) + I(X \ge 2) \\
+&\quad + \dots + I(X \ge m) \\
+E[X] &= \sum_{k=1}^{m} P(X \ge k)
 \end{aligned}
 $$
 
-So pay up to £4.47. The notebook checks it by listing the pairs and by simulation.
+Check on one fair die: the tail sum is $\frac{6}{6} + \frac{5}{6} + \dots + \frac{1}{6} = \frac{7}{2}$. For the highest of three d4s,
+"at least $k$" fails only when all three dice are below $k$, so $P(\max \ge k) = 1 - \left(\frac{k-1}{4}\right)^3$:
 
-Say the expected value first and the spread after. The next lesson is the spread.
+$$
+\begin{aligned}
+E[\max] &= 1 + \frac{63}{64} + \frac{56}{64} + \frac{37}{64} \\
+&= \frac{220}{64} = \frac{55}{16}
+\end{aligned}
+$$
+
+**LOTUS (Blitzstein 4.5).** The expectation of a function of a payout is the payout's own
+distribution weighted by the function, with no need to find the distribution of $g(X)$ first:
+
+$$
+E[g(X)] = \sum_x g(x)\,P(X = x)
+$$
+
+One warning: $E[g(X)]$ is not $g(E[X])$. The gap for a square is the variance, which is chapter 6.
+Chapter 0's stopping values, $E[\max(X, v)]$, are LOTUS with $g(x) = \max(x, v)$.
+
+## Worked variants
+
+**1. Two six-sided dice: the higher one.** The tail sum gives
+$6 - \frac{1 + 4 + 9 + 16 + 25}{36} = \frac{161}{36} \approx 4.47$ (the same number comes from the
+$\frac{2k-1}{36}$ probability function of chapter 3). The lowest is $7$ minus the highest by the
+symmetry $x \to 7 - x$, so $\frac{91}{36}$. The same tail sum works for any number of dice.
+
+**2. A five-coin game, by LOTUS.** Flip five fair coins; win \$1 per head and lose \$1 per tail. The
+net $S$ has $E[S] = 0$, but a game that pays $|S|$ is worth $\frac{15}{8}$: $|S|$ is 1 with
+probability $\frac{20}{32}$, 3 with $\frac{10}{32}$ and 5 with $\frac{2}{32}$, so
+$\frac{20 + 30 + 10}{32} = \frac{15}{8}$. Mean zero does not mean the payout is zero: it is the
+distribution of $|S|$ that is priced. (The name of this game is reported on prep sites with no single
+firm; the $|S|$ payout is the course's own rule.)
+
+**3. Even and odd chips.** Reported on prep sites as a Jane Street dice game (the rules are not
+given beyond the payouts): roll a fair die, win 3 chips on an even number and lose 2 on an odd one.
+Each roll is worth $\frac{1}{2}$ chip, so 100 rolls are worth 50 by linearity. Ask before you answer:
+the stake limit, and whether you may stop after each roll. With a positive edge per roll you keep
+playing, which is the first bridge to betting and Kelly. Change one rule, odd now loses 3, and each
+roll is worth 0: the fair game.
+
+## Interview problems
+
+**Three d4s.** The Jane Street London intern report; rules as stated on this page. Answers $\frac{15}{2}$
+and $\frac{55}{16}$.
+
+> "Each d4 averages 2.5, so three of them 7.5, no independence needed. For the highest, the chance
+> of at least k is 1 minus (k minus 1 over 4) cubed: 1, 63 over 64, 56 over 64, 37 over 64. Add them:
+> 220 over 64, which is 55 over 16."
+
+**The higher of two dice.** The same kind as the reported "make a market on the sum of two dice"
+(Citadel Securities candidate reports on Glassdoor); here the page asks for the fair value, not a bid
+and an ask. Answer: $\frac{161}{36}$.
+
+> "Not 3.5. The tail sum: 6 minus the sum of k over 6, squared, for k from 1 to 5. That is 6 minus
+> 55 over 36, so 161 over 36, 4.47."
+
+**The five-coin game.** Its name is reported on prep sites; $|S|$ is the course's own payout. What is
+paying $|S|$ worth? Answer: $\frac{15}{8}$.
+
+> "The net is plus or minus 1, 3 or 5 with chances 20, 10 and 2 over 32. So 20 plus 30 plus 10, over
+> 32, is 15 over 8."
+
+**A die that pays one over the face.** Blitzstein 4.5 (LOTUS); it pays off the warning above. Answer:
+$\frac{49}{120} \approx 0.408$, against $\frac{1}{3.5} = \frac{2}{7} \approx 0.286$.
+
+> "Average the payouts, not the face: 1 plus a half plus a third and so on to a sixth, over 6, is 49
+> over 120. That is more than 1 over 3.5."
 
 ## Summary
 
-- The expected value is the long-run average: each outcome times its probability, added up.
-- It need not be a value the game can actually produce.
-- Expected profit is the expected payout minus the stake; a game is fair when it is zero.
-- The average of many plays settles on the expected value. One play does not.
+- Linearity: $E[X + Y] = E[X] + E[Y]$ always, so a sum of three d4s is worth $3 \times 2.5$.
+- A maximum or minimum of dice comes from the tail sum $E[X] = \sum_k P(X \ge k)$.
+- LOTUS prices a function of the payout from the payout's own distribution: $E[g(X)] = \sum_x g(x)P(X = x)$.
+- $E[g(X)]$ is not $g(E[X])$: a die paying one over the face is worth more than one over 3.5.
+- Say the fair value first, then ask for the stake limit and whether you may stop.

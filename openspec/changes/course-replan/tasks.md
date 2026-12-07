@@ -40,7 +40,7 @@ Check for each:
 - [ ] 2.3 Ch. 2 · Conditional probability (4.3). Absorbs bayes.
 - [ ] 2.4 Ch. 3 · Random variables (4.4).
 - [ ] 2.5 Ch. 4 · Expectation (4.5). Absorbs expected-value and indicators.
-- [ ] 2.6 Ch. 5 · Continuous random variables (4.4). Absorbs distributions, with ch. 3, and removes it.
+- [ ] 2.6 Ch. 5 · Continuous random variables (4.4). Absorbs distributions, with ch. 3 and 4, and removes it.
 - [ ] 2.7 Ch. 6 · Moments. Absorbs variance.
 - [ ] 2.8 Ch. 7 · Joint distributions (4.5), with two-asset portfolio variance.
 - [ ] 2.9 Ch. 8 · Transformations (4.6): order statistics and sums.

@@ -1,9 +1,0 @@
-title: Common distributions
-summary: Binomial, geometric, Poisson and normal, and where each one shows up.
-kind: lesson
-status: published
-requires:
-  - counting
-  - variance
-youtube: 4Asj5adBnG4
-duration: '4:10'

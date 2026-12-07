@@ -1,0 +1,6 @@
+title: Densities and the uniform
+summary: Turn a uniform random number into any density by inverting its CDF, and read probabilities off lengths and areas.
+kind: lesson
+status: published
+requires:
+  - expected-value

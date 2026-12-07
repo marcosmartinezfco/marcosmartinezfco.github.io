@@ -1,0 +1,6 @@
+title: "Binomial: counting successes"
+summary: Exactly two primes in six draws, the binomial by its story, best-of-seven series and the six-coins-against-five symmetry.
+kind: lesson
+status: published
+requires:
+  - random-variables

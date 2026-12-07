@@ -1,0 +1,107 @@
+## Buses at random: how long do you wait?
+
+Buses arrive at random, on average one every 10 minutes. You walk up at a random moment. How long do
+you wait on average? And how long ago did the last bus leave?
+
+*Source:* the bus-waiting paradox, reported in an Optiver cognitive round (QuantVault). The reports
+give no rules, so the page states its own: buses form a Poisson process with rate $\frac{1}{10}$ per
+minute, so the gaps are independent exponentials with mean 10.
+
+## The result and why it holds
+
+**The result.** You wait 10 minutes on average, and the last bus left 10 minutes ago on average. So
+the gap you landed in is 20 minutes: twice the average gap. With a fixed timetable, a bus exactly
+every 10 minutes, the average wait is 5. The same average gap gives a different wait. That is the
+paradox.
+
+**The exponential.** For an exponential with rate $\lambda$,
+
+$$
+\begin{aligned}
+P(T > t) &= e^{-\lambda t} \\
+E[T] &= \int_0^\infty e^{-\lambda t}\,dt = \frac{1}{\lambda}
+\end{aligned}
+$$
+
+It has no memory: $P(T > s + t \mid T > s) = P(T > t)$, and it is the only continuous distribution
+like that (Blitzstein & Hwang, *Introduction to Probability*, section 5.5).
+
+**Link to chapter 4.** The fills example there, 3 a minute, left a whole minute empty with probability
+$e^{-3}$. For $t$ minutes the count is Poisson with mean $3t$, so $P(\text{no fill in } t) = e^{-3t}$:
+the exponential tail. Its two desks adding their rates, $3 + 2 = 5$, is the race below.
+
+**The Poisson process** (section 5.6, stated). A process of rate $\lambda$ has Poisson($\lambda t$)
+counts in time $t$ and iid exponential($\lambda$) gaps. It has no memory, so the wait for the next bus
+has the same law as a fresh gap: mean 10. Run time backwards and the time since the last bus has the
+same law: mean 10.
+
+**Why the gap you land in is longer.** You are likelier to land in a long gap, with probability
+proportional to its length. So the gap you land in has mean $\frac{E[G^2]}{E[G]}$, and your wait is
+half of it on average:
+
+$$
+E[\text{wait}] = \frac{E[G^2]}{2\,E[G]}
+$$
+
+Check it on two cases; the formula is stated, not derived. A timetable has $G = 10$:
+$\frac{100}{20} = 5$. An exponential has $E[G^2] = \frac{2}{\lambda^2}$, so
+$\frac{2/\lambda^2}{2/\lambda} = \frac{1}{\lambda} = 10$, and the gap is 20.
+
+## Worked variants
+
+**1. A race of exponentials.** Two buses, line A with mean 10 minutes and line B with mean 15,
+independent. Rates add, and a line wins with its share of the rate:
+
+$$
+P(\text{A first}) = \frac{1/10}{1/10 + 1/15} = \frac{3}{5}
+$$
+
+The first bus of either line is exponential with rate $\frac{1}{10} + \frac{1}{15} = \frac{1}{6}$, so
+its mean wait is 6 minutes.
+
+**2. Counting in a window.** The rate is $\frac{1}{10}$ per minute, and counts are Poisson (chapter
+4). No bus in 10 minutes has probability $e^{-1} = 0.3679$. At least two buses in 30 minutes, with
+mean count 3:
+
+$$
+1 - e^{-3}(1 + 3) = 0.8009
+$$
+
+**3. Memoryless or not.** A bulb lasts an exponential time with mean 1000 hours. Having survived
+1000 hours, its expected remaining life is still 1000. A bulb that fails at a uniform time between 0
+and 2000 hours, having survived 1000, has 500 left. That is what memorylessness rules out.
+
+## Interview problems
+
+**The bus.** The reported bus-waiting paradox (Optiver); the opening question. Answer: 10 and 10, so
+the gap is 20.
+
+> "No memory, so the wait for the next bus is a fresh gap: ten. Run the film backwards: the last bus
+> was ten minutes ago too. So the gap I landed in is twenty, twice the average, because long gaps
+> catch more people. A fixed timetable would give five."
+
+**A race with rates 1 and 2 per hour.** The same kind as the reported "exponential distribution"
+(Jump, Glassdoor); Blitzstein 5.5. $P(\text{first beats second}) = \frac{1}{3}$ and
+$E[\min] = \frac{1}{3}$ hour.
+
+> "Rates add: the first arrival has rate 3, so mean one third of an hour. It is the first one with
+> probability its rate over the total: one third."
+
+**Both have arrived.** Blitzstein 5.5, memorylessness. Two independent exponentials with mean 1:
+$E[\max] = \frac{3}{2}$.
+
+> "The first arrives after a half on average, since the rate is two. Then the other starts afresh,
+> because of no memory: one more. A half plus one: three halves."
+
+**The old bulb.** Blitzstein 5.5. A bulb with mean 1000 hours has already lasted 1000. The chance it
+lasts at least 500 more is $e^{-1/2} = 0.6065$.
+
+> "No memory: the past does not matter, so it is the plain chance to last 500, e to the minus 500
+> over 1000."
+
+## Summary
+
+- The exponential has tail $e^{-\lambda t}$, mean $\frac{1}{\lambda}$, and no memory; the Poisson process has iid exponential gaps.
+- Independent exponentials race: rates add, and each wins with its share of the rate.
+- After the first arrival the other wait starts afresh, so $E[\max]$ of two exponential(1) waits is $\frac{1}{2} + 1 = \frac{3}{2}$.
+- You land in a long gap more often: $E[\text{wait}] = \frac{E[G^2]}{2E[G]}$, which is 10 for exponential gaps of mean 10 and 5 for a timetable.
