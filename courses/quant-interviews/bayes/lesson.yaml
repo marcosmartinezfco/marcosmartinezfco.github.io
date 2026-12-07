@@ -1,8 +1,6 @@
-title: Conditional probability and Bayes
-summary: Updating a belief when new information arrives, and why a positive test rarely means what it seems.
+title: Bayes' rule, odds and the base rate
+summary: Reversing a conditional with the odds form, updating on a stream of trades, and why a rare thing stays rare after a good test.
 kind: lesson
 status: published
 requires:
-  - counting
-youtube: 7LhQeCBQON0
-duration: '3:21'
+  - conditioning

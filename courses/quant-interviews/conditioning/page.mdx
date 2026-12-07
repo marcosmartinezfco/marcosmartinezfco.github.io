@@ -1,0 +1,89 @@
+## You flip three coins and hear "at least one is heads". What is the chance all three are?
+
+You flip three fair coins. I tell you that at least one is heads. What is the probability that all
+three are heads?
+
+*Source:* reported at SIG (among other reports) and at Akuna, on prep sites and Glassdoor. The tool
+is Blitzstein & Hwang, *Introduction to Probability*, section 2.2.
+
+## The result and why it holds
+
+**The answer is $\frac{1}{7}$**, not $\frac{1}{2}$ and not $\frac{1}{8}$. Of the 8 equally likely
+outcomes, TTT is ruled out, 7 remain, and one of them is HHH.
+
+**Conditioning shrinks the sample space.** Told that $B$ happened, throw away every outcome outside
+$B$ and renormalise. That gives $P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}$, the chance of $A$
+among the outcomes that fit the evidence (Blitzstein 2.2). Here $P(A \text{ and } B) = \frac{1}{8}$
+and $P(B) = \frac{7}{8}$. Outcomes that were equally likely stay equally likely inside $B$, which is
+why counting works.
+
+**The evidence sets the denominator.** "At least one is heads" is not "the first flip is heads".
+Three different pieces of evidence give three different answers:
+
+- at least one is heads: 7 outcomes remain, so $\frac{1}{7}$;
+- the first flip is heads: 4 outcomes remain (HHH, HHT, HTH, HTT), so $\frac{1}{4}$;
+- at least two are heads: 4 outcomes remain (HHH, HHT, HTH, THH), so $\frac{1}{4}$ again, a
+  coincidence of the numbers and nothing more.
+
+The event is always "all three are heads". Only the evidence changed.
+
+**The chain rule is the speed tool.** Multiplying along the evidence gives
+
+$$
+\begin{aligned}
+&P(A_1 \text{ and } A_2 \text{ and } A_3) \\
+&\quad = P(A_1)\,P(A_2 \mid A_1) \\
+&\qquad \times P(A_3 \mid A_1, A_2)
+\end{aligned}
+$$
+
+Three hearts in a row from a deck: $\frac{13}{52} \times \frac{12}{51} \times \frac{11}{50} = \frac{11}{850}$.
+
+A conditional probability is a probability (Blitzstein 2.4): every rule you know holds after
+conditioning, so you may add, subtract and multiply inside the shrunken space as before.
+
+## Worked variants
+
+**1. The Tuesday boy.** The numbers are the course's own; Blitzstein 2.2 has the same idea, with a
+girl born in winter. A family has two children, and at least one is a boy born on a Tuesday. What
+is the chance both are boys? Count ordered cases. Tuesday boy first with any second child: 14.
+Tuesday boy second with any first child: 14. Both children Tuesday boys is counted twice, so subtract
+1: 27 cases fit the evidence. Of them, both are boys when the other child is a boy too: a Tuesday boy first with any of the 7 boys, 7; a Tuesday boy second, 7; minus the double count, $7 + 7 - 1 = 13$. The answer is
+$\frac{13}{27}$. As a sanity check, "at least one boy" alone gives $\frac{1}{3}$, and a rarer detail
+pushes the answer towards $\frac{1}{2}$. The drill notebook confirms 27 and 13 over all 196 ordered
+pairs of (sex, weekday).
+
+**2. Two aces.** Also the course's own, using the idea of Blitzstein 2.2. Two cards come from a deck.
+Given that at least one is an ace, the chance both are aces is $\frac{1}{33}$: 198 of the 1,326
+pairs hold an ace, and 6 of them are two aces. Given that the ace of spades is one of the cards, it
+is $\frac{3}{51} = \frac{1}{17}$. Given that the first card is an ace, it is $\frac{1}{17}$ again.
+The same words, "I have an ace", mean different evidence and give different answers. The notebook
+counts all 1,326 pairs.
+
+## Interview problems
+
+**Three coins.** Reported at SIG and Akuna, as above. Answer: $\frac{1}{7}$.
+
+> "Eight outcomes, tails-tails-tails is gone, seven left, and one of them is all heads: one seventh.
+> Not a half, because 'at least one' is not 'the first one'."
+
+**Two children.** Blitzstein 2.2; also the same kind as the problems on children in Green Book ch. 4.
+Given at least one boy, both are boys with probability $\frac{1}{3}$. Given that the older is a boy,
+$\frac{1}{2}$.
+
+> "At least one boy leaves boy-boy, boy-girl and girl-boy: one third. If I say the older is a boy,
+> only boy-boy and boy-girl remain: one half."
+
+**Two dice.** The course's own, using the "at least one" idea of Blitzstein 2.2. You roll two fair
+dice and at least one shows a six. The chance both are sixes is $\frac{1}{11}$.
+
+> "Thirty-six outcomes, twenty-five have no six, so eleven have one. One of them is double six. One
+> eleventh, not a sixth."
+
+## Summary
+
+- Conditioning keeps the outcomes that fit the evidence and counts inside them: $P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}$.
+- "At least one is heads" gives $\frac{1}{7}$ for three coins; "the first is heads" gives $\frac{1}{4}$. The evidence sets the denominator.
+- Before dividing, write the evidence as a list of outcomes and count it.
+- The chain rule multiplies along the evidence: three hearts in a row is $\frac{11}{850}$.
+- "At least one" keeps more outcomes than "this one in particular", so it gives a smaller answer: check which one you were told.
