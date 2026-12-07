@@ -10,7 +10,8 @@ problem text and no rules, so the page states its own: the draws are independent
 
 **The result.** The three expected values are $\frac{4}{5}$, $\frac{3}{5}$ and $\frac{1}{5}$. In general
 the $k$-th smallest of $n$ uniforms has mean $\frac{k}{n + 1}$: the sample cuts $(0, 1)$ into $n + 1$
-pieces of mean length $\frac{1}{n + 1}$, and the $k$-th point sits $k$ pieces up.
+pieces of mean length $\frac{1}{n + 1}$, and the $k$-th point sits $k$ pieces up. A seeded simulation of 20,000
+sets of four puts the averages near 0.2, 0.4, 0.6 and 0.8.
 
 **Max and min by the CDF.** The largest is at most $x$ when all $n$ draws are, so
 $P(\max \le x) = x^n$. This is the method of chapter 3's two dice. The density is $n\,x^{n-1}$, and by
@@ -33,7 +34,9 @@ f_{(k)}(x)\,dx &= \frac{n!}{(k - 1)!\,(n - k)!} \\
 \end{aligned}
 $$
 
-That is the Beta($k$, $n - k + 1$) density of the previous lesson, with mean $\frac{k}{n + 1}$.
+That is the Beta($k$, $n - k + 1$) density of the previous lesson, with mean $\frac{k}{n + 1}$. For the third smallest of four: one
+draw in the window, two below and one above, $\frac{4!}{1!\,2!\,1!} = 12$ ways, so the density is
+$12x^2(1 - x)$.
 
 **The same mean, with no integral.** Add a fresh uniform $U_{n+1}$. Given the first $n$ draws, it falls
 below their $k$-th smallest value $X_{(k)}$ with probability $X_{(k)}$ itself, so the overall chance is
@@ -52,8 +55,9 @@ exponential gaps. Given exactly three buses in an hour, they come on average at 
 the sorted uniforms on $(0, 60)$ have means $\frac{k}{4}$ of the hour.
 
 **Exponentials against uniforms.** The largest of $n$ exponentials grows like $\ln n$ (chapter 5's
-staging); the largest of $n$ uniforms creeps up to 1. For comparison, the best of ten independent
-standard normals averages $+1.54$ (found numerically), the selection problem of Statistics for traders.
+staging): for ten it averages $1 + \frac{1}{2} + \dots + \frac{1}{10} = 2.93$; the largest of $n$
+uniforms creeps up to 1: for ten it averages $\frac{10}{11} = 0.91$. For comparison, the best of ten independent standard normals averages
+$+1.54$ (found numerically), the selection problem of Statistics for traders.
 
 ## Worked variants
 

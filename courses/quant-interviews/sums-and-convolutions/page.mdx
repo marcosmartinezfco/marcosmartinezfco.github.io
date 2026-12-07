@@ -9,7 +9,7 @@ total is above 1. How many draws do you expect to make?
 ## The result and why it holds
 
 **The result.** The expected number of draws is $e = 2.7183$. A seeded simulation of a million runs
-lands within 0.01 of it.
+averages 2.72, within 0.01 of it.
 
 **The convolution** (section 8.2). If $X$ and $Y$ are independent with densities $f_X$ and $f_Y$, the
 sum $S = X + Y$ has density
@@ -47,7 +47,7 @@ Chapter 5's beat-the-first wait used the same tail sum with terms $\frac{1}{n}$,
 terms are $\frac{1}{n!}$, which shrink fast.
 
 **Link back.** Chapter 0's broken stick read a probability as an area in the unit square. The area below
-$x + y = 1$ is $\frac{1}{2}$; in $n$ dimensions the corner has volume $\frac{1}{n!}$.
+$x + y = 1$ is $\frac{1}{2}$; in three dimensions the corner of the cube has volume $\frac{1}{6}$, and in $n$ dimensions $\frac{1}{n!}$.
 
 ## Worked variants
 
@@ -121,7 +121,7 @@ $$
 \int_0^s e^{-x}\,e^{-(s - x)}\,dx = s\,e^{-s}
 $$
 
-and $P(X + Y > 3) = 4\,e^{-3} = 0.1991$.
+and $P(X + Y > 3) = 4\,e^{-3} = 0.1991$ (the antiderivative of $s\,e^{-s}$ is $-(1+s)e^{-s}$).
 
 > "The convolution is the integral of e to the minus s over a stretch of length s: s e to the minus s.
 > The tail beyond 3 is 1 plus 3, times e to the minus 3: 0.199."

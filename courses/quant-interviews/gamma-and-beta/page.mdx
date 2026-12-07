@@ -39,7 +39,8 @@ $$
 \end{aligned}
 $$
 
-For Beta(8, 4) at one half: at most 7 heads in 11 fair flips, $\frac{1816}{2048} = \frac{227}{256}$.
+For Beta(8, 4) at one half: at most 7 heads in 11 fair flips, $\frac{1816}{2048} = \frac{227}{256}$: the 8 or more heads number
+$165 + 55 + 11 + 1 = 232$ of the 2048 sequences.
 
 **Gamma** (section 8.4). Gamma($n$, $\lambda$) is the $n$-th arrival time of a Poisson process of rate
 $\lambda$, the sum of $n$ independent exponentials (the previous lesson did $n = 2$). Its mean is
@@ -55,7 +56,8 @@ Chapter 4's negative binomial is the same sum for geometrics.
 **Beta and Gamma together** (section 8.5, stated). Take independent $X \sim$ Gamma($a$) and
 $Y \sim$ Gamma($b$) with the same rate. Then $\frac{X}{X + Y}$ is Beta($a$, $b$), and it is
 independent of $X + Y$. The proof is a two-variable change of variables on chapter 7's joint
-densities; the drill checks the statement by simulation.
+densities; the drill checks the statement by simulation. For Gamma(2) and Gamma(3), 2000 seeded pairs give a
+mean share near 0.40 (the Beta(2, 3) mean $\frac{2}{5}$) and a share-total correlation near 0.
 
 ## Worked variants
 
