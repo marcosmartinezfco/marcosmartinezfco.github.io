@@ -7,8 +7,8 @@ below 0.
 
 *Source:* the even/odd game of TraderMath's Jane Street guide (prep site), the same game as in
 chapter 6, where the standard deviation and the exact answer were found. The question asked here,
-a guarantee with no distribution, is the course's own, using the inequalities of Blitzstein &
-Hwang, *Introduction to Probability*, chapter 10. No firm report in the evidence names Markov or
+a guarantee with no distribution, is the course's own, using the idea of 10.1 of Blitzstein &
+Hwang, *Introduction to Probability*. No firm report in the evidence names Markov or
 Chebyshev; they are the quick checks behind the reported problems of the next two lessons.
 
 ## The result and why it holds
@@ -29,7 +29,7 @@ most 39 evens in 100 rolls (the total is $5 \times \text{evens} - 200$), and the
 probability of that is 0.0176, fourteen times smaller than $\frac{1}{4}$. The bound is safe and
 loose. The next lessons get close to 0.0176 in a line.
 
-**Markov** (Blitzstein ch. 10). A tail probability is $P(X \ge a)$, and an indicator $I(X \ge a)$ is
+**Markov** (Blitzstein 10.1). A tail probability is $P(X \ge a)$, and an indicator $I(X \ge a)$ is
 1 when the event happens and 0 otherwise. If $X \ge 0$ and $a > 0$, then pointwise
 $a\, I(X \ge a) \le X$: when $X$ is at least $a$ the left side is $a$, and when it is not the left
 side is 0. Take expectations (the indicator and the fundamental bridge of chapter 4):
@@ -43,7 +43,7 @@ $$
 
 It needs $X \ge 0$ and nothing else.
 
-**Chebyshev** (Blitzstein ch. 10). Apply Markov to the non-negative variable $(X - \mu)^2$ with
+**Chebyshev** (Blitzstein 10.1). Apply Markov to the non-negative variable $(X - \mu)^2$ with
 threshold $(k\sigma)^2$, where $\mu$ and $\sigma$ are the mean and standard deviation of $X$:
 
 $$
@@ -86,7 +86,7 @@ $k = 2$ is replaced by 0.0455.
 
 ## Interview problems
 
-Each source below is the course's own, using the inequalities of Blitzstein ch. 10, unless it says
+Each source below is the course's own, using the idea of 10.1, unless it says
 otherwise.
 
 **1. Ending behind** (the opening question, the same game as chapter 6). At most $\frac{1}{4}$; the

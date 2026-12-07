@@ -3,8 +3,8 @@
 Roll 100 fair dice, independently. What is the probability that the sum is above 370?
 
 *Source:* the same kind as the reported "CLT for coin flips" in the Optiver cognitive round
-(QuantVault, QR-leaning); the dice version is the course's own, using the central limit theorem of
-Blitzstein & Hwang, *Introduction to Probability*, chapter 10. Chapter 6 found the mean 350 and the
+(QuantVault, QR-leaning); the dice version is the course's own, using the idea of 10.3 of
+Blitzstein & Hwang, *Introduction to Probability*. Chapter 6 found the mean 350 and the
 standard deviation 17.08 and left the probability for this lesson. The central limit theorem and
 t-tests are also reported as statistics-round topics (a Man Group intern report from 2026, and
 Glassdoor), which is why the lesson is in the chapter.
@@ -27,7 +27,7 @@ $$
 where $\Phi$ is the standard normal CDF. Multiplying out all the dice gives the exact value, 0.1152.
 Without the correction (cut at 370, $z = 1.17$) the answer is 0.1208.
 
-**The theorem** (Blitzstein ch. 10). Let $X_1, \dots, X_n$ be independent with the same mean $\mu$ and
+**The theorem** (Blitzstein 10.3). Let $X_1, \dots, X_n$ be independent with the same mean $\mu$ and
 finite variance $\sigma^2$, and $S_n = X_1 + \dots + X_n$. The standardised sum
 $\frac{S_n - n\mu}{\sigma\sqrt{n}}$ has mean 0 and variance 1, and for large $n$ it is close to a
 standard normal. Equivalently $S_n$ is about $N(n\mu, n\sigma^2)$, and the average $\bar X$ is about
@@ -85,7 +85,7 @@ P(\text{behind}) &\approx \Phi(-2.1) \\
 $$
 
 against the exact 0.0176 and Chebyshev's guarantee of $\frac{1}{4}$. Without the correction (cut at 40,
-$z = -2$) the answer is 0.0228, 30 percent too high. The course's own, using the central limit theorem.
+$z = -2$) the answer is 0.0228, 30 percent too high. The course's own, using the idea of 10.3.
 
 **2. How many trades.** Each trade's P&L has standard deviation \$0.30 and the true mean is unknown.
 How many independent trades until the average is within 1 cent of the true mean with 95%
@@ -109,7 +109,7 @@ $100 - 100K$, with $K$ the number of bad days. It is exactly 0 with probability 
 0.366 and negative with 0.264. The normal with the correction (cut at $-50$) gives 0.308 for
 "negative", and the skewness of the sum is still $-0.98$. Over 10,000 days the exact probability of
 a negative total is 0.473 and the normal gives 0.480 (skewness $-0.098$): now it works. The course's
-own, using the central limit theorem.
+own, using the idea of 10.3.
 
 ## Interview problems
 
