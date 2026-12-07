@@ -187,7 +187,7 @@ class ExpectedValue(LessonScene):
         long = 0.9 if words > 25 else 0.4 if words > 22 else 0
         super().say(*animations, run_time=run_time, hold=hold + long)
 
-    def put(self, *mobs: object, how: str = "", rt: float = 1.0) -> None:
+    def put(self, *mobs: object, how: str = "", rt: float = 1.0, hold: float = 0.0) -> None:
         """Say the next line while `mobs` appear. how: f clears the old picture first (d: the grid
         too), w draws the maths instead of fading it in."""
         anims = [Write(m) if "w" in how else FadeIn(m) for m in mobs]
@@ -196,7 +196,7 @@ class ExpectedValue(LessonScene):
             anims = [Succession(FadeOut(old, run_time=0.3), AnimationGroup(*anims))]
             self.work, self.grid = Group(), Group() if "d" in how else self.grid
         self.work.add(*mobs)
-        self.say(*anims, run_time=rt)
+        self.say(*anims, run_time=rt, hold=hold)
 
     def question(self) -> None:
         asks = (("the sum", INK, 1.8), ("the highest", PEACH, 0.6))
@@ -265,7 +265,7 @@ class ExpectedValue(LessonScene):
         rows = tail_rows()
         self.put(rows[0], tt("at least k, three d4", GHOST, 2.5, 30, LEFT * 3.6), how="f")
         self.put(*rows[1:], rt=2)
-        self.put(tx(self.t["tails"], PEACH, 1.8, 36, PANEL), rt=2)
+        self.put(tx(self.t["tails"], PEACH, 1.8, 36, PANEL), rt=2, hold=1.3)
         self.put(tx(self.t["counts"], INK, 0.2, 34, PANEL), rt=2)
         self.put(tx(self.t["listing"], MINT, -1.5, 32, PANEL), rt=2)
         later = tt("step 11's average number of primes: next step", LAVENDER, 1.0, 34)
