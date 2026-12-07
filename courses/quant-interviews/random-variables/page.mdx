@@ -12,7 +12,7 @@ reported prop-trading screen; no firm is named for this one.
 **The answer.** The larger die $X$ takes the value $k$ with probability
 
 $$
-P(X = k) = \frac{2k-1}{36}, \qquad k = 1, \dots, 6
+P(X = k) = \frac{2k-1}{36}, \quad k = 1, \dots, 6
 $$
 
 so the values 1 to 6 have probabilities $\frac{1}{36}, \frac{3}{36}, \frac{5}{36}, \frac{7}{36}, \frac{9}{36}, \frac{11}{36}$, which add to $\frac{36}{36}$. The chance that the larger is at least 5 is $\frac{20}{36} = \frac{5}{9}$.
@@ -31,8 +31,11 @@ Subtract neighbours to get the PMF, and take a complement for "at least":
 
 $$
 \begin{aligned}
-P(X = k) &= \frac{k^2}{36} - \frac{(k-1)^2}{36} = \frac{2k-1}{36} \\
-P(X \ge 5) &= 1 - P(X \le 4) = 1 - \frac{16}{36} = \frac{5}{9}
+P(X = k) &= \frac{k^2}{36} - \frac{(k-1)^2}{36} \\
+&= \frac{2k-1}{36} \\
+P(X \ge 5) &= 1 - P(X \le 4) \\
+&= 1 - \frac{16}{36} \\
+&= \frac{5}{9}
 \end{aligned}
 $$
 

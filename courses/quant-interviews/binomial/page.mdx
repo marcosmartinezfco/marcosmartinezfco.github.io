@@ -14,7 +14,10 @@ section 3.3 (the binomial distribution).
 probability $p = \frac{7}{18}$. Then
 
 $$
-P(X = 2) = \binom{6}{2}\left(\frac{7}{18}\right)^2\left(\frac{11}{18}\right)^4 = \frac{3587045}{11337408} \approx 0.3164
+\begin{aligned}
+P(X = 2) &= \binom{6}{2}\left(\frac{7}{18}\right)^2\left(\frac{11}{18}\right)^4 \\
+&= \frac{3587045}{11337408} \approx 0.3164
+\end{aligned}
 $$
 
 **Why.** Each draw is a trial that succeeds (a prime) with probability $p$, and the trials are
@@ -40,7 +43,10 @@ The binomial needs independent trials with the same $p$ every time. When either 
 Play all seven games as if nobody stopped. The first to four is whoever wins at least four of the seven, so
 
 $$
-P(\text{series win}) = P(\text{Bin}(7, 0.6) \ge 4) = \frac{11097}{15625} = 0.7102
+\begin{aligned}
+P(\text{series win}) &= P(\text{Bin}(7, 0.6) \ge 4) \\
+&= \frac{11097}{15625} = 0.7102
+\end{aligned}
 $$
 
 A recursion over "first to four" gives the same number, with more work.
