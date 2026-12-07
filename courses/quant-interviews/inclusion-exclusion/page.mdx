@@ -11,7 +11,12 @@ their own hat? What happens as $n$ grows?
 **The result.**
 
 $$
-P(\text{no match}) = \frac{1}{0!} - \frac{1}{1!} + \frac{1}{2!} - \cdots + \frac{(-1)^n}{n!} \to \frac{1}{e} = 0.3679
+\begin{aligned}
+&P(\text{no match}) \\
+&= \frac{1}{0!} - \frac{1}{1!} + \frac{1}{2!} \\
+&\quad - \cdots + \frac{(-1)^n}{n!} \\
+&\to \frac{1}{e} = 0.3679
+\end{aligned}
 $$
 
 So $P(\text{at least one match}) \to 1 - \frac{1}{e} = 0.6321$, already accurate from $n = 5$. For
@@ -22,14 +27,22 @@ $n \ge 1$ they equal $\text{round}(n!/e)$, while $D_0 = 1$ by convention.
 **What licenses the sum.** A probability function $P$ satisfies
 
 $$
-P(\emptyset) = 0 \qquad P(S) = 1 \qquad P\Big(\bigcup_i A_i\Big) = \sum_i P(A_i) \ \text{ for disjoint } A_i
+\begin{aligned}
+&P(\emptyset) = 0 \\
+&P(S) = 1 \\
+&P\Big(\bigcup_i A_i\Big) = \sum_i P(A_i) \\
+&\qquad \text{for disjoint } A_i
+\end{aligned}
 $$
 
 From these: the complement has $1 - P(A)$, a bigger event has a bigger probability, and Boole's
 inequality $P(\bigcup A_i) \le \sum P(A_i)$. For two events,
 
 $$
-P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\begin{aligned}
+&P(A \cup B) \\
+&= P(A) + P(B) - P(A \cap B)
+\end{aligned}
 $$
 
 since the overlap is counted twice (Blitzstein's Pebble World picture).
@@ -39,8 +52,11 @@ triples, and so on:
 
 $$
 \begin{aligned}
-P(A_1 \cup \cdots \cup A_n) = {} & \sum_i P(A_i) - \sum_{i<j} P(A_i \cap A_j) \\
-& + \cdots + (-1)^{n+1} P(A_1 \cap \cdots \cap A_n)
+&P(A_1 \cup \cdots \cup A_n) \\
+&= \sum_i P(A_i) \\
+&\quad - \sum_{i<j} P(A_i \cap A_j) \\
+&\quad + \cdots \\
+&\quad + (-1)^{n+1} P(A_1 \cap \cdots \cap A_n)
 \end{aligned}
 $$
 
@@ -75,7 +91,11 @@ so 26 are coprime to 30. The intersections are unequal, but the formula does not
 **3. A hand with all four suits.** By inclusion-exclusion on "suit $s$ is missing":
 
 $$
-P(\text{some suit missing}) = \frac{4\binom{39}{5} - 6\binom{26}{5} + 4\binom{13}{5}}{\binom{52}{5}}
+\begin{aligned}
+&P(\text{some suit missing}) \\
+&= \frac{4\binom{39}{5} - 6\binom{26}{5}}{\binom{52}{5}} \\
+&\quad + \frac{4\binom{13}{5}}{\binom{52}{5}}
+\end{aligned}
 $$
 
 so $P(\text{all four suits}) = \frac{685{,}464}{2{,}598{,}960} = \frac{2197}{8330} = 0.2637$. The direct
