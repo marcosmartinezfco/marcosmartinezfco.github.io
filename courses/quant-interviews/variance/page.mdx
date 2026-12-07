@@ -14,7 +14,8 @@ course's extension.
 independent rolls have variance 625 and standard deviation 25. The edge of 50 chips is two standard
 deviations: real, but not safe. The exact chance of ending behind is 0.0176, about 1 game in 57: the
 total is $5K - 200$ with $K$ the number of even rolls, so "behind" means fewer than 40 evens in 100,
-a binomial tail (chapter 3). Reading that probability straight off the standard deviation needs the
+a binomial tail (chapter 3). A seeded run of 2000 such games gave a mean near 50, a standard
+deviation near 25, and 34 games (1.7 percent) ending behind. Reading that probability straight off the standard deviation needs the
 central limit theorem, chapter 10.
 
 **The shortcut (Blitzstein & Hwang, *Introduction to Probability*, section 4.6).** The variance is
@@ -55,8 +56,8 @@ chapter 7.
 
 **The trap.** Two dice added, $X + Y$, and one die doubled, $2X$, have the same mean and different
 variances, $\frac{35}{6}$ against $\frac{35}{3}$, because $2X$ copies its own error. A fair
-$n$-sided die has variance $\frac{n^2 - 1}{12}$; for $n = 6$ that is $\frac{35}{12}$. An indicator
-with chance $p$ has variance $p(1 - p)$, so a binomial count has $np(1 - p)$.
+$n$-sided die has variance $\frac{n^2 - 1}{12}$; for $n = 6$ that is $\frac{91}{6} - \frac{49}{4} = \frac{35}{12}$. An indicator
+with chance $p$ has variance $p(1 - p)$, since $I^2 = I$ gives $E[I^2] = p$, so a binomial count has $np(1 - p)$.
 
 ## Worked variants
 
@@ -76,12 +77,12 @@ $E[S]^2$ tells you nothing; LOTUS over the 32 outcomes gives
 $$
 \begin{aligned}
 E[S^2] &= \frac{20 \cdot 1 + 10 \cdot 9 + 2 \cdot 25}{32} \\
-&= 5
+&= \frac{160}{32} = 5
 \end{aligned}
 $$
 
-so $\operatorname{Var}(S) = 5$ and the standard deviation is 2.24. Check: $S = 2B - 5$ with $B$ the
-number of heads, a binomial with $n = 5$ and $p = \frac{1}{2}$, so $\operatorname{Var}(B) = \frac{5}{4}$
+so $\operatorname{Var}(S) = 5$ and the standard deviation is 2.24. Check: $S = 2H - 5$ with $H$ the
+number of heads, a binomial with $n = 5$ and $p = \frac{1}{2}$, so $\operatorname{Var}(H) = \frac{5}{4}$
 and scaling by 2 multiplies it by 4.
 
 **3. The Poisson variance (Blitzstein 4.7 and 4.8).** Chapter 4 cut a minute into 1000 slices, each

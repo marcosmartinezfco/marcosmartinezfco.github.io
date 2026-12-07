@@ -11,10 +11,14 @@ section 6.3.
 **The result.** For independent draws $X_1, \dots, X_n$ with variance $\sigma^2$, the $\frac{1}{n}$
 sample variance averages $\frac{n - 1}{n}\sigma^2$: too small. Dividing by $n - 1$ fixes it. Checked
 exactly on two dice: over all 36 pairs the $\frac{1}{n}$ version averages $\frac{35}{24}$ and the
-$(n - 1)$ version $\frac{35}{12} = \sigma^2$.
+$(n - 1)$ version $\frac{35}{12} = \sigma^2$. (A die minus another has variance $2 \cdot \frac{35}{12}$, so
+the squared difference averages $\frac{35}{6}$, and for two draws the sum of squares around their mean is
+half of it.)
 
 **Why.** Let $\mu$ be the true mean and $\bar{X}$ the sample mean. The spread around the true mean
-splits in two:
+splits in two. Expand each square around $\bar{X}$: the cross term is
+$2(\bar{X} - \mu)\sum_i (X_i - \bar{X})$, which is 0 because deviations from the sample mean sum to
+zero, so
 
 $$
 \begin{aligned}
@@ -37,13 +41,14 @@ One cause: the data sit closer to their own mean than to the true one, because t
 fitted to them. The standard deviation of the sample mean itself is $\frac{\sigma}{\sqrt{n}}$, the
 square-root law on an average. Unbiased for the variance does not make the square root unbiased for
 the standard deviation; chapter 10 says more. The significance test and other
-standard errors come with the statistics lessons later in the course.
+standard errors come with the estimators and tests lesson later in the course.
 
 ## Worked variants
 
 **1. A small data set.** Returns of 2, $-1$, 4 and 7 percent. The mean is 3, and the sum of squared
 deviations is $1 + 16 + 1 + 16 = 34$. So the $(n - 1)$ variance is $\frac{34}{3}$ and the $\frac{1}{n}$
-variance is $\frac{17}{2}$.
+variance is $\frac{17}{2}$. Pretend the true mean is 2: the squares around it add to $0 + 9 + 4 + 25 = 38$, and
+$38 = 34 + 4 \cdot (3 - 2)^2$, the split above.
 
 ## Interview problems
 
@@ -68,7 +73,7 @@ variance is taken as the mean of squared returns, without subtracting the mean, 
 root is the daily vol). Is it biased for $\sigma^2$? Answer: no if the true mean is 0; with true mean
 $\mu$ each squared return averages $\sigma^2 + \mu^2$. At $\sigma = 1$ percent and $\mu = 0.05$
 percent that is $\frac{401}{400}$ of $\sigma^2$, 0.25 percent high, while demeaning 20 days and still
-dividing by $n$ costs $\frac{19}{20}$, 5 percent low.
+dividing by $n$ averages $\frac{19}{20}$ of $\sigma^2$, 5 percent low.
 
 > "Each squared return averages sigma squared plus mu squared, so with no demeaning and the true mean
 > known to be zero it is unbiased. The n minus 1 is the price of estimating the mean; if you demean and

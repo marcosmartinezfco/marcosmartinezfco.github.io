@@ -95,15 +95,17 @@ ask whether the tail allows one.
 and loses 3 one day in ten. How many 3-sigma loss days in a 250-day year, against a normal's?
 Answer: 25 against 0.34.
 
-> "Minus 3 is a 3-sigma day. B has it one day in ten, so 25 a year. A normal has it with chance
-> 0.00135, a third of a day a year (chapter 5's 0.3375). Kurtosis 8 against 3 is that gap."
+> "Minus 3 is a 3-sigma day. B has it one day in ten, so 25 a year. A normal stays inside 3 sigma
+> 99.7% of the time, so 0.0027 falls outside, half below by symmetry: 0.00135, a third of a day a
+> year (chapter 5's 0.3375). Kurtosis 8 against 3 shows up as losses about 74 times as common."
 
 **Volatility regimes make fat tails.** The course's own, using $E[Z^4] = 3$. Daily returns are
 $N(0, 1)$ on calm days and $N(0, 9)$ one day in ten. What is the kurtosis? Answer: $\frac{25}{3}$
 (excess $\frac{16}{3}$), though every day is normal.
 
 > "Average over the two kinds of day. The variance is 0.9 plus 0.9, 1.8. The fourth moment of a
-> normal is 3 sigma to the fourth, so 3 times 0.9 plus 0.1 times 81, 27. 27 over 1.8 squared is 8.3.
+> normal is 3 sigma to the fourth: 3 on calm days and 3 times 81, 243, on wild ones, so 0.9 times 3
+> plus 0.1 times 243, 27. 27 over 1.8 squared is 8.3.
 > Each day is normal, but a mix of vols is fat-tailed."
 
 ## Summary
