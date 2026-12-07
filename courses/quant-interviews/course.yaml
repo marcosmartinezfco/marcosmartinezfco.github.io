@@ -118,33 +118,42 @@ parts:
   - normal-distribution
   - ch05-drill
 - title: Ch. 6 · Moments
+  interview: true
   weeks:
   - 5
   - 6
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
-    chapters: ch. 6
-    use: moments and variance
+    chapters: 4.6 and ch. 6
+    use: variance, skewness and kurtosis, sample moments, MGFs lightly
   - title: Blitzstein's exercises, Heard on the Street or a prep site
     chapters: by topic
-    use: problems for this chapter, as the Green Book has none
+    use: more variance and moment problems
   lessons:
   - variance
+  - moments-and-tails
+  - sample-moments
   - ch06-drill
 - title: Ch. 7 · Joint distributions
+  interview: true
   weeks:
   - 6
   - 6
   resources:
   - title: Blitzstein & Hwang, Introduction to Probability
     chapters: ch. 7
-    use: joint, marginal and conditional distributions, covariance
+    use: joint, marginal and conditional distributions, covariance, the multinomial and the bivariate normal
   - title: Green Book (Zhou), A Practical Guide to Quant Interviews
     chapters: '4.5'
     use: covariance problems
   lessons:
+  - joint-distributions
+  - covariance-and-portfolios
+  - multinomial-counts
+  - bivariate-normal
   - ch07-drill
 - title: Ch. 8 · Transformations
+  interview: true
   weeks:
   - 7
   - 7
@@ -156,8 +165,13 @@ parts:
     chapters: '4.6'
     use: order statistics problems
   lessons:
+  - change-of-variables
+  - sums-and-convolutions
+  - gamma-and-beta
+  - order-statistics
   - ch08-drill
 - title: Ch. 9 · Conditional expectation
+  interview: true
   weeks:
   - 7
   - 8
@@ -169,6 +183,9 @@ parts:
     chapters: '5.3'
     use: dynamic programming problems
   lessons:
+  - conditional-expectation
+  - random-sums
+  - fair-games
   - ch09-drill
 - title: Ch. 10 · Inequalities and limit theorems
   interview: true
@@ -300,4 +317,5 @@ parts:
   - linear-algebra
   - time-series
 moved:
+  optimisation: covariance-and-portfolios
   distributions: waiting-times

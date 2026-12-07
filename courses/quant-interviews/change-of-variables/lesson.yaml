@@ -1,0 +1,6 @@
+title: 'Change of variables: lognormal prices'
+summary: Why the average price after a year sits above the typical price, and how to find the density of a function of a random variable.
+kind: lesson
+status: published
+requires:
+  - ch07-drill
