@@ -4,7 +4,9 @@ import { expect, test } from '@playwright/test';
 const pages = [
 	'/',
 	'/courses/quant-interviews/',
+	'/courses/quant-interviews/conditioning/',
 	'/courses/quant-interviews/bayes/',
+	'/courses/quant-interviews/conditioning-traps/',
 	'/courses/quant-interviews/counting/',
 	'/courses/quant-interviews/probability/',
 	'/courses/quant-interviews/inclusion-exclusion/',

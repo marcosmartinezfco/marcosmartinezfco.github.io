@@ -1,0 +1,6 @@
+title: Conditioning on evidence, and the "at least one" trap
+summary: Why "at least one is heads" and "the first is heads" give different answers, and how to count inside the evidence.
+kind: lesson
+status: published
+requires:
+  - probability
