@@ -1,0 +1,6 @@
+title: Monty Hall, hidden rules and independence
+summary: The same evidence means different things under different hidden rules, and why independence is not what it looks like.
+kind: lesson
+status: published
+requires:
+  - bayes
