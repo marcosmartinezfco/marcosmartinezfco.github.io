@@ -3,8 +3,8 @@
 You are dealt five cards from a well-shuffled deck. What is the chance of exactly two hearts? How does
 that change if each card is put back before the next?
 
-*Source:* Blitzstein & Hwang, *Introduction to Probability*, chapter 3 (the sections on the
-hypergeometric distribution and its connection to the binomial). Card-draw counting of this kind is
+*Source:* Blitzstein & Hwang, *Introduction to Probability*, sections 3.4 (hypergeometric)
+and 3.9 (connections between the binomial and the hypergeometric). Card-draw counting of this kind is
 common in prep material; no firm is named for it here.
 
 ## The result and why it holds
@@ -61,19 +61,19 @@ without replacement, against $\binom{10}{5} / 2^{10} = \frac{63}{256} \approx 0.
 
 ## Interview problems
 
-**Two hearts in five cards.** Blitzstein chapter 3 (the hypergeometric distribution). Both versions: 0.2743 without putting back, 0.2637 with.
+**Two hearts in five cards.** Blitzstein 3.4 (the hypergeometric distribution). Both versions: 0.2743 without putting back, 0.2637 with.
 
 > "Choose two of the thirteen hearts and three of the thirty-nine others, over choose-five of
 > fifty-two: about 27 percent. Put the cards back and it is binomial: five choose two times a quarter
 > squared times three quarters cubed, about 26 percent."
 
-**No ace in a 13-card hand.** Blitzstein chapter 3 (the hypergeometric distribution); also the bridge-hand version of the same question. Answer:
+**No ace in a 13-card hand.** Blitzstein 3.4 (the hypergeometric distribution); also the bridge-hand version of the same question. Answer:
 $\frac{\binom{48}{13}}{\binom{52}{13}} = \frac{6327}{20825} \approx 0.3038$.
 
 > "All thirteen from the forty-eight non-aces: 39 times 38 times 37 times 36 over 52 times 51 times
 > 50 times 49, about 30 percent."
 
-**Is the tenth card an ace?** Blitzstein chapter 3 (symmetry of the hypergeometric). Answer: $\frac{1}{13}$.
+**Is the tenth card an ace?** Blitzstein 3.4 (symmetry of the hypergeometric). Answer: $\frac{1}{13}$.
 
 > "Each position is as likely as the top one to hold any given card, so four in fifty-two."
 

@@ -34,6 +34,8 @@ const toWords = (text: string, first: number) =>
 const leadWords = toWords(lead, 0);
 // The pixel words start once the heavy words are nearly up.
 const pixelWords = toWords(pixel, lead.replaceAll(' ', '').length + 3);
+// A word never wraps mid-letter, so the headline shrinks until its longest word fits the row.
+const longestWord = Math.max(...[...leadWords, ...pixelWords].map(({ letters }) => letters.length));
 const spoken = lead ? `${lead} ${pixel}` : pixel;
 ---
 
@@ -56,6 +58,7 @@ const spoken = lead ? `${lead} ${pixel}` : pixel;
 	data-headline
 	data-compact={compact ? '' : undefined}
 	aria-label={spoken}
+	style={`--longest: ${String(longestWord)}`}
 	class="mt-6 font-black tracking-tighter text-peach"
 >
 	{leadWords.map(({ letters, start }) => (
@@ -128,12 +131,13 @@ const spoken = lead ? `${lead} ${pixel}` : pixel;
 </script>
 
 <style>
+	/* 0.6em is a letter's widest advance in the heavy and pixel faces; 2.5rem is the page margin. */
 	[data-headline] {
-		font-size: clamp(3rem, 12vw, 11rem);
+		font-size: min(clamp(3rem, 12vw, 11rem), calc((100vw - 2.5rem) / (0.6 * var(--longest))));
 		line-height: 0.85;
 	}
 	[data-headline][data-compact] {
-		font-size: clamp(3rem, 9vw, 6.5rem);
+		font-size: min(clamp(3rem, 9vw, 6.5rem), calc((100vw - 2.5rem) / (0.6 * var(--longest))));
 	}
 	/* Each word sits on its own clip line, so letters can rise from below it. */
 	[data-line] {

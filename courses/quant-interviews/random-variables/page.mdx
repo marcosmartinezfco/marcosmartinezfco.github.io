@@ -3,8 +3,8 @@
 Roll two fair dice and take the larger. How likely is each value, and what is the chance that the
 larger is at least 5?
 
-*Source:* Blitzstein & Hwang, *Introduction to Probability*, chapter 3 (the section on cumulative
-distribution functions, with a maximum as its example). Dice questions turn up in almost every
+*Source:* Blitzstein & Hwang, *Introduction to Probability*, section 3.6 (cumulative
+distribution functions). Dice questions turn up in almost every
 reported prop-trading screen; no firm is named for this one.
 
 ## The result and why it holds
@@ -58,12 +58,12 @@ dependent: knowing the larger tells you something about the smaller. The two dic
 
 ## Interview problems
 
-**The opener.** Blitzstein chapter 3 (the maximum and the CDF). Answer: $\frac{5}{9}$.
+**The opener.** Blitzstein 3.6 (the CDF of a maximum). Answer: $\frac{5}{9}$.
 
 > "Larger at most 4 means both dice at most 4: 16 of 36. So at least 5 is 20 of 36, five ninths. In
 > general the chance that the larger is at most $k$ is $k$ squared over 36."
 
-**Difference of two dice.** Blitzstein chapter 3 (the section on functions of random variables). Find the PMF of the absolute difference
+**Difference of two dice.** Blitzstein 3.7 (functions of random variables). Find the PMF of the absolute difference
 $|X - Y|$ of two dice and the chance that it is at most 1. The values 0 to 5 have probabilities
 $\frac{6}{36}, \frac{10}{36}, \frac{8}{36}, \frac{6}{36}, \frac{4}{36}, \frac{2}{36}$, and the answer is $\frac{16}{36} = \frac{4}{9}$.
 
@@ -76,7 +76,7 @@ finishing ahead after two rolls: $\frac{3}{4}$.
 > "Each roll is plus three or minus two, half each. Two rolls: both plus is plus six, one of each is
 > plus one, both minus is minus four. Ahead means not both minus: three quarters."
 
-**Are the larger and the smaller independent?** Blitzstein chapter 3 (the section on independence of random variables). Answer: no.
+**Are the larger and the smaller independent?** Blitzstein 3.8 (independence of random variables). Answer: no.
 
 > "Check one cell. Six and one together is 2 over 36. The two separate chances are 11 over 36 each,
 > and the product, 121 over 1296, is not 1 over 18. One cell that fails is enough."
