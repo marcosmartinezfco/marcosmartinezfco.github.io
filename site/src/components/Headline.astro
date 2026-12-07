@@ -131,13 +131,13 @@ const spoken = lead ? `${lead} ${pixel}` : pixel;
 </script>
 
 <style>
-	/* 0.6em is a letter's widest advance in the heavy and pixel faces; 2.5rem is the page margin. */
+	/* 0.6em is a letter's widest advance in the heavy and pixel faces; 2.5rem is the page margin, and the row is at most 80rem wide. */
 	[data-headline] {
-		font-size: min(clamp(3rem, 12vw, 11rem), calc((100vw - 2.5rem) / (0.6 * var(--longest))));
+		font-size: min(clamp(3rem, 12vw, 11rem), calc((min(100vw, 80rem) - 2.5rem) / (0.6 * var(--longest))));
 		line-height: 0.85;
 	}
 	[data-headline][data-compact] {
-		font-size: min(clamp(3rem, 9vw, 6.5rem), calc((100vw - 2.5rem) / (0.6 * var(--longest))));
+		font-size: min(clamp(3rem, 9vw, 6.5rem), calc((min(100vw, 80rem) - 2.5rem) / (0.6 * var(--longest))));
 	}
 	/* Each word sits on its own clip line, so letters can rise from below it. */
 	[data-line] {

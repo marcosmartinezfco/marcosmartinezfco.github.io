@@ -34,6 +34,7 @@ list: writing is lavender, course is mint, lesson is peach, project is pink.
 
 - Headings: **Geist** at heavy weight for the lead words, **Geist Pixel** for the last word. Big,
   tight, left-aligned; the pixel word wraps to its own line.
+  A headline shrinks until its longest word fits the row; a word never breaks.
 - Labels, captions, numbers, navigation: **JetBrains Mono**, small, uppercase, wide tracking.
   The breadcrumb is the exception: mono, small, normal case, so it reads as a path, not a label.
 - Long text: **Source Serif 4**, relaxed leading, at most 65 characters a line.
