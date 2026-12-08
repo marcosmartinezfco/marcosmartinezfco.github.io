@@ -83,7 +83,6 @@ def ticks(labels: list[str], us: list[float], y: float, colour: object = GH) -> 
     return mn.VGroup(*(words(s, px(u), y, colour) for s, u in zip(labels, us, strict=True)))
 
 
-# fmt: off
 def curve_overlays() -> dict[str, mn.VMobject]:
     marks = [(1.645, "1.645"), (1.96, "1.96"), (2.576, "2.576")]
     lines = [
@@ -98,8 +97,10 @@ def curve_overlays() -> dict[str, mn.VMobject]:
         "dollars": ticks([str(MU + SIGMA * z) for z in zs], zs, Y0 - 0.35),
         "zrow": mn.VGroup(ticks([str(z) for z in zs], zs, Y0 - 0.8, PK), words("z", px(-3.7), Y0 - 0.8, PK)),
         "strike": mn.VGroup(vline(0, GH), words("strike $100", px(0), Y0 - 1.25, GH)),
-        "payout": mn.VGroup(mn.VMobject(color=MT, stroke_width=5).set_points_as_corners(pay),
-                            words("payout", px(2.2), Y0 + 2.2, MT)),
+        "payout": mn.VGroup(
+            mn.VMobject(color=MT, stroke_width=5).set_points_as_corners(pay),
+            words("payout", px(2.2), Y0 + 2.2, MT),
+        ),
         "sd": mn.VGroup(arrow, words("sd $2", px(0.5), Y0 + 0.9, PK)),
         "right": shade(0, 3.5, MT, 0.35),
         "full": shade(-3.5, 3.5, LV, 0.25),
@@ -118,18 +119,23 @@ def sum_overlays() -> dict[str, mn.VMobject]:
     us = [-3, -2, -1, 0, 1, 2, 3]
     total_sd = FIVE_DAY_SD / 100  # in units of one day's sd
     return {
-        "plaxis": mn.VGroup(mn.Line([px(-3.5), Y0, 0], [px(3.5), Y0, 0], color=GH),
-                            ticks([str(100 * u) for u in us], us, Y0 - 0.35)),
+        "plaxis": mn.VGroup(
+            mn.Line([px(-3.5), Y0, 0], [px(3.5), Y0, 0], color=GH),
+            ticks([str(100 * u) for u in us], us, Y0 - 0.35),
+        ),
         "day": mn.VGroup(bell(1, 1, MT), words("one day: sd 100", px(1.9), Y0 + 2.3, MT)),
-        "total": mn.VGroup(bell(total_sd, 1 / total_sd, PK),
-                           words("five days: sd 223.6", px(-2.3), Y0 + 1.9, PK)),
+        "total": mn.VGroup(
+            bell(total_sd, 1 / total_sd, PK), words("five days: sd 223.6", px(-2.3), Y0 + 1.9, PK)
+        ),
         "wrong": mn.VGroup(bell(5, 0.2, BAD), words("sd 500?", px(-2.4), Y0 + 0.9, BAD)),
-        "cutoff": mn.VGroup(shade(-3.5, -3, PK, 0.6, (total_sd, 1 / total_sd)),
-                            vline(-3, IN, 1.0), words("-300", px(-3), Y0 - 0.8, IN)),
+        "cutoff": mn.VGroup(
+            shade(-3.5, -3, PK, 0.6, (total_sd, 1 / total_sd)),
+            vline(-3, IN, 1.0),
+            words("-300", px(-3), Y0 - 0.8, IN),
+        ),
     }
 
 
-# fmt: on
 SHOW_TEXT = (  # the overlays on screen from each line on, until the next entry
     "0 bell dollars; 1 bell dollars strike; 2 bell dollars strike payout;"
     "5 bell dollars strike payout sd; 6 bell dollars strike payout right;"
@@ -148,7 +154,6 @@ TRICK = m(r"\varphi'(z) = -z\,\varphi(z)", MT, 38)
 RULE = m(r"\frac{\sigma}{\sqrt{2\pi}} \approx 0.4\, S\, \sigma_{\text{vol}} \sqrt{T}", PK, 38)
 
 
-# fmt: off
 def question_panels() -> list[list[tuple]]:
     return [
         [t("S is normal", PK, 34), m(r"\text{mean } 100,\ \text{sd } 2", IN, 34)],
@@ -180,19 +185,25 @@ def derivation_panels() -> list[list[tuple]]:
         [RULE, t("the prep-site rule", GH)],
         [RULE, t("≈ Black-Scholes at the money, to first order", MT, 24)],
         [t("put: pays below the strike", IN), t("mirror image of the call", MT)],
-        [m(r"\text{straddle} = \text{call} + \text{put}", IN, 34),
-         m(r"\frac{2\sigma}{\sqrt{2\pi}} \approx 0.8\,\sigma", PK, 44)],
+        [
+            m(r"\text{straddle} = \text{call} + \text{put}", IN, 34),
+            m(r"\frac{2\sigma}{\sqrt{2\pi}} \approx 0.8\,\sigma", PK, 44),
+        ],
     ]
 
 
 def values_panels() -> list[list[tuple]]:
     return [
         [m(r"\Phi(z) = P(Z \le z)", PK, 44), t("the values to know", GH)],
-        [m(rf"\Phi(1) = {D(big_phi(1))}", PK, 44),
-         m(rf"P(|Z| \le 1) = 2\Phi(1) - 1 \approx {D(100 * within(1), 0)}\%", IN, 32)],
-        [m(rf"P(|Z| \le 2) \approx {D(100 * within(2), 0)}\%", IN, 34),
-         m(rf"P(|Z| \le 3) \approx {D(100 * within(3), 1)}\%", IN, 34),
-         t("68-95-99.7", GH)],
+        [
+            m(rf"\Phi(1) = {D(big_phi(1))}", PK, 44),
+            m(rf"P(|Z| \le 1) = 2\Phi(1) - 1 \approx {D(100 * within(1), 0)}\%", IN, 32),
+        ],
+        [
+            m(rf"P(|Z| \le 2) \approx {D(100 * within(2), 0)}\%", IN, 34),
+            m(rf"P(|Z| \le 3) \approx {D(100 * within(3), 1)}\%", IN, 34),
+            t("68-95-99.7", GH),
+        ],
         [m(rf"P(|Z| > 2) = {D(1 - within(2))}", PK, 40), m(r"\approx \frac{1}{22}", MT, 40)],
         [t("one-sided points", GH), m(r"5\%:\ 1.645", PK), m(r"2.5\%:\ 1.96", PK), m(r"0.5\%:\ 2.576", PK)],
     ]
@@ -206,20 +217,24 @@ def sum_panels() -> list[list[tuple]]:
         [t("independent normals add", PK), t("means add · variances add", MT), t("variance = sd²", GH)],
         [m(r"5 \times 100^2", IN, 36), m(rf"\text{{sd}} = 100\sqrt{{5}} = {D(sd5, 1)}", PK, 38)],
         [m(r"\text{not } 5 \times 100 = 500", BAD, 36), m(r"\text{spread} \sim \sqrt{n}", PK, 40)],
-        [m(rf"z = \frac{{-300}}{{{D(sd5, 1)}}} = {D(z5, 3)}", IN, 34),
-         m(rf"\Phi(z) = {D(big_phi(z5))}", PK, 40)],
+        [
+            m(rf"z = \frac{{-300}}{{{D(sd5, 1)}}} = {D(z5, 3)}", IN, 34),
+            m(rf"\Phi(z) = {D(big_phi(z5))}", PK, 40),
+        ],
         [t("sums of normals: proof in ch. 8"), t("sums of other draws: ch. 10", GH)],
     ]
 
 
 def answer_panels() -> list[list[tuple]]:
     return [
-        [m(r"\text{payout} = 2\max(Z,0)", IN, 34),
-         m(rf"\frac{{2}}{{\sqrt{{2\pi}}}} = {D(2 * phi(0))}", PK, 44), t("80 cents ≈ 0.4 σ", GH)],
+        [
+            m(r"\text{payout} = 2\max(Z,0)", IN, 34),
+            m(rf"\frac{{2}}{{\sqrt{{2\pi}}}} = {D(2 * phi(0))}", PK, 44),
+            t("80 cents ≈ 0.4 σ", GH),
+        ],
         [t("say it:", GH), t("σ × max(Z, 0)", IN), m(r"\varphi(0) \approx 0.4", PK, 40)],
         [m(r"0.4\, S\, \sigma_{\text{vol}} \sqrt{T}", PK, 44), t("80 cents", MT)],
     ]
-# fmt: on
 
 
 def panels() -> list[list[tuple]]:

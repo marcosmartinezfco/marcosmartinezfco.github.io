@@ -107,10 +107,8 @@ def gap_bar(a: float, b: float, hot: bool) -> mn.Rectangle:
     return shape.set_fill(PK if hot else GH, 0.8 if hot else 0.4).move_to([(x(a) + x(b)) / 2, TOP_Y - 0.7, 0])
 
 
-def slices(marks: set[int], y: float) -> mn.VGroup:
-    cells = [
-        mn.Square(0.4, color=PK if i in marks else GH, fill_opacity=0.8 * (i in marks)) for i in range(22)
-    ]
+def slices(on: set[int], y: float) -> mn.VGroup:
+    cells = [mn.Square(0.4, color=PK if i in on else GH, fill_opacity=0.8 * (i in on)) for i in range(22)]
     return mn.VGroup(*cells).arrange(mn.RIGHT, buff=0.1).move_to([0, y, 0])
 
 
@@ -193,17 +191,23 @@ def parse(spec: str, fills: dict[str, str]) -> tuple[dict[str, float], list[mn.M
 
 
 # per script line: what fades in, what leaves with the old block, what is picked out with a flash
-# fmt: off
 RUN = "axis ticks bars you wait_seg since_seg"
-SHOW = {3: "strip", 6: "axis ticks", 7: "you wait_seg since_seg", 8: "bars", 9: "table", 11: "empty brace",
-        14: "axes curve", 15: "area", 17: "cut", 23: "sum_brace", 30: "sim", 32: "rows", 33: "merged mix",
-        34: "first", 35: "max_rows max_first", 36: "max_fresh", 37: RUN, 38: "sum_brace"}
-HIDE = {6: "strip", 10: "table", 13: "empty brace", 20: "axes curve area cut", 29: "sum_brace",
-        31: f"sim {RUN}", 35: "rows merged first mix", 37: "max_rows max_first max_fresh",
-        40: f"{RUN} sum_brace"}
-FLASH = {8: "landed", 20: "bars", 21: "wait_seg", 22: "since_seg", 24: "bars", 37: "wait_seg",
-         38: "since_seg"}
-# fmt: on
+
+
+def table(text: str) -> dict[int, str]:
+    return {int(k): v for k, v in (entry.split(" ", 1) for entry in text.split("; "))}
+
+
+SHOW = table(
+    "3 strip; 6 axis ticks; 7 you wait_seg since_seg; 8 bars; 9 table; 11 empty brace; 14 axes curve; "
+    "15 area; 17 cut; 23 sum_brace; 30 sim; 32 rows; 33 merged mix; 34 first; 35 max_rows max_first; "
+    f"36 max_fresh; 37 {RUN}; 38 sum_brace"
+)
+HIDE = table(
+    "6 strip; 10 table; 13 empty brace; 20 axes curve area cut; 29 sum_brace; "
+    f"31 sim {RUN}; 35 rows merged first mix; 37 max_rows max_first max_fresh; 40 {RUN} sum_brace"
+)
+FLASH = table("8 landed; 20 bars; 21 wait_seg; 22 since_seg; 24 bars; 37 wait_seg; 38 since_seg")
 
 
 class Buses(LessonScene):
@@ -233,10 +237,7 @@ class Buses(LessonScene):
 
     def build_run(self) -> None:
         buses = picture_run()
-        ends = [
-            t("0", 20, GH).move_to([X0, TOP_Y - 0.5, 0]),
-            t("100 minutes", 20, GH).move_to([X1 - 0.6, TOP_Y - 0.5, 0]),
-        ]
+        ends = [t(s, 20, GH).move_to([e, TOP_Y - 0.5, 0]) for s, e in (("0", X0), ("100 minutes", X1 - 0.6))]
         self.axis, self.ticks = mn.VGroup(row([], TOP_Y), *ends), mn.VGroup(*(tick(b, TOP_Y) for b in buses))
         gaps = list(pairwise(buses))
         k = next(i for i, (a, b) in enumerate(gaps) if a < YOU < b)
