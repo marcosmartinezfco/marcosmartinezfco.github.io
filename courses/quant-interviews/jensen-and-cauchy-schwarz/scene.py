@@ -295,7 +295,7 @@ class JensenCauchySchwarz(vs.LessonScene):
             self.work = [w for w in self.work if w not in gone]
         self.work.extend(mobs)
         words, self.count = len(self.script[self.count].split()), self.count + 1
-        self.say(*anims, hold=0.4 * (words > 22) + 0.5 * (words > 25))
+        self.say(*anims, hold=0.4 * (words > 22) + 0.5 * (words > 25) + 0.81 * (self.count == 45))
 
     def intuition(self, name: str) -> None:
         parts, cap = (
