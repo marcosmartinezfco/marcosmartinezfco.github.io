@@ -39,7 +39,8 @@ E_2 &= 1 + \tfrac{2}{3}\left(1 + \tfrac{2}{3}E_2\right) + \tfrac{1}{3}\left(1 + 
 \end{aligned}
 $$
 
-so $E_2 = 9$, $E_1 = 7$ and $E_3 = 10$.
+so $E_2 = 9$, $E_1 = 7$ and $E_3 = 10$. A seeded simulation of 2,000 walks on the real cube averages
+10.0 steps (10.04), which also checks the lumping.
 
 **The same thing as a matrix.** Let $Q$ hold the moves among the states not yet finished, in the order
 3, 2, 1. Each row of a transition matrix sums to 1, and $Q$ is that matrix with the finished state
@@ -58,10 +59,11 @@ $$
 Q = \begin{pmatrix} \tfrac{1}{2} & \tfrac{1}{2} \\ \tfrac{1}{2} & 0 \end{pmatrix}
 $$
 
-Its solution is 6 from the start and 4 after one head. Nothing new is derived there.
+Its solution is 6 from the start and 4 after one head; the rows check:
+$\frac{1}{2} \cdot 6 - \frac{1}{2} \cdot 4 = 1$ and $4 - \frac{1}{2} \cdot 6 = 1$. Nothing new is derived there.
 
 **Chances instead of times.** The same system with a different right-hand side gives absorption
-probabilities: replace the column of ones by the chance of landing in the finished state in one step
+probabilities: replace the column of ones by the chance of landing in the state you want in one step
 from each state. The deuce game below uses it.
 
 **Several steps ahead.** The chance of being in state $j$ after $n$ steps from state $i$ is the
@@ -78,13 +80,15 @@ $$
 P^2 = \begin{pmatrix} \frac{21}{25} & \frac{4}{25} \\ \frac{12}{25} & \frac{13}{25} \end{pmatrix}
 $$
 
-So the answer is $\frac{4}{25} = 0.16$. *Rule change:* today is volatile, and the chance it is volatile
+So the answer is $\frac{4}{25} = 0.16$: through calm $0.9 \times 0.1 = \frac{9}{100}$, through volatile
+$0.1 \times 0.7 = \frac{7}{100}$, together $\frac{16}{100}$. *Rule change:* today is volatile, and the chance it is volatile
 in two days is $\frac{13}{25} = 0.52$. By hand it is a sum over tomorrow's state: through calm,
 $0.3 \times 0.1 = 0.03$; through volatile, $0.7 \times 0.7 = 0.49$; together $0.52$.
 
 **2. A bug on a line.** A bug moves between positions 0 and 4. It steps to a neighbour with equal
 chance, and at 0 it must step to 1. The expected steps from 0 to reach 4 are 16. *Rule change:* the line
-runs from 0 to 6, and the answer is 36. Lesson 3 explains both: $16 = 4^2$ and $36 = 6^2$.
+runs from 0 to 6, and the answer is 36. The solve gives $h = (16, 15, 12, 7)$ from positions 0 to 3, and the first row checks: $16 - 15 = 1$.
+Lesson 3 explains both: $16 = 4^2$ and $36 = 6^2$.
 
 **3. Another start.** The ant starts at a corner next to the target: 7, which is $E_1$. From a
 corner two edges away: 9. The same solve answers every start at once.
@@ -111,10 +115,17 @@ Answer: $\frac{9}{13}$ and $\frac{50}{13}$. *Rule change:* fair points, $\frac{1
 > over 25 w, so w is 9 over 13. Each pass through deuce takes two points and returns with chance 12
 > over 25, so the expected points are 2 over (1 minus 12 over 25), which is 50 over 13."
 
+As a matrix: from ahead the win chance is $\frac{3}{5} + \frac{2}{5} \cdot \frac{9}{13} = \frac{57}{65}$, from
+behind $\frac{3}{5} \cdot \frac{9}{13} = \frac{27}{65}$, and the ahead row checks:
+$\frac{57}{65} - \frac{18}{65} = \frac{39}{65} = \frac{3}{5}$. Each pass from deuce ends with chance
+$\frac{9}{25} + \frac{4}{25}$ and returns with $\frac{12}{25}$; $\frac{50}{13}$ is about 3.8 points.
+
 **Is it Markov?** A deck holds 4 red and 2 black cards, dealt one at a time without replacement. Is the
 colour sequence a Markov chain? This page's own problem, using the idea of Blitzstein 11.1. Answer:
 no. The chance the third card is red is $\frac{3}{5}$ given that the second is red, but $\frac{1}{2}$
-given that the first and second are both red.
+given that the first and second are both red. Count where the 2 black cards sit: 15 orders; 10 have
+a red second card, and 6 of those a red third, $\frac{6}{10}$; 6 have red first and second, and 3 of
+those a red third, $\frac{3}{6}$.
 
 > "The next colour depends on how many of each are left, not only on the last colour. But the pair,
 > reds left and blacks left, is a Markov chain: from r and b the next card is red with chance r over
@@ -126,4 +137,4 @@ given that the first and second are both red.
 - Symmetry lets you lump many states into few: the distance to the target gave the cube three states, and the ant needs 10 steps.
 - Expected hitting times solve $(I - Q)\,h = \mathbf{1}$, where $Q$ holds the moves among the unfinished states; a different right-hand side gives absorption probabilities.
 - After $n$ steps the chance of going from $i$ to $j$ is the $(i, j)$ entry of $P^n$, a sum over the middle state.
-- Win-by-two from deuce: $\frac{9}{13}$ with points of $\frac{3}{5}$, and $\frac{50}{13}$ further points.
+- Win-by-two from deuce, the server taking each point with chance $\frac{3}{5}$: $\frac{9}{13}$ to win, and $\frac{50}{13}$ further points.

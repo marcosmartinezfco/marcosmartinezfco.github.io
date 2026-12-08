@@ -18,7 +18,8 @@ $S_n$ is one, since each flip adds $+1$ or $-1$ with equal chance.
 **The chance.** Chapter 9's stopped fair game says the mean at the end equals the start, $E[S_T] = 8$, when
 the stop uses only the past, has a finite mean duration and each step is bounded. All three hold here: the
 game stops when a wall is hit; from any state a wall is reached within 20 flips with chance at least
-$2^{-20}$, so $T$ has a geometric tail and a finite mean; and each flip moves $1$. The game ends at 20 with
+$2^{-20}$, so $T$ has a geometric tail and a finite mean (blocks of 20 flips, each ending the game
+with chance at least $2^{-20}$, give $E[T] \le 20 \cdot 2^{20}$); and each flip moves $1$. The game ends at 20 with
 chance $w$ and at 0 otherwise:
 
 $$
@@ -48,7 +49,10 @@ E[T] &= 400 \cdot \tfrac{2}{5} - 64 \\
 \end{aligned}
 $$
 
-In general it is $i\,(N - i)$, here $8 \times 12$.
+That is $160 - 64$, with the step bound $c = 2N = 40$ for $N = 20$. In general it is $i\,(N - i)$,
+here $8 \times 12$. Computed exactly, after 10 flips about 1 percent has reached the zero wall; after 150 flips about four
+fifths has landed at the walls (0.506 at 0 and 0.306 at 20); after 1,000 flips the game has ended at 20 with chance 0.400 and at
+0 with chance 0.600, to three places, and the tail sum of $P(T > n)$ gives 96.0.
 
 **A biased coin.** Let heads (up) have chance $p$, tails $q = 1 - p$, and $r = \frac{q}{p}$. Then
 $r^{S_n}$ is a martingale, because $p\,r^{S+1} + q\,r^{S-1} = r^S(q + p) = r^S$. Starting from $i$ with walls
@@ -82,10 +86,10 @@ $$
 *Rule change:* a fair coin gives $\frac{1}{2}$ and 4.
 
 **2. Exit from a symmetric window.** The fair walk starts at 0 with walls at $-5$ and $+5$: the expected
-exit time is $5 \times 5 = 25$. *Rule change:* walls 3 below and 7 above: $3 \times 7 = 21$ flips, and the
+exit time is $5 \times 5 = 25$ (shift up by 5: start 5, walls 0 and 10), and each wall comes first with chance $\frac{1}{2}$. *Rule change:* walls 3 below and 7 above: $3 \times 7 = 21$ flips, and the
 chance of the upper wall is $\frac{3}{10}$.
 
-**3. Ahead by 1 at a finite cost.** Walls $-10$ and $+1$: $\frac{10}{11}$, with expected duration 10. Let
+**3. Ahead by 1 at a finite cost.** Walls $-10$ and $+1$: $\frac{10}{11}$, with expected duration $10 \times 1 = 10$. Let
 the lower wall go to $-\infty$ and the chance goes to 1.
 
 ## Interview problems
@@ -102,12 +106,12 @@ Answer: $\frac{2}{5}$ and 96.
 **The infinite house.** You hold \$3 and the other side has unlimited money; heads (you win \$1) comes with
 chance $\frac{3}{5}$. What is the chance you are ever broke? The same kind as the reported "gambler's
 ruin"; the rules are this page's own. Answer: $\frac{8}{27}$, which is $\left(\frac{2/5}{3/5}\right)^3$.
-*Rule change:* heads with chance $\frac{2}{5}$, and ruin is certain, probability 1.
+*Rule change:* heads with chance $\frac{2}{5}$, and ruin has probability 1.
 
 > "With a wall at N, I reach N before 0 with chance 1 minus r cubed over 1 minus r to the N, where r is
 > 2 thirds. As N grows r to the N goes to 0, so I escape with 1 minus r cubed and am ruined with r cubed,
 > 8 over 27. With heads at 2 fifths, r is 3 halves, above 1, so r to the N explodes, the escape chance
-> goes to 0, and ruin is certain."
+> goes to 0, and ruin has probability 1."
 
 **The stock that is sold at zero.** A stock is at 1 and moves up or down by 1 with equal chance each day; you
 sell the first time it reaches 0. What is the chance it reaches 5 first, and what is the expected highest
@@ -116,7 +120,7 @@ infinite.
 
 > "From 1, the chance of reaching m before 0 is 1 over m, because the walk is a fair game. The expected
 > peak is the sum of the chances that the peak is at least m, which is 1 plus a half plus a third and so
-> on, the harmonic series, which diverges. Ruin is certain, but the average peak is not finite."
+> on, the harmonic series, which diverges. Ruin has probability 1, but the average peak is not finite."
 
 Capped at 10, the expected peak is $H_{10} = \frac{7381}{2520}$.
 

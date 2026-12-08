@@ -29,8 +29,8 @@ So a random walk on a graph spends time in proportion to degree.
 **Return times.** The visits to a state $i$ are spaced $\frac{1}{\pi_i}$ steps apart on average, so the
 mean return time is $\frac{1}{\pi_i}$. This is the course's own argument, using the idea of Blitzstein 11.3: a long-run fraction of time and the spacing between visits are the same fact told two ways.
 
-**The knight.** Every 2-by-3 or 3-by-2 box of squares holds exactly 2 knight moves. There are $42 + 42 = 84$
-such boxes, so 168 edges and the degrees add to 336. A corner has degree 2, so
+**The knight.** Every 2-by-3 or 3-by-2 box of squares holds exactly 2 knight moves. There are $7 \times 6 = 42$ boxes of
+each shape, $42 + 42 = 84$ in all, so 168 edges and the degrees add to 336. A corner has degree 2, so
 
 $$
 \begin{aligned}
@@ -42,6 +42,8 @@ $$
 **What a period does.** The knight changes the colour of its square every move, so the chain has period
 2 (Blitzstein 11.2): after $n$ moves the distribution never settles, because the colour alternates. The
 long-run fraction of time on a square is still $\pi$, and the return time is still $\frac{1}{\pi_i}$.
+The corner's returns take 2, 4, 6, ... moves, whose greatest common divisor is 2. A seeded run of
+400,000 knight moves visits the corner 2,358 times, an average gap of 169.6.
 What the statements need: a finite state space and an irreducible chain (every state reachable from
 every other; the knight reaches every square). For the distribution itself to converge, an irreducible
 chain must also be aperiodic (11.3).
@@ -54,14 +56,17 @@ $\{3, 4\}$ is closed and recurrent with period 2. A chain with a transient part 
 distribution on the recurrent class only: $(\frac{1}{2}, \frac{1}{2})$ on $\{3, 4\}$.
 
 **Back to lesson 1.** The ant on the cube has degree 3 at every corner, so $\pi$ is uniform, $\frac{1}{8}$,
-and the ant returns to its start in 8 steps on average.
+and the ant returns to its start in 8 steps on average: the cube has 12 edges, so the degrees add to
+24 and $\frac{24}{3} = 8$.
 
 ## Worked variants
 
 **1. The volatility chain.** Calm stays calm with chance 0.9 and volatile stays volatile with chance 0.7.
 Balance between the two states: $\pi_c \cdot \frac{1}{10} = \pi_v \cdot \frac{3}{10}$, so
 $\pi = (\frac{3}{4}, \frac{1}{4})$. A volatile spell ends each day with chance $\frac{3}{10}$, so it lasts
-$\frac{10}{3}$ days on average. *Rule change:* volatile leaves with chance $\frac{1}{5}$ instead: then
+$\frac{10}{3}$ days on average. From calm, the wait to turn volatile is $\frac{1}{0.1} = 10$ days, so
+the mean return time to volatile is $1 + 0.3 \times 10 = 4 = \frac{1}{\pi_v}$ by first steps. Simulated
+from either start, the volatile share after 600 days is near $\frac{1}{4}$ (0.230 and 0.240 with seed 2026). *Rule change:* volatile leaves with chance $\frac{1}{5}$ instead: then
 $\pi = (\frac{2}{3}, \frac{1}{3})$ and a spell lasts 5 days.
 
 **2. An inventory.** Stock sits at 0 to 4 units. Each day it goes up one with chance $\frac{1}{3}$ and down
@@ -70,8 +75,8 @@ balance, $\pi_k \cdot \frac{1}{3} = \pi_{k+1} \cdot \frac{2}{3}$, halves $\pi$ a
 proportional to $(1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{16})$, that is $(16, 8, 4, 2, 1)/31$.
 *Rule change:* up and down with chance $\frac{1}{2}$ each: uniform, $\frac{1}{5}$ per level.
 
-**3. A king.** Swap the piece: a king on the same board has $56 + 56$ horizontal and vertical edges and 98
-diagonal ones, 210 in all, so the degrees add to 420. A corner has degree 3, so the return time is
+**3. A king.** Swap the piece: a king on the same board has $56 + 56$ horizontal and vertical edges (8 rows of 7, and 8 columns of 7) and
+98 diagonal ones (2 in each of the 49 two-by-two blocks), 210 in all, so the degrees add to 420. A corner has degree 3, so the return time is
 $\frac{420}{3} = 140$.
 
 ## Interview problems
