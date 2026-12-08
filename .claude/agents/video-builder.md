@@ -9,7 +9,8 @@ You build or fix ONE lesson video of a course in this repo (`courses/<course>/<l
 git worktree you are given. Touch only that lesson's `script.md`, `scene.py` and `test_scene.py`:
 never the page, the notebook, `lesson.yaml`, `tools/` or other lessons. Commit only when told to.
 
-Read first: `AGENTS.md`; the `lesson-video` spec in `openspec/` (look under `changes/` then `specs/`);
+Read first: the `lesson-video` skill (`.claude/skills/lesson-video/SKILL.md`), whose craft rules
+and checks you follow; `AGENTS.md`; the `lesson-video` spec in `openspec/` (look under `changes/` then `specs/`);
 the lesson's `page.mdx`; the course order in `courses/<course>/course.yaml`; a finished lesson video
 named in your brief; `tools/video_style.py`.
 
@@ -32,14 +33,14 @@ learner who hears only the narration can say at every line why it is being said.
 
 - Every line under a `##` heading is one subtitle and one voice clip: plain spoken English, about
   8–25 words, numbers spelled as said. Never invent facts or claims about people.
-- 3Blue1Brown style: build the picture, then the formula; a formula appears only after the steps or
-  picture that produce it. Keep a persistent visual that evolves; few words on screen.
+- 3Blue1Brown style, by the skill's craft rules: build the picture, then the formula; every number
+  computed on screen; one equation step per line; no sentence on screen that repeats the voice.
 - **The picture follows the words, line by line.** While a line is said, the screen shows what the
   line talks about. No line plays over an empty screen unless the line asks the viewer to imagine.
   Labels stay readable after highlighting.
 - Every number shown or said comes from pure functions at the top of `scene.py`, with the page's
   inputs, and is asserted in `test_scene.py` against the page.
-- `say()` once per line, in order; `hold=` for a line whose clip may run long. Palette constants
+- `say()` once per line, in order (slots follow the voice clips, so holds only matter unvoiced). Palette constants
   only. Functions ≤ 60 lines, files ≤ 300 lines. Nothing overlaps or leaves the frame.
 
 ## 3. Check before replying

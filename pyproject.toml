@@ -30,6 +30,7 @@ dev = [
 # The voice model runs only on Apple Silicon Macs (MLX); everywhere else this group installs nothing.
 voice = [
     "mlx-audio>=0.6.8 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "mlx-whisper>=0.4.3 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
 ]
 
 [tool.uv]
@@ -72,4 +73,4 @@ include = ["tools"]
 
 [tool.ty.analysis]
 # The voice packages install only on Apple Silicon Macs (the `voice` group); CI checks without them.
-allowed-unresolved-imports = ["mlx.**", "mlx_audio.**", "huggingface_hub"]
+allowed-unresolved-imports = ["mlx.**", "mlx_audio.**", "mlx_whisper", "huggingface_hub"]

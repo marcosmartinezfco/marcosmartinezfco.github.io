@@ -40,7 +40,9 @@ rule; a disable comment needs a reason.
 4. Tests first: each WHEN/THEN scenario you implement gets a test that fails before the code exists.
 5. Keep changes minimal. Explicit imports, no dead or commented-out code, nothing for needs that do
    not exist yet.
-6. Clean up when you are done: remove worktrees (`git worktree remove`), delete merged local
+6. Worktrees go only in `.claude/worktrees/<name>` inside this repo (gitignored), never next to it
+   (`git worktree add ../x` is not allowed). Remove each one as soon as its pull request merges.
+7. Clean up when you are done: remove worktrees (`git worktree remove`), delete merged local
    branches, temporary files and rendered or temporary videos. Leave nothing stale behind.
 
 ## Design work (anything visible)

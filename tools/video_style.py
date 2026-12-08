@@ -7,13 +7,15 @@ play while it is said. Colours come only from this module: the site's palette on
 
 import importlib.util
 import inspect
+import math
 import re
 from collections.abc import Iterator
 from pathlib import Path
 from types import ModuleType
 
+import yaml
 from manim import BLACK, Animation, ManimColor, Scene, config
-from voice_track import script_lines
+from voice_track import VoiceError, clip_key, load_settings, read_wav, script_lines
 
 INK = ManimColor("#F3EEE8")  # main text
 GHOST = ManimColor("#A39790")  # secondary text, axes, labels
@@ -53,6 +55,22 @@ def line_seconds(line: str, frame_rate: float = 60) -> float:
     return round(seconds * frame_rate) / frame_rate
 
 
+def voiced_seconds(lesson_dir: Path, lines: list[str]) -> list[float | None]:
+    """Each line's voice clip length, where `voice.py` has cached the clip; None where it has not.
+    A scene rendered after its clips exist is timed to the voice, so no slot waits on silence."""
+    cache = Path("/tmp") / lesson_dir.resolve().parent.name / lesson_dir.name / "clips"  # noqa: S108
+    try:
+        settings = load_settings()
+    except OSError, ValueError, VoiceError, yaml.YAMLError:
+        return [None] * len(lines)
+    lengths: list[float | None] = []
+    for i, line in enumerate(lines, start=1):
+        wav = cache / f"{clip_key(line, settings.seed + i, settings)}.wav"
+        audio, rate = read_wav(wav) if wav.exists() else (None, 0)
+        lengths.append(None if audio is None else len(audio) / rate)
+    return lengths
+
+
 def off_palette(source: str) -> list[str]:
     """Colours a scene's source sets that are not in the palette: hex codes and Manim's names."""
     found = [c for c in HEX.findall(source) if c.upper() not in PALETTE]
@@ -64,11 +82,14 @@ class LessonScene(Scene):
     """A scene narrated by the `script.md` next to its file, one `say` per line."""
 
     lines: Iterator[str]
+    voiced: Iterator[float | None]
 
     def setup(self) -> None:
         config.background_color = BLACK
         lesson_dir = Path(inspect.getfile(type(self))).parent
-        self.lines = iter(script_lines(lesson_dir))
+        script = script_lines(lesson_dir)
+        self.lines = iter(script)
+        self.voiced = iter(voiced_seconds(lesson_dir, script))
 
     def say(self, *animations: Animation, run_time: float = 1.0, hold: float = 0.0) -> None:
         """Show the next line as a subtitle and play `animations` while it is said; animations
@@ -77,7 +98,11 @@ class LessonScene(Scene):
         line = next(self.lines, None)
         if line is None:
             raise ValueError("the scene says more lines than script.md has")
-        seconds = line_seconds(line, config.frame_rate) + hold
+        clip = next(self.voiced)
+        if clip is None:
+            seconds = line_seconds(line, config.frame_rate) + hold
+        else:
+            seconds = math.ceil((clip + PAUSE) * config.frame_rate) / config.frame_rate
         self.add_subcaption(line, duration=seconds)
         played = 0.0
         if animations:

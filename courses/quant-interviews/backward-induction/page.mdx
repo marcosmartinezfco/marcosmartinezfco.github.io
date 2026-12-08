@@ -11,10 +11,46 @@ roll, you may stop and keep the roll or roll again, and the last roll is paid in
 
 ## The result and why it holds
 
-The tool is backward induction: solve the last decision first, then the one before it using that
-value. With $k$ rolls left, let $V_k$ be the value of the game before you roll. With one roll left
-you must take it, so $V_1$ is the average face. With more rolls, you keep a roll that beats what a
-fresh try is worth:
+An expected value is a probability-weighted average: each payout times its probability, added up.
+One roll of a fair die is worth $\tfrac{1 + 2 + \dots + 6}{6} = 3.5$.
+
+Now allow one re-roll. After the first roll you hold a face and choose: keep it, or roll again.
+Rolling again gives you a fresh die, worth 3.5, so keep a 4, 5 or 6 and roll again on a 1, 2 or 3.
+To price that rule, write down what each first roll is worth when you play it that way:
+
+| First roll | You | Worth |
+|---|---|---|
+| 1, 2 or 3 | roll again | 3.5 |
+| 4 | keep | 4 |
+| 5 | keep | 5 |
+| 6 | keep | 6 |
+
+The 3.5 for a low roll is an average you can check. A first roll of 1 leads to six equally likely second rolls paying 1 to 6,
+and their average is 3.5. Averaging all 36 pairs of rolls gives the same answer as averaging each
+row first and then the rows. Each first roll has probability $\tfrac{1}{6}$, so the game is worth
+$\tfrac{3 \cdot 3.5 + 4 + 5 + 6}{6} = 4.25$.
+
+It beats 3.5 because the re-roll is an option. Next to a single roll, the rows for 1, 2 and 3 went
+up and no row went down: you use the re-roll only when it helps.
+
+With three rolls, put the new roll in front: rolling again after it means playing the two-roll
+game, worth 4.25, so the bar rises and on that first roll you keep only a 5 or 6.
+
+Look at what that did: each new roll went in front of the game already solved. So the one-roll
+game is your last roll: one roll left, no second chance, so you take whatever comes up, worth 3.5. Each value below is what it is
+worth to stand at that roll and play well from there, so it grows with the rolls still to come. You
+play from left to right, but the values fill in from right to left, because each one needs the value
+of carrying on: that is backward induction.
+
+| Roll, in time order | 1st | 2nd | last |
+|---|---|---|---|
+| Rolls left, $k$ | 3 | 2 | 1 |
+| Value | $V_3 \approx 4.67$ | $V_2 = 4.25$ | $V_1 = 3.5$ |
+
+Each value uses the one to its right, one roll later in the game.
+
+With $k$ rolls left, let $V_k$ be the value of the game before you roll and $X$ the roll of an
+$n$-faced die:
 
 $$
 V_1 = \tfrac{n + 1}{2}
@@ -24,12 +60,15 @@ $$
 V_k = E\big[\max(X, V_{k-1})\big]
 $$
 
-Here $X$ is the roll of an $n$-faced die. Keep it if it is above $V_{k-1}$, otherwise roll again.
+Inside the max, $X$ is what stopping pays and $V_{k-1}$ is what carrying on is worth. Because $k$
+counts rolls left, one roll later means one fewer roll left, which is why the formula reaches for
+$V_{k-1}$ rather than $V_{k+1}$. Counting rolls left also means $V_2$ is the same number in any game
+with two rolls to go.
 
 For a six-sided die:
 
 - $V_1 = 3.5$.
-- $V_2 = \tfrac{3 \cdot 3.5 + 4 + 5 + 6}{6} = \tfrac{25.5}{6} = \tfrac{17}{4} = 4.25$. Keep a 4 or more.
+- $V_2 = \tfrac{17}{4} = 4.25$, from the table above. Keep a 4 or more.
 - $V_3 = \tfrac{4 \cdot 4.25 + 5 + 6}{6} = \tfrac{28}{6} = \tfrac{14}{3} \approx 4.667$. On the first roll
   keep a 5 or 6; on the second, a 4 or more.
 
@@ -37,6 +76,12 @@ For a 20-sided die: $V_1 = \tfrac{21}{2}$, $V_2 = \tfrac{10 \cdot 10.5 + 155}{20
 $V_3 = \tfrac{13 \cdot 13 + 119}{20} = \tfrac{72}{5} = 14.4$ and $V_4 = \tfrac{1533}{100} = 15.33$.
 
 The drill computes every one of these numbers.
+
+The same rule works beyond dice. Whenever you can stop or carry on, the value of a position is the
+larger of stopping now and the value of carrying on, and those values fill in from the last step
+backwards. It prices card and dice games where you may stop, the voting game in the problems below,
+and options that can be exercised early, which are priced back from expiry on a tree in a later
+course.
 
 ## Worked variants
 
@@ -94,9 +139,10 @@ These are this course's own variations, so they carry no outside source.
 
 ## Summary
 
-- Solve the last decision first, then work back: $V_k = E[\max(X, V_{k-1})]$.
-- Keep a roll if it beats the value of the game that is left; the threshold is the previous value.
-- A fresh try that costs something shifts the threshold, and the guess-and-confirm check tells you
-  when it is right.
+- Price a game with choices by putting the best decision into each outcome, then taking the
+  expected value.
+- The best decision is the larger of stopping now and carrying on: $V_k = E[\max(X, V_{k-1})]$.
+- Carry-on values fill in from the end, where nothing is left to decide.
+- A cost per re-roll moves the threshold: guess the rule, then check the threshold it implies.
 - In a voting game, solve with one player, then two, then three; each proposer buys the cheapest
   votes he needs.

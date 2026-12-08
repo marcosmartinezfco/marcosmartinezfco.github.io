@@ -12,11 +12,15 @@ Each lesson's narration SHALL live in `script.md` in its lesson folder: a title,
 - **THEN** the video's subtitle and later its voice clip change with it, with no edit to `scene.py`
 
 ### Requirement: Line timing
-Each line SHALL be on screen for at least its word count divided by `WORDS_PER_SECOND` (2.5) plus `PAUSE` (0.3 s); a scene MAY hold a line longer for an animation and SHALL NOT show it for less.
+Each line's slot SHALL be its voice clip's length plus `PAUSE` (0.3 s), rounded up to a whole frame, once `voice.py` has cached the clip; before that, a line SHALL be on screen for at least its word count divided by `WORDS_PER_SECOND` (2.5) plus `PAUSE`. A voiced video is therefore rendered twice: once to make the clips, once timed to them, so no line waits on silence.
 
 #### Scenario: Short slot
-- **WHEN** a scene gives a line less time than its word count needs
+- **WHEN** a scene gives an unvoiced line less time than its word count needs
 - **THEN** the scene's test fails and names the line
+
+#### Scenario: Slot follows the clip
+- **WHEN** a line's clip is cached and the scene is rendered again
+- **THEN** the line's slot is the clip's length plus `PAUSE`, whatever hold the scene asked for
 
 ### Requirement: Teach, don't state
 Every formula a video uses SHALL appear only after the steps that derive it on screen, or after a simulation or picture that shows it holding. Every video SHALL contain at least one demonstration: an animated simulation, a geometric picture or a step-by-step count. A video's length SHALL be set by its argument, not by a target.
@@ -28,6 +32,28 @@ Every formula a video uses SHALL appear only after the steps that derive it on s
 #### Scenario: No demonstration
 - **WHEN** a video has no simulation, picture or step-by-step count
 - **THEN** the video is not ready for review
+
+### Requirement: Every number computed on screen
+Every number a video says SHALL be computed on screen before it is said: each operation shown row by row, each term carried into its sum, and each reduction of an equation shown as its own step, one step per narrated line. A number that stands in for a random outcome SHALL first be shown as the average of the outcomes it replaces. Definitions SHALL be exact: an expected value is the probability-weighted average, and the long-run average of trials only approaches it.
+
+#### Scenario: Number by assertion
+- **WHEN** a line says a number that no earlier animation computes
+- **THEN** the video is not ready for review
+
+#### Scenario: Two steps in one line
+- **WHEN** one line's animation changes an equation by more than one step
+- **THEN** the video is not ready for review
+
+### Requirement: Screen and voice complement each other
+The voice SHALL explain and the screen SHALL show: objects, numbers, equations, their changes, and short tags pointing at things. The screen SHALL NOT show a sentence that repeats the narration. Every video SHALL open, after its question, with an index of its chapters and keep a small tag naming the current chapter in a corner.
+
+#### Scenario: Narration on screen
+- **WHEN** a frame shows a sentence that the line under it says
+- **THEN** the video is not ready for review
+
+#### Scenario: Chapter index
+- **WHEN** a lesson video starts
+- **THEN** its question is followed by the list of its chapters, and every later frame names the current chapter in a corner
 
 ### Requirement: Video shapes
 A lesson video SHALL follow, in order: the question (an interview-style question the idea answers), intuition, derivation, demonstration, back to the question (answered with the method), and a recap that repeats the page's summary and points to the page's demos and notebook. A project video SHALL follow: goal, method, result (with its uncertainty), and what it means. Each video SHALL cover what the plan in this change's `design.md` lists for its step.
@@ -79,6 +105,13 @@ A lesson's video SHALL be rendered silent, with subtitles, at low quality, and S
 #### Scenario: Picture out of step
 - **WHEN** a review-sheet tile shows a picture that does not match its line, or an empty screen under it
 - **THEN** the sync reviewer reports the line and what the picture should show
+
+### Requirement: Draft approved before upload
+Before a video is uploaded, Marcos SHALL watch a voiced 1080p draft and approve it. The craft rules learned from his feedback SHALL be kept in the `lesson-video` skill (`.claude/skills/lesson-video/SKILL.md`), updated in the pull request that applies the feedback.
+
+#### Scenario: Upload without approval
+- **WHEN** a video has not been approved as a voiced draft
+- **THEN** it is not uploaded
 
 ### Requirement: Media outside the repo
 Renders, voice clips and voiced videos SHALL be written under `/tmp/quant-interviews/<lesson-id>/`, never inside the repository, and SHALL be deleted once the lesson's video is uploaded with its captions.
