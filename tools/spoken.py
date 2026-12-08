@@ -59,6 +59,7 @@ def _join_letters(words: list[str]) -> list[str]:
 def _digits(match: re.Match[str]) -> str:
     """Digits as plain values: "£4.25" -> "4 pounds 25", "21/6" -> "21 sixths", "10,000" -> "10000"."""
     token = match.group().replace(",", "")
+    token = "0" + token if token.startswith(".") else token
     if token.startswith("£"):
         whole, _, pence = token[1:].partition(".")
         return f" {whole} pounds {pence} " if pence else f" {whole} pounds "
