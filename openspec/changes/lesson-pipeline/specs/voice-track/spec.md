@@ -26,11 +26,11 @@ Each clip SHALL start at its subtitle's start time in the lesson's `.srt`, and t
 - **THEN** the voiced MP4 has the silent video's length and each line starts at its subtitle's time
 
 ### Requirement: Clips checked by a recogniser
-Every clip SHALL be transcribed by a local speech recogniser (`mlx-whisper`, model and revision pinned in `tools/voice.py`) and compared with its line, numbers compared by value however they are written. A clip SHALL fail when any number differs, when the words differ by more than one, plus one per 20 words, or when the recogniser is unsure of any word (a mumbled or garbled word). A failing clip SHALL be generated again with the next seed, up to three tries, keeping the best take; a clip that still fails SHALL be named with what was heard, so it can be listened to. A clip that passes SHALL be marked so it is not checked again.
+Every clip SHALL be transcribed by a local speech recogniser (`mlx-whisper`, model and revision pinned in `tools/voice.py`) and compared with its line, numbers compared by value however they are written. A clip SHALL fail when any number differs, when the words differ by more than one, plus one per 20 words, or when the recogniser is unsure of any word (a mumbled or garbled word). A failing clip SHALL be generated again with other seeds, up to three takes, keeping the best; a clip that still fails SHALL be named with what was heard, so it can be listened to, and SHALL NOT be tried again until it is accepted by ear or cleared. A clip that passes SHALL be marked so it is not checked again.
 
 #### Scenario: Garbled clip
 - **WHEN** a clip skips or garbles words of its line
-- **THEN** it is generated again with another seed, and kept only once its words match
+- **THEN** it is generated again with another seed, and the best take is kept
 
 #### Scenario: Numbers written as digits
 - **WHEN** the recogniser writes "3.5" for "three and a half"

@@ -13,8 +13,9 @@ from collections.abc import Iterator
 from pathlib import Path
 from types import ModuleType
 
+import yaml
 from manim import BLACK, Animation, ManimColor, Scene, config
-from voice_track import clip_key, load_settings, read_wav, script_lines
+from voice_track import VoiceError, clip_key, load_settings, read_wav, script_lines
 
 INK = ManimColor("#F3EEE8")  # main text
 GHOST = ManimColor("#A39790")  # secondary text, axes, labels
@@ -60,7 +61,7 @@ def voiced_seconds(lesson_dir: Path, lines: list[str]) -> list[float | None]:
     cache = Path("/tmp") / lesson_dir.resolve().parent.name / lesson_dir.name / "clips"  # noqa: S108
     try:
         settings = load_settings()
-    except OSError, ValueError:
+    except OSError, ValueError, VoiceError, yaml.YAMLError:
         return [None] * len(lines)
     lengths: list[float | None] = []
     for i, line in enumerate(lines, start=1):

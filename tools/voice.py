@@ -122,6 +122,7 @@ def checked_clip(line: Line, wav: Path, models: Models) -> Heard | None:
     if right and clarity >= CLEAR:
         wav.with_suffix(".ok").touch()
         return None
+    wav.with_suffix(".heard").write_text(heard.text)  # tried out: later runs skip it until it is cleared
     return heard
 
 
@@ -132,7 +133,13 @@ def clips_for(lines: list[Line], settings: VoiceSettings, cache: Path) -> tuple[
     rates: set[int] = set()
     for line in lines:
         wav = cache / f"{clip_key(line.text, settings.seed + line.index, settings)}.wav"
-        heard = None if wav.with_suffix(".ok").is_file() else checked_clip(line, wav, models)
+        tried = wav.with_suffix(".heard")
+        if wav.with_suffix(".ok").is_file():
+            heard = None
+        elif tried.is_file():
+            heard = Heard(tried.read_text(), 0.0)
+        else:
+            heard = checked_clip(line, wav, models)
         if heard is not None:
             print(f"line {line.index} unclear after {TRIES} tries (clarity {heard.clarity:.2f}); listen.")
             print(f"  said:  {line.text}\n  heard: {heard.text}")

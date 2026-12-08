@@ -93,6 +93,12 @@ decoration.
 Render, voice, render again: the second render times each line to its clip, so nothing waits on
 silence.
 
+Each clip is checked by a speech recogniser (wrong number, garbled or mumbled word → up to three
+takes, best kept). A line still reported unclear has a `<clip>.heard` file in the clips folder and is
+not retried: listen to it, then `touch <clip>.ok` to accept it, or delete the `.heard` file (or
+reword the line) to try again. Do the timed render only once every clip is settled, so no slot
+follows a clip that is then replaced.
+
 ```bash
 L=courses/<course>/<lesson>
 uv run pytest $L && uv run ruff check $L && uv run ruff format $L

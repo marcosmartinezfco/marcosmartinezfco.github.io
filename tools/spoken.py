@@ -2,7 +2,8 @@
 
 Scripts spell numbers as they are said ("three and a half"); a recogniser often writes digits
 ("3.5"). Every number, however written, becomes one `#` token, so the check catches garbled,
-skipped or extra words without tripping on number formatting.
+skipped or extra words without tripping on number formatting. Not handled, as no script needs them
+yet: "hundred and" ("one hundred and twenty"), compound thousands and pence below ten ("£4.05").
 """
 
 import re
@@ -31,7 +32,7 @@ UNITS = [
 ]
 TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
 PARTS = {2: "half", 3: "third", 4: "quarter", 5: "fifth", 6: "sixth", 8: "eighth", 10: "tenth", 12: "twelfth"}
-DIGITS = re.compile(r"£?\d[\d,]*(?:\.\d+)?(?:/\d+)?")
+DIGITS = re.compile(r"£?(?:\d[\d,]*)?\.?\d+(?:/\d+)?")
 TEN = 10
 TENS_VALUES = {20.0 + 10 * i for i in range(8)}
 SCALE = {"hundred": 100, "thousand": 1000}
@@ -103,6 +104,10 @@ def _values(words: list[str]) -> list[str]:
             out[-1] += str(UNITS.index(word))  # digits after "point"
             continue
         value = _number(out[-1]) if out else None
+        if value is None and word == "point":  # "point four two" is 0.42
+            out.append("0.")
+            decimal = True
+            continue
         merged = None if value is None else _merge(value, word)
         decimal = word == "point" and merged is not None
         if merged is None:

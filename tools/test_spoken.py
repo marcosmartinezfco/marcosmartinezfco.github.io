@@ -17,6 +17,7 @@ def test_numbers_compare_by_value_however_they_are_written() -> None:
     assert spoken_words("ten thousand rolls") == spoken_words("10,000 rolls") == ["10000", "rolls"]
     assert spoken_words("twenty-one sixths") == spoken_words("21/6") == ["21", "sixths"]
     assert spoken_words("one sixth per row") == spoken_words("1/6 per row") == ["1", "sixth", "per", "row"]
+    assert spoken_words("about point four two") == spoken_words("about 0.42") == spoken_words("about .42")
     assert spoken_words("a one, two or three") == spoken_words("a 1, 2 or 3") == ["a", "1", "2", "or", "3"]
 
 
