@@ -154,8 +154,8 @@ class MarkovChains(LessonScene):
         self.say(mn.FadeOut(self.cur), mn.FadeIn(*new), run_time=run_time)
         self.cur = mn.VGroup(*new)
 
-    def more(self, *new: mn.Mobject, gone: tuple[mn.Mobject, ...] = ()) -> None:
-        self.say(mn.FadeOut(mn.VGroup(*gone)), mn.FadeIn(*new))
+    def more(self, *new: mn.Mobject, gone: tuple[mn.Mobject, ...] = (), hold: float = 0.0) -> None:
+        self.say(mn.FadeOut(mn.VGroup(*gone)), mn.FadeIn(*new), hold=hold)
         self.cur.add(*new)
 
     def question(self) -> None:
@@ -311,7 +311,7 @@ class MarkovChains(LessonScene):
         self.say(mn.Indicate(sym, color=PEACH))
         self.more(rhs_of(sym, [[0], [p], [0]]))
         nums = mat([[x] for x in w]).move_to(sym)
-        self.more(nums, check, gone=(sym,))
+        self.more(nums, check, gone=(sym,), hold=0.73)
         self.swap(put(txt("each pass from deuce takes exactly two points", 34), 0, 2.2))
         self.more(put(passes, 0, 1.0))
         self.more(put(wait, 0, -0.3))
