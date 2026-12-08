@@ -19,6 +19,10 @@ def test_spelled_out_letters_join() -> None:
     assert spoken_words("V k minus one") == spoken_words("VK minus 1") == ["vk", "minus", "#"]
 
 
+def test_sound_alike_words_match() -> None:
+    assert spoken_words("one roll left") == spoken_words("one role left")
+
+
 def test_word_errors_count_substitutions_insertions_and_deletions() -> None:
     assert word_errors("a b c d", "a b c d") == 0
     assert word_errors("a b c d", "a x c d") == 1

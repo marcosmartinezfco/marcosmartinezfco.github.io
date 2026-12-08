@@ -35,6 +35,7 @@ SCALES = ["hundred", "thousand", "point", "pound", "pounds"]
 NUMBER_WORDS = {*UNITS, *TENS, *SCALES, *PARTS, *(f"{p}s" for p in PARTS)}
 DIGITS = re.compile(r"£?\d[\d,]*(?:\.\d+)?(?:/\d+)?")
 FRACTION = re.compile(r"\band an? (half|quarter)\b")  # "three and a half" reads as one number
+SOUND_ALIKE = {"role": "roll", "roles": "rolls", "dye": "die"}  # a recogniser cannot tell these apart
 ERRORS_PER_WORD = 1 / 20  # one recogniser slip per line, plus one per 20 words
 
 
@@ -56,7 +57,7 @@ def spoken_words(text: str) -> list[str]:
     """Lowercase words without punctuation or hyphens; each number is one `#` token."""
     text = DIGITS.sub(" # ", text.lower().replace("-", " ").replace("'", ""))
     words = re.sub(r"[^a-z# ]+", " ", FRACTION.sub(r"\1", text)).split()
-    tokens = ["#" if w in NUMBER_WORDS else w for w in words]
+    tokens = ["#" if w in NUMBER_WORDS else SOUND_ALIKE.get(w, w) for w in words]
     collapsed = [t for i, t in enumerate(tokens) if t != "#" or i == 0 or tokens[i - 1] != "#"]
     return _join_letters(collapsed)
 
