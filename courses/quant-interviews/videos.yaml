@@ -16,7 +16,10 @@ lessons:
     playlist: true
     captions: true
   variance:
-    replaces: MTmcaaR-M5w
+    video: N1_Tvo6rgJA
+    duration: '11:35'
+    playlist: true
+    captions: true
   interview-method:
     video: iREnt43u2Fs
     duration: '4:58'
@@ -81,5 +84,10 @@ lessons:
   waiting-times:
     video: 3z32NOT8f7o
     duration: '8:42'
+    playlist: true
+    captions: true
+  moments-and-tails:
+    video: VhMY-VQ6lYY
+    duration: '9:24'
     playlist: true
     captions: true
