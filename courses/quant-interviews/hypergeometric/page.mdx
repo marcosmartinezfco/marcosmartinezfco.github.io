@@ -18,6 +18,9 @@ P(\text{two hearts}) &= \frac{\binom{13}{2}\binom{39}{3}}{\binom{52}{5}} \\
 \end{aligned}
 $$
 
+In counts: $\binom{13}{2} = 78$ ways to pick the hearts, $\binom{39}{3} = 9139$ ways to pick the rest, so
+$78 \times 9139 = 712{,}842$ of the $\binom{52}{5} = 2{,}598{,}960$ hands.
+
 With putting back, each draw is a heart with probability $\frac{1}{4}$ and the count is $\text{Bin}(5, \frac{1}{4})$:
 
 $$
@@ -42,6 +45,9 @@ $$
 $$
 \sum_k \binom{w}{k}\binom{b}{n-k} = \binom{w+b}{n}
 $$
+
+For five cards, the hands with 0 to 5 hearts number 575,757 + 1,069,263 + 712,842 + 211,926 +
+27,885 + 1,287 = 2,598,960, every hand once.
 
 - **Draws and white swap roles.** Choose the white positions among the $N$ balls, or the drawn ones: the same PMF is
 
