@@ -6,9 +6,15 @@ lessons:
     playlist: true
     captions: true
   expected-value:
-    replaces: pxPdVO0z7kI
+    video: fbWEJcXKxlc
+    duration: '7:53'
+    playlist: true
+    captions: true
   indicators:
-    replaces: he9j9aB5Pp4
+    video: 4In9BfOqjk8
+    duration: '6:06'
+    playlist: true
+    captions: true
   variance:
     replaces: MTmcaaR-M5w
   interview-method:
@@ -70,5 +76,10 @@ lessons:
   hypergeometric:
     video: FzVjCy6NDiw
     duration: '8:24'
+    playlist: true
+    captions: true
+  waiting-times:
+    video: 3z32NOT8f7o
+    duration: '8:42'
     playlist: true
     captions: true
