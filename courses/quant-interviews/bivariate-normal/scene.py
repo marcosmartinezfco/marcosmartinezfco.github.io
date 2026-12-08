@@ -152,21 +152,19 @@ def cell(i: int, j: int, colour: object, opacity: float) -> mn.Square:
     return square.move_to([CX - 1.25 + 0.5 * (i - 1), 1.9 - 0.5 * (j - 1), 0])
 
 
-# fmt: off
 def plane_overlays() -> dict[str, mn.VMobject]:
     x, z, y = pair(RHO, 450, 5)
     both = (x > 0) & (y > 0)
     quad = mn.Polygon(at(0, 0), at(3, 0), at(3, 3), at(0, 3), color=PK, fill_opacity=0.22, stroke_width=0)
     rings = (mn.Circle(SC * r, color=GH, stroke_width=1.5).move_to(at(0, 0)) for r in (1, 2, 3))
-    return {
-        "xy_axes": axes("X", "Y"), "xy_dots": dots(x, y, GH), "xy_in": dots(x, y, PK, both),
-        "xy_quad": mn.VGroup(quad, words("both up", at(1.5, 1.5), PK, 26)),
-        "xz_axes": axes("X", "Z"), "xz_dots": dots(x, z, GH), "xz_in": dots(x, z, PK, both),
-        "rings": mn.VGroup(*rings), "halfx": sector(-90, 90, MT, 0.2),
-        "quarter": mn.VGroup(sector(0, 90, LV, 0.3), words("90°", at(1.3, 1.3), IN, 26)),
-        "given": mn.VGroup(mn.DashedLine(at(1, -3), at(1, 3), color=PK), words("X = x", at(1, 3.3), PK)),
-        **tilt(RHO, ""), **tilt(0.8, "8"), "xz_in8": dots(x, z, PK, 0.8 * x + 0.6 * z > 0),
-    }
+    xy = {"xy_axes": axes("X", "Y"), "xy_dots": dots(x, y, GH), "xy_in": dots(x, y, PK, both)}
+    xz = {"xz_axes": axes("X", "Z"), "xz_dots": dots(x, z, GH), "xz_in": dots(x, z, PK, both)}
+    xz8 = {"xz_in8": dots(x, z, PK, 0.8 * x + 0.6 * z > 0)}
+    shapes = {"rings": mn.VGroup(*rings), "halfx": sector(-90, 90, MT, 0.2)}
+    shapes["xy_quad"] = mn.VGroup(quad, words("both up", at(1.5, 1.5), PK, 26))
+    shapes["quarter"] = mn.VGroup(sector(0, 90, LV, 0.3), words("90°", at(1.3, 1.3), IN, 26))
+    shapes["given"] = mn.VGroup(mn.DashedLine(at(1, -3), at(1, 3), color=PK), words("X = x", at(1, 3.3), PK))
+    return {**xy, **xz, **shapes, **tilt(RHO, ""), **tilt(0.8, "8"), **xz8}
 
 
 def bell_overlays() -> dict[str, mn.VMobject]:
@@ -179,7 +177,8 @@ def bell_overlays() -> dict[str, mn.VMobject]:
         "b_after": mn.VGroup(curve(-1.2, cond, PK), tag("B now: mean -1.2, sd 0.8", -1.9, 2.95, PK)),
         "b_shade": curve(-1.2, cond, MT, (-5, 0), 0.4),
         "s_bell": mn.VGroup(curve(0, tot, PK), tag("X + Y: sd 1.732", 1.6, 1.7, PK)),
-        "s_flag": flag(2, "2", IN, 1.0), "s_shade": curve(0, tot, PK, (2, 5), 0.5),
+        "s_flag": flag(2, "2", IN, 1.0),
+        "s_shade": curve(0, tot, PK, (2, 5), 0.5),
         "s_indep": mn.VGroup(curve(0, sqrt(2), GH), tag("independent: sd 1.414", -1.3, 1.9, GH)),
     }
 
@@ -190,22 +189,23 @@ def trap_overlays() -> dict[str, mn.VMobject]:
     square = mn.Square(0.5, color=GH, stroke_width=1.5)
     spots = [(i, j) for i in range(6) for j in range(6)]
     grid = [square.copy().move_to([CX - 1.25 + 0.5 * i, 1.9 - 0.5 * j, 0]) for i, j in spots]
+
     def line(u: float, y: float = 0) -> np.ndarray:  # the maximum's number line
         return np.array([CX + 1.8 * u, y, 0])
 
     def dot(u: float, label: str, colour: object) -> list:
         return [mn.Dot(line(u), color=colour), words(label, line(u, -0.4), colour)]
 
+    notes = [tag("D = 0: six doubles", 0, -0.4, MT), tag("S = 2: only 1, 1", 0, -0.9, PK)]
+    dots3 = [*dot(-0.7, "Y", LV), *dot(0.7, "X", PK), *dot(0, "", MT)]
+    labels = [words("average", line(0, 0.5), MT), words("half the gap", line(0.35, 1.2), PK)]
+    arrow = mn.Arrow(line(0, 0.25), line(0.7, 0.25), buff=0, color=PK, tip_length=0.15)
     return {
         "dice": mn.VGroup(*grid, tag("die 1", 0, 3.5, GH), tag("die 2", -2.1, 1.4, GH)),
-        "dice_hi": mn.VGroup(*(cell(i, i, MT, 0.4) for i in range(2, 7)), cell(1, 1, PK, 0.9),
-                             tag("D = 0: six doubles", 0, -0.4, MT), tag("S = 2: only 1, 1", 0, -0.9, PK)),
-        "trap": dots(x, s * x, GH), "trap0": dots(x, s * x, LV, s < 0),
-        "maxline": mn.VGroup(mn.Line(line(-1.8), line(1.8), color=GH), *dot(-0.7, "Y", LV),
-                             *dot(0.7, "X", PK),
-                             *dot(0, "", MT), words("average", line(0, 0.5), MT),
-                             words("half the gap", line(0.35, 1.2), PK),
-                             mn.Arrow(line(0, 0.25), line(0.7, 0.25), buff=0, color=PK, tip_length=0.15)),
+        "dice_hi": mn.VGroup(*(cell(i, i, MT, 0.4) for i in range(2, 7)), cell(1, 1, PK, 0.9), *notes),
+        "trap": dots(x, s * x, GH),
+        "trap0": dots(x, s * x, LV, s < 0),
+        "maxline": mn.VGroup(mn.Line(line(-1.8), line(1.8), color=GH), *dots3, *labels, arrow),
     }
 
 
@@ -224,20 +224,15 @@ SHOW = {int(e.split()[0]): e.split()[1:] for e in SHOW_TEXT.split(";")}
 # One panel per script line: items "colour [size] text" split by " | " ("$" starts maths, @name@ is a
 # number); a line ending in " |" goes on.
 D = decimal
-NUMBERS = {
-    "@ang@": "60", "@w@": "120", "@sim@": D(simulated_share(), 3), "@a8@": f"{degrees(asin(0.8)):.0f}",
-    "@w8@": f"{wedge_degrees(0.8):.0f}", "@p8@": D(both_up(0.8)), "@sd6@": D(cond_sd(0.6), 1),
-    "@pc@": D(p_below_zero_given(0.6, -2)), "@z@": D(2 / sqrt(3), 3), "@ps@": D(p_sum_above(RHO)),
-    "@pi@": D(p_sum_above(0)), "@ez@": D(2 * phi(0)), "@em@": D(expected_max(RHO)),
-    "@e0@": D(expected_max(0)),
-    "@s75@": D(sqrt(0.75), 3),
-}
-SHARED = {
-    "@YB@": r"PK $Y = \rho X + \sqrt{1-\rho^2}\,Z", "@SV@": r"IN 32 $X+Y = 1.5X + 0.866Z",
-    "@MX@": r"PK 32 $\max(X,Y) = \frac{X+Y}{2} + \frac{|X-Y|}{2}",
-    "@DC@": r"IN 30 $S = X_1+X_2,\ D = X_1 - X_2",
-    "@TR@": r"PK 42 $Y = S\,X", "@TH@": r"PK 40 $\frac{@w@^\circ}{360^\circ} = \frac{1}{3}",
-}
+NUMBERS = {"@ang@": "60", "@w@": "120", "@sim@": D(simulated_share(), 3), "@a8@": f"{degrees(asin(0.8)):.0f}"}
+NUMBERS |= {"@w8@": f"{wedge_degrees(0.8):.0f}", "@p8@": D(both_up(0.8)), "@sd6@": D(cond_sd(0.6), 1)}
+NUMBERS |= {"@pc@": D(p_below_zero_given(0.6, -2)), "@z@": D(2 / sqrt(3), 3), "@ps@": D(p_sum_above(RHO))}
+NUMBERS |= {"@pi@": D(p_sum_above(0)), "@ez@": D(2 * phi(0)), "@em@": D(expected_max(RHO))}
+NUMBERS |= {"@e0@": D(expected_max(0)), "@s75@": D(sqrt(0.75), 3)}
+SHARED = {"@YB@": r"PK $Y = \rho X + \sqrt{1-\rho^2}\,Z", "@SV@": r"IN 32 $X+Y = 1.5X + 0.866Z"}
+SHARED |= {"@MX@": r"PK 32 $\max(X,Y) = \frac{X+Y}{2} + \frac{|X-Y|}{2}"}
+SHARED |= {"@DC@": r"IN 30 $S = X_1+X_2,\ D = X_1 - X_2", "@TR@": r"PK 42 $Y = S\,X"}
+SHARED |= {"@TH@": r"PK 40 $\frac{@w@^\circ}{360^\circ} = \frac{1}{3}"}
 PANELS = """
 GH two stocks' daily returns | IN 32 $X,\\ Y\\ \\text{jointly normal, mean } 0 |
 PK $\\text{correlation } \\rho = 0.5
@@ -309,7 +304,6 @@ CARDS = [
     "IN uncorrelated is not independent in general, but is if jointly normal; Y = SX the trap",
     "GH drill: wedge, conditional, sum, max, trap, timed set",
 ]
-# fmt: on
 
 
 def parse(spec: str) -> list[tuple]:
