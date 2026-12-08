@@ -26,7 +26,7 @@ Each clip SHALL start at its subtitle's start time in the lesson's `.srt`, and t
 - **THEN** the voiced MP4 has the silent video's length and each line starts at its subtitle's time
 
 ### Requirement: Clips checked by a recogniser
-Every clip SHALL be transcribed by a local speech recogniser (`mlx-whisper`, model and revision pinned in `tools/voice.py`) and compared with its line, every number counting as one word however it is written. A clip that differs by more than one word, plus one per 20 words, SHALL be generated again with the next seed, up to three tries; a clip that still fails SHALL be named with what was heard, so it can be listened to. A clip that passes SHALL be marked so it is not checked again.
+Every clip SHALL be transcribed by a local speech recogniser (`mlx-whisper`, model and revision pinned in `tools/voice.py`) and compared with its line, numbers compared by value however they are written. A clip SHALL fail when any number differs, when the words differ by more than one, plus one per 20 words, or when the recogniser is unsure of any word (a mumbled or garbled word). A failing clip SHALL be generated again with the next seed, up to three tries, keeping the best take; a clip that still fails SHALL be named with what was heard, so it can be listened to. A clip that passes SHALL be marked so it is not checked again.
 
 #### Scenario: Garbled clip
 - **WHEN** a clip skips or garbles words of its line
@@ -35,6 +35,10 @@ Every clip SHALL be transcribed by a local speech recogniser (`mlx-whisper`, mod
 #### Scenario: Numbers written as digits
 - **WHEN** the recogniser writes "3.5" for "three and a half"
 - **THEN** the clip passes
+
+#### Scenario: Wrong or mumbled number
+- **WHEN** a clip says "four point six" for "four point six seven", or mumbles a number so the recogniser is unsure of it
+- **THEN** it is generated again with another seed
 
 ### Requirement: Voice tools stay off CI
 The voice model (`mlx-audio`) SHALL sit in a dependency group that installs only on Apple Silicon Macs, so CI never installs it, and the logic of the voice tools (reading the `.srt`, slot checks, placement) SHALL be tested in CI without the model. Manim is a development dependency, installed in CI so scene tests can import their scenes.

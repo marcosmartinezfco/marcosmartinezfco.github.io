@@ -11,6 +11,7 @@ clip overflows (each one is named) or anything else fails.
 import os
 import shutil
 import sys
+from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,7 @@ CHECK_MODEL, CHECK_REVISION = (
     "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
 )
 TRIES = 3
+CLEAR = 0.35  # a word the recogniser is less sure of than this was mumbled or garbled
 
 
 def media_dir(lesson_dir: Path) -> Path:
@@ -72,6 +74,12 @@ def load_model(settings: VoiceSettings) -> Any:
     return load(Path(path))
 
 
+@dataclass(frozen=True)
+class Heard:
+    text: str
+    clarity: float  # the recogniser's confidence in its least certain word, 0 to 1
+
+
 class Models:
     """The cloning model and the recogniser, each loaded the first time it is needed."""
 
@@ -82,29 +90,38 @@ class Models:
         self._tts = self._tts or load_model(self.settings)
         return self._tts
 
-    def heard(self, wav: Path) -> str:
+    def heard(self, wav: Path) -> Heard:
         """What the recogniser hears in a clip, from the local cache only."""
         os.environ["HF_HUB_OFFLINE"] = "1"
         import mlx_whisper  # noqa: PLC0415 - Mac-only, heavy
         from huggingface_hub import snapshot_download  # noqa: PLC0415
 
         path = snapshot_download(CHECK_MODEL, revision=CHECK_REVISION, local_files_only=True)
-        return str(mlx_whisper.transcribe(str(wav), path_or_hf_repo=path, language="en")["text"])
+        result = mlx_whisper.transcribe(str(wav), path_or_hf_repo=path, language="en", word_timestamps=True)
+        words = [w for segment in result["segments"] for w in segment["words"]]
+        return Heard(str(result["text"]), min((float(w["probability"]) for w in words), default=0.0))
 
 
-def checked_clip(line: Line, wav: Path, models: Models) -> str | None:
-    """Make `wav` say the line: keep a clip that passes, else regenerate with the next seed.
-    Returns what was heard when every try failed; a passing clip gets a `.ok` marker."""
+def checked_clip(line: Line, wav: Path, models: Models) -> Heard | None:
+    """Make `wav` say the line clearly, trying other seeds; keeps the best take.
+    Returns what was heard when no take passed; a passing clip gets a `.ok` marker."""
     seed = models.settings.seed + line.index
-    heard = ""
+    best: tuple[tuple[bool, float], bytes, Heard] | None = None
     for attempt in range(TRIES):
         if attempt or not wav.is_file():
             tts = models.tts()
             write_wav(wav, generate(tts, line.text, seed + 100 * attempt, models.settings), tts.sample_rate)
         heard = models.heard(wav)
-        if not misheard(line.text, heard):
-            wav.with_suffix(".ok").touch()
-            return None
+        score = (not misheard(line.text, heard.text), heard.clarity)
+        if best is None or score > best[0]:
+            best = (score, wav.read_bytes(), heard)
+        if score[0] and heard.clarity >= CLEAR:
+            break
+    (right, clarity), audio, heard = best
+    wav.write_bytes(audio)
+    if right and clarity >= CLEAR:
+        wav.with_suffix(".ok").touch()
+        return None
     return heard
 
 
@@ -117,8 +134,8 @@ def clips_for(lines: list[Line], settings: VoiceSettings, cache: Path) -> tuple[
         wav = cache / f"{clip_key(line.text, settings.seed + line.index, settings)}.wav"
         heard = None if wav.with_suffix(".ok").is_file() else checked_clip(line, wav, models)
         if heard is not None:
-            print(f"line {line.index} still sounds wrong after {TRIES} tries; listen to it.")
-            print(f"  said:  {line.text}\n  heard: {heard}")
+            print(f"line {line.index} unclear after {TRIES} tries (clarity {heard.clarity:.2f}); listen.")
+            print(f"  said:  {line.text}\n  heard: {heard.text}")
         audio, rate = read_wav(wav)
         clips.append(audio)
         rates.add(rate)

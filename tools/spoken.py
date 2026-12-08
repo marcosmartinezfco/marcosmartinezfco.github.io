@@ -30,11 +30,13 @@ UNITS = [
     "nineteen",
 ]
 TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
-PARTS = ["half", "halves", "third", "quarter", "fifth", "sixth", "eighth", "tenth", "twelfth"]
-SCALES = ["hundred", "thousand", "point", "pound", "pounds"]
-NUMBER_WORDS = {*UNITS, *TENS, *SCALES, *PARTS, *(f"{p}s" for p in PARTS)}
+PARTS = {2: "half", 3: "third", 4: "quarter", 5: "fifth", 6: "sixth", 8: "eighth", 10: "tenth", 12: "twelfth"}
 DIGITS = re.compile(r"£?\d[\d,]*(?:\.\d+)?(?:/\d+)?")
-FRACTION = re.compile(r"\band an? (half|quarter)\b")  # "three and a half" reads as one number
+TEN = 10
+TENS_VALUES = {20.0 + 10 * i for i in range(8)}
+SCALE = {"hundred": 100, "thousand": 1000}
+ADD = {"_half": 0.5, "_quarter": 0.25}
+HALF = re.compile(r"\band an? (half|quarter)\b")  # "three and a half" is one number
 SOUND_ALIKE = {"role": "roll", "roles": "rolls", "dye": "die"}  # a recogniser cannot tell these apart
 ERRORS_PER_WORD = 1 / 20  # one recogniser slip per line, plus one per 20 words
 
@@ -53,13 +55,69 @@ def _join_letters(words: list[str]) -> list[str]:
     return out
 
 
+def _digits(match: re.Match[str]) -> str:
+    """Digits as plain values: "£4.25" -> "4 pounds 25", "21/6" -> "21 sixths", "10,000" -> "10000"."""
+    token = match.group().replace(",", "")
+    if token.startswith("£"):
+        whole, _, pence = token[1:].partition(".")
+        return f" {whole} pounds {pence} " if pence else f" {whole} pounds "
+    if "/" in token:
+        top, bottom = token.split("/")
+        part = PARTS.get(int(bottom), f"over {bottom}")
+        return f" {top} {part}{'s' if int(top) > 1 and int(bottom) in PARTS else ''} "
+    return f" {token} "
+
+
+def _number(token: str) -> float | None:
+    return float(token) if re.fullmatch(r"\d+(?:\.\d+)?", token) else None
+
+
+def _plain(value: float) -> str:
+    return f"{value:g}"
+
+
+def _merge(value: float, word: str) -> str | None:
+    """The number `value` extended by the next word, or None when the word starts something new."""
+    digit = UNITS.index(word) if word in UNITS else 0
+    if value in TENS_VALUES and 0 < digit < TEN:
+        return _plain(value + digit)  # "twenty" "one"
+    if word in SCALE:
+        return _plain(value * SCALE[word])  # "ten" "thousand"
+    if word in ADD:
+        return _plain(value + ADD[word])  # "three" "and a half"
+    return _plain(value) + "." if word == "point" else None
+
+
+def _word(word: str) -> str:
+    if word in UNITS:
+        return str(UNITS.index(word))
+    return str(20 + 10 * TENS.index(word)) if word in TENS else word
+
+
+def _values(words: list[str]) -> list[str]:
+    """Spelled-out numbers become values: "twenty one" -> "21", "four point six seven" -> "4.67"."""
+    out: list[str] = []
+    decimal = False
+    for word in words:
+        if decimal and word in UNITS[:TEN]:
+            out[-1] += str(UNITS.index(word))  # digits after "point"
+            continue
+        value = _number(out[-1]) if out else None
+        merged = None if value is None else _merge(value, word)
+        decimal = word == "point" and merged is not None
+        if merged is None:
+            out.append(_word(word))
+        else:
+            out[-1] = merged
+    return [w.removesuffix(".") for w in out]
+
+
 def spoken_words(text: str) -> list[str]:
-    """Lowercase words without punctuation or hyphens; each number is one `#` token."""
-    text = DIGITS.sub(" # ", text.lower().replace("-", " ").replace("'", ""))
-    words = re.sub(r"[^a-z# ]+", " ", FRACTION.sub(r"\1", text)).split()
-    tokens = ["#" if w in NUMBER_WORDS else SOUND_ALIKE.get(w, w) for w in words]
-    collapsed = [t for i, t in enumerate(tokens) if t != "#" or i == 0 or tokens[i - 1] != "#"]
-    return _join_letters(collapsed)
+    """Lowercase words without punctuation or hyphens; numbers as values, however they were written."""
+    text = DIGITS.sub(_digits, text.lower().replace("-", " ").replace("'", ""))
+    text = HALF.sub(lambda m: f" _{m.group(1)} ", text)
+    text = re.sub(r"[^a-z0-9._ ]|(?<!\d)\.|\.(?!\d)", " ", text)
+    return _join_letters(_values([SOUND_ALIKE.get(w, w) for w in text.split()]))
 
 
 def word_errors(expected: str, heard: str) -> int:
@@ -73,8 +131,12 @@ def word_errors(expected: str, heard: str) -> int:
     return row[-1]
 
 
+def _numbers(words: list[str]) -> list[str]:
+    return sorted(w for w in words if _number(w) is not None)
+
+
 def misheard(line: str, heard: str) -> bool:
-    """True when the clip's words differ from the line by more than a recogniser slip."""
-    expected = spoken_words(line)
-    errors = word_errors(" ".join(expected), " ".join(spoken_words(heard)))
-    return errors > 1 + int(len(expected) * ERRORS_PER_WORD)
+    """True when a number differs, or the words differ by more than a recogniser slip."""
+    expected, got = spoken_words(line), spoken_words(heard)
+    errors = word_errors(" ".join(expected), " ".join(got))
+    return _numbers(expected) != _numbers(got) or errors > 1 + int(len(expected) * ERRORS_PER_WORD)
