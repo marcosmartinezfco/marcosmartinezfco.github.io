@@ -103,7 +103,14 @@ def rect_flash(target: mn.Mobject) -> mn.Animation:
     return mn.ShowPassingFlash(mn.SurroundingRectangle(target, color=PEACH, buff=0.1), time_width=1.0)
 
 
+SLOW = {4: 0.67, 30: 0.57}  # extra seconds where the 4K voice ran past its slot
+
+
 class RandomSums(LessonScene):
+    def say(self, *animations: mn.Animation, run_time: float = 1.0, hold: float = 0.0) -> None:
+        self.said = getattr(self, "said", -1) + 1
+        super().say(*animations, run_time=run_time, hold=hold + SLOW.get(self.said, 0.0))
+
     def construct(self) -> None:
         self.title = txt("Random sums", 30, GHOST).to_corner(mn.UL)
         self.add(self.title)

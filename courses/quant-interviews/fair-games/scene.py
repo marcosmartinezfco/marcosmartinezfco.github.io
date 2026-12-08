@@ -103,6 +103,9 @@ def maths(tex: str, size: int = 36, colour: mn.ManimColor = INK, pos: Pos = (0, 
 SECTIONS = "question intuition derivation small_deck ahead doubling quotes stopping_pays answer recap"
 
 
+SLOW = {30: 0.89}  # extra seconds where the 4K voice ran past its slot
+
+
 class FairGames(LessonScene):
     def construct(self) -> None:
         self.script, self.said = script_lines(Path(__file__).parent), 0
@@ -116,6 +119,7 @@ class FairGames(LessonScene):
         words = len(self.script[self.said].split())
         self.said += 1
         kw.setdefault("hold", 0.9 if words > 34 else 0.4 if words > 22 else 0.0)
+        kw["hold"] += SLOW.get(self.said - 1, 0.0)
         super().say(*animations, **kw)
 
     def swap(self, *mobs: mn.Mobject, free: bool = False) -> list[mn.Animation]:
