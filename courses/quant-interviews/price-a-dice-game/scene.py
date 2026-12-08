@@ -192,9 +192,9 @@ class PriceADiceGame(LessonScene):
             getattr(self, name)()
 
     def say(self, *animations: mn.Animation, **kw: float) -> None:
-        words = len(self.script[self.said].split())
-        self.said += 1
-        kw.setdefault("hold", 0.9 if words > 34 else 0.4 if words > 22 else 0.0)
+        words, self.said = len(self.script[self.said].split()), self.said + 1
+        slow = {18: 0.49, 23: 0.65, 66: 0.92}.get(self.said - 1, 0.0)
+        kw.setdefault("hold", slow + (0.9 if words > 34 else 0.4 if words > 22 else 0.0))
         super().say(*animations, **kw)
 
     def beat(self, spec: str | mn.Mobject, *also: mn.Animation, **kw: float) -> None:
