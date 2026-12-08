@@ -84,7 +84,6 @@ def fr(x: Fraction) -> str:
     return f"\\frac{{{x.numerator}}}{{{x.denominator}}}"
 
 
-# fmt: off
 FOURTH, TL, IAR = fr(beta_mean(4, 3)), fr(TAIL), fr(two_in_a_row())
 ROWS = {
     2: ("\\text{10 flips: 7 heads, 3 tails}",),
@@ -150,7 +149,6 @@ ROWS = {
     66: ("\\frac{X}{X+Y} \\sim \\text{Beta}(a,b),\\ \\text{independent of } X+Y",),
     67: ("\\text{drill: transformations, section 3}",),
 }
-# fmt: on
 
 
 def t(text: str, size: int = 30, colour: object = IN) -> mn.Text:
