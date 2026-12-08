@@ -15,10 +15,10 @@ from video_style import PEACH as P
 from video_style import LessonScene
 from voice_track import script_lines
 
-F = Fraction
-HERE = Path(__file__).parent
+F, HERE = Fraction, Path(__file__).parent
 RUNS, SEED, WIDTH, RUN_SEED = 1_000_000, 7, 12, 24
-RATE_A, RATE_B = F(3, 2), F(5, 2)
+# SLOW: extra seconds on the script lines (0-based) where the 4K voice ran past its slot
+RATE_A, RATE_B, SLOW = F(3, 2), F(5, 2), {58: 0.73}
 SQ, STAGE, PANEL, BAR = 4.2, mn.LEFT * 3.7 + mn.UP * 0.2, mn.RIGHT * 3.5 + mn.UP * 0.2, 0.34
 AXIS_MARKS = (("1", 1, -0.18), ("2", 2, -0.18), ("s", 2.25, -0.18), ("density", 0.4, 1.12))
 DENSITY = r"$\text{density of } S_n,\ 0 \le s \le 1"
@@ -225,7 +225,8 @@ class Sums(LessonScene):
             self.work = [m for m in self.work if m not in gone]
         self.work.extend(mobs)
         words, self.count = len(self.script[self.count].split()), self.count + 1
-        self.say(*anims, *extra, run_time=t, hold=0.4 * (words > 22) + 0.5 * (words > 25))
+        hold = 0.4 * (words > 22) + 0.5 * (words > 25) + SLOW.get(self.count - 1, 0.0)
+        self.say(*anims, *extra, run_time=t, hold=hold)
 
     def p(
         self, *rows: str, s: tuple = (), top: float = 0.8, drop: str = "p", mid: bool = False, **kw: object

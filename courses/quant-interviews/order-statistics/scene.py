@@ -298,6 +298,9 @@ BUILD = {
 }
 
 
+SLOW = {52: 0.19}  # extra seconds where the 4K voice ran past its slot
+
+
 class OrderStatistics(vs.LessonScene):
     def construct(self) -> None:
         self.add(mn.Text("Order statistics", font_size=30, color=vs.GHOST).to_corner(mn.UL))
@@ -310,7 +313,8 @@ class OrderStatistics(vs.LessonScene):
             self.panel, self.pic = new, mn.VGroup() if pic.startswith("!") else self.pic
             shown = mn.AnimationGroup(mn.FadeIn(new), *self.build(pic.removeprefix("!").removeprefix(" | ")))
             words = len(LINES[i].split())
-            self.say(mn.Succession(gone, shown), hold=0.9 * (words >= 28) or 0.4 * (words >= 22))
+            hold = (0.9 * (words >= 28) or 0.4 * (words >= 22)) + SLOW.get(i, 0.0)
+            self.say(mn.Succession(gone, shown), hold=hold)
         self.recap()
 
     def build(self, pic: str) -> list[mn.Animation]:

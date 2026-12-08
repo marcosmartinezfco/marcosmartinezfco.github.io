@@ -180,6 +180,9 @@ def flash(mob: mn.Mobject) -> mn.ShowPassingFlash:
     return mn.ShowPassingFlash(mn.SurroundingRectangle(mob, color=PK), time_width=1.0)
 
 
+SLOW = {3: 0.28}  # extra seconds where the 4K voice ran past its slot
+
+
 class GammaAndBeta(LessonScene):
     n = 0
     panel: mn.Mobject | None = None
@@ -190,10 +193,9 @@ class GammaAndBeta(LessonScene):
 
     def say(self, *animations: mn.Animation, run_time: float = 1.0, hold: float = 0.0) -> None:
         words = len(LINES[self.n].split())
+        hold += SLOW.get(self.n, 0.0) + (0.9 if words >= 31 else 0.4 if words >= 27 else 0)
         self.n += 1
-        super().say(
-            *animations, run_time=run_time, hold=hold + (0.9 if words >= 31 else 0.4 if words >= 27 else 0)
-        )
+        super().say(*animations, run_time=run_time, hold=hold)
 
     def go(self, *animations: mn.Animation, run_time: float = 1.0) -> None:
         """Say the next line with `animations`, and the side panel the ROWS table holds for it."""
