@@ -213,11 +213,14 @@ n\text{ variables: }n\text{ variances}+n(n-1)\text{ covs}
 """
 
 
+SLOW = {40: 0.33, 81: 0.33}  # extra seconds where the 4K voice ran past its slot
+
+
 class Covariance(LessonScene):
     def construct(self) -> None:
         self.title = Text("Covariance and portfolios", font_size=30, color=GHOST).to_corner(UL)
         self.add(self.title)
-        self.rows, self.cx, self.o = VGroup(), 0.0, {}
+        self.rows, self.cx, self.o, self.said = VGroup(), 0.0, {}, -1
         self.spoken = script_lines(Path(__file__).parent)
         plan = [(QUESTION, 0, 34), (INTUITION, 3.9, 30), (DERIVATION, 0, 32), (NUMBERS, 0, 32)]
         plan += [(COVARIANCES, 0, 32), (DAYS, 0, 32), (BACK, 0, 32)]
@@ -248,8 +251,10 @@ class Covariance(LessonScene):
 
     def run(self, script: str, size: int = 34) -> None:
         for line in script.strip().splitlines():
-            words = len(self.spoken.pop(0).split())  # long lines run past their slot: hold them
-            self.say(*self.rows_for(line, size), hold=0.9 if words > 32 else 0.4 if words > 22 else 0.0)
+            self.said += 1
+            # long lines run past their slot: hold them
+            hold = 0.9 if (w := len(self.spoken[self.said].split())) > 32 else 0.4 if w > 22 else 0.0
+            self.say(*self.rows_for(line, size), hold=hold + SLOW.get(self.said, 0.0))
 
     def rows_for(self, line: str, size: int) -> list:
         anims, flags = [], {"!": self.wipe, "#": self.sweep}

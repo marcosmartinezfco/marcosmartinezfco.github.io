@@ -183,7 +183,14 @@ RECAP = r"""
 """
 
 
+SLOW = {31: 0.33}  # extra seconds where the 4K voice ran past its slot
+
+
 class MultinomialCounts(LessonScene):
+    def say(self, *animations: Animation, run_time: float = 1.0, hold: float = 0.0) -> None:
+        self.said = getattr(self, "said", -1) + 1
+        super().say(*animations, run_time=run_time, hold=hold + SLOW.get(self.said, 0.0))
+
     def construct(self) -> None:
         self.title = Text("The multinomial", font_size=30, color=GHOST).to_corner(UL)
         self.add(self.title)

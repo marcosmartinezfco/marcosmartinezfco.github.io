@@ -222,6 +222,9 @@ def tail_axes() -> mn.VGroup:
     )
 
 
+SLOW = {30: 0.49}  # extra seconds where the 4K voice ran past its slot
+
+
 class Joint(LessonScene):
     def construct(self) -> None:
         self.script, self.count, self.work, self.t = script_lines(Path(__file__).parent), 0, [], texts()
@@ -243,7 +246,8 @@ class Joint(LessonScene):
         self.work.extend(mobs)
         words, self.count = len(self.script[self.count].split()), self.count + 1
         seconds = float(next((c for c in how if c.isdigit()), 1))
-        self.say(*anims, run_time=seconds, hold=0.4 * (words > 22) + 0.5 * (words > 25))
+        hold = 0.4 * (words > 22) + 0.5 * (words > 25) + SLOW.get(self.count - 1, 0.0)
+        self.say(*anims, run_time=seconds, hold=hold)
 
     def question(self) -> None:
         self.go("a2", cc(1.0, "I:32|X, Y: independent, uniform on (0, 1)", r"P:56|$X + Y < 1"))
