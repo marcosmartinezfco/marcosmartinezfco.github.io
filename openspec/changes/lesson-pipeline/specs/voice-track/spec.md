@@ -15,7 +15,7 @@
 - **THEN** both clips are identical
 
 ### Requirement: Clips placed on the subtitles
-Each clip SHALL start at its subtitle's start time in the lesson's `.srt`, and the voice track SHALL be joined to the silent video without re-timing the animation. A clip longer than its subtitle's slot SHALL fail the step and name the line; clips SHALL NOT be sped up or cut.
+Each clip SHALL start at its subtitle's start time in the lesson's `.srt`, and the voice track SHALL be joined to the silent video without re-timing the animation. Slots follow the cached clips (see `lesson-video`, Line timing), so a scene rendered after its clips exist always fits them. A clip longer than its subtitle's slot SHALL fail the step and name the line; clips SHALL NOT be sped up or cut.
 
 #### Scenario: Clip overflows
 - **WHEN** a line's clip is longer than its slot
@@ -24,6 +24,17 @@ Each clip SHALL start at its subtitle's start time in the lesson's `.srt`, and t
 #### Scenario: Voiced video
 - **WHEN** every clip fits its slot
 - **THEN** the voiced MP4 has the silent video's length and each line starts at its subtitle's time
+
+### Requirement: Clips checked by a recogniser
+Every clip SHALL be transcribed by a local speech recogniser (`mlx-whisper`, model and revision pinned in `tools/voice.py`) and compared with its line, every number counting as one word however it is written. A clip that differs by more than one word, plus one per 20 words, SHALL be generated again with the next seed, up to three tries; a clip that still fails SHALL be named with what was heard, so it can be listened to. A clip that passes SHALL be marked so it is not checked again.
+
+#### Scenario: Garbled clip
+- **WHEN** a clip skips or garbles words of its line
+- **THEN** it is generated again with another seed, and kept only once its words match
+
+#### Scenario: Numbers written as digits
+- **WHEN** the recogniser writes "3.5" for "three and a half"
+- **THEN** the clip passes
 
 ### Requirement: Voice tools stay off CI
 The voice model (`mlx-audio`) SHALL sit in a dependency group that installs only on Apple Silicon Macs, so CI never installs it, and the logic of the voice tools (reading the `.srt`, slot checks, placement) SHALL be tested in CI without the model. Manim is a development dependency, installed in CI so scene tests can import their scenes.

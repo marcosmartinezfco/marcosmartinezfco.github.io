@@ -30,6 +30,7 @@ dev = [
 # The voice model runs only on Apple Silicon Macs (MLX); everywhere else this group installs nothing.
 voice = [
     "mlx-audio>=0.6.8 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "mlx-whisper>=0.4.3 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
 ]
 
 [tool.uv]

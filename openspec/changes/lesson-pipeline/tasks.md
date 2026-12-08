@@ -24,6 +24,9 @@
 For each step: design, script, scene and test by a builder; review rounds until clean; the part's gate; then voice and upload for the whole part.
 
 - [x] 4.0 Review process: `.claude/agents/video-builder.md`, `.claude/agents/video-reviewer.md`, `tools/review_sheet.py` (one frame per subtitle with its line). Check: the review sheet's tests pass and it runs on step 1.
+- [x] 4.0a Voice-timed slots: `tools/video_style.py` times each line to its cached clip plus `PAUSE`. Check: a tool test renders no line longer than its clip plus one frame.
+- [x] 4.0c Voice clips checked by a recogniser and regenerated when misheard (`tools/spoken.py`, `tools/voice.py`). Check: `tools/test_spoken.py` passes and every clip of step 2 passes the check.
+- [ ] 4.0b `lesson-video` skill with the planning checklist and craft rules; video agents read it; step 2 (backward induction) rebuilt to it and approved by Marcos as a voiced draft. Check: the skill exists and the draft is approved.
 - [ ] 4.1 Part 1, steps 1–10 (probability to price a dice game), designed and reviewed until clean, gate passed, then re-voiced and uploaded; the old uploads deleted. Check: ten reviewed videos uploaded, pages show them, the old ids are gone.
 - [ ] 4.2 Part 2, steps 11–18 (optimisation to is the edge real). Check: eight videos uploaded, pages show them.
 - [ ] 4.3 Part 3, steps 19–23 (research loop to crypto signal). Check: five videos uploaded, pages show them.
