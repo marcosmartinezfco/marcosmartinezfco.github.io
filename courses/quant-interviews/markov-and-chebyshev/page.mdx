@@ -1,7 +1,8 @@
 ## A guarantee on ending behind, with no distribution
 
 A game: roll a fair die a hundred times, independently. An even roll wins 3 chips and an odd roll
-loses 2. The total after a hundred rolls has mean 50 and standard deviation 25. Without working out
+loses 2. The total after a hundred rolls has mean 50 and, since the rolls are independent, standard
+deviation 25. Without working out
 its distribution, give a guaranteed upper bound on the chance of ending behind, meaning a total
 below 0.
 
@@ -26,8 +27,8 @@ $$
 
 That holds whatever the shape. The exact answer, from chapter 6, is 0.0176. A total below 0 means at
 most 39 evens in 100 rolls (the total is $5 \times \text{evens} - 200$), and the exact binomial
-probability of that is 0.0176, fourteen times smaller than $\frac{1}{4}$. The bound is safe and
-loose. The next lessons get close to 0.0176 in a line.
+probability of that is 0.0176, fourteen times smaller than $\frac{1}{4}$ (about one game in 57). The bound is safe and
+loose. The central limit theorem lesson gets close to 0.0176.
 
 **Markov** (Blitzstein 10.1). A tail probability is $P(X \ge a)$, and an indicator $I(X \ge a)$ is
 1 when the event happens and 0 otherwise. If $X \ge 0$ and $a > 0$, then pointwise
@@ -57,10 +58,13 @@ $$
 
 Equivalently $P(|X - \mu| \ge c) \le \frac{\sigma^2}{c^2}$.
 
-**How tight.** With only a mean, or a mean and a standard deviation, no better guarantee exists.
-Markov is attained by a two-point variable, one at 0 and one at $a$. Chebyshev is attained by the
+**How tight.** With only a mean, or a mean and a standard deviation, no better guarantee exists
+(for Chebyshev, for the two-sided event; one side alone can be bounded slightly better, but a
+quarter is still safe).
+Markov is attained by a two-point variable, one at 0 and one at $a$: a mean of 2 with chance
+$\frac{1}{5}$ on 10 and the rest on 0 gives $P(X \ge 10) = \frac{1}{5}$ exactly. Chebyshev is attained by the
 variable that is $-2$, $0$, $2$ with chances $\frac{1}{8}$, $\frac{3}{4}$, $\frac{1}{8}$: mean 0,
-variance 1, and $P(|X| \ge 2) = \frac{1}{4}$ exactly. For the normal the same tails are far smaller
+variance $2^2 \cdot \frac{1}{4} = 1$, and $P(|X| \ge 2) = \frac{1}{4}$ exactly. For the normal the same tails are far smaller
 (0.0455, 0.0027 and 0.000063 at $k = 2, 3, 4$, against $\frac{1}{4}$, $\frac{1}{9}$, $\frac{1}{16}$):
 a bound that holds for every shape is weak for a nice one.
 
@@ -80,8 +84,8 @@ three-point variable above: $-2, 0, 2$ with chances $\frac{1}{8}, \frac{3}{4}, \
 0 and variance 1, and $P(|X| \ge 2) = \frac{1}{8} + \frac{1}{8} = \frac{1}{4}$.
 
 **3. Chebyshev against the normal.** At $k = 2, 3, 4$ the bounds are $\frac{1}{4}$, $\frac{1}{9}$,
-$\frac{1}{16}$, and the normal tails are 0.0455, 0.0027 and 0.000063 (the first two are from
-chapter 5's table). Change exactly one rule, that the shape is known to be normal, and the bound for
+$\frac{1}{16}$, and the normal tails are 0.0455, 0.0027 and 0.000063 (0.0455 is from
+chapter 5's table, and 0.0027 matches its 99.7 percent within three). Change exactly one rule, that the shape is known to be normal, and the bound for
 $k = 2$ is replaced by 0.0455.
 
 ## Interview problems
@@ -96,7 +100,7 @@ exact figure is 0.0176.
 > deviations of 25. Chebyshev: the chance of being two or more standard deviations away is at most
 > one over two squared, a quarter, so behind is at most a quarter, whatever the shape. With fair
 > independent dice the exact figure is 1.8 percent; the normal approximation in a later lesson gets
-> close in one line."
+> close to it."
 
 **2. Fill times.** An order's fill time is never negative and averages 2 seconds. At least what
 fraction fill within 10 seconds? At least $\frac{4}{5}$.

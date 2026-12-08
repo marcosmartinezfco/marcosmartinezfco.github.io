@@ -17,7 +17,8 @@ make up for an early gap; they dilute it.
 
 **The weak law** (Blitzstein 10.2). Let $\bar X = \frac{X_1 + \dots + X_n}{n}$ be the average of $n$
 independent draws with the same mean $\mu$ and variance $\sigma^2$. It has mean $\mu$ and variance
-$\frac{\sigma^2}{n}$ (chapter 6). Chebyshev (lesson 1) gives, for any $\varepsilon > 0$,
+$\frac{\sigma^2}{n}$ (chapter 6). For one fair flip the variance is $E[X^2] - E[X]^2 = \frac{1}{2} - \frac{1}{4} = \frac{1}{4}$.
+Chebyshev (lesson 1) gives, for any $\varepsilon > 0$,
 
 $$
 \begin{aligned}
@@ -35,8 +36,10 @@ converges to $\mu$.
 **What the law does not say.** It is about the average. It says nothing about the sum, and nothing
 about the next draw: independent draws forget the past.
 
-**Where it fails.** It needs a finite mean. The Cauchy distribution, with density
-$\frac{1}{\pi(1 + x^2)}$ (the ratio of two independent standard normals), has no mean. Its average of
+**Where it fails.** It needs a finite mean (the proof above used the variance too, but the law
+holds with a finite mean alone). The Cauchy distribution, with density
+$\frac{1}{\pi(1 + x^2)}$ (the ratio of two independent standard normals), has no mean: its tail $P(C > x)$ is about $\frac{1}{\pi x}$, whose
+integral diverges, so chapter 6's tail rule gives no mean. Its average of
 $n$ draws is again a single standard Cauchy, whatever $n$ is, so $P(|\text{average}| < 1) = \frac{1}{2}$
 for every $n$. This is a standard fact; its proof uses characteristic functions, which this course skips. The
 notebook shows it by seeded simulation for $n = 1, 10, 1000$. The central limit
@@ -87,9 +90,10 @@ kind as the reported "CLT for Cauchy" on quantt.co.uk (prep site); the numbers a
 > as one draw. Within 1 of zero has probability 1 over 2 for one draw, so also for the average of a
 > hundred."
 
-**3. Estimating a volatility.** You estimate a daily volatility $\sigma$ from $n$ days of returns,
+**3. Estimating a volatility.** You estimate the daily variance $\sigma^2$ from $n$ days of returns,
 with mean zero and normal shape, by the average of the squared returns. How many days make the
-average's relative standard deviation 5 percent? 800 days. The course's own, using the idea of 10.2 and chapter 6's kurtosis of 3.
+average's relative standard deviation 5 percent? 800 days (the estimate of $\sigma$ itself then
+has a relative standard deviation of about 2.5 percent). The course's own, using the idea of 10.2 and chapter 6's kurtosis of 3.
 
 > "The law of large numbers makes the average of squares converge to sigma squared. The squares have
 > variance E of r to the fourth minus sigma to the fourth, which is 3 sigma to the fourth minus

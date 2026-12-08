@@ -12,7 +12,8 @@ does not mean the sd estimate is unbiased. The answer on this page is the course
 **The result.** No. On average the sample standard deviation $s$ runs low: $E[s] < \sigma$, strictly
 unless $s$ is constant. Take two fair dice, so $n = 2$ and $\sigma = 1.708$. Then
 $s^2 = \frac{(x - y)^2}{2}$ has mean $E[s^2] = \frac{35}{12} = \sigma^2$, unbiased, but
-$s = \frac{|x - y|}{\sqrt{2}}$ has mean
+$s = \frac{|x - y|}{\sqrt{2}}$ has mean (over the 36 pairs, $|x - y| = 0, 1, \dots, 5$ occurs 6, 10, 8,
+6, 4 and 2 times, summing to 70, so $E|x - y| = \frac{70}{36} = \frac{35}{18}$)
 
 $$
 \begin{aligned}
@@ -21,7 +22,8 @@ E[s] &= \frac{35}{18\sqrt{2}} \\
 \end{aligned}
 $$
 
-against $\sigma = 1.708$. For normal data the ratio $\frac{E[s]}{\sigma}$ is 0.94 at $n = 5$ and 0.991 at
+against $\sigma = 1.708$. For normal data the ratio $\frac{E[s]}{\sigma}$, given by the standard formula
+$\sqrt{\frac{2}{n - 1}}\,\frac{\Gamma(n/2)}{\Gamma((n - 1)/2)}$, is 0.94 at $n = 5$ and 0.991 at
 $n = 30$: a shortfall of 6 percent, then under 1 percent. Once $n$ is a few dozen the error is small,
 so nobody corrects the sd in practice.
 
@@ -34,7 +36,9 @@ $$
 
 Take expectations: the last term averages to 0, so $E[g(X)] \ge g(\mu)$, that is
 $E[g(X)] \ge g(E[X])$. Equality holds only when $g$ is straight on the values $X$ takes, or $X$ is
-constant. For a concave $g$ the sign flips.
+constant. For a concave $g$ the sign flips. For example, $X = 1$ or 5 with equal chance has
+$E[X] = 3$; for $g(x) = x^2$, $E[g(X)] = \frac{1 + 25}{2} = 13$ against $g(3) = 9$, and the gap 4 is
+$\operatorname{Var}(X)$.
 
 **The opening question.** The square root is concave, so
 
@@ -49,7 +53,8 @@ $$
 **A short list to read off.**
 - $E[X^2] \ge E[X]^2$: this is $\operatorname{Var}(X) \ge 0$ (chapter 6).
 - $E[1/X] \ge 1/E[X]$ for $X > 0$: chapter 8's Siegel's paradox, now general.
-- $E[e^R] \ge e^{E[R]}$: chapter 8's lognormal mean, $e^{0.02} = 1.0202$ against $e^0 = 1$.
+- $E[e^R] \ge e^{E[R]}$: chapter 8's lognormal mean, with $R$ normal of mean 0 and
+$\sigma = 0.2$: $e^{0.02} = 1.0202$ against $e^0 = 1$.
 - $E[\log W] \le \log E[W]$ (log is concave).
 - $E[\max(S - K, 0)] \ge \max(E[S] - K, 0)$: an option is worth at least its intrinsic value.
 
@@ -77,8 +82,9 @@ No firm report in the evidence names these two ideas. They are the quick checks 
 **1. Reciprocals.** For a fair die $E[1/X] = \frac{49}{120} = 0.408$, while
 $1/E[X] = \frac{2}{7} = 0.286$. The average of the reciprocal is larger, as $1/x$ is convex.
 
-**2. Volatility drag.** Wealth is multiplied by 1.5 or 0.5 each year with equal chance. The mean
-multiple is 1 every year, so $E[W_{10}] = 1$. But
+**2. Volatility drag.** Wealth is multiplied by 1.5 or 0.5 each year with equal chance,
+independently of other years. The mean
+multiple is $\frac{1.5 + 0.5}{2} = 1$ every year, so $E[W_{10}] = 1$. But
 
 $$
 \begin{aligned}
@@ -88,7 +94,8 @@ E[\log W] &= \tfrac{1}{2}\ln 0.75 \\
 $$
 
 so wealth typically shrinks: after 10 years with 5 ups and 5 downs it is $0.75^5 = 0.237$. Only
-$\frac{11}{64} = 0.172$ of the paths end above the start (7 or more ups out of 10). The mean stays at
+$\frac{11}{64} = 0.172$ of the paths end above the start (7 or more ups out of 10: $\binom{10}{7} + \binom{10}{8} + \binom{10}{9} + \binom{10}{10} = 120 + 45 + 10 + 1 = 176$
+of the 1024 paths). The mean stays at
 1 because a few paths are very large. This is Jensen: $E[\log W] \le \log E[W]$.
 
 **3. An option is worth at least its intrinsic value.** A stock ends at 80 or 120 with equal chance,
