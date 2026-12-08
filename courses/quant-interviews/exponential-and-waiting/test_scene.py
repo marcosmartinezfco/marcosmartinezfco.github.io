@@ -4,6 +4,7 @@ from itertools import pairwise
 from math import exp
 from pathlib import Path
 
+import pytest
 from video_style import lesson_scene, off_palette
 from voice_track import script_lines
 
@@ -100,14 +101,17 @@ def test_larger_of_two_waits() -> None:
     assert "\\frac{1}{2} + 1 = \\frac{3}{2}" in PAGE
 
 
-def test_every_line_has_a_panel_and_every_value_is_filled() -> None:
+def test_every_line_has_a_panel_and_every_value_is_filled(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Plain strings stand in for the TeX and text objects, so the test needs no LaTeX install.
+    monkeypatch.setattr(scene, "m", lambda text, *_: text)
+    monkeypatch.setattr(scene, "t", lambda text, *_: text)
     lines = script_lines(HERE)
     assert len(lines) == len(scene.PANELS) == 45
     fills = scene.values()
     for spec in scene.PANELS:
         where, items = scene.parse(spec, fills)
         assert items
-        assert not any("<" in getattr(x, "tex_string", getattr(x, "text", "")) for x in items)
+        assert not any("<" in x for x in items)
         assert set(where) <= {"y", "px", "w"}
     assert max([*scene.SHOW, *scene.HIDE, *scene.FLASH]) < len(lines)
 
