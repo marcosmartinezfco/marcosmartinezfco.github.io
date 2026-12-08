@@ -11,7 +11,7 @@ each rank from 1 to 13, four dealt without replacement, and you are paid the sum
 
 **The result.** Before any flip the fair price is $4 \times 7 = 28$. After a 12 it is
 $\frac{127}{4} = 31.75$. Averaged over the 13 first cards that could show, the new quotes give back
-28 (a brute-force list of all 17,160 ordered deals agrees).
+28 (a brute-force list of all 17,160 ordered deals, 1,320 for each first card, agrees).
 
 **A number and a random variable (Blitzstein 9.2).** Let $S$ be the sum and $X_1$ the first card.
 $E[S \mid X_1 = x]$ is a number: the fair price once you have seen $x$. $E[S \mid X_1]$ is the
@@ -30,7 +30,8 @@ E[S \mid X_1 = x] &= x + 3 \cdot \frac{91 - x}{12} \\
 \end{aligned}
 $$
 
-For $x = 12$ that is $12 + 3 \cdot \frac{79}{12} = \frac{127}{4}$.
+For $x = 12$ that is $12 + 3 \cdot \frac{79}{12} = \frac{127}{4}$. The quote is a straight line in the
+first card: each step up in $x$ raises it by $\frac{3}{4}$.
 
 **Adam's law (Blitzstein 9.3).** The average of the conditional means is the plain mean:
 
@@ -44,7 +45,8 @@ is 7. In words: the average of tomorrow's fair values is today's.
 **The recipe.** Pick the $Y$ that, once known, makes the rest easy; write $E[X \mid Y = y]$; average
 over $y$. First-step analysis is this law with $Y$ the first step:
 $E[T] = \sum_s P(s)\,E[T \mid s]$. Chapter 0's [HH wait](/courses/quant-interviews/interview-method/)
-used it with three cases. Chapter 2's law of total probability is Adam's
+used it with three cases. Chapter 0's dice duel is the same: with $a$ Alice's chance,
+$a = \frac{1}{6}\cdot 1 + \frac{5}{36}\cdot 0 + \frac{25}{36}\,a$, so $a = \frac{6}{11}$. Chapter 2's law of total probability is Adam's
 law for an indicator. Chapter 8's [Laplace coin](/courses/quant-interviews/gamma-and-beta/) is Adam's
 law over the unknown bias: the next flip is a head with chance $E[p \mid \text{data}] = \frac{2}{3}$.
 
@@ -68,7 +70,9 @@ $\frac{n}{2}$, so $E = \frac{E[N]}{2} = \frac{7}{4}$. Summing over $n$ from 1 to
 **2. A first-step wait.** Roll a fair die once, then keep rolling until a roll is at least the first.
 Expected number of further rolls? Given a first roll $k$, each later roll succeeds with chance
 $\frac{7 - k}{6}$, so the wait is $\frac{6}{7 - k}$ (chapter 4's
-[geometric wait](/courses/quant-interviews/waiting-times/), mean $\frac{1}{p}$). Averaging over the six values of $k$:
+[geometric wait](/courses/quant-interviews/waiting-times/), mean $\frac{1}{p}$). For $k = 1, \dots, 6$ the waits are 1, $\frac{6}{5}$,
+$\frac{3}{2}$, 2, 3 and 6, which sum to 14.7. Averaging over the six values of $k$ gives
+$\frac{14.7}{6} = 2.45$:
 
 $$
 \begin{aligned}

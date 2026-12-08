@@ -12,7 +12,8 @@ say it.
 
 **The result.** No. Any rule wins with probability exactly $\frac{1}{2}$. An exhaustive check of every
 rule on a 2 + 2 deck and of every rule that uses the counts on 3 + 3, and the best and worst rules by
-dynamic programming on the full 26 + 26 deck, all give $\frac{1}{2}$.
+dynamic programming on the full 26 + 26 deck, all give $\frac{1}{2}$. For example, on 2 + 2, "stop
+after a black first card" wins in 3 of the 6 orders.
 
 **The red share is a fair game.** Let $M_n$ be the fraction of red cards left after $n$ cards are
 turned. If $r$ of the $N$ cards left are red, a red card comes off with chance $\frac{r}{N}$ and leaves
@@ -23,6 +24,8 @@ $$
 E[M_{n+1} \mid \text{past}] = M_n
 $$
 
+On the full deck: $\frac{26}{52} = \frac{1}{2}$; after a red card $\frac{25}{51}$, after a black
+$\frac{26}{51}$, and $\frac{1}{2}\cdot\frac{25}{51} + \frac{1}{2}\cdot\frac{26}{51} = \frac{1}{2}$.
 By Adam's law, $E[M_n] = M_0 = \frac{1}{2}$ for every $n$.
 
 **Stopping cannot change the mean.** The chance the next card is red, at the moment you stop, is
@@ -46,7 +49,7 @@ stop the first time you are ahead by 1. You are ahead eventually with probabilit
 proves it), so you "win 1 for sure". The steps are bounded, so if the expected time were finite, the
 stopped game would average 0. It always ends at $+1$, so the expected time must be infinite. The
 theorem needs a finite expected duration. Cut the game at 10 flips: you finish at $+1$ with
-probability $1 - \frac{\binom{10}{5}}{2^{10}} = \frac{193}{256}$, and otherwise finish at an average
+probability $1 - \frac{\binom{10}{5}}{2^{10}} = \frac{193}{256}$ (252 of the 1024 paths never get ahead), and otherwise finish at an average
 of $-\frac{193}{63}$:
 
 $$
@@ -63,7 +66,7 @@ probabilities and the proof beyond bounded stops are chapter 11's.
 
 **1. The market maker's quote is a fair game.** Take lesson 1's four cards. After the first card the
 quote is $q_1 = \frac{3x + 91}{4}$; after the second it is $q_2 = \frac{9s + 182}{11}$, where $s$ is the
-two-card sum. For $x = 12$, the average of $q_2$ over the 12 possible second cards is
+two-card sum: two more cards, each averaging $\frac{91 - s}{11}$. For $x = 12$, the average of $q_2$ over the 12 possible second cards is
 $\frac{127}{4} = q_1$: you cannot predict which way your own next quote moves. Asked "where will you
 quote after the next card?", say: "the same place, on average".
 
@@ -123,10 +126,11 @@ hold 1,023 dollars, so you can place at most 10 bets. What is the chance you are
 expected profit? The same kind as the reported "coin flip with an edge and a bankroll" at IMC (prep
 sites); the rules are the course's own. Answer: $\frac{1}{1024}$ and 0.
 
-> "I win 1 dollar unless ten losses in a row, 1 in 1024, and then I lose 1,023. So 1023 over 1024 minus
-> 1023 over 1024: zero. A fair bet stays fair however I size it. With unlimited money it still takes
-> 2 bets on average. What breaks the fair-game rule is the bet size, which has no bound, so the loss
-> I must be able to carry has infinite mean."
+> "I win 1 dollar unless ten losses in a row, 1 in 1024, and then I lose 1,023. So 1023 over 1024, minus
+> 1 over 1024 times 1023: zero. A fair bet stays fair however I size it. With unlimited money it still takes
+> 2 bets on average. What breaks the fair-game rule is the bet size, which has no bound: each extra
+> bet doubles the loss and halves its chance, so every level adds close to another half dollar to the loss I
+> must be able to carry, and its mean is infinite."
 
 **The edge game.** A coin lands heads with probability 0.6, $+1$ per head and $-1$ per tail, up to 10
 flips, stopping whenever you like. Best expected profit? The same kind as the reported "coin flip
@@ -138,7 +142,7 @@ rule, heads with probability 0.4: 0.
 
 ## Summary
 
-- A fair game has mean $M_0$ at every time; the red share of a deck is one, so no rule for stopping beats $\frac{1}{2}$ on red and black.
+- A fair game has mean $M_0$ at every time; the red share of a deck is such a game, so no rule for stopping beats $\frac{1}{2}$ on red and black.
 - A stopping rule that uses only the past, with a finite expected duration and bounded steps, keeps the mean: $E[M_T] = M_0$.
 - It fails when the game can run forever on average (wait to be ahead) or the stakes have no bound (doubling): the rare deep loss pays for the many small wins.
 - A market maker's quote is a fair game: the average of the next quote is the current one, though not half the moves are up.
