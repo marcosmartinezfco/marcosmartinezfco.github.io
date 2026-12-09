@@ -210,14 +210,9 @@ class InterviewMethod(LessonScene):
 
     def routine(self) -> None:
         used = mn.VGroup(*(self.slots[i] for i in USED))
-        self.say(
-            self.clear(),
-            self.chapter(4),
-            used.animate.set_color(INK),
-            mn.Indicate(used, color=MINT),
-            run_time=2,
-        )
-        for i, note in ((4, "solve half"), (5, "next video")):
+        used.set_color(INK)  # at once: Indicate restores the colour it started from
+        self.say(self.clear(), self.chapter(4), mn.Indicate(used, color=MINT), run_time=2)
+        for i, note in ((4, "solve half"), (5, "start at the end")):
             tag = tx(note, 20, GHOST).next_to(self.slots[i], mn.RIGHT, 0.4)
             self.say(mn.FadeIn(self.slots[i].set_color(PEACH), shift=mn.RIGHT * 0.3), mn.FadeIn(tag))
             self.work.add(tag)
@@ -230,10 +225,12 @@ class InterviewMethod(LessonScene):
                 tx("a puzzle you have never seen", 24, GHOST),
                 mx(r"\downarrow", 36, MINT),
                 tx("a smaller one you can see", 24, MINT),
+                tx("guess ↔ check: catch mistakes", 24, MINT),
             )
             .arrange(mn.DOWN, buff=0.2)
-            .move_to(mn.RIGHT * 3.4 + mn.UP * 1.0)
+            .move_to(mn.RIGHT * 3.4 + mn.UP * 1.4)
         )
+        why[-1].shift(mn.DOWN * 0.3)  # the guess-and-check pair sits apart from the arrow
         self.say(mn.FadeIn(title), mn.FadeIn(why, shift=mn.UP * 0.2), run_time=2)
         uses = mn.VGroup(*(tx(u, 22, GHOST) for u in USES)).arrange(mn.DOWN, buff=0.25)
         uses.next_to(why, mn.DOWN, 0.9)
@@ -261,7 +258,12 @@ class InterviewMethod(LessonScene):
     def recap(self) -> None:
         lit = mn.Succession(*(mn.Indicate(s, color=PEACH, scale_factor=1.1) for s in self.slots))
         self.say(self.clear(), lit, run_time=4)
-        aloud = tx("say every move out loud,\nthe wrong guess included", 32, PEACH).move_to(WORK)
-        self.say(mn.FadeIn(aloud, shift=mn.UP * 0.2))
+        aloud = tx("say every move out loud,\nthe wrong guess included", 32, PEACH).move_to(
+            WORK + mn.UP * 0.4
+        )
+        where = tx("probability puzzles · games to price · brainteasers", 22, GHOST).next_to(
+            aloud, mn.DOWN, 0.5
+        )
+        self.say(mn.FadeIn(aloud, where, shift=mn.UP * 0.2))
         more = tx("on the page: a broken stick · a dice race", 24, GHOST).to_edge(mn.DOWN, buff=0.6)
         self.say(mn.FadeIn(more, shift=mn.UP * 0.2), hold=0.3)

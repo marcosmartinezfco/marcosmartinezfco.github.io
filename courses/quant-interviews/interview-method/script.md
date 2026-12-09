@@ -20,7 +20,7 @@ itself is the generalisation, and the broken stick and the dice race stay on the
 - A pattern race (flip until one pattern appears; the first to appear wins): TAUGHT HERE.
 - Two fair flips give four equally likely outcomes, each a half times a half: ASSUMED (school maths).
 - A simulation as a check (play the game many times, count the share): TAUGHT HERE, as an idea only.
-- Working backwards: NAMED ONLY, as the next video.
+- Working backwards: NAMED ONLY, in one line (start from the end, where the answer is known).
 
 **Thread.**
 1. The question: the coin race, and the promise: answer it, and leave with a routine for any puzzle.
@@ -32,8 +32,9 @@ itself is the generalisation, and the broken stick and the dice race stay on the
 4. Demonstration: check by playing eight hundred races; the share sits near a quarter, so the guess
    was wrong and the check caught it. Then generalise: lay out what we did as a column (restate,
    guess, small case, draw, check), add the two moves this puzzle did not need (symmetry; work
-   backwards, the next video), and say why the routine works: each move turns an unseen puzzle into
-   a smaller one you can see, and saying it aloud lets the interviewer follow and correct you.
+   backwards, in one line), and say why the routine works: the middle moves turn an unseen puzzle
+   into a smaller one you can see, the guess and the check catch mistakes, and saying it aloud lets
+   the interviewer follow you.
    Where it applies: probability puzzles, games you price, brainteasers.
 5. Back to the question: the answer, the interview way: heads heads first with one quarter, tails
    heads three quarters, because any tails hands the race to tails heads.
@@ -76,7 +77,7 @@ Say a tails appears. The first heads after it lands right behind a tails, so it 
 So once a tails appears, tails heads is certain to win. Heads heads needs the first two flips to be heads, heads.
 Fourth move: draw it. Two flips give four outcomes, each as likely as the others.
 Each flip is a half, so each outcome is a half times a half: one quarter.
-Only heads heads, heads first, is a win for heads heads: one quarter.
+Only the outcome heads, heads is a win for heads heads: one quarter.
 The other three each hold a tails, so tails heads wins them: three times one quarter, three quarters.
 
 ## 4. Demonstration
@@ -87,9 +88,9 @@ Heads heads wins about a quarter of them, not a half.
 The guess was wrong, and the check caught it. Correcting yourself out loud is exactly what an interviewer wants to see.
 Look at what we did: restate, guess, a small case, a drawing, and a check.
 Two moves had no work to do here. Symmetry: find a swap that leaves the problem unchanged, and solve only half of it.
-And work backwards: start from the end of the game, where the answer is known. That is the next video.
+And work backwards: start from the end of the game, where the answer is known, and fill in back to the start.
 Slot them in, and you have the routine: seven moves, in this order.
-It works because each move turns a puzzle you have never seen into a smaller one you can see, and saying it out loud lets the interviewer follow you.
+It works because the middle moves turn a puzzle you have never seen into a smaller one you can see, the guess and the check catch your mistakes, and saying it out loud lets the interviewer follow you.
 It is not about coins: use it on probability puzzles, on games you are asked to price, and on brainteasers.
 
 ## 5. Back to the question
@@ -100,5 +101,5 @@ In an interview, give the reason in one line: any tails hands the race to tails 
 ## 6. Recap
 
 Facing a new puzzle: restate, guess, try a small case, draw it, look for symmetry, work backwards, and check.
-Say every move out loud, the wrong guess included.
+Use it on any probability puzzle, pricing game or brainteaser, and say every move out loud, the wrong guess included.
 The page has a broken stick and a dice race to try the routine on.
