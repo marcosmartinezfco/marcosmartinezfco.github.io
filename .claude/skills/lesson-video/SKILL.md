@@ -29,6 +29,11 @@ For every number the video will say, plan where it is computed on screen.
 
 ## 2. Craft rules
 
+**One idea per video.** A video teaches one method on one example and answers its opening
+question, about 40–60 narrated lines. Allow one extension that shows the rule transferring (a third
+roll); every other variant, trap or follow-up problem goes on the page or the drill. If the plan has
+two ideas, it is two videos. Answer the opening question before any extension.
+
 **Explain the why, simplest split first.** Lead with the idea and the reason, in the plainest split
 of the problem, before any formula. A learner who hears only the narration can say at every line
 why it is being said.
@@ -73,6 +78,18 @@ Colour the final form.
 **Make substitutions concrete.** When a number stands in for something random (a re-roll is "worth
 3.5"), first show what it averages over (the grid of every outcome), then squeeze it into the
 number. Never ask the learner to accept a replacement they did not see.
+
+**Numbers a voice can say.** Say short numbers ("four and a quarter", "fourteen thirds"). A long
+number or a long fraction is shown exactly on screen and said rounded ("about two point six
+million", "about seventy percent"). Never read algebra symbol by symbol: show the formula and say
+what it means. Never read a list of four or more numbers aloud; show them.
+
+**Speak to a first-time viewer.** No course bookkeeping in the narration: no step numbers ("as step
+thirteen showed"), promises, "debts", sources or pointers to the drill. One closing line may point to
+the page. A tool from an earlier video is used by name, in a clause at most.
+
+**The recap names the rule.** The last lines say the general rule and where it applies, in a few
+words each. They never recompute the answer or re-teach a step.
 
 **Voice and screen complement each other.** The voice explains; the screen shows objects, numbers,
 equations, how they change, and one-word tags pointing at things ("keep", "re-roll", "worth").
