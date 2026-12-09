@@ -16,6 +16,8 @@
 
 ## 2. Block 1, chapter by chapter
 
+All thirteen chapters' pages and drills are published (#45–#59); their videos are `lesson-pipeline` task 4.1.
+
 Each chapter is one branch and one pull request, and goes through the review flow in `design.md`:
 1. **Design brief.** The lessons (2–4, one video each) and their ids, keeping an old id where the content matches. For each lesson: what its video covers, the opening question with its source, the result and the book's derivation, the variants, and the Green Book problems with spoken answers. Then the drill's sections and timed set.
 2. **Review the brief.** Opus reviewers (story, maths, sync) review the brief until a fresh reviewer finds nothing.
@@ -25,29 +27,28 @@ Each chapter is one branch and one pull request, and goes through the review flo
    - repoint every remaining `requires` from removed ids to the new ones;
    - mark the part `interview: true`.
 
-5. **Videos, later.** Builders write `script.md`, `scene.py` and tests; Opus reviewers review the silent renders until clean, then the Opus gate checks the chapter; voice and upload. Each video appears on its page once up, and the upload tool then deletes the replaced old video.
+5. **Videos.** Tracked by `lesson-pipeline` task 4.1, one pull request per video; each video appears on its page once Marcos approves it and it is up, and the upload tool then deletes the replaced old video.
 
 Check for each:
 - the pages meet Interview level;
 - the drill meets the Notebook standard and Timed problem set;
 - `tools/run_notebooks.py` passes;
 - the build passes;
-- once step 5 is done, the videos play on the pages;
 - the old URLs redirect.
 
-- [ ] 2.1 Ch. 0 · Method (Green Book ch. 2): the method, backward induction, how to drill with the mental-maths log and the misses log. Absorbs interview-method.
-- [ ] 2.2 Ch. 1 · Probability and counting (4.1–4.2). Absorbs probability and counting.
-- [ ] 2.3 Ch. 2 · Conditional probability (4.3). Absorbs bayes.
-- [ ] 2.4 Ch. 3 · Random variables (4.4).
-- [ ] 2.5 Ch. 4 · Expectation (4.5). Absorbs expected-value and indicators.
-- [ ] 2.6 Ch. 5 · Continuous random variables (4.4). Absorbs distributions, with ch. 3 and 4, and removes it.
-- [ ] 2.7 Ch. 6 · Moments. Absorbs variance.
-- [ ] 2.8 Ch. 7 · Joint distributions (4.5), with two-asset portfolio variance.
-- [ ] 2.9 Ch. 8 · Transformations (4.6): order statistics and sums.
-- [ ] 2.10 Ch. 9 · Conditional expectation (5.3).
-- [ ] 2.11 Ch. 10 · Inequalities and limit theorems. Absorbs central-limit-theorem.
-- [ ] 2.12 Ch. 11 · Markov chains: chains and random walks from Blitzstein ch. 11 (Green Book 5.1); martingales and gambler's ruin from Green Book 5.2, named as their source. Absorbs markov-chains, with ch. 9, and rewrites it in place (same id, no `moved` entry).
-- [ ] 2.13 Ch. 12 · Price a dice game: the project with a rule-change timed set; `ch12-drill` holds the first mixed mock and the First-mock section. Replaces the price-a-dice-game video.
+- [x] 2.1 Ch. 0 · Method (Green Book ch. 2): the method, backward induction, how to drill with the mental-maths log and the misses log. Absorbs interview-method.
+- [x] 2.2 Ch. 1 · Probability and counting (4.1–4.2). Absorbs probability and counting.
+- [x] 2.3 Ch. 2 · Conditional probability (4.3). Absorbs bayes.
+- [x] 2.4 Ch. 3 · Random variables (4.4).
+- [x] 2.5 Ch. 4 · Expectation (4.5). Absorbs expected-value and indicators.
+- [x] 2.6 Ch. 5 · Continuous random variables (4.4). Absorbs distributions, with ch. 3 and 4, and removes it.
+- [x] 2.7 Ch. 6 · Moments. Absorbs variance.
+- [x] 2.8 Ch. 7 · Joint distributions (4.5), with two-asset portfolio variance.
+- [x] 2.9 Ch. 8 · Transformations (4.6): order statistics and sums.
+- [x] 2.10 Ch. 9 · Conditional expectation (5.3).
+- [x] 2.11 Ch. 10 · Inequalities and limit theorems. Absorbs central-limit-theorem.
+- [x] 2.12 Ch. 11 · Markov chains: chains and random walks from Blitzstein ch. 11 (Green Book 5.1); martingales and gambler's ruin from Green Book 5.2, named as their source. Absorbs markov-chains, with ch. 9, and rewrites it in place (same id, no `moved` entry).
+- [x] 2.13 Ch. 12 · Price a dice game: the project with a rule-change timed set; `ch12-drill` holds the first mixed mock and the First-mock section. Replaces the price-a-dice-game video.
 
 ## 3. Later blocks
 
@@ -61,9 +62,9 @@ Each block starts with a design brief that sets its lessons, drills and readings
 
 ## 4. Close
 
-- [ ] 4.1 Amend `openspec/changes/lesson-pipeline`:
-  - in `tasks.md`, mark tasks 4.2–4.4 as replaced by this change;
-  - in `lesson-video`'s "Video shapes", each video covers what its chapter's (or part's) design brief lists, and a lesson's recap points to the page's demos and its part's drill;
+- [x] 4.1 Amend `openspec/changes/lesson-pipeline`:
+  - in `tasks.md`, plan the videos chapter by chapter (its task 4.1) in place of the old parts;
+  - in `lesson-video`'s "Video shapes", each video covers what its chapter's design brief lists, and a lesson's recap names the rule and ends with at most one line pointing to the page;
   - only lessons and projects have videos, not drills or guides.
 
   Check: `openspec validate lesson-pipeline --strict` passes; the pipeline no longer plans videos for the old Parts 2–4. ("Reviewed before voice" already states the review flow.)

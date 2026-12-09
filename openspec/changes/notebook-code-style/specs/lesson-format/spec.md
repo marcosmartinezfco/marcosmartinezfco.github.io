@@ -20,7 +20,8 @@ The code, in code cells and in solutions, SHALL be plain, idiomatic Python a lea
 - counting says what it counts: a loop with a counter, or `len()` of a named list, never a sum of
   booleans; a share is a count divided by a total;
 - reused steps are named functions defined before use, with type hints and a one-line docstring, and
-  parameters that do not reuse the names of global variables; no lambdas;
+  parameters that do not reuse the names of global variables; no lambdas. A one-line test or helper
+  whose name says what it computes, such as `has_a_six`, needs no docstring;
 - each print is one sentence with its number, such as `print(f"Chance of at least one six: {chance:.3f}")`:
   no alignment codes, no bare lists of values;
 - the Colab install cell has a comment saying what it does and that it is skipped elsewhere;

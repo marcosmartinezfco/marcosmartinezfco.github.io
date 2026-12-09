@@ -36,7 +36,8 @@ rule; a disable comment needs a reason.
 2. Changes to how the site works go through OpenSpec: `openspec new change <name>` (never `mkdir`),
    `openspec validate <name> --strict` before each commit. Never archive with `--yes` or
    `--skip-specs`.
-3. One branch and one pull request per task group; never push to `main`. Conventional commits.
+3. One branch and one pull request per task group, except where a task says otherwise (lesson videos:
+   one pull request per video, stacked with `gh stack`); never push to `main`. Conventional commits.
 4. Tests first: each WHEN/THEN scenario you implement gets a test that fails before the code exists.
 5. Keep changes minimal. Explicit imports, no dead or commented-out code, nothing for needs that do
    not exist yet.
@@ -44,6 +45,10 @@ rule; a disable comment needs a reason.
    (`git worktree add ../x` is not allowed). Remove each one as soon as its pull request merges.
 7. Clean up when you are done: remove worktrees (`git worktree remove`), delete merged local
    branches, temporary files and rendered or temporary videos. Leave nothing stale behind.
+8. Keep OpenSpec true as you work. The pull request that finishes a task ticks it in `tasks.md`.
+   When the work changes the plan, or the result differs from what a spec or design says, the same
+   pull request updates that change's tasks, spec delta or design. A reviewer counts a stale
+   `tasks.md` or a spec that no longer matches the code as a finding.
 
 ## Design work (anything visible)
 
@@ -56,7 +61,8 @@ rule; a disable comment needs a reason.
 
 ## Before opening a pull request
 
-Run and show the output of:
+Tick the tasks this pull request finishes and update any spec it changes (rule 8). Then run and
+show the output of:
 
 ```bash
 uv run pre-commit run --all-files

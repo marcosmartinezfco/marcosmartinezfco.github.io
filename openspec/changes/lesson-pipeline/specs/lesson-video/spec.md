@@ -56,7 +56,7 @@ The voice SHALL explain and the screen SHALL show: objects, numbers, equations, 
 - **THEN** its question is followed by the list of its chapters, and every later frame names the current chapter in a corner
 
 ### Requirement: Video shapes
-A lesson video SHALL follow, in order: the question (an interview-style question the idea answers), intuition, derivation, demonstration, back to the question (answered with the method), and a recap that repeats the page's summary and points to the page's demos and notebook. A project video SHALL follow: goal, method, result (with its uncertainty), and what it means. Each video SHALL cover what the plan in this change's `design.md` lists for its step.
+A lesson video SHALL follow, in order: the question (an interview-style question the idea answers), intuition, derivation, demonstration, back to the question (answered with the method), and a recap that names the general rule and where it applies, without re-teaching a step, and ends with at most one line pointing to the page (its demos, notebook and drill live there). A project video SHALL follow: goal, method, result (with its uncertainty), and what it means. Each video SHALL cover what its chapter's design brief lists for its lesson. Only lessons and projects have videos; drills and guides do not.
 
 #### Scenario: Lesson video
 - **WHEN** a lesson's script is reviewed
@@ -96,10 +96,10 @@ Before any scene code, a lesson's `script.md` SHALL open, above its first `##` h
 - **THEN** a reviewer reports it
 
 ### Requirement: Reviewed before voice
-A lesson's video SHALL be rendered silent, with subtitles, at low quality, and SHALL be voiced only after review: builder agents (`.claude/agents/video-builder.md`) write the design, script and scene; reviewer agents on Opus (`.claude/agents/video-reviewer.md`) read the design, script, scene, page and review sheets (`tools/review_sheet.py`: one frame at the end of each subtitle, with the line under it) through three lenses (story, maths, picture-narration sync) and report without editing; a builder applies the reports; a fresh reviewer reviews again until a round reports nothing, at most four rounds, after which what is left goes to Marcos. Before a part is voiced, one Opus gate reviewer checks the whole part for consistency. The voiced take SHALL be the 4K render. Marcos MAY ask for changes after upload; a changed video goes through the same review, and its new upload replaces the old one, which is deleted.
+A lesson's video SHALL be rendered silent, with subtitles, at low quality, and SHALL be voiced only after review: builder agents (`.claude/agents/video-builder.md`) write the design, script and scene; reviewer agents on Opus (`.claude/agents/video-reviewer.md`) read the design, script, scene, page and review sheets (`tools/review_sheet.py`: one frame at the end of each subtitle, with the line under it) through three lenses (story, maths, picture-narration sync) and report without editing; a builder applies the reports; a fresh reviewer reviews again until a round reports nothing, at most four rounds, after which what is left goes to Marcos. A video's last review round also checks it against the chapter's earlier videos for consistency (notation, colours, references between lessons), before its draft goes to Marcos. The voiced take SHALL be the 4K render. Marcos MAY ask for changes after upload; a changed video goes through the same review, and its new upload replaces the old one, which is deleted.
 
 #### Scenario: Voice before a clean review
-- **WHEN** a lesson's latest review round or its part's gate reported problems
+- **WHEN** a lesson's latest review round reported problems
 - **THEN** no voice is generated for it
 
 #### Scenario: Picture out of step
