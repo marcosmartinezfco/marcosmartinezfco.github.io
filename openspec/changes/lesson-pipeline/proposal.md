@@ -11,7 +11,7 @@ All 28 steps of "Quant interviews" are written and published, but every page sho
   4. **Voice**: each subtitle line is voiced by cloning the locked voice clip and placed at its line's start; the animation is never re-timed.
   5. **Upload** to the personal YouTube channel, with English captions from the `.srt`, into one course playlist; the video id goes into `lesson.yaml` and the page shows the player.
 - **Teach, don't state:** every formula in a video is derived on screen or demonstrated by a simulation or picture before it is used; every video shows at least one demonstration. Length is whatever the idea needs.
-- **One video shape** for lessons (question, intuition, derivation, demonstration, interview question, recap) and one for projects (goal, method, result, what it means). The plan for each of the 28 videos (what it covers, what you learn, what is shown) is in `design.md`.
+- **One video shape** for lessons (question, intuition, derivation, demonstration, interview question, recap) and one for projects (goal, method, result, what it means). What each video covers is set by its chapter's design brief in `course-replan`.
 - **Look**: the site's own palette on Manim's black screen (peach for what is new, mint for what you already have, ink text), so the video blends with the page's black video frame.
 - **Voice**: the voice Marcos designed for Derivada (`s2-precise`), copied into `voice/` with its settings.
 - **Tools** in `tools/`: `voice.py` (clone, place, join) and `youtube.py` (login, upload, captions, playlist, resume), ported from Derivada; OAuth client and token read from the Mac's login Keychain.
@@ -29,7 +29,7 @@ All 28 steps of "Quant interviews" are written and published, but every page sho
 
 ## Impact
 
-- New per lesson: `script.md`, `scene.py`, `test_scene.py` in each of the 28 lesson folders.
+- New per lesson: `script.md`, `scene.py`, `test_scene.py` in each lesson and project folder.
 - New: `voice/` (clip, its text, settings), `tools/voice.py`, `tools/youtube.py`, `tools/video_style.py`, their tests; `manim` and `pyyaml` in the `dev` dependency group and a macOS-only `voice` group (`mlx-audio`) in `pyproject.toml`; CI installs cairo and pango for Manim.
 - Changed: `lesson.yaml` of each lesson (`youtube`, `duration`), AGENTS.md (video steps), README.
 - Outside the repo: renders in `/tmp/quant-interviews/`, deleted after upload; Keychain items `youtube-oauth-client-id`, `youtube-oauth-client-secret` and the refresh token; videos on the personal channel.
