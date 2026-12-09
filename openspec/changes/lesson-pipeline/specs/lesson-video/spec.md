@@ -56,7 +56,7 @@ The voice SHALL explain and the screen SHALL show: objects, numbers, equations, 
 - **THEN** its question is followed by the list of its chapters, and every later frame names the current chapter in a corner
 
 ### Requirement: Video shapes
-A lesson video SHALL follow, in order: the question (an interview-style question the idea answers), intuition, derivation, demonstration, back to the question (answered with the method), and a recap that repeats the page's summary and points to the page's demos and notebook. A project video SHALL follow: goal, method, result (with its uncertainty), and what it means. Each video SHALL cover what the plan in this change's `design.md` lists for its step.
+A lesson video SHALL follow, in order: the question (an interview-style question the idea answers), intuition, derivation, demonstration, back to the question (answered with the method), and a recap that names the general rule and where it applies, without re-teaching a step, and ends with at most one line pointing to the page (its demos, notebook and drill live there). A project video SHALL follow: goal, method, result (with its uncertainty), and what it means. Each video SHALL cover what its chapter's design brief lists for its lesson. Only lessons and projects have videos; drills and guides do not.
 
 #### Scenario: Lesson video
 - **WHEN** a lesson's script is reviewed

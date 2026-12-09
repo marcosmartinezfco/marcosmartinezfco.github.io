@@ -9,7 +9,7 @@
 ## 2. First video and the look
 
 - [x] 2.1 Step 1 (Probability): `script.md`, `scene.py`, `test_scene.py` per the plan in design.md. Check: tests pass.
-- [ ] 2.2 Silent low-quality render with subtitles; Marcos reviews the look and the teaching; iterate. Check: Marcos approves in the PR.
+- [x] 2.2 Silent low-quality render with subtitles; Marcos reviews the look and the teaching; iterate. Check: Marcos approves in the PR. Done: approved and uploaded in 3.3.
 - [ ] 2.3 Record in DESIGN.md (Videos section) anything the first video settled about the look. Check: DESIGN.md updated.
 
 ## 3. Upload
@@ -19,18 +19,28 @@
 - [x] 3.3 Voice step 1 at 4K, upload it unlisted. Check: the video, captions and playlist entry exist; `lesson.yaml` has `youtube` and `duration`; the lesson page shows the player; `/tmp/quant-interviews/probability/` is gone.
 - [x] 3.4 If the upload came back private-only because the project is unaudited, request the YouTube API audit (terraform `google` workspace, project `marcosmartinezfco-youtube`). Check: the outcome is noted here. Outcome (2026-12-06): videos switched to unlisted and stayed unlisted; no audit needed.
 
-## 4. Videos, part by part (one branch and pull request per part)
+## 4. Videos, chapter by chapter (one pull request per video)
 
-For each step: design, script, scene and test by a builder; review rounds until clean; the part's gate; then voice and upload for the whole part.
+For each video: plan, script, scene and test by a builder; review rounds until clean; a 1080p voiced draft Marcos approves; then 4K voice and upload.
 
 - [x] 4.0 Review process: `.claude/agents/video-builder.md`, `.claude/agents/video-reviewer.md`, `tools/review_sheet.py` (one frame per subtitle with its line). Check: the review sheet's tests pass and it runs on step 1.
 - [x] 4.0a Voice-timed slots: `tools/video_style.py` times each line to its cached clip plus `PAUSE`. Check: a tool test renders no line longer than its clip plus one frame.
 - [x] 4.0c Voice clips checked by a recogniser and regenerated when misheard (`tools/spoken.py`, `tools/voice.py`). Check: `tools/test_spoken.py` passes and every clip of step 2 passes the check.
-- [ ] 4.0b `lesson-video` skill with the planning checklist and craft rules; video agents read it; step 2 (backward induction) rebuilt to it and approved by Marcos as a voiced draft. Check: the skill exists and the draft is approved.
-- [ ] 4.1 Part 1, steps 1–10 (probability to price a dice game), designed and reviewed until clean, gate passed, then re-voiced and uploaded; the old uploads deleted. Check: ten reviewed videos uploaded, pages show them, the old ids are gone.
-- [ ] 4.2 Part 2, steps 11–18 (optimisation to is the edge real). Check: eight videos uploaded, pages show them.
-- [ ] 4.3 Part 3, steps 19–23 (research loop to crypto signal). Check: five videos uploaded, pages show them.
-- [ ] 4.4 Part 4, steps 24–28 (factors to research presentation). Check: five videos uploaded, pages show them.
+- [x] 4.0b `lesson-video` skill with the planning checklist and craft rules; video agents read it; step 2 (backward induction) rebuilt to it and approved by Marcos as a voiced draft. Check: the skill exists and the draft is approved. Done 2026-12-09: uploaded as `hKm9WNzoZx8`.
+- [ ] 4.1 Every lesson and project video rebuilt to the `lesson-video` skill, in course order, chapter by chapter (ch. 0 to ch. 12 of `course-replan`). One pull request per video, stacked with `gh stack`, one stack per chapter, merged bottom-up. Each video is planned, built, reviewed until clean and rendered as a 1080p voiced draft; it is voiced at 4K and uploaded only after Marcos approves that draft, and its old upload is deleted. Tick the chapter's line below when its last video merges. Check: every lesson page shows a video Marcos approved; no old ids remain in `videos.yaml`.
+  - [ ] Ch. 0
+  - [ ] Ch. 1
+  - [ ] Ch. 2
+  - [ ] Ch. 3
+  - [ ] Ch. 4
+  - [ ] Ch. 5
+  - [ ] Ch. 6
+  - [ ] Ch. 7
+  - [ ] Ch. 8
+  - [ ] Ch. 9
+  - [ ] Ch. 10
+  - [ ] Ch. 11
+  - [ ] Ch. 12
 
 ## 5. Docs
 
