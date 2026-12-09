@@ -2,28 +2,67 @@
 
 Every line under a `##` heading is one subtitle and one voice clip, in order; `scene.py` reads them from this file.
 
+**Opening question.** "Flip a fair coin until the pattern heads heads or the pattern tails heads
+appears. What is the chance that heads heads comes first?" Source, on screen only: Akuna Capital
+trader rounds, reported on Glassdoor (thin evidence).
+
+**The one idea.** A routine for any unseen puzzle, said out loud: restate, guess, small case, draw,
+symmetry, work backwards, check. The coin race is its worked example; the broken stick is the one
+extension, showing a move the coin race skipped (symmetry) and a different kind of drawing.
+
 **Learning targets.** After this video you can:
-- say the seven moves of the routine, in order, out loud, and run them on a coin race;
-- solve a race between two coin patterns by looking at what can happen after the first flips;
-- solve a game that restarts with a one-line equation, and change one rule of it in that equation.
+- say the seven moves of the routine, in order, and say what each one is for;
+- run them on the coin race and get one quarter, explaining why the guess of a half was wrong;
+- pick the moves a new puzzle needs, as on the broken stick.
 
 **Concepts used.**
-- The seven-move routine (restate, guess, small case, draw, symmetry, work backwards, check): TAUGHT HERE.
-- Working backwards from the end: TAUGHT IN STEP 2 (the next lesson); this video only names it and defers it.
-- A pattern race, and why a tails kills the chance of heads heads: TAUGHT HERE.
-- Multiplying the chances of two flips, and counting what you do not want: ASSUMED (school maths; chapter 1 teaches them properly).
-- "Any point equally likely" for a random break point, and probability as an area in a square: TAUGHT HERE, in plain words.
-- A game that restarts gives an equation for the chance: TAUGHT HERE.
-- Simulation as a check: TAUGHT HERE (an idea only; the drill runs it).
-- Fractions, areas of triangles, solving a one-line equation: ASSUMED (school maths).
+- The seven-move routine: TAUGHT HERE.
+- A pattern race (flip until one pattern appears; the first to appear wins): TAUGHT HERE.
+- Two fair flips give four equally likely outcomes, each a half times a half: ASSUMED (school maths).
+- A simulation as a check (play the game many times, count the share): TAUGHT HERE, as an idea only.
+- Working backwards: NAMED ONLY, as the next video.
+- A random break point as a point in a square, and a chance as an area there: TAUGHT HERE, in one
+  line, for the extension only.
+- Area of a right triangle: ASSUMED (school maths).
 
 **Thread.**
-1. The question: a firm-style coin race, and the routine that answers it; a stick and a dice race come after as variants.
-2. Intuition: restate, guess and the small case show that heads heads can only win at the very start.
-3. Derivation: a tree of the first two flips turns that into one quarter against three quarters.
-4. Demonstration: move seven, check, plays eight hundred races and shows the guess of a half was wrong.
-5. Back to the question: "does the routine carry over?" The stick and the dice race run it on puzzles that look nothing like coins, and the section closes by answering the opening question.
-6. Recap: the routine, and what each puzzle taught.
+1. The question: the coin race, and the promise: answer it, and leave with a routine for any puzzle.
+2. Intuition: restate (what wins, when it stops), then guess out loud: the patterns look alike, so a
+   half.
+3. Derivation: small case, "when can heads heads win?" Only on heads heads at the very start; any
+   tails means the next heads completes tails heads. Draw the four two-flip outcomes: one quarter
+   against three quarters.
+4. Demonstration: check by playing eight hundred races; the share sits near a quarter, so the guess
+   was wrong and the check caught it. Then generalise: lay out what we did as a column (restate,
+   guess, small case, draw, check), add the two moves this puzzle did not need (symmetry; work
+   backwards, the next video), and say why the routine works: each move turns an unseen puzzle into
+   a smaller one you can see, and saying it aloud lets the interviewer follow and correct you.
+   Where it applies: probability puzzles, games you price, brainteasers.
+5. Back to the question: the answer, the interview way: heads heads first with one quarter, tails
+   heads three quarters, because any tails hands the race to tails heads. Extension: the broken
+   stick, where the drawing is a square of break points and symmetry, skipped in the coin race,
+   halves the work: one eighth,
+   doubled, one quarter (the same number by coincidence, said in a clause).
+6. Recap: the routine names the rule: restate, guess, try small, draw, use symmetry, work backwards,
+   check, out loud. One closing line points to the page.
+
+**Chapters.** 1 · The coin race · 2 · Small case · 3 · Check · 4 · The routine (the stick sits in
+chapter 4).
+
+**The general rule.** On screen as one column: restate → guess → small case → draw → symmetry →
+work backwards → check, said out loud. Applies to probability puzzles, games you are asked to
+price, and brainteasers.
+
+**Numbers and where each is computed on screen.** A half times a half = one quarter, on the tree;
+three outcomes of one quarter = three quarters; the simulated share of eight hundred races (seeded,
+shown as a running count, said "close to a quarter"); stick: legs of a half, area a half times a
+half times a half = one eighth, times two = one quarter.
+
+**Cut to the page and drill.** The Alice and Bob dice race, its restart equation and the two-dice
+rule change; the expected waits (four flips for tails heads, six for heads heads, fourteen for
+heads heads heads); heads heads heads against tails heads heads and Penney's game; Jane Street's
+advice (shown on screen as a source line at most, not read); the three interview problems; how to
+drill and the two logs.
 
 ## 1. The question
 
