@@ -16,7 +16,8 @@ Write the design at the top of `script.md`, before the first `##` heading:
 - **Learning targets**: 2–4 lines, "After this video you can …".
 - **Concepts used**: each one marked TAUGHT HERE, TAUGHT IN STEP N or ASSUMED (school maths only).
 - **Thread**: one line per section. The opening question drives every section; a detour says so out
-  loud ("To answer that, we first need …"). The video answers the question, then shows the rule transferring.
+  loud ("To answer that, we first need …"). The video answers the question, then shows the rule
+  transferring.
 - **Chapters**: 3–5 short names. They become the index at the start and the corner tag.
 - **The general rule**: the one line the learner should carry to other problems (for backward
   induction: value = max(stop now, carry on), filled in from the end), and 2–3 kinds of problem
@@ -47,8 +48,9 @@ trials comes close to it, by the law of large numbers. Never define one as the o
 **Explain once, then trust the learner.** Explain each idea once, well. Within the same video (a
 few minutes), assume it is remembered: later lines use it plainly ("average the worth column"), and
 the second application of a method is shorter than the first ("squeeze the rows again"). Do not
-re-explain a definition, the reason for a rule, or the step just said. Edit check: read the script top to bottom and
-cut every clause that says something the learner heard less than about two minutes earlier.
+re-explain a definition, the reason for a rule, or the step just said. Edit check: read the script
+top to bottom and cut every clause that says something the learner heard less than about two
+minutes earlier.
 
 **Generalise what the example taught.** A worked example is never the point. After it, name the
 pattern ("notice the order: each value needed the one after it"), say why the method works (start
@@ -87,12 +89,12 @@ what it means. Never read a list of four or more numbers aloud; show them. A rou
 rounds the exact value already on screen, and `test_scene.py` checks the exact value.
 
 **Speak to a first-time viewer.** No course bookkeeping in the narration: no step numbers ("as step
-thirteen showed"), promises ("we'll prove this later"), sources or pointers to the drill. The recap
-may end with one line pointing to the page, where the demos, notebook and drill live. A tool from an earlier video is used by name, in a clause at most.
+thirteen showed"), promises ("we'll prove this later"), sources or pointers to the drill. A tool
+from an earlier video is used by name, in a clause at most.
 
 **The recap names the rule.** The last lines say the general rule and where it applies, in a few
 words each: the method, not the example. They never recompute the answer or re-teach a step.
-They may end with one line pointing to the page.
+They may end with one line pointing to the page, where the demos, notebook and drill live.
 
 **Voice and screen complement each other.** The voice explains; the screen shows objects, numbers,
 equations, how they change, and one-word tags pointing at things ("keep", "re-roll", "worth").
