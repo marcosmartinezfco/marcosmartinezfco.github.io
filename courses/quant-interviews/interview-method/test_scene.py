@@ -2,17 +2,17 @@ from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
-import numpy as np
 from video_style import lesson_scene, off_palette
 from voice_track import script_lines
 
 scene = lesson_scene(__file__)
 HERE = Path(__file__).parent
+F = Fraction
 
 
 def test_hh_first_chance_matches_the_page() -> None:
-    assert scene.hh_first_chance() == Fraction(1, 4)
-    assert 1 - scene.hh_first_chance() == Fraction(3, 4)
+    assert scene.hh_first_chance() == F(1, 4)
+    assert 1 - scene.hh_first_chance() == F(3, 4)
 
 
 def test_first_pattern_reads_a_flip_sequence() -> None:
@@ -24,7 +24,7 @@ def test_first_pattern_reads_a_flip_sequence() -> None:
 
 def test_exhaustive_race_over_twelve_flips_gives_a_quarter() -> None:
     wins = sum(scene.first_pattern("".join(seq)) == "HH" for seq in product("HT", repeat=12))
-    assert Fraction(wins, 2**12) == Fraction(1, 4)
+    assert F(wins, 2**12) == F(1, 4)
 
 
 def test_a_tails_in_the_first_two_flips_means_tails_heads_wins() -> None:
@@ -32,35 +32,21 @@ def test_a_tails_in_the_first_two_flips_means_tails_heads_wins() -> None:
         ends = {scene.first_pattern(leaf + "".join(rest)) for rest in product("HT", repeat=8)}
         assert ends <= {"TH", None}
         assert scene.leaf_winner(leaf) == "TH"
+    assert scene.leaf_winner("HH") == "HH"
 
 
-def test_simulated_races_land_near_a_quarter() -> None:
+def test_every_number_said_is_computed() -> None:
+    assert F(1, 2) * F(1, 2) == F(1, 4)  # each outcome: a half times a half
+    assert 3 * F(1, 4) == F(3, 4)  # the other three outcomes
     winners = scene.simulated_races()
-    assert len(winners) == 800
-    assert abs(winners.count("HH") / 800 - 0.25) < 0.03
+    assert len(winners) == scene.RACES == 800
+    share = winners.count("HH") / scene.RACES
+    assert abs(share - 0.25) < 0.03  # "about a quarter of them, not a half"
 
 
-def test_stick_triangle_chance_matches_the_page() -> None:
-    assert scene.triangle_chance() == Fraction(1, 4)
-    assert scene.triangle_chance() / 2 == Fraction(1, 8)
-    pieces = np.sort(np.random.default_rng(1).random((20000, 2)), axis=1)
-    sides = np.stack([pieces[:, 0], pieces[:, 1] - pieces[:, 0], 1 - pieces[:, 1]], axis=1)
-    assert abs(float(np.mean(sides.max(axis=1) < 0.5)) - 0.25) < 0.01
-
-
-def test_duel_matches_the_page() -> None:
-    now, other, restart = scene.duel_split()
-    assert (now, other, restart) == (Fraction(1, 6), Fraction(5, 36), Fraction(25, 36))
-    assert scene.alice_chance() == Fraction(6, 11)
-    assert round(float(scene.alice_chance()), 3) == 0.545
-
-
-def test_duel_with_two_dice_for_bob_matches_the_page() -> None:
-    now, bob, restart = scene.duel_split(2)
-    assert now + bob + restart == 1
-    assert restart == Fraction(5, 6) * Fraction(25, 36)
-    assert scene.alice_chance(2) == Fraction(36, 91)
-    assert round(float(scene.alice_chance(2)), 3) == 0.396
+def test_the_routine_has_seven_moves_and_the_race_uses_five() -> None:
+    assert scene.MOVES == ("Restate", "Guess", "Small case", "Draw it", "Symmetry", "Work backwards", "Check")
+    assert [scene.MOVES[i] for i in scene.USED] == ["Restate", "Guess", "Small case", "Draw it", "Check"]
 
 
 def test_script_has_the_six_lesson_sections() -> None:
@@ -73,7 +59,8 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 31
+    assert len(script_lines(HERE)) == 29
+    assert scene.CHAPTERS == ("The coin race", "Small case", "Check", "The routine")
 
 
 def test_scene_uses_only_the_palette() -> None:
