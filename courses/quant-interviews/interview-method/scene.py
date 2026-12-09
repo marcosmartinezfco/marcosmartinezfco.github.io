@@ -231,7 +231,8 @@ class InterviewMethod(LessonScene):
             .move_to(mn.RIGHT * 3.4 + mn.UP * 1.4)
         )
         why[-1].shift(mn.DOWN * 0.3)  # the guess-and-check pair sits apart from the arrow
-        self.say(mn.FadeIn(title), mn.FadeIn(why, shift=mn.UP * 0.2), run_time=2)
+        self.say(mn.FadeIn(title), mn.FadeIn(why[:3], shift=mn.UP * 0.2))
+        self.say(mn.FadeIn(why[3], shift=mn.UP * 0.2), mn.Indicate(title, color=PEACH))
         uses = mn.VGroup(*(tx(u, 22, GHOST) for u in USES)).arrange(mn.DOWN, buff=0.25)
         uses.next_to(why, mn.DOWN, 0.9)
         self.say(

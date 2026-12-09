@@ -59,7 +59,7 @@ def test_script_has_the_six_lesson_sections() -> None:
         "Back to the question",
         "Recap",
     ]
-    assert len(script_lines(HERE)) == 29
+    assert len(script_lines(HERE)) == 30
     assert scene.CHAPTERS == ("The coin race", "Small case", "Check", "The routine")
 
 

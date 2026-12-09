@@ -90,7 +90,8 @@ Look at what we did: restate, guess, a small case, a drawing, and a check.
 Two moves had no work to do here. Symmetry: find a swap that leaves the problem unchanged, and solve only half of it.
 And work backwards: start from the end of the game, where the answer is known, and fill in back to the start.
 Slot them in, and you have the routine: seven moves, in this order.
-It works because the middle moves turn a puzzle you have never seen into a smaller one you can see, the guess and the check catch your mistakes, and saying it out loud lets the interviewer follow you.
+Why it works: the middle moves turn a puzzle you have never seen into a smaller one you can see.
+The guess and the check catch your mistakes, and saying it out loud lets the interviewer follow you.
 It is not about coins: use it on probability puzzles, on games you are asked to price, and on brainteasers.
 
 ## 5. Back to the question
