@@ -36,11 +36,9 @@ lessons:
     duration: '6:32'
     playlist: true
     captions: true
-  distributions:
-    replaces: 4Asj5adBnG4
   backward-induction:
-    video: XTqmBiegT8s
-    duration: '5:39'
+    video: hKm9WNzoZx8
+    duration: '4:38'
     playlist: true
     captions: true
   fast-arithmetic:

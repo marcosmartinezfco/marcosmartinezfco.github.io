@@ -69,12 +69,9 @@ class Playlist(Resource):
         return [vid for _, vid in self.shown]
 
     def list(self, part: str, playlistId: str, maxResults: int, **query: Any) -> Call:  # noqa: ARG002, N803
-        video = query.get("videoId")
-        items = [
-            {"id": item, "snippet": {"resourceId": {"videoId": vid}}}
-            for item, vid in self.shown
-            if video in (None, vid)
-        ]
+        if "videoId" in query:  # YouTube answers 404 for a deleted video, so the tool never filters
+            return Call({}, HttpError(Response({"status": 404}), b"videoNotFound"))
+        items = [{"id": item, "snippet": {"resourceId": {"videoId": vid}}} for item, vid in self.shown]
         return Call({"items": items})
 
 
@@ -258,6 +255,17 @@ def test_old_video_already_gone_counts_as_deleted(course: Path) -> None:
     voiced(course, "probability")
     api.video.delete_error = HttpError(Response({"status": 404}), b"videoNotFound")
     assert "uploaded: probability" in upload(api, course, "probability")
+    assert "replaces" not in yaml.safe_load((course / "videos.yaml").read_text())["lessons"]["probability"]
+
+
+def test_old_video_unknown_to_youtube_counts_as_deleted(course: Path) -> None:
+    voiced(course, "probability")
+    api = FakeYouTube()
+    upload(api, course, "probability")
+    voiced(course, "probability")
+    api.video.delete_error = HttpError(Response({"status": 404}), b"videoNotFound")
+    assert "uploaded: probability" in upload(api, course, "probability")
+    assert api.item.videos() == ["vid00000002"]  # the deleted video's placeholder is gone too
     assert "replaces" not in yaml.safe_load((course / "videos.yaml").read_text())["lessons"]["probability"]
 
 
