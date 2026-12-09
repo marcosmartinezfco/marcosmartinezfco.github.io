@@ -96,10 +96,10 @@ Before any scene code, a lesson's `script.md` SHALL open, above its first `##` h
 - **THEN** a reviewer reports it
 
 ### Requirement: Reviewed before voice
-A lesson's video SHALL be rendered silent, with subtitles, at low quality, and SHALL be voiced only after review: builder agents (`.claude/agents/video-builder.md`) write the design, script and scene; reviewer agents on Opus (`.claude/agents/video-reviewer.md`) read the design, script, scene, page and review sheets (`tools/review_sheet.py`: one frame at the end of each subtitle, with the line under it) through three lenses (story, maths, picture-narration sync) and report without editing; a builder applies the reports; a fresh reviewer reviews again until a round reports nothing, at most four rounds, after which what is left goes to Marcos. Before a part is voiced, one Opus gate reviewer checks the whole part for consistency. The voiced take SHALL be the 4K render. Marcos MAY ask for changes after upload; a changed video goes through the same review, and its new upload replaces the old one, which is deleted.
+A lesson's video SHALL be rendered silent, with subtitles, at low quality, and SHALL be voiced only after review: builder agents (`.claude/agents/video-builder.md`) write the design, script and scene; reviewer agents on Opus (`.claude/agents/video-reviewer.md`) read the design, script, scene, page and review sheets (`tools/review_sheet.py`: one frame at the end of each subtitle, with the line under it) through three lenses (story, maths, picture-narration sync) and report without editing; a builder applies the reports; a fresh reviewer reviews again until a round reports nothing, at most four rounds, after which what is left goes to Marcos. When a chapter's videos are done, one Opus gate reviewer checks them together for consistency (notation, colours, references between lessons), and the builder fixes what it finds. The voiced take SHALL be the 4K render. Marcos MAY ask for changes after upload; a changed video goes through the same review, and its new upload replaces the old one, which is deleted.
 
 #### Scenario: Voice before a clean review
-- **WHEN** a lesson's latest review round or its part's gate reported problems
+- **WHEN** a lesson's latest review round reported problems
 - **THEN** no voice is generated for it
 
 #### Scenario: Picture out of step

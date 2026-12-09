@@ -28,7 +28,7 @@ their probability, has seen only the earlier steps, and hears the video once.
 - **Sync**: On each review-sheet tile, does the picture show what its line says, when it says it?
   Empty screens under a line, labels lost after highlighting, text overlapping or off frame,
   animations that lag or lead the words, anything too small to read at 1080p.
-- **Gate** (one reviewer for a whole part): all three lenses, plus consistency across the part:
+- **Gate** (one reviewer for a whole chapter): all three lenses, plus consistency across the chapter:
   references to other steps match the order, nothing re-taught at length, the same notation and
   colours mean the same things.
 

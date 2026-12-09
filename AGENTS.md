@@ -36,7 +36,8 @@ rule; a disable comment needs a reason.
 2. Changes to how the site works go through OpenSpec: `openspec new change <name>` (never `mkdir`),
    `openspec validate <name> --strict` before each commit. Never archive with `--yes` or
    `--skip-specs`.
-3. One branch and one pull request per task group; never push to `main`. Conventional commits.
+3. One branch and one pull request per task group, except where a task says otherwise (lesson videos:
+   one pull request per video, stacked with `gh stack`); never push to `main`. Conventional commits.
 4. Tests first: each WHEN/THEN scenario you implement gets a test that fails before the code exists.
 5. Keep changes minimal. Explicit imports, no dead or commented-out code, nothing for needs that do
    not exist yet.
