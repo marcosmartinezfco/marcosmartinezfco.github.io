@@ -143,11 +143,9 @@ class Course:
             self.save()
         return str(self.record["playlist"])
 
-    def items(self, video: str | None = None) -> list[dict[str, Any]]:
-        """The playlist's items as YouTube has them, in order; only one video's if `video` is given."""
+    def items(self) -> list[dict[str, Any]]:
+        """The playlist's items as YouTube has them, in order, deleted videos' placeholders included."""
         query: dict[str, Any] = {"part": "snippet", "playlistId": self.playlist(), "maxResults": 50}
-        if video:
-            query["videoId"] = video
         found: list[dict[str, Any]] = []
         while True:
             page = run(self.api.playlistItems().list(**query))
@@ -169,9 +167,10 @@ class Course:
 
     def remove(self, video: str) -> None:
         """Take a replaced video out of the playlist and delete it; one already gone counts as deleted."""
-        try:
-            for item in self.items(video):
+        for item in self.items():
+            if item["snippet"]["resourceId"]["videoId"] == video:
                 run(self.api.playlistItems().delete(id=item["id"]))
+        try:
             run(self.api.videos().delete(id=video))
         except HttpError as e:
             if e.resp.status != GONE:

@@ -53,7 +53,6 @@ class Playlist(Resource):
     def __init__(self) -> None:
         super().__init__("item")
         self.shown: list[tuple[str, str]] = []  # (item id, video id)
-        self.unknown: set[str] = set()  # videos YouTube no longer has: listing them is a 404
 
     def insert(self, part: str, body: dict[str, Any], media_body: Any = None) -> Call:
         call = super().insert(part, body, media_body)
@@ -70,14 +69,9 @@ class Playlist(Resource):
         return [vid for _, vid in self.shown]
 
     def list(self, part: str, playlistId: str, maxResults: int, **query: Any) -> Call:  # noqa: ARG002, N803
-        video = query.get("videoId")
-        if video in self.unknown:
+        if "videoId" in query:  # YouTube answers 404 for a deleted video, so the tool never filters
             return Call({}, HttpError(Response({"status": 404}), b"videoNotFound"))
-        items = [
-            {"id": item, "snippet": {"resourceId": {"videoId": vid}}}
-            for item, vid in self.shown
-            if video in (None, vid)
-        ]
+        items = [{"id": item, "snippet": {"resourceId": {"videoId": vid}}} for item, vid in self.shown]
         return Call({"items": items})
 
 
@@ -269,9 +263,9 @@ def test_old_video_unknown_to_youtube_counts_as_deleted(course: Path) -> None:
     api = FakeYouTube()
     upload(api, course, "probability")
     voiced(course, "probability")
-    api.item.unknown = {"vid00000001"}
     api.video.delete_error = HttpError(Response({"status": 404}), b"videoNotFound")
     assert "uploaded: probability" in upload(api, course, "probability")
+    assert api.item.videos() == ["vid00000002"]  # the deleted video's placeholder is gone too
     assert "replaces" not in yaml.safe_load((course / "videos.yaml").read_text())["lessons"]["probability"]
 
 
