@@ -16,7 +16,7 @@ Write the design at the top of `script.md`, before the first `##` heading:
 - **Learning targets**: 2–4 lines, "After this video you can …".
 - **Concepts used**: each one marked TAUGHT HERE, TAUGHT IN STEP N or ASSUMED (school maths only).
 - **Thread**: one line per section. The opening question drives every section; a detour says so out
-  loud ("To answer that, we first need …"). The video ends by answering the question.
+  loud ("To answer that, we first need …"). The video answers the question, then shows the rule transferring.
 - **Chapters**: 3–5 short names. They become the index at the start and the corner tag.
 - **The general rule**: the one line the learner should carry to other problems (for backward
   induction: value = max(stop now, carry on), filled in from the end), and 2–3 kinds of problem
@@ -30,9 +30,11 @@ For every number the video will say, plan where it is computed on screen.
 ## 2. Craft rules
 
 **One idea per video.** A video teaches one method on one example and answers its opening
-question, about 40–60 narrated lines. Allow one extension that shows the rule transferring (a third
-roll); every other variant, trap or follow-up problem goes on the page or the drill. If the plan has
-two ideas, it is two videos. Answer the opening question before any extension.
+question. Its length follows the argument, but past about 60 narrated lines, look for a second idea.
+Allow one extension that shows the rule transferring (a third roll), placed in "back to the
+question", after the answer and before the recap. Every other variant, trap or follow-up problem
+goes on the page or the drill. If the plan still holds two ideas, cut the second to the page; if it
+cannot be cut, flag it to Marcos as a possible new lesson.
 
 **Explain the why, simplest split first.** Lead with the idea and the reason, in the plainest split
 of the problem, before any formula. A learner who hears only the narration can say at every line
@@ -45,15 +47,14 @@ trials comes close to it, by the law of large numbers. Never define one as the o
 **Explain once, then trust the learner.** Explain each idea once, well. Within the same video (a
 few minutes), assume it is remembered: later lines use it plainly ("average the worth column"), and
 the second application of a method is shorter than the first ("squeeze the rows again"). Do not
-re-explain a definition, the reason for a rule, or the step just said. The recap names each idea in
-a few words; it does not explain any of them again. Edit check: read the script top to bottom and
+re-explain a definition, the reason for a rule, or the step just said. Edit check: read the script top to bottom and
 cut every clause that says something the learner heard less than about two minutes earlier.
 
 **Generalise what the example taught.** A worked example is never the point. After it, name the
 pattern ("notice the order: each value needed the one after it"), say why the method works (start
 at the end, because the last step is the only one known for sure), put the general rule on screen
 in one line, grown out of the example's own formula, and name the kinds of problem where it
-applies. The recap repeats the method, not the example.
+applies.
 
 **Extend a method by saying where the new step goes.** When the example grows (a third roll, one
 more period), say where the new step sits ("put the new roll in front") and refer to the old steps
@@ -82,14 +83,16 @@ number. Never ask the learner to accept a replacement they did not see.
 **Numbers a voice can say.** Say short numbers ("four and a quarter", "fourteen thirds"). A long
 number or a long fraction is shown exactly on screen and said rounded ("about two point six
 million", "about seventy percent"). Never read algebra symbol by symbol: show the formula and say
-what it means. Never read a list of four or more numbers aloud; show them.
+what it means. Never read a list of four or more numbers aloud; show them. A rounded spoken figure
+rounds the exact value already on screen, and `test_scene.py` checks the exact value.
 
 **Speak to a first-time viewer.** No course bookkeeping in the narration: no step numbers ("as step
-thirteen showed"), promises, "debts", sources or pointers to the drill. One closing line may point to
-the page. A tool from an earlier video is used by name, in a clause at most.
+thirteen showed"), promises ("we'll prove this later"), sources or pointers to the drill. The recap
+may end with one line pointing to the page, where the demos, notebook and drill live. A tool from an earlier video is used by name, in a clause at most.
 
 **The recap names the rule.** The last lines say the general rule and where it applies, in a few
-words each. They never recompute the answer or re-teach a step.
+words each: the method, not the example. They never recompute the answer or re-teach a step.
+They may end with one line pointing to the page.
 
 **Voice and screen complement each other.** The voice explains; the screen shows objects, numbers,
 equations, how they change, and one-word tags pointing at things ("keep", "re-roll", "worth").
