@@ -169,9 +169,9 @@ class Course:
 
     def remove(self, video: str) -> None:
         """Take a replaced video out of the playlist and delete it; one already gone counts as deleted."""
-        for item in self.items(video):
-            run(self.api.playlistItems().delete(id=item["id"]))
         try:
+            for item in self.items(video):
+                run(self.api.playlistItems().delete(id=item["id"]))
             run(self.api.videos().delete(id=video))
         except HttpError as e:
             if e.resp.status != GONE:
