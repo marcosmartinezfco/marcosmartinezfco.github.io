@@ -87,12 +87,12 @@ course.
 
 These are this course's own variations, so they carry no outside source.
 
-1. **A price per re-roll.** Same die, but you may re-roll as often as you like, paying 1 each
-   time. With no last roll there is nothing to work backward from, so pick a stopping rule, value
+1. **A price per re-roll.** A six-sided die, but you may re-roll as often as you like, paying 1 each
+   time. With no last roll there is nothing to work backwards from, so pick a stopping rule, value
    it, and check that it is the best one.
 
    Try this rule: keep a 3, 4, 5 or 6; re-roll a 1 or a 2. Call $V$ the value of the game played
-   this way. Four times in six you keep the face. Two times in six you pay 1 and are back where you
+   this way. Four times in six you keep the face. Twice in six you pay 1 and are back where you
    started, which is worth $V$ again. So
 
    $$
@@ -103,7 +103,8 @@ These are this course's own variations, so they carry no outside source.
 
    Now check the rule. A re-roll costs 1 and puts you back at the start, so it is worth
    $V - 1 = 3$. Keep a face only if it beats 3: a 4, 5 or 6 does, a 1 or 2 does not, and a 3 ties.
-   That is the rule we tried, so no other rule does better.
+   That is the rule we tried. Any other rule keeps a face worth less than a re-roll, or re-rolls a
+   face worth more, and either can only lose, so no other rule does better.
 
 2. **The counting game.** Two players take turns adding a whole number from 1 to 10 to a running
    total, and whoever says 100 wins. Work from the end: whoever says 89 wins, because the other
