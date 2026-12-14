@@ -45,4 +45,4 @@ For each video: plan, script, scene and test by a builder; review rounds until c
 ## 5. Docs
 
 - [ ] 5.1 AGENTS.md and README: how to make a lesson's video (script, scene, test, silent render, voice, upload) and where media and credentials live. Check: both describe the steps.
-- [ ] 5.2 Wiki: a page for the course video pipeline, linked from `personal-site` and `google-cloud`. Check: the page exists and is committed.
+- [x] 5.2 Wiki: a page for the course video pipeline, linked from `personal-site` and `google-cloud`. Check: the page exists and is committed. Done: `runbooks/personal-site-video-pipeline`.
