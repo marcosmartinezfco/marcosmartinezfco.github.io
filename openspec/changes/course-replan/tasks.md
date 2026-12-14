@@ -69,4 +69,4 @@ Each block starts with a design brief that sets its lessons, drills and readings
 
   Check: `openspec validate lesson-pipeline --strict` passes; the pipeline no longer plans videos for the old Parts 2–4. ("Reviewed before voice" already states the review flow.)
 - [ ] 4.2 Archive `lesson-pipeline` before this change. Check: `openspec/specs/lesson-format` has the video-file rows when this change is archived.
-- [ ] 4.3 Wiki: the course page in `~/wiki` describes the companion structure and the routine. Check: the page is committed and pushed.
+- [x] 4.3 Wiki: the course page in `~/wiki` describes the companion structure and the routine. Check: the page is committed and pushed. Done: `architecture/quant-interviews-course`.
